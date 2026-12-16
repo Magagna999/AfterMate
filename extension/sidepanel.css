@@ -664,3 +664,6 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:92px;backgr
 .lineprev summary{padding:10px 14px;border-radius:var(--r-sm);background:var(--card-bg);border-color:var(--card-line)}
 .opgroup{font-family:var(--display)}
 @media (prefers-color-scheme:light){.opfam,.lineprev summary{background:rgba(255,255,255,.92)}}
+
+/* Allenamento: la scacchiera non supera lo spazio sopra la barra in basso (niente sfumatura sulle case) */
+#tboardbox{flex:none;width:min(100%,max(240px,calc(100vh - 310px)));margin:0 auto}
