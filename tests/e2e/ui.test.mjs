@@ -387,6 +387,18 @@ test('Lichess: partite caricate solo dopo il permesso e riconosciute come tue', 
   assert.deepEqual(errors, []);
 }));
 
+test('guide aperture: etichette, linea principale con anteprima, famiglie sorelle in elenco, nota lingua', T, () => withPanel(async ({ page, reload, errors }) => {
+  await page.click('[data-tab=openings]'); await page.waitForSelector('.opfam');
+  assert.ok(await page.locator('.opfam[data-fam="Queen\'s Gambit Declined"]').count() >= 1);        // anche le famiglie «sorelle» sono tra le principali
+  await page.click('.opfam[data-fam="Italian Game"]');
+  assert.match(await page.textContent('.gchips'), /Per il Bianco.*Principiante/s);
+  await page.click('.card > .lineprev > summary'); await page.waitForSelector('.card > .lineprev .mini img, .card > .lineprev .mini svg, .card > .lineprev .mini div');
+  assert.match(await page.textContent('.card > .lineprev .opmoves'), /1\.e4 e5 2\.Nf3 Nc6 3\.Bc4 Bc5/);
+  await setStore(page, { lang: 'de' }); await reload(); await page.click('[data-tab=openings]'); await page.click('.opfam[data-fam="Italian Game"]');
+  assert.match(await page.textContent('#op-out'), /Italienisch und Englisch/);
+  assert.deepEqual(errors, []);
+}));
+
 test('selettore fonte: chess.com/Lichess visibile, cambia i campi e si ricorda', T, () => withPanel(async ({ page, reload, errors }) => {
   assert.equal(await page.isVisible('#li-box'), false); assert.equal(await page.isVisible('#btn-refresh'), true);
   await page.click('.srcsw [data-src=lichess]');
