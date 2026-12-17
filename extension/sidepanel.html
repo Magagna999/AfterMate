@@ -31,9 +31,24 @@
 
 <main>
   <section id="tab-game">
+    <div class="srcsw" role="group" data-i18n-aria="src.swAria" aria-label="Da dove prendere le partite">
+      <button type="button" data-src="chess" class="on" aria-pressed="true">chess.com</button>
+      <button type="button" data-src="lichess" aria-pressed="false">Lichess</button>
+    </div>
     <div class="toolbar">
       <button id="btn-current" class="btn primary"><span data-icon="chart"></span><span data-i18n="h.current">Analizza partita aperta</span></button>
       <button id="btn-refresh" class="btn"><span data-icon="refresh"></span><span data-i18n="h.mine">Le mie partite</span></button>
+    </div>
+    <div id="li-box" class="card" hidden>
+      <label class="fld"><span data-i18n="src.liUser">Il tuo utente Lichess</span>
+        <input id="lichess-user" autocomplete="off" spellcheck="false" maxlength="30" aria-label="Lichess"></label>
+      <div class="row"><button id="btn-lichess-games" class="btn primary"><span data-i18n="src.liLoad">Carica le mie partite da Lichess</span></button></div>
+      <hr>
+      <label class="fld"><span data-i18n="src.liLinkLabel">Link di una partita Lichess (terminata)</span>
+        <input id="lichess-link" autocomplete="off" spellcheck="false" placeholder="https://lichess.org/AbCdEfGh" aria-label="Link Lichess"></label>
+      <div class="row"><button id="btn-lichess-link" class="btn"><span data-i18n="src.liLinkGo">Analizza questa partita</span></button>
+        <button id="btn-lichess-revoke" class="link" hidden><span data-i18n="src.liRevoke">Revoca il permesso per Lichess</span></button></div>
+      <p class="muted" data-i18n="src.liNote"></p>
     </div>
     <div id="watch" class="watch" hidden><i></i><span id="watch-text"></span></div>
     <div class="callout"><span data-icon="info"></span><p data-i18n-html="h.callout">Il motore analizza solo partite <b>già terminate</b>: nessun aiuto durante le partite in corso.</p></div>
@@ -41,15 +56,6 @@
       <label class="fld"><span data-i18n="src.pgnLabel">Incolla un PGN (solo partite terminate)</span>
         <textarea id="pgn-in" rows="5" spellcheck="false" placeholder="[White &quot;…&quot;] 1. e4 e5 …" aria-label="PGN"></textarea></label>
       <div class="row"><button id="btn-pgn-go" class="btn"><span data-i18n="src.pgnGo">Analizza PGN</span></button></div>
-      <hr>
-      <label class="fld"><span data-i18n="src.liUser">Utente Lichess</span>
-        <input id="lichess-user" autocomplete="off" spellcheck="false" maxlength="30" aria-label="Lichess"></label>
-      <label class="fld"><span data-i18n="src.liLinkLabel">Link di una partita Lichess (terminata)</span>
-        <input id="lichess-link" autocomplete="off" spellcheck="false" placeholder="https://lichess.org/AbCdEfGh" aria-label="Link Lichess"></label>
-      <div class="row"><button id="btn-lichess-link" class="btn"><span data-i18n="src.liLinkGo">Analizza questa partita</span></button></div>
-      <div class="row"><button id="btn-lichess-games" class="btn"><span data-i18n="src.liLoad">Carica le mie partite da Lichess</span></button>
-        <button id="btn-lichess-revoke" class="link" hidden><span data-i18n="src.liRevoke">Revoca il permesso per Lichess</span></button></div>
-      <p class="muted" data-i18n="src.liNote">Facoltativo. Chrome chiede il permesso per lichess.org e a Lichess viene inviato solo il nome utente scritto qui. Le partite restano sul tuo dispositivo.</p>
     </details>
     <div id="game-status" class="status" role="status"></div>
     <ul id="game-list" class="glist"></ul>

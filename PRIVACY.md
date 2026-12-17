@@ -16,14 +16,14 @@ statistiche e partite dell'username richiesto. Il motore Stockfish e la libreria
 nell'estensione e funzionano in locale (WebAssembly): nessuna posizione viene inviata a servizi esterni, **a meno che tu usi la funzione facoltativa su Lichess descritta qui sotto**.
 
 ## Lichess (facoltativo)
-Due funzioni usano `https://lichess.org`, e **solo se le usi**: «Carica le mie partite da Lichess» (invia a Lichess il nome utente che hai scritto) e «Analizza questa partita» da link o da una scheda aperta su lichess.org (invia l'ID della partita). Chrome ti chiede il permesso la prima volta, al clic, e puoi revocarlo da «Altre fonti». Si leggono solo partite **terminate**. Non vengono inviati username di chess.com, posizioni o altri dati; Lichess vede comunque il tuo indirizzo IP, come ogni sito. Vale l'[informativa di Lichess](https://lichess.org/privacy).
+Due funzioni usano `https://lichess.org`, e **solo se le usi**: «Carica le mie partite da Lichess» (invia a Lichess il nome utente che hai scritto) e «Analizza questa partita» da link o da una scheda aperta su lichess.org (invia l'ID della partita). Chrome ti chiede il permesso la prima volta, al clic, e puoi revocarlo dal riquadro Lichess della scheda Partita. Si leggono solo partite **terminate**. Non vengono inviati username di chess.com, posizioni o altri dati; Lichess vede comunque il tuo indirizzo IP, come ogni sito. Vale l'[informativa di Lichess](https://lichess.org/privacy).
 
 ## Cosa non facciamo
 Nessuna raccolta di dati personali, nessuna analitica, nessun tracciamento, nessuna pubblicità, nessuna vendita o
 condivisione di dati con terzi, nessun server gestito da noi.
 
 ## Partite da Lichess (facoltativo)
-Nella scheda Partita, «Altre fonti», puoi caricare le tue partite pubbliche da Lichess. Solo quando premi «Carica le mie partite da Lichess» Chrome ti chiede il permesso per `https://lichess.org` e l'estensione invia a Lichess **solo il nome utente Lichess che hai scritto** per scaricare le tue partite terminate. Le partite restano sul tuo dispositivo. Puoi revocare il permesso con il pulsante apposito o da Chrome. Anche **incollare un PGN** è facoltativo e resta tutto in locale: nulla viene inviato.
+Nella scheda Partita, scegliendo «Lichess» nel selettore in alto, puoi caricare le tue partite pubbliche da Lichess. Solo quando premi «Carica le mie partite da Lichess» Chrome ti chiede il permesso per `https://lichess.org` e l'estensione invia a Lichess **solo il nome utente Lichess che hai scritto** per scaricare le tue partite terminate. Le partite restano sul tuo dispositivo. Puoi revocare il permesso con il pulsante apposito o da Chrome. Anche **incollare un PGN** è facoltativo e resta tutto in locale: nulla viene inviato.
 
 ## Segno sull'icona
 Se non stai guardando il pannello, a fine analisi l'icona della barra degli strumenti mostra un «✓». È solo un segno locale (nessuna notifica di sistema, nessun permesso in più) e si può disattivare nelle Impostazioni.

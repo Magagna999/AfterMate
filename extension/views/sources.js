@@ -45,3 +45,15 @@ $('btn-lichess-revoke').addEventListener('click', async () => {
   await chrome.permissions.remove({ origins: [LICHESS_ORIGIN] }).catch(() => {});
   $('btn-lichess-revoke').hidden = true; setStatus($('game-status'), t('src.liRevoked'));
 });
+
+// Selettore della fonte: chess.com (predefinita) o Lichess. Si ricorda la scelta; cambiandola si svuota l’elenco per non mischiare le partite.
+const sw = document.querySelectorAll('.srcsw button');
+function setSrc(src, clear) {
+  const li = src === 'lichess';
+  sw.forEach((b) => { const on = b.dataset.src === src; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  $('li-box').hidden = !li; $('btn-refresh').hidden = li;
+  const p = document.querySelector('#game-empty p'); if (p) p.textContent = t(li ? 'h.emptyLi' : 'h.emptyP');
+  if (clear && $('review').hidden) { S.games = []; $('game-list').innerHTML = ''; $('game-empty').hidden = false; setStatus($('game-status'), ''); }
+}
+sw.forEach((b) => b.addEventListener('click', () => { chrome.storage.local.set({ src: b.dataset.src }); setSrc(b.dataset.src, true); }));
+chrome.storage.local.get('src').then(({ src }) => setSrc(src === 'lichess' ? 'lichess' : 'chess', false));

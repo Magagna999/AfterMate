@@ -378,12 +378,25 @@ test('Lichess: partite caricate solo dopo il permesso e riconosciute come tue', 
   });
   assert.equal(asked.length, 0);
   await page.evaluate(() => { chrome.permissions.request = async () => false; });
-  await page.click('#more-src summary'); await page.fill('#lichess-user', 'Ann'); await page.click('#btn-lichess-games');
+  await page.click('.srcsw [data-src=lichess]'); await page.fill('#lichess-user', 'Ann'); await page.click('#btn-lichess-games');
   assert.match(await page.textContent('#game-status'), /Permesso non concesso/); assert.equal(asked.length, 0);
   await page.evaluate(() => { chrome.permissions.request = async () => true; chrome.permissions.contains = async () => true; });
   await page.click('#btn-lichess-games'); await page.waitForSelector('#game-list li');
   assert.match(await page.textContent('#game-list li'), /Bob/);                  // l'avversario è Bob: «Ann» sono io
   assert.ok(asked.length === 1 && /user\/Ann\?/.test(asked[0]) && !/giulia/i.test(asked[0]));
+  assert.deepEqual(errors, []);
+}));
+
+test('selettore fonte: chess.com/Lichess visibile, cambia i campi e si ricorda', T, () => withPanel(async ({ page, reload, errors }) => {
+  assert.equal(await page.isVisible('#li-box'), false); assert.equal(await page.isVisible('#btn-refresh'), true);
+  await page.click('.srcsw [data-src=lichess]');
+  assert.equal(await page.isVisible('#li-box'), true); assert.equal(await page.isVisible('#btn-refresh'), false);
+  assert.match(await page.textContent('#game-empty p'), /Lichess/);
+  assert.equal(await page.getAttribute('.srcsw [data-src=lichess]', 'aria-pressed'), 'true');
+  await reload(); await page.waitForSelector('.srcsw [data-src=lichess].on');      // scelta ricordata
+  assert.equal(await page.isVisible('#li-box'), true);
+  await page.click('.srcsw [data-src=chess]');
+  assert.equal(await page.isVisible('#li-box'), false); assert.equal(await page.isVisible('#btn-refresh'), true);
   assert.deepEqual(errors, []);
 }));
 
@@ -394,7 +407,7 @@ test('Lichess: analisi da link — permesso solo al clic, partita in corso rifiu
     const j = { id: 'AbCd1234', variant: 'standard', speed: 'blitz', status, winner: 'white', lastMoveAt: 1.76e12, pgn: '[White "Ann"]\n[Black "Bob"]\n[Result "1-0"]\n\n1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0', players: { white: { user: { name: 'Ann' }, rating: 1500 }, black: { user: { name: 'Bob' }, rating: 1480 } } };
     r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(j) });
   });
-  await page.click('#more-src summary');
+  await page.click('.srcsw [data-src=lichess]');
   await page.fill('#lichess-link', 'non un link'); await page.click('#btn-lichess-link');
   assert.match(await page.textContent('#game-status'), /Link non valido/); assert.equal(asked.length, 0);
   await page.fill('#lichess-link', 'https://lichess.org/AbCd1234/black');
