@@ -45,7 +45,7 @@ ChessKing aggiunge un pannello laterale a Chrome per migliorare agli scacchi: an
 • Esporta e importa i dati in un file sul tuo dispositivo
 
 **Altre fonti (facoltative)**
-• PGN incollato, partita Lichess da link, elenco delle tue partite Lichess: solo partite terminate; il permesso per lichess.org è chiesto solo quando usi la funzione
+• Selettore chess.com | Lichess nella scheda Partita (utente Lichess, elenco delle tue partite, link di una partita) e PGN incollato: solo partite terminate; il permesso per lichess.org è chiesto solo quando usi la funzione
 
 **Privacy**
 Tutto gira nel tuo browser. Nessun account, nessuna analitica, nessun dato personale raccolto o venduto. L'estensione contatta solo le API pubbliche di chess.com e, solo se lo chiedi tu, lichess.org.

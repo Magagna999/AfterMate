@@ -705,3 +705,11 @@ body{background:
 @media (prefers-color-scheme:light){.tabbar .tab.active,.tabbar .tab.active .ic{color:#fff}}
 :root{--grad-accent:var(--grad-hot)}
 .btn.primary:hover:not(:disabled){background:var(--grad-hot)}
+
+/* Selettore fonte partite: chess.com / Lichess */
+.srcsw{display:flex;gap:4px;padding:3px;margin:0 0 10px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.srcsw button{flex:1;border:0;border-radius:9px;padding:7px 8px;background:none;color:var(--muted);font-weight:700;cursor:pointer}
+.srcsw button.on{background:var(--grad-hot);color:#2b1200;box-shadow:0 4px 12px rgba(255,110,60,.3)}
+@media (prefers-color-scheme:light){.srcsw button.on{color:#fff}}
+#li-box{margin:0 0 10px}
+#li-box hr{border:0;border-top:1px solid var(--border);margin:12px 0}

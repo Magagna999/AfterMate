@@ -28,7 +28,7 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
 - **Partite di Lichess** (*facoltativo*): incolla il link di una partita terminata (o apri la partita su lichess.org dopo aver concesso il permesso) e viene analizzata come una di chess.com, con le stesse regole di fair play; solo scacchi standard. Si può anche caricare l'elenco delle proprie partite.
 - **Cosa si ripete** (scheda Progressi, dopo 12 partite): fase debole, colore, ritmo, effetto di una sconfitta, sviste ricorrenti, apertura debole, ognuno con un consiglio.
 - **Allenamento di oggi** (5 esercizi scelti tra i più utili) e **Impara questa linea**: la linea del piano di preparazione diventa esercizi.
-- **Altre fonti**: analisi di un **PGN incollato** (solo partite terminate) e, in modo facoltativo, delle tue partite **da Lichess** (il permesso si chiede solo al clic).
+- **Fonte delle partite**: nella scheda Partita il selettore **chess.com | Lichess** sceglie da dove prendere le partite. Con Lichess inserisci il tuo utente e carichi le partite, oppure incolli il link di una partita terminata (il permesso si chiede solo al clic). Sotto, «Incolla un PGN» analizza un PGN (solo partite terminate).
 - **Segno sull'icona** a fine analisi se non stai guardando il pannello.
 - **Stima del tempo rimanente** durante l'analisi e pulsante **Annulla**.
 - **Approfondisci questa posizione**: rianalizza a fondo la posizione corrente (solo a revisione completata, non altera il riepilogo).
