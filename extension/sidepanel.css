@@ -667,3 +667,39 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:92px;backgr
 
 /* Allenamento: la scacchiera non supera lo spazio sopra la barra in basso (niente sfumatura sulle case) */
 #tboardbox{flex:none;width:min(100%,max(240px,calc(100vh - 310px)));margin:0 auto}
+
+/* ===== Colori v3: più vivace e caldo ===== */
+:root{--hot:#ff6a5c;--grad-hot:linear-gradient(135deg,#ffd35a 0%,#ff9a3c 55%,#ff5f6d 100%);--grad-violet:linear-gradient(135deg,#8f7dff,#c06bff)}
+body{background:
+  radial-gradient(540px 300px at 92% -50px,rgba(255,120,60,.30),transparent 70%),
+  radial-gradient(460px 340px at -12% 16%,rgba(140,100,255,.34),transparent 70%),
+  radial-gradient(420px 320px at 70% 105%,rgba(255,80,130,.16),transparent 70%),
+  var(--bg);background-attachment:fixed}
+/* Carte: bordo colorato in alto e angolo luminoso */
+.card,.boardcard,.tile,.accbox,.players{position:relative;border-color:color-mix(in srgb,var(--accent-2) 26%,var(--border));background:linear-gradient(160deg,color-mix(in srgb,var(--accent-2) 14%,var(--surface)) 0%,var(--surface) 62%)}
+.card::before,.boardcard::before{content:"";position:absolute;left:14px;right:14px;top:0;height:2px;border-radius:0 0 3px 3px;background:var(--grad-hot);opacity:.85;pointer-events:none}
+/* Titoli di sezione e numeri in evidenza */
+.sec{color:transparent;background:var(--grad-hot);-webkit-background-clip:text;background-clip:text}
+.rt .num,.tile b{background:var(--grad-hot);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Pulsanti principali e scheda attiva più caldi */
+.btn.primary,.tab.active{background:var(--grad-hot);color:#2b1200;box-shadow:0 6px 18px rgba(255,120,60,.35)}
+.tab.active .ic{color:#2b1200}
+.brand h1{background:var(--grad-hot);-webkit-background-clip:text;background-clip:text;color:transparent}
+.avatar{background-image:var(--grad-violet)}
+.gbar i,.tbar i{background:var(--grad-hot)}
+.tabbar{box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 1px rgba(255,150,80,.18)}
+@media (prefers-color-scheme:light){
+  :root{--hot:#e8512f;--grad-hot:linear-gradient(135deg,#f5a623 0%,#ee6a2c 55%,#e0407a 100%)}
+  body{background:
+    radial-gradient(540px 300px at 92% -50px,rgba(255,150,60,.28),transparent 70%),
+    radial-gradient(460px 340px at -12% 16%,rgba(140,110,255,.24),transparent 70%),
+    radial-gradient(420px 320px at 70% 105%,rgba(255,100,150,.14),transparent 70%),
+    var(--bg);background-attachment:fixed}
+  .card,.boardcard,.tile,.accbox,.players{background:linear-gradient(160deg,color-mix(in srgb,var(--accent-2) 7%,#fff) 0%,#fff 62%)}
+  .rt .num,.tile b{background:var(--grad-hot);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn.primary,.tab.active{color:#fff;box-shadow:0 6px 16px rgba(238,106,44,.35)}
+  .tab.active .ic{color:#fff}
+}
+.tabbar .tab.active{background:var(--grad-hot);color:#2b1200;box-shadow:0 6px 16px rgba(255,110,60,.38)}
+.tabbar .tab.active .ic{color:#2b1200}
+@media (prefers-color-scheme:light){.tabbar .tab.active,.tabbar .tab.active .ic{color:#fff}}
