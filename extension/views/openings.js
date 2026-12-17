@@ -29,11 +29,15 @@ function guideFor(name) {
   const k = Object.keys(guides).filter((x) => name.startsWith(x + ' ')).sort((a, b) => b.length - a.length)[0];
   return k ? guides[k] : null;
 }
+const LEVEL = ['op.lv1', 'op.lv2', 'op.lv3'];
+const STYLE = { classic: 'op.stClassic', open: 'op.stOpen', solid: 'op.stSolid', positional: 'op.stPositional', dynamic: 'op.stDynamic', tactical: 'op.stTactical' };
 function guideCard(name) {
   const g = guideFor(name); if (!g) return '';
   const [idea, plan, watch] = g[getLang() === 'it' ? 'it' : 'en'];
   const item = (ic, k, txt) => `<li>${icon(ic, 16)}<div><b>${t(k)}</b><br>${esc(txt)}</div></li>`;
-  return `<div class="card"><h4>${icon('bulb', 14)}${t('op.gTitle')}</h4><ul class="tips">${item('target', 'op.gIdea', idea)}${item('crown', 'op.gPlan', plan)}${item('alert', 'op.gWatch', watch)}</ul></div>`;
+  const chips = [t(g.side === 'w' ? 'op.sideW' : 'op.sideB'), t(LEVEL[g.level - 1]), t(STYLE[g.style])].map((x) => `<span class="gchip">${esc(x)}</span>`).join('');
+  const key = rowView({ sans: g.key.split(' '), name: name, eco: '', short: t('op.gKey') }, false);
+  return `<div class="card"><h4>${icon('bulb', 14)}${t('op.gTitle')}</h4><div class="gchips">${chips}</div><ul class="tips">${item('target', 'op.gIdea', idea)}${item('crown', 'op.gPlan', plan)}${item('alert', 'op.gWatch', watch)}</ul>${key}${['it', 'en'].includes(getLang()) ? '' : `<p class="ev small">${t('op.gLang')}</p>`}</div>`;
 }
 
 function render() {
@@ -60,8 +64,8 @@ function render() {
       return;
     }
   }
-  const main = book.families.filter((f) => guides[f.name]);
-  const grp = (c) => book.families.filter((f) => f.eco[0] === c && !guides[f.name]);
+  const main = book.families.filter((f) => guideFor(f.name));
+  const grp = (c) => book.families.filter((f) => f.eco[0] === c && !guideFor(f.name));
   out.innerHTML = `<p class="ev">${t('op.intro', { n: book.size })}</p>`
     + (main.length ? `<div class="opgroup">${t('op.main')}</div><div class="opfams">${famList(main)}</div>` : '')
     + [['A', 'op.grpA'], ['B', 'op.grpB'], ['C', 'op.grpC'], ['D', 'op.grpD'], ['E', 'op.grpE']].map(([c, k]) => `<div class="opgroup">${t(k)}</div><div class="opfams">${famList(grp(c))}</div>`).join('')
