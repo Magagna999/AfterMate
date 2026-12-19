@@ -161,6 +161,13 @@ Non verificato: Lichess reale (partite e confronto) e traduzioni da parte di mad
 - **Collegamenti**: pulsante libro nelle aperture dell'avversario e in quelle deboli dei Progressi; sopra la revisione il nome dell'apertura giocata.
 - **Guide scritte** (`data/guides.js`): idea, piano di gioco e cosa evitare per 30 aperture principali (con colore, livello, stile e linea principale con anteprima), in italiano e inglese (le altre lingue mostrano l'inglese). Testi scritti per ChessKing, consigli generali: test controllano che ogni famiglia esista e che le tre parti ci siano.
 
+## Fase 14 – Avvio guidato, sito e release
+- **Primo avvio** (`views/intro.js`): guida in 3 passi una sola volta (`onboarded` in `chrome.storage.local`), riquadro «Novità» a ogni nuova versione (`seenVersion`), link «Segnala un problema» (apre le Issues di GitHub in una scheda nuova, nessun permesso) e «Rivedi la guida». Con la guida aperta il resto della pagina è `inert`. I test e2e partono a primo avvio concluso (`withPanel({ onboard: true })` per provarlo).
+- **A ogni release**: aggiornare i testi `wn.*` (un test controlla che `wn.title` citi la versione del manifest), rigenerare gli screenshot (`scripts/store-screenshots.cjs`, per lingua con `LOC`), il PDF e `docs/img`.
+- **Sito** (`docs/index.html`, `docs/en.html`, GitHub Pages sulla cartella `/docs`): nessuna risorsa esterna (lo controlla `tests/site.test.mjs`).
+- **Release automatica** (`.github/workflows/release.yml`): un tag `vX.Y.Z` uguale alla versione del manifest crea il pacchetto e lo allega a una release su GitHub. Non provata su GitHub: verificare alla prima release.
+- **Schede dello store** nelle 5 lingue in `store/LISTING.md` (italiano) e `store/listing/` (traduzioni non riviste da madrelingua).
+
 ## Checklist prima di dire «fatto»
 1. `npm run lint && npm run typecheck && npm test && npm run test:e2e` tutti verdi (un test instabile si indaga, non si ignora).
 2. Screenshot reali del pannello (440 px) di ogni schermata toccata, in almeno due lingue: niente testi troncati, niente elementi fuori posto.

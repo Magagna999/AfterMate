@@ -143,7 +143,7 @@ Nessun server, nessuna analitica. Username, preferenze, cache, statistiche ed es
 `chrome.storage.local`; la rete è usata solo per le API pubbliche di chess.com (e, solo se usi le funzioni facoltative su Lichess, per scaricare le tue partite — il solo nome utente — o una partita — il solo ID). Dettagli in [`PRIVACY.md`](PRIVACY.md).
 
 ## Pubblicazione sul Chrome Web Store
-Testi della scheda e giustificazione dei permessi in [`store/LISTING.md`](store/LISTING.md), icona 1024 px in
+Testi della scheda e giustificazione dei permessi in [`store/LISTING.md`](store/LISTING.md) (traduzioni in `store/listing/`; pagina pubblica in `docs/index.html`), icona 1024 px in
 `store/icon-1024.png`, screenshot in `store/screenshots/`. L'informativa è già pronta come pagina web in `docs/privacy.html`
 (generata da `PRIVACY.md` con `node scripts/build-privacy.mjs`; un test controlla che sia aggiornata). Per ottenere l'URL pubblico:
 su GitHub apri *Settings → Pages*, scegli il branch `main` e la cartella `/docs`; l'indirizzo sarà

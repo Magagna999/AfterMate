@@ -399,6 +399,44 @@ test('guide aperture: etichette, linea principale con anteprima, famiglie sorell
   assert.deepEqual(errors, []);
 }));
 
+test('primo avvio: guida in 3 passi una sola volta, «Novità» a ogni versione, link segnalazioni', T, () => withPanel(async ({ page, reload, errors }) => {
+  assert.equal(await page.isVisible('#onboard'), true);
+  assert.match(await page.textContent('#onboard'), /Benvenuto in ChessKing/);
+  assert.equal(await page.locator('#onboard li').count(), 3);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'ob-go');       // il focus va al pulsante
+  await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => !!document.activeElement.closest('main, .app-header, .tabbar')), false);   // con la guida aperta Tab non raggiunge la pagina sotto
+  await page.keyboard.press('Escape');
+  assert.equal(await page.isVisible('#onboard'), false);
+  assert.equal(await page.evaluate(() => document.querySelector('main').inert), false);
+  await reload(); assert.equal(await page.isVisible('#onboard'), false); assert.equal(await page.isVisible('#whatsnew'), false);
+  await setStore(page, { seenVersion: '0.9' }); await reload();
+  assert.equal(await page.isVisible('#whatsnew'), true);
+  await page.click('#wn-close'); await reload(); assert.equal(await page.isVisible('#whatsnew'), false);
+  await page.click('#btn-settings');
+  assert.match(await page.getAttribute('#link-feedback', 'href'), /github\.com\/Magagna999\/ChessKing\/issues/);
+  assert.equal(await page.getAttribute('#link-feedback', 'target'), '_blank');
+  assert.match(await page.textContent('#ver'), /ChessKing \d+\.\d+\.\d+/);
+  await page.click('#btn-tour'); assert.equal(await page.isVisible('#onboard'), true);
+  assert.deepEqual(errors, []);
+}, { onboard: true }));
+
+for (const lang of ['it', 'en']) test(`accessibilità (${lang}): ogni controllo ha un nome, ogni immagine un alt, nessun id duplicato`, T, () => withPanel(async ({ page, reload, errors }) => {
+  await setStore(page, { lang }); await reload();
+  for (const tab of ['game', 'scout', 'progress', 'train', 'openings', 'settings']) {
+    await page.click(tab === 'settings' ? '#btn-settings' : `[data-tab=${tab}]`);
+    if (tab === 'game') await page.click('.srcsw [data-src=lichess]');
+    const bad = await page.evaluate(() => {
+      const name = (e) => (e.getAttribute('aria-label') || e.getAttribute('title') || e.textContent || '').trim() || (e.labels && [...e.labels].some((l) => l.textContent.trim())) || (e.getAttribute('aria-labelledby') && document.getElementById(e.getAttribute('aria-labelledby'))?.textContent.trim());
+      const out = [...document.querySelectorAll('button, a[href], input:not([type=hidden]), select, textarea, [role=button]')].filter((e) => !e.closest('[hidden]') && !name(e)).map((e) => e.outerHTML.slice(0, 90));
+      const imgs = [...document.querySelectorAll('img')].filter((i) => !i.hasAttribute('alt')).map((i) => i.src.slice(-30));
+      const ids = [...document.querySelectorAll('[id]')].map((e) => e.id), dup = ids.filter((x, i) => ids.indexOf(x) !== i);
+      return { out, imgs, dup };
+    });
+    assert.deepEqual(bad, { out: [], imgs: [], dup: [] }, `${lang}/${tab}`);
+  }
+  assert.deepEqual(errors, []);
+}, { lang }));
+
 test('selettore fonte: chess.com/Lichess visibile, cambia i campi e si ricorda', T, () => withPanel(async ({ page, reload, errors }) => {
   assert.equal(await page.isVisible('#li-box'), false); assert.equal(await page.isVisible('#btn-refresh'), true);
   await page.click('.srcsw [data-src=lichess]');

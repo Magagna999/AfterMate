@@ -45,3 +45,8 @@ test('detectLang', () => {
   assert.equal(detectLang('it', 'en-US'), 'it');
   assert.equal(detectLang('xx', 'fr'), 'fr'); assert.equal(detectLang(null, 'de-AT'), 'de'); assert.equal(detectLang(null, 'ja-JP'), 'en');
 });
+
+test('«Novità» cita la versione corrente del manifest (da aggiornare a ogni release)', () => {
+  const [maj, min] = JSON.parse(readFileSync(new URL('../extension/manifest.json', import.meta.url), 'utf8')).version.split('.');
+  for (const [l, d] of Object.entries(LANGS)) assert.ok(d['wn.title'].includes(`${maj}.${min}`), `${l}: wn.title deve citare ${maj}.${min}`);
+});

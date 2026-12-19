@@ -29,8 +29,22 @@
   </nav>
 </div>
 
+<div id="onboard" class="onboard" role="dialog" aria-modal="true" aria-labelledby="ob-title" hidden>
+  <div class="obcard">
+    <img class="mascot art" src="mascots/teach.jpg" alt="" width="96" height="96">
+    <h2 id="ob-title" data-i18n="ob.title">Benvenuto in ChessKing</h2>
+    <p class="muted" data-i18n="ob.sub">Tre passi per iniziare:</p>
+    <ol class="obsteps"><li data-i18n="ob.s1"></li><li data-i18n="ob.s2"></li><li data-i18n="ob.s3"></li></ol>
+    <p class="muted small" data-i18n="ob.note"></p>
+    <button id="ob-go" type="button" class="btn primary block"><span data-i18n="ob.go">Ho capito</span></button>
+  </div>
+</div>
+
 <main>
   <section id="tab-game">
+    <div id="whatsnew" class="callout wn" hidden><span data-icon="info"></span><div><b data-i18n="wn.title"></b>
+      <ul><li data-i18n="wn.1"></li><li data-i18n="wn.2"></li><li data-i18n="wn.3"></li></ul>
+      <button id="wn-close" type="button" class="link"><span data-i18n="wn.close">Chiudi</span></button></div></div>
     <div class="srcsw" role="group" data-i18n-aria="src.swAria" aria-label="Da dove prendere le partite">
       <button type="button" data-src="chess" class="on" aria-pressed="true">chess.com</button>
       <button type="button" data-src="lichess" aria-pressed="false">Lichess</button>
@@ -187,6 +201,11 @@
       <div class="setrow"><label class="switch" title="Se non stai guardando il pannello, mostra un segno sull'icona quando l'analisi è finita" data-i18n-title="h.notifyT">
       <input type="checkbox" id="notify" checked><span class="sw"></span><span class="swl" data-i18n="h.notify">Segnala sull'icona a fine analisi</span>
     </label></div>
+    </div>
+    <div class="setlinks">
+      <a id="link-feedback" class="link" href="https://github.com/Magagna999/ChessKing/issues/new/choose" target="_blank" rel="noopener noreferrer"><span data-i18n="st.feedback">Segnala un problema o suggerisci un’idea</span></a>
+      <button id="btn-tour" type="button" class="link"><span data-i18n="st.tour">Rivedi la guida iniziale</span></button>
+      <small id="ver" class="muted"></small>
     </div>
   <details class="diag"><summary><span data-icon="info"></span><span data-i18n="h.diag">Diagnostica</span></summary>
     <p class="muted" data-i18n="h.diagP">Se qualcosa non funziona, esegui la diagnostica e copia il rapporto.</p>

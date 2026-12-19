@@ -1,0 +1,48 @@
+# Ficha de Chrome Web Store — Español
+(Traducción asistida de `store/LISTING.md`; no revisada por un hablante nativo.)
+
+## Nombre
+ChessKing – Análisis y scouting de ajedrez
+
+## Descripción corta
+Análisis posterior a la partida con Stockfish y scouting del rival para chess.com y Lichess. Sin ayuda en partidas en curso.
+
+## Descripción detallada
+**Juego limpio ante todo**: ChessKing analiza **solo partidas ya terminadas**. El motor nunca se ejecuta en una partida en curso y no ofrece ayuda mientras juegas.
+
+ChessKing añade un panel lateral a Chrome para mejorar en ajedrez: revisas tus partidas, estudias al rival, mides tu progreso, entrenas con tus errores y estudias aperturas.
+
+**Análisis de partidas (Stockfish 19, en local)**
+• Las 3 mejores jugadas en orden, con evaluación, variante y flechas en el tablero
+• Análisis adaptativo: rápido en toda la partida, más profundo en las posiciones decisivas
+• Jugadas clasificadas: mejor, buena, imprecisión, error, error grave
+• Mates perdidos, piezas sin defensa, oportunidades perdidas y jugadas brillantes
+• Precisión por color, gráfico de ventaja, lista de jugadas pulsable
+• Gestión del tiempo: gráfico por jugada, apuros de tiempo y errores bajo presión
+• Exporta el PGN anotado, ábrelo en Lichess o crea una imagen para compartir
+• Análisis automático al terminar la partida (se puede desactivar), estimación de tiempo y botón Cancelar
+
+**Scouting del rival (datos públicos de chess.com)**
+• Perfil, rating, evolución, forma reciente
+• Cuadro «En resumen», consejos automáticos y plan de preparación: qué jugar con blancas y negras, qué esperar, cómo usar su reloj
+• Repertorio: primera jugada, respuestas a 1.e4/1.d4, líneas más jugadas con puntuación
+
+**Aperturas**
+• Base de datos abierta de Lichess incluida (3865 aperturas y variantes), también sin conexión
+• Búsqueda por nombre o código ECO, vista previa de la posición, guías breves de 30 aperturas con nivel y línea principal (italiano e inglés)
+• «Aprender esta línea»: la línea se convierte en ejercicios de repaso
+
+**Progreso y entrenamiento**
+• Precisión en el tiempo, fase en la que pierdes más puntos, errores recurrentes, aperturas por mejorar
+• Tus errores graves se convierten en ejercicios con repaso espaciado, objetivo diario y racha
+• Exporta e importa tus datos en un archivo de tu dispositivo
+
+**Otras fuentes (opcionales)**
+• Selector chess.com | Lichess en la pestaña Partida (usuario de Lichess, lista de tus partidas, enlace de una partida) y PGN pegado: solo partidas terminadas; el permiso para lichess.org se pide solo cuando usas la función
+
+**Privacidad**
+Todo funciona en tu navegador. Sin cuenta, sin analítica, sin datos personales recogidos ni vendidos. La extensión solo contacta con la API pública de chess.com y, solo si lo pides, con lichess.org.
+
+Interfaz en italiano, inglés, español, alemán y francés.
+
+Proyecto independiente, no afiliado a Chess.com ni a Lichess. Código abierto (GPL-3.0). Las guías de aperturas son consejos generales.

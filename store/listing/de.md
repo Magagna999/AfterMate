@@ -1,0 +1,48 @@
+# Chrome-Web-Store-Eintrag — Deutsch
+(Maschinengestützte Übersetzung von `store/LISTING.md`; nicht von Muttersprachlern geprüft.)
+
+## Name
+ChessKing – Schachanalyse & Scouting
+
+## Kurzbeschreibung
+Analyse nach der Partie mit Stockfish und Gegner-Scouting für chess.com und Lichess. Keine Hilfe in laufenden Partien.
+
+## Ausführliche Beschreibung
+**Fairplay zuerst**: ChessKing analysiert **nur bereits beendete Partien**. Die Engine läuft nie in einer laufenden Partie und hilft nicht während des Spiels.
+
+ChessKing fügt Chrome eine Seitenleiste hinzu, damit du dich im Schach verbessern kannst: Partien auswerten, Gegner studieren, Fortschritte messen, aus Fehlern trainieren und Eröffnungen lernen.
+
+**Partieanalyse (Stockfish 19, lokal)**
+• Die 3 besten Züge der Reihe nach, mit Bewertung, Variante und Pfeilen auf dem Brett
+• Adaptive Analyse: schnell für die ganze Partie, tiefer in entscheidenden Stellungen
+• Klassifizierte Züge: bester, guter, Ungenauigkeit, Fehler, grober Fehler
+• Verpasste Matts, hängende Figuren, verpasste Chancen und brillante Züge
+• Genauigkeit pro Farbe, Vorteilsdiagramm, anklickbare Zugliste
+• Zeitmanagement: Diagramm pro Zug, Zeitnot und Fehler unter Druck
+• Annotiertes PGN exportieren, auf Lichess öffnen oder ein Bild zum Teilen erstellen
+• Automatische Analyse nach Partieende (abschaltbar), Zeitschätzung und Abbrechen-Schaltfläche
+
+**Gegner-Scouting (öffentliche chess.com-Daten)**
+• Profil, Wertung, Verlauf, aktuelle Form
+• Karte „Kurz gesagt“, automatische Tipps und Vorbereitungsplan: was du mit Weiß und Schwarz spielen solltest, was dich erwartet, wie du seine Uhr nutzt
+• Repertoire: erster Zug, Antworten auf 1.e4/1.d4, meistgespielte Varianten mit Ergebnis
+
+**Eröffnungen**
+• Offene Lichess-Datenbank enthalten (3865 Eröffnungen und Varianten), auch offline
+• Suche nach Name oder ECO-Code, Stellungsvorschau, Kurzleitfäden für 30 Haupteröffnungen mit Niveau und Hauptvariante (Italienisch und Englisch)
+• „Diese Variante lernen“: Die Variante wird zu Wiederholungsaufgaben
+
+**Fortschritt und Training**
+• Genauigkeit im Zeitverlauf, Phase mit den meisten Punktverlusten, wiederkehrende Fehler, Eröffnungen zum Verbessern
+• Deine Fehler werden zu Aufgaben mit zeitlich gestaffelter Wiederholung, Tagesziel und Serie
+• Daten in eine Datei auf deinem Gerät exportieren und importieren
+
+**Weitere Quellen (optional)**
+• Umschalter chess.com | Lichess im Tab Partie (Lichess-Benutzername, Liste deiner Partien, Partielink) und eingefügtes PGN: nur beendete Partien; die Berechtigung für lichess.org wird nur beim Benutzen der Funktion angefragt
+
+**Datenschutz**
+Alles läuft in deinem Browser. Kein Konto, keine Analyse-Tools, keine erhobenen oder verkauften personenbezogenen Daten. Die Erweiterung kontaktiert nur die öffentliche chess.com-API und, nur auf deinen Wunsch, lichess.org.
+
+Oberfläche auf Italienisch, Englisch, Spanisch, Deutsch und Französisch.
+
+Unabhängiges Projekt, nicht mit Chess.com oder Lichess verbunden. Open Source (GPL-3.0). Die Eröffnungsleitfäden sind allgemeine Ratschläge.

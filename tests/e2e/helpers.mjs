@@ -41,7 +41,7 @@ export async function mockApi(ctx, { profile = {}, status = 200 } = {}) {
 }
 
 // Esegue fn({ ctx, page, id, errors }) con un profilo pulito; poi chiude e ripulisce.
-export async function withPanel(fn, { lang = 'it', mock = {}, scheme = 'dark' } = {}) {
+export async function withPanel(fn, { lang = 'it', mock = {}, scheme = 'dark', onboard = false } = {}) {
   const dir = mkdtempSync(path.join(tmpdir(), 'ck-e2e-'));
   const ctx = await chromium.launchPersistentContext(dir, { headless: false, viewport: { width: 440, height: 900 }, locale: lang === 'it' ? 'it-IT' : 'en-US',
     args: ['--headless=new', '--no-sandbox', `--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`] });
@@ -55,6 +55,11 @@ export async function withPanel(fn, { lang = 'it', mock = {}, scheme = 'dark' } 
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto(`chrome-extension://${id}/sidepanel.html`);
     await page.waitForSelector('body[data-ready]', { state: 'attached' });
+    if (!onboard) {   // i test partono a primo avvio concluso e senza «Novità»
+      const v = await page.evaluate(() => chrome.runtime.getManifest().version);
+      await page.evaluate((ver) => chrome.storage.local.set({ onboarded: true, seenVersion: ver }), v);
+      await page.reload(); await page.waitForSelector('body[data-ready]', { state: 'attached' });
+    }
     return await fn({ ctx, page, id, errors, reload: async () => { await page.reload(); await page.waitForSelector('body[data-ready]', { state: 'attached' }); } });
   } finally { await ctx.close(); rmSync(dir, { recursive: true, force: true }); }
 }
