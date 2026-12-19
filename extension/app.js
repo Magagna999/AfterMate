@@ -11,6 +11,7 @@ import { renderProgress } from './views/progress.js';
 import { trainHome } from './views/train.js';
 import './views/scout.js';
 import './views/sources.js';
+import './views/intro.js';
 import { showOpenings } from './views/openings.js';
 
 

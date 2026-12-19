@@ -399,6 +399,27 @@ test('guide aperture: etichette, linea principale con anteprima, famiglie sorell
   assert.deepEqual(errors, []);
 }));
 
+test('primo avvio: guida in 3 passi una sola volta, «Novità» a ogni versione, link segnalazioni', T, () => withPanel(async ({ page, reload, errors }) => {
+  assert.equal(await page.isVisible('#onboard'), true);
+  assert.match(await page.textContent('#onboard'), /Benvenuto in ChessKing/);
+  assert.equal(await page.locator('#onboard li').count(), 3);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'ob-go');       // il focus va al pulsante
+  await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => !!document.activeElement.closest('main, .app-header, .tabbar')), false);   // con la guida aperta Tab non raggiunge la pagina sotto
+  await page.keyboard.press('Escape');
+  assert.equal(await page.isVisible('#onboard'), false);
+  assert.equal(await page.evaluate(() => document.querySelector('main').inert), false);
+  await reload(); assert.equal(await page.isVisible('#onboard'), false); assert.equal(await page.isVisible('#whatsnew'), false);
+  await setStore(page, { seenVersion: '0.9' }); await reload();
+  assert.equal(await page.isVisible('#whatsnew'), true);
+  await page.click('#wn-close'); await reload(); assert.equal(await page.isVisible('#whatsnew'), false);
+  await page.click('#btn-settings');
+  assert.match(await page.getAttribute('#link-feedback', 'href'), /github\.com\/Magagna999\/ChessKing\/issues/);
+  assert.equal(await page.getAttribute('#link-feedback', 'target'), '_blank');
+  assert.match(await page.textContent('#ver'), /ChessKing \d+\.\d+\.\d+/);
+  await page.click('#btn-tour'); assert.equal(await page.isVisible('#onboard'), true);
+  assert.deepEqual(errors, []);
+}, { onboard: true }));
+
 test('selettore fonte: chess.com/Lichess visibile, cambia i campi e si ricorda', T, () => withPanel(async ({ page, reload, errors }) => {
   assert.equal(await page.isVisible('#li-box'), false); assert.equal(await page.isVisible('#btn-refresh'), true);
   await page.click('.srcsw [data-src=lichess]');
