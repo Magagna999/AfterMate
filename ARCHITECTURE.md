@@ -21,7 +21,8 @@ extension/
     game.js              elenco partite, avvio/annullo analisi, azioni (immagine, Lichess, PGN, approfondisci)
     review.js            riquadri della revisione: intestazione, tempo, riepilogo, mosse, errori
     board.js             scacchiera, mosse migliori, grafico, tastiera, barra compatta
-    sources.js           altre fonti di partite: PGN incollato e Lichess (facoltativo)
+    sources.js           selettore chess.com | Lichess (utente, elenco partite, link) e PGN incollato; Lichess è facoltativo
+    intro.js             primo avvio (guida in 3 passi), «Novità» della versione, link per le segnalazioni
     openings.js          scheda Aperture: famiglie, ricerca, varianti, «Impara»
     scout.js, progress.js, train.js   avversario, progressi, allenamento
   analysis.js …        MODULI PURI (niente DOM, dipendenze passate per parametro): si testano con node:test
@@ -31,7 +32,10 @@ extension/
   html.js              template h`…` che fa l'escape dei valori interpolati
   locales/             it, en, es, de, fr (+ index.js che le registra)
 tests/                 test veloci (node:test) e tests/e2e (Chromium con l'estensione caricata)
-scripts/               pacchetto per lo store, scarico del motore completo, schermate, informativa
+scripts/               pacchetto per lo store, scarico del motore completo, schermate (per lingua), informativa, PDF
+docs/                  sito pubblico per GitHub Pages (index.html, en.html), informativa privacy, PDF; senza risorse esterne
+store/                 testi della scheda (italiano in LISTING.md, traduzioni in listing/), screenshot, icona
+.github/workflows/     test, CodeQL e release (tag vX.Y.Z → zip allegato a una release)
 ```
 
 ## Moduli puri (logica senza DOM)
