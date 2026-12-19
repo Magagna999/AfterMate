@@ -1,0 +1,48 @@
+# Chrome Web Store listing — English
+(Machine-assisted translation of `store/LISTING.md`; not reviewed by a native speaker.)
+
+## Name
+ChessKing – Chess analysis & scouting
+
+## Short description
+Post-game analysis with Stockfish and opponent scouting for chess.com and Lichess. No help during live games.
+
+## Detailed description
+**Fair play first**: ChessKing analyzes **finished games only**. The engine never runs on a game in progress and gives no help while you play.
+
+ChessKing adds a side panel to Chrome to help you improve at chess: review your games, study your opponent, track your progress, train on your mistakes and learn openings.
+
+**Game analysis (Stockfish 19, runs locally)**
+• The 3 best moves in order, with evaluation, variation and arrows on the board
+• Adaptive analysis: fast on the whole game, deeper on the decisive positions
+• Classified moves: best, good, inaccuracy, mistake, blunder
+• Missed mates, hanging pieces, missed chances and brilliant moves
+• Accuracy per colour, advantage graph, clickable move list
+• Time management: per-move chart, time trouble and errors under pressure
+• Export the annotated PGN, open it on Lichess or create a shareable image
+• Automatic analysis when a game ends (can be turned off), time estimate and a Cancel button
+
+**Opponent scouting (public chess.com data)**
+• Profile, rating, trend over time, recent form
+• “At a glance” card, automatic tips and a preparation plan: what to play with White and Black, what to expect, how to use their clock
+• Repertoire: first move, replies to 1.e4/1.d4, most played lines with score
+
+**Openings**
+• Open Lichess database included (3,865 openings and variations), works offline
+• Search by name or ECO code, position preview, short guides for 30 main openings with level and main line (Italian and English)
+• “Learn this line”: the line becomes review exercises
+
+**Progress and training**
+• Accuracy over time, phase where you lose most points, recurring mistakes, openings to fix
+• Your blunders become exercises with spaced review, daily goal and streak
+• Export and import your data to a file on your device
+
+**Other sources (optional)**
+• chess.com | Lichess switch in the Game tab (Lichess username, your games list, a game link) and pasted PGN: finished games only; the lichess.org permission is requested only when you use the feature
+
+**Privacy**
+Everything runs in your browser. No account, no analytics, no personal data collected or sold. The extension only contacts the public chess.com API and, only if you ask, lichess.org.
+
+Interface in Italian, English, Spanish, German and French.
+
+Independent project, not affiliated with Chess.com or Lichess. Open source (GPL-3.0). Opening guides are general advice.

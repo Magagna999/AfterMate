@@ -36,7 +36,7 @@ ChessKing aggiunge un pannello laterale a Chrome per migliorare agli scacchi: an
 
 **Aperture**
 • Database aperto di Lichess incluso (3865 aperture e varianti), anche senza connessione
-• Ricerca per nome o codice ECO, anteprima della posizione, guide brevi per le aperture principali (italiano e inglese)
+• Ricerca per nome o codice ECO, anteprima della posizione, guide brevi per 30 aperture principali, con livello e linea principale (italiano e inglese)
 • «Impara questa linea»: la linea diventa esercizi di ripasso
 
 **Progressi e allenamento**

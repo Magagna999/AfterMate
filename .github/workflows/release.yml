@@ -1,0 +1,25 @@
+name: release
+# Alla pubblicazione di un tag «v*» crea il pacchetto e lo allega a una release su GitHub.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - run: npm test
+      - name: Il tag deve coincidere con la versione del manifest
+        run: |
+          v=$(node -p "require('./extension/manifest.json').version")
+          [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} diverso dalla versione $v"; exit 1; }
+      - run: bash scripts/pack.sh
+      - name: Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${GITHUB_REF_NAME}" "dist/chessking-${GITHUB_REF_NAME#v}.zip" --title "ChessKing ${GITHUB_REF_NAME}" --generate-notes

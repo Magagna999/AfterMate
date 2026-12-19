@@ -26,6 +26,15 @@ const PGN = LINES[0][0];
 const REVIEW = { ...mk(1, false), pgn: PGN, white: { username: 'Giulia', rating: 1500, result: 'win' }, black: { username: 'Marco', rating: 1492, result: 'resigned' }, url: 'https://www.chess.com/game/live/9999', end_time: 1769000000 };
 games.unshift(REVIEW);
 
+// Didascalie degli screenshot nella lingua scelta (LOC): [analisi, scouting, piano, aperture, progressi]
+const CAPS = {
+  it: [['Le mosse migliori, in ordine', 'Analisi con Stockfish 19 sulle tue partite finite: frecce, valutazione e varianti.'], ['Studia il tuo avversario', 'Profilo, rating, forma recente e consigli automatici dai dati pubblici.'], ['Piano di preparazione', 'Cosa giocare contro di lui, cosa aspettarti e come usare il suo clock.'], ['Aperture con guide', 'Database Lichess incluso, varianti con anteprima e «Impara questa linea».'], ['Misura i tuoi progressi', 'Precisione nel tempo, fase in cui perdi più punti e aperture da sistemare.']],
+  en: [['The best moves, in order', 'Stockfish 19 analysis of your finished games: arrows, evaluation and variations.'], ['Study your opponent', 'Profile, rating, recent form and automatic tips from public data.'], ['Preparation plan', 'What to play against them, what to expect and how to use their clock.'], ['Openings with guides', 'Lichess database included, variations with preview and “Learn this line”.'], ['Measure your progress', 'Accuracy over time, the phase where you lose most points and openings to fix.']],
+  es: [['Las mejores jugadas, en orden', 'Análisis con Stockfish 19 de tus partidas terminadas: flechas, evaluación y variantes.'], ['Estudia a tu rival', 'Perfil, rating, forma reciente y consejos automáticos con datos públicos.'], ['Plan de preparación', 'Qué jugar contra él, qué esperar y cómo usar su reloj.'], ['Aperturas con guías', 'Base de datos de Lichess incluida, variantes con vista previa y «Aprender esta línea».'], ['Mide tu progreso', 'Precisión en el tiempo, fase en la que pierdes más puntos y aperturas por mejorar.']],
+  de: [['Die besten Züge, der Reihe nach', 'Stockfish-19-Analyse deiner beendeten Partien: Pfeile, Bewertung und Varianten.'], ['Studiere deinen Gegner', 'Profil, Wertung, aktuelle Form und automatische Tipps aus öffentlichen Daten.'], ['Vorbereitungsplan', 'Was du gegen ihn spielst, was dich erwartet und wie du seine Uhr nutzt.'], ['Eröffnungen mit Leitfäden', 'Lichess-Datenbank enthalten, Varianten mit Vorschau und „Diese Variante lernen“.'], ['Miss deinen Fortschritt', 'Genauigkeit im Zeitverlauf, Phase mit den meisten Punktverlusten und Eröffnungen zum Verbessern.']],
+  fr: [['Les meilleurs coups, dans l’ordre', 'Analyse Stockfish 19 de tes parties terminées : flèches, évaluation et variantes.'], ['Étudie ton adversaire', 'Profil, classement, forme récente et conseils automatiques à partir de données publiques.'], ['Plan de préparation', 'Quoi jouer contre lui, à quoi s’attendre et comment utiliser sa pendule.'], ['Ouvertures avec guides', 'Base Lichess incluse, variantes avec aperçu et « Apprendre cette ligne ».'], ['Mesure tes progrès', 'Précision dans le temps, phase où tu perds le plus de points et ouvertures à améliorer.']],
+};
+const CAPT = CAPS[(process.env.LOC || 'it').slice(0, 2)] || CAPS.it;
 const CAP = (t, s) => `<div style="position:fixed;left:60px;top:300px;width:560px;font:700 44px/1.15 system-ui;color:#fff">${t}<div style="font:400 22px/1.4 system-ui;color:#b8bcf0;margin-top:18px">${s}</div></div>`;
 const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60%)!important}body{max-width:440px;margin:0 60px 0 auto!important;background:var(--bg);box-shadow:0 0 60px #000a;min-height:100vh}.tabbar{left:auto!important;right:72px!important;width:416px!important}';
 
@@ -47,6 +56,9 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   const shot = (n) => page.screenshot({ path: path.join(process.env.OUT || outDir, n) });
 
   await open();
+  // niente guida di primo avvio né «Novità» negli screenshot
+  await page.evaluate(() => chrome.storage.local.set({ onboarded: true, seenVersion: chrome.runtime.getManifest().version }));
+  await page.reload(); await page.addStyleTag({ content: BG });
   if (process.env.FULL) { await page.click('#btn-settings'); await page.waitForSelector('#engine-sel:not([hidden])'); await page.selectOption('#engine-kind', 'full'); await page.click('#btn-settings'); }
   await page.fill('#me', 'Giulia'); await page.dispatchEvent('#me', 'change');
   await page.click('#btn-refresh'); await page.waitForSelector('#game-list li');
@@ -55,7 +67,7 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   await page.locator('#moves .mv').nth(10).click();
   if (process.env.DEBUG_DEPTH) console.log('DEPTH', (await page.innerText('#best')).replace(/\n+/g, ' | '));
   await page.evaluate(() => { document.getElementById('graph').scrollIntoView({ block: 'start' }); window.scrollBy(0, -150); });
-  await cap('Le mosse migliori, in ordine', 'Analisi con Stockfish 19 sulle tue partite finite: frecce, valutazione e varianti.');
+  await cap(...CAPT[0]);
   await page.waitForTimeout(800);
   await shot('1-analisi.png');
 
@@ -64,7 +76,7 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   await open();
   await page.click('[data-tab=scout]'); await page.fill('#opp', 'Marco'); await page.click('#btn-scout');
   await page.waitForSelector('.tips'); await page.evaluate(() => window.scrollTo(0, 0));
-  await cap('Studia il tuo avversario', 'Profilo, rating, forma recente e consigli automatici dai dati pubblici.');
+  await cap(...CAPT[1]);
   await page.waitForTimeout(1000);
   await shot('3-scouting.png');
 
@@ -72,7 +84,7 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   await page.click('[data-tab=scout]'); await page.fill('#opp', 'Marco'); await page.click('#btn-scout');
   await page.waitForSelector('.lineprev'); await page.click('.lineprev summary');
   await page.evaluate(() => { const d = document.querySelector('.lineprev'); d.closest('.card').scrollIntoView({ block: 'start' }); window.scrollBy(0, -150); });
-  await cap('Piano di preparazione', 'Cosa giocare contro di lui, cosa aspettarti e come usare il suo clock.');
+  await cap(...CAPT[2]);
   await page.waitForTimeout(900);
   await shot('6-piano.png');
 
@@ -80,7 +92,7 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   await open();
   await page.click('[data-tab=openings]'); await page.waitForSelector('.opfam'); await page.click('.opfam[data-fam="Sicilian Defense"]');
   await page.waitForSelector('#op-out .tips'); await page.waitForTimeout(700); await page.evaluate(() => window.scrollTo(0, 0));
-  await cap('Aperture con guide', 'Database Lichess incluso, varianti con anteprima e «Impara questa linea».');
+  await cap(...CAPT[3]);
   await page.waitForTimeout(500);
   await shot('7-aperture.png');
 
@@ -96,7 +108,7 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   await open();
   await page.click('[data-tab=progress]'); await page.waitForSelector('#prog-out .card');
   await page.evaluate(() => window.scrollTo(0, 0));
-  await cap('Misura i tuoi progressi', 'Precisione nel tempo, fase in cui perdi più punti e aperture da sistemare.');
+  await cap(...CAPT[4]);
   await page.waitForTimeout(1200);
   await shot('5-progressi.png');
   if (process.env.DEBUG_TXT) console.log((await page.innerText('#prog-out')).replace(/\n+/g, ' | '));

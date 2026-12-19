@@ -1,6 +1,6 @@
 # Informativa sulla privacy – ChessKing
 
-**Ultimo aggiornamento:** 7 dicembre 2026
+**Ultimo aggiornamento:** 19 dicembre 2026
 
 ChessKing è un'estensione per browser che gira interamente sul tuo dispositivo.
 
@@ -30,6 +30,9 @@ Se non stai guardando il pannello, a fine analisi l'icona della barra degli stru
 
 ## Appunti e Lichess
 Il pulsante “Apri su Lichess” copia il PGN annotato negli appunti **solo quando lo premi** e apre la pagina `lichess.org/paste` in una nuova scheda: l'estensione non invia nulla a Lichess, sei tu a incollare il testo. L'immagine da condividere viene creata localmente e scaricata sul tuo dispositivo.
+
+## Segnalazioni e sito del progetto
+Il link «Segnala un problema o suggerisci un’idea» nelle Impostazioni apre la pagina delle segnalazioni su GitHub in una nuova scheda: l’estensione non invia nulla da sola; ciò che scrivi lì lo pubblichi tu, secondo l’[informativa di GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Per lo stesso motivo non conviene inserire username o dati personali nelle segnalazioni. Lo stato della guida iniziale e della versione già vista sono salvati solo in locale.
 
 ## Esportazione dei dati
 Il pulsante “Esporta dati” (scheda Progressi) salva statistiche, esercizi e impostazioni in un file JSON sul tuo dispositivo; “Importa dati” lo rilegge. Il file non viene inviato a nessuno.
