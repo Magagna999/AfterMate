@@ -29,6 +29,7 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
 - **Cosa si ripete** (scheda Progressi, dopo 12 partite): fase debole, colore, ritmo, effetto di una sconfitta, sviste ricorrenti, apertura debole, ognuno con un consiglio.
 - **Allenamento di oggi** (5 esercizi scelti tra i più utili) e **Impara questa linea**: la linea del piano di preparazione diventa esercizi.
 - **Fonte delle partite**: nella scheda Partita il selettore **chess.com | Lichess** sceglie da dove prendere le partite. Con Lichess inserisci il tuo utente e carichi le partite, oppure incolli il link di una partita terminata (il permesso si chiede solo al clic). Sotto, «Incolla un PGN» analizza un PGN (solo partite terminate).
+- **Primo avvio e novità**: una guida in 3 passi la prima volta, un riquadro «Novità» a ogni nuova versione; nelle Impostazioni trovi «Rivedi la guida iniziale» e «Segnala un problema o suggerisci un’idea» (apre le Issues di GitHub).
 - **Segno sull'icona** a fine analisi se non stai guardando il pannello.
 - **Stima del tempo rimanente** durante l'analisi e pulsante **Annulla**.
 - **Approfondisci questa posizione**: rianalizza a fondo la posizione corrente (solo a revisione completata, non altera il riepilogo).

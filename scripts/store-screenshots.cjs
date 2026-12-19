@@ -54,10 +54,12 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   const open = async () => { await page.goto(`chrome-extension://${id}/sidepanel.html`); await page.addStyleTag({ content: BG }); };
   const cap = (t, s) => page.evaluate((h) => document.body.insertAdjacentHTML('beforeend', h), CAP(t, s));
   const shot = (n) => page.screenshot({ path: path.join(process.env.OUT || outDir, n) });
+  // ritaglio del solo pannello (per i PDF): p-<nome>.png
+  const panel = async (n) => { const b = await page.evaluate(() => { const r = document.body.getBoundingClientRect(); return { x: r.x, w: r.width }; }); await page.screenshot({ path: path.join(process.env.OUT || outDir, 'p-' + n), clip: { x: Math.round(b.x), y: 0, width: Math.round(b.w), height: 800 } }); };
 
   await open();
   // niente guida di primo avvio né «Novità» negli screenshot
-  await page.evaluate(() => chrome.storage.local.set({ onboarded: true, seenVersion: chrome.runtime.getManifest().version }));
+  await page.evaluate(() => chrome.storage.local.set({ onboarded: true, src: 'chess', seenVersion: chrome.runtime.getManifest().version }));
   await page.reload(); await page.addStyleTag({ content: BG });
   if (process.env.FULL) { await page.click('#btn-settings'); await page.waitForSelector('#engine-sel:not([hidden])'); await page.selectOption('#engine-kind', 'full'); await page.click('#btn-settings'); }
   await page.fill('#me', 'Giulia'); await page.dispatchEvent('#me', 'change');
@@ -69,7 +71,8 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   await page.evaluate(() => { document.getElementById('graph').scrollIntoView({ block: 'start' }); window.scrollBy(0, -150); });
   await cap(...CAPT[0]);
   await page.waitForTimeout(800);
-  await shot('1-analisi.png');
+  await shot('1-analisi.png'); await panel('partita-1.png');
+  await page.evaluate(() => { const b = document.getElementById('best'); document.scrollingElement.scrollTop = b.getBoundingClientRect().top + scrollY - 130; }); await page.waitForTimeout(500); await panel('partita-2.png'); await page.evaluate(() => window.scrollTo(0, 0));
 
   { const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#btn-share')]); await dl.saveAs(path.join(process.env.OUT || outDir, 'share-example.png')); }
 
@@ -78,7 +81,7 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   await page.waitForSelector('.tips'); await page.evaluate(() => window.scrollTo(0, 0));
   await cap(...CAPT[1]);
   await page.waitForTimeout(1000);
-  await shot('3-scouting.png');
+  await shot('3-scouting.png'); await panel('avversario.png');
 
   await open();
   await page.click('[data-tab=scout]'); await page.fill('#opp', 'Marco'); await page.click('#btn-scout');
@@ -94,7 +97,7 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   await page.waitForSelector('#op-out .tips'); await page.waitForTimeout(700); await page.evaluate(() => window.scrollTo(0, 0));
   await cap(...CAPT[3]);
   await page.waitForTimeout(500);
-  await shot('7-aperture.png');
+  await shot('7-aperture.png'); await panel('aperture.png');
 
   // Progressi: dati dimostrativi + partita realmente analizzata sopra
   await page.evaluate(async () => {
@@ -110,7 +113,8 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   await page.evaluate(() => window.scrollTo(0, 0));
   await cap(...CAPT[4]);
   await page.waitForTimeout(1200);
-  await shot('5-progressi.png');
+  await shot('5-progressi.png'); await panel('progressi.png');
+  await open(); await page.click('.srcsw [data-src=lichess]'); await page.waitForTimeout(500); await panel('fonti.png');
   if (process.env.DEBUG_TXT) console.log((await page.innerText('#prog-out')).replace(/\n+/g, ' | '));
   await ctx.close();
 })().catch((e) => { console.error(e); process.exit(1); });

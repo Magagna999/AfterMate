@@ -121,17 +121,18 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 </section>
 
 <section class="page tight">
-  <div class="kick">Funzioni facoltative, lingue e privacy</div><h2>Altre fonti, impostazioni e cosa resta privato</h2>
+  <div class="kick">Funzioni facoltative, lingue e privacy</div><h2>Fonti, impostazioni e privacy</h2>
   <div class="cols"><div>
-    <h3 style="margin-top:0">Altre fonti (spente finché non le usi)</h3><ul>
-      <li><b>PGN incollato</b>: analizza una partita da qualsiasi fonte; i PGN non terminati sono rifiutati. Resta tutto in locale.</li>
+    <h3 style="margin-top:0">Fonte delle partite: chess.com o Lichess</h3><ul>
+      <li><b>Selettore chess.com | Lichess</b> in cima alla scheda Partita: scegli da dove prendere le partite; la scelta viene ricordata.</li>
+      <li><b>PGN incollato</b>: da qualsiasi fonte; i PGN non terminati sono rifiutati. Tutto in locale.</li>
       <li><b>Partita Lichess da link</b>: incolla il link (o l'ID) di una partita terminata e viene analizzata come una di chess.com, con le stesse regole di fair play. Se hai già concesso il permesso, funziona anche dalla scheda lichess.org aperta. Solo scacchi standard.</li>
-      <li><b>Le mie partite da Lichess</b>: carica le tue partite pubbliche terminate.</li>
+      <li><b>Le mie partite da Lichess</b>: scrivi il tuo utente Lichess e carica le tue partite pubbliche terminate (il campo in alto resta il tuo username chess.com).</li>
       <li>Il permesso per lichess.org si chiede solo quando premi il pulsante e si può revocare. A Lichess va solo il nome utente o l'ID della partita.</li></ul>
     <h3>Impostazioni</h3>
-    <p>Ingranaggio in alto: lingua (italiano, inglese, spagnolo, tedesco, francese), tema della scacchiera, velocità di analisi, motore completo (opzionale), analisi automatica, segno sull'icona e Diagnostica copiabile. Interfaccia in tema chiaro o scuro, anche a pannello stretto.</p>
+    <p>Ingranaggio in alto: lingua (5), tema della scacchiera, velocità, motore completo (opzionale), analisi automatica, segno sull'icona, Diagnostica, «Rivedi la guida iniziale» e «Segnala un problema». Tema chiaro o scuro.</p>
   </div><div>
-    <img class="shot" src="img/fonti.png" alt=""><div class="cap">«Altre fonti»</div>
+    <img class="shot" src="img/fonti.png" alt=""><div class="cap">«Fonte delle partite»</div>
   </div></div>
   <h3>Privacy e permessi</h3>
   <table><tr><th style="width:46%">Cosa</th><th>Dove va</th></tr>
@@ -139,7 +140,7 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
     <tr><td>Profilo e partite dell'avversario</td><td>API pubbliche di chess.com.</td></tr>
     <tr><td>Motore Stockfish, libreria di scacchi, database delle aperture</td><td>Inclusi nell'estensione, girano in locale.</td></tr>
     <tr><td>Lichess (facoltativo)</td><td>Solo se lo usi: il nome utente Lichess o l'ID di una partita, mai altro.</td></tr></table>
-  <p>Permessi minimi: pannello laterale, storage e i siti di chess.com; un permesso facoltativo per lichess.org, chiesto solo all'uso. Nessuna pubblicità, analitica o tracciamento.</p>
+  
   <h3>Limiti noti</h3><ul>
     <li>Il comportamento sul sito reale di chess.com (selettori, fine partita, ritardo dell'archivio) è stato provato solo su pagine simulate: è il primo test da fare.</li>
     <li>La parte Lichess è stata provata solo con risposte simulate, e il riconoscimento della scheda lichess.org aperta non è stato provato.</li>
