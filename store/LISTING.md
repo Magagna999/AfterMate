@@ -38,11 +38,12 @@ ChessKing aggiunge un pannello laterale a Chrome per migliorare agli scacchi: an
 • Database aperto di Lichess incluso (3865 aperture e varianti), anche senza connessione
 • Ricerca per nome o codice ECO, anteprima della posizione, guide brevi per 30 aperture principali, con livello e linea principale (italiano e inglese)
 • «Impara questa linea»: la linea diventa esercizi di ripasso
+• «Il mio repertorio»: salva le linee che giochi (Bianco o Nero) e allenale tutte insieme
 
 **Progressi e allenamento**
 • Precisione nel tempo, fase in cui perdi più punti, errori ricorrenti, aperture da sistemare
 • Le tue sviste diventano esercizi con ripasso a intervalli crescenti, allenamento di oggi e serie di giorni
-• Esporta e importa i dati in un file sul tuo dispositivo
+• Esporta e importa i dati in un file sul tuo dispositivo; esporta gli esercizi per Anki
 
 **Altre fonti (facoltative)**
 • Selettore chess.com | Lichess nella scheda Partita (utente Lichess, elenco delle tue partite, link di una partita) e PGN incollato: solo partite terminate; il permesso per lichess.org è chiesto solo quando usi la funzione

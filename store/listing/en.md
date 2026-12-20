@@ -31,11 +31,12 @@ ChessKing adds a side panel to Chrome to help you improve at chess: review your 
 • Open Lichess database included (3,865 openings and variations), works offline
 • Search by name or ECO code, position preview, short guides for 30 main openings with level and main line (Italian and English)
 • “Learn this line”: the line becomes review exercises
+• “My repertoire”: save the lines you play (White or Black) and train them all together
 
 **Progress and training**
 • Accuracy over time, phase where you lose most points, recurring mistakes, openings to fix
 • Your blunders become exercises with spaced review, daily goal and streak
-• Export and import your data to a file on your device
+• Export and import your data to a file on your device; export the exercises for Anki
 
 **Other sources (optional)**
 • chess.com | Lichess switch in the Game tab (Lichess username, your games list, a game link) and pasted PGN: finished games only; the lichess.org permission is requested only when you use the feature

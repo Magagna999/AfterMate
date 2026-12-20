@@ -1,0 +1,23 @@
+# Registro delle modifiche
+
+Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le date sono quelle di sviluppo.
+
+## [1.1.0] – dicembre 2026
+### Aggiunto
+- Scheda **Aperture**: database di Lichess (3865 aperture e varianti, offline), ricerca, anteprima delle posizioni, «Impara questa linea».
+- **Guide scritte per 30 aperture** (italiano e inglese) con colore, livello, stile e linea principale.
+- **Selettore chess.com | Lichess** nella scheda Partita: partite da Lichess per utente o da link (permesso facoltativo, chiesto solo al clic).
+- **Il mio repertorio** (scheda Aperture) con «Allena tutto il repertorio»; **Esporta per Anki** (scheda Allenati); scorciatoie da tastiera nelle Impostazioni.
+- **Primo avvio guidato** in 3 passi, riquadro **Novità** a ogni versione, link «Segnala un problema» e «Rivedi la guida iniziale».
+- Riquadro **In sintesi** nello scouting dell’avversario; linee del piano di preparazione e del repertorio allenabili.
+- **Immagini promozionali** e schede dello store in 5 lingue, sito pubblico, workflow di release, guida all’uso e guida alla pubblicazione in PDF.
+### Cambiato
+- Colori più vivaci e caldi; scacchiera di Allenati sempre sopra la barra in basso.
+- Il nome dell’estensione non contiene più «chess.com» (nome localizzato nelle 5 lingue).
+### Rimosso
+- Il confronto con le partite dei maestri (richiedeva un permesso e non era affidabile).
+### Sicurezza e qualità
+- Nessun codice remoto; un solo permesso facoltativo (lichess.org). Test automatici (unitari ed e2e), controlli di accessibilità e CodeQL.
+
+## [1.0.0] – 7 dicembre 2026
+- Prima versione: analisi con Stockfish 19 in locale delle partite terminate, scouting dell’avversario, progressi, allenamento sugli errori, 5 lingue, tema chiaro e scuro.

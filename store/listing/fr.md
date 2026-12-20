@@ -31,11 +31,12 @@ ChessKing ajoute un panneau latéral à Chrome pour progresser aux échecs : rev
 • Base de données ouverte de Lichess incluse (3865 ouvertures et variantes), même hors ligne
 • Recherche par nom ou code ECO, aperçu de la position, guides courts pour 30 ouvertures principales avec niveau et ligne principale (italien et anglais)
 • « Apprendre cette ligne » : la ligne devient des exercices de révision
+• « Mon répertoire » : enregistre les lignes que tu joues (Blancs ou Noirs) et travaille-les toutes ensemble
 
 **Progrès et entraînement**
 • Précision dans le temps, phase où vous perdez le plus de points, erreurs récurrentes, ouvertures à améliorer
 • Vos gaffes deviennent des exercices avec révision espacée, objectif du jour et série
-• Export et import de vos données dans un fichier sur votre appareil
+• Export et import de vos données dans un fichier sur votre appareil ; export des exercices pour Anki
 
 **Autres sources (facultatives)**
 • Sélecteur chess.com | Lichess dans l'onglet Partie (pseudo Lichess, liste de vos parties, lien d'une partie) et PGN collé : parties terminées uniquement ; l'autorisation pour lichess.org n'est demandée que lorsque vous utilisez la fonction

@@ -437,6 +437,51 @@ for (const lang of ['it', 'en']) test(`accessibilità (${lang}): ogni controllo 
   assert.deepEqual(errors, []);
 }, { lang }));
 
+test('repertorio: salva una linea per colore, resta dopo il riavvio, si allena e si rimuove', T, () => withPanel(async ({ page, reload, errors }) => {
+  await page.fill('#me', 'Giulia'); await page.dispatchEvent('#me', 'change');
+  await page.click('[data-tab=openings]'); await page.waitForSelector('.opfam');
+  assert.match(await page.textContent('#op-out'), /Salva nel repertorio|repertorio/);        // suggerimento a elenco vuoto
+  await page.click('.opfam[data-fam="Italian Game"]');
+  await page.locator('details.lineprev').nth(1).locator('summary').click();
+  const w = page.locator('details.lineprev[open] [data-rep-save][data-white="1"]').first();
+  await w.click(); assert.equal(await w.getAttribute('aria-pressed'), 'true');
+  const stored = (await getStore(page, 'rep:lines'));
+  assert.equal(stored.length, 1); assert.equal(stored[0].white, true);
+  await reload(); await page.click('[data-tab=openings]'); await page.waitForSelector('.opfam');
+  assert.match(await page.textContent('#op-out'), /Il mio repertorio/);
+  await page.click('#rep-train'); await until(page, '#rep-msg', /esercizi aggiunti/);
+  assert.ok(((await getStore(page, 'tr:items')) || []).some((x) => x.book));
+  await page.click('.card details.lineprev summary'); await page.click('[data-rep-del]');
+  assert.doesNotMatch(await page.textContent('#op-out'), /Allena tutto il repertorio/);
+  assert.equal(((await getStore(page, 'rep:lines')) || []).length, 0);
+  assert.deepEqual(errors, []);
+}));
+
+test('Anki: esporta gli esercizi in un file importabile', T, () => withPanel(async ({ page, reload, errors }) => {
+  const base = { me: 'giulia', ev: '+0.30', loss: 14, ply: 10, opp: 'marco', t: 1, box: 0, due: 0, tactic: null, missedMate: false };
+  await setStore(page, { me: 'Giulia', 'tr:items': [{ ...base, id: 'a:0', fen: START, white: true, good: ['e2e4', 'd2d4'], bestSan: 'e4', played: 'a2a3', playedSan: 'a3' }] });
+  await reload(); await page.click('[data-tab=train]');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#t-anki')]);
+  const txt = readFileSync(await dl.path(), 'utf8');
+  assert.match(txt, /^#separator:tab\n#html:true/); assert.match(txt, /<b>e4<\/b>/); assert.match(txt, /lichess\.org\/analysis\/standard\//);
+  assert.match(dl.suggestedFilename(), /^chessking-anki-\d{4}-\d{2}-\d{2}\.txt$/);
+  assert.deepEqual(errors, []);
+}));
+
+for (const lang of ['it', 'en', 'es', 'de', 'fr']) test(`nessuno scorrimento orizzontale a pannello stretto (${lang})`, T, () => withPanel(async ({ page, reload, errors }) => {
+  await page.setViewportSize({ width: 340, height: 800 });
+  const base = { me: 'giulia', ev: '+0.30', loss: 14, ply: 10, opp: 'marco', t: 1, box: 0, due: 0, tactic: null, missedMate: false };
+  await setStore(page, { lang, me: 'Giulia', 'rep:lines': [{ id: 'w:e4 e5 Nf3 Nc6 Bc4', line: 'e4 e5 Nf3 Nc6 Bc4', name: 'Italian Game', eco: 'C50', white: true }],
+    'tr:items': [{ ...base, id: 'a:0', fen: START, white: true, good: ['e2e4'], bestSan: 'e4', played: 'a2a3', playedSan: 'a3' }] });
+  await reload();
+  const wide = async (where) => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, `${lang}: scorrimento orizzontale in ${where}`);
+  await wide('partita'); await page.click('.srcsw [data-src=lichess]'); await wide('lichess');
+  for (const tab of ['scout', 'progress', 'train', 'openings']) { await page.click(`[data-tab=${tab}]`); await page.waitForTimeout(300); await wide(tab); }
+  await page.click('.opfam[data-fam="Italian Game"]'); await wide('guida apertura');
+  await page.click('#btn-settings'); await page.click('#tab-settings details.diag >> nth=0'); await wide('impostazioni');
+  assert.deepEqual(errors, []);
+}, { lang }));
+
 test('selettore fonte: chess.com/Lichess visibile, cambia i campi e si ricorda', T, () => withPanel(async ({ page, reload, errors }) => {
   assert.equal(await page.isVisible('#li-box'), false); assert.equal(await page.isVisible('#btn-refresh'), true);
   await page.click('.srcsw [data-src=lichess]');

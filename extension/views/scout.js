@@ -137,8 +137,9 @@ document.addEventListener('toggle', (e) => {
 // «Impara questa linea»: ogni tua mossa della linea diventa un esercizio in Allenati.
 document.addEventListener('click', async (e) => {
   const b = e.target.closest && e.target.closest('[data-learn]');
-  if (!b || !me()) return;
+  if (!b) return;
   e.preventDefault();
+  if (!me()) { b.querySelector('span').textContent = t('p.needMe'); return; }   // serve lo username (gli esercizi sono suoi)
   const items = lineItems(b.dataset.learn, b.dataset.white === '1', me(), b.dataset.opp || $('opp').value.trim() || '?', Date.now(), !!b.dataset.book);
   const { 'tr:items': old = [] } = await chrome.storage.local.get('tr:items');
   await chrome.storage.local.set({ 'tr:items': mergeItems(old, items) });

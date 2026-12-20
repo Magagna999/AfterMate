@@ -4,17 +4,36 @@ import { $ } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { loadBook } from '../openings.js';
 import { t, getLang } from '../i18n.js';
+import { addLine, byColor, clean, hasLine, removeLine } from '../repertoire.js';
+import { lineItems, mergeItems } from '../training.js';
+import { me } from './shared.js';
 
-let guides = {}, book = null, cur = null, focus = null;      // famiglia aperta e variante da evidenziare
+let guides = {}, book = null, cur = null, focus = null, rep = [];      // famiglia aperta e variante da evidenziare
 const MAX_ROWS = 60;
 
+const loadRep = async () => { rep = clean((await chrome.storage.local.get('rep:lines'))['rep:lines']); };
+const saveRep = () => chrome.storage.local.set({ 'rep:lines': rep });
 const moves = (sans) => sans.map((s, i) => (i % 2 ? s : `${i / 2 + 1}.${s}`)).join(' ');
 
 function rowView(r, open) {
   const line = r.sans.join(' '), label = r.short || r.name;
+  const save = (white) => `<button type="button" class="link repsave" data-rep-save data-white="${white ? 1 : 0}" data-rl="${esc(line)}" data-name="${esc(r.name)}" data-eco="${esc(r.eco || '')}" aria-pressed="${hasLine(rep, white, line)}"><span>${t(white ? 'rep.w' : 'rep.b')}</span></button>`;
   const btn = (white) => `<button type="button" class="link learn" data-learn="${esc(line)}" data-white="${white ? 1 : 0}" data-opp="${esc(r.name)}" data-book="1">${icon('target', 14)}<span>${t(white ? 'op.learnW' : 'op.learnB')}</span></button>`;
   return `<details class="lineprev"${open ? ' open' : ''} data-line="${esc(line)}" data-flip="0" data-row="${esc(r.name)}"><summary><span class="opn">${esc(label)}</span><span class="ev">${esc(r.eco)}</span></summary>
-    <div class="mini"></div><code class="opmoves">${esc(moves(r.sans))}</code><div class="learnrow">${btn(true)}${btn(false)}</div></details>`;
+    <div class="mini"></div><code class="opmoves">${esc(moves(r.sans))}</code><div class="learnrow">${btn(true)}${btn(false)}</div>
+    <div class="learnrow reprow"><span class="ev">${t('rep.save')}</span>${save(true)}${save(false)}</div></details>`;
+}
+
+// Repertorio personale: le linee salvate (per colore) con anteprima, rimozione e «Allena tutto».
+function repRow(x) {
+  return `<details class="lineprev" data-line="${esc(x.line)}" data-flip="${x.white ? 0 : 1}"><summary><span class="opn">${esc(x.name)}</span><span class="ev">${esc(x.eco)}</span></summary>
+    <div class="mini"></div><code class="opmoves">${esc(moves(x.line.split(/\s+/)))}</code><div class="learnrow"><button type="button" class="link" data-rep-del="${esc(x.id)}">${t('rep.del')}</button></div></details>`;
+}
+function repCard() {
+  if (!rep.length) return `<p class="ev small">${t('rep.hint')}</p>`;
+  const g = byColor(rep), part = (list, k) => (list.length ? `<div class="opgroup">${t(k)}</div>${list.map(repRow).join('')}` : '');
+  return `<div class="card"><h4>${icon('book', 14)}${t('rep.title')} <span class="ev">${rep.length}</span></h4>${part(g.white, 'rep.wh')}${part(g.black, 'rep.bl')}
+    <button type="button" class="btn block" id="rep-train"><span>${t('rep.trainAll')}</span></button><p class="ev small" id="rep-msg" role="status"></p></div>`;
 }
 
 function famList(list) {
@@ -66,20 +85,21 @@ function render() {
   }
   const main = book.families.filter((f) => guideFor(f.name));
   const grp = (c) => book.families.filter((f) => f.eco[0] === c && !guideFor(f.name));
-  out.innerHTML = `<p class="ev">${t('op.intro', { n: book.size })}</p>`
+  out.innerHTML = `<p class="ev">${t('op.intro', { n: book.size })}</p>${repCard()}`
     + (main.length ? `<div class="opgroup">${t('op.main')}</div><div class="opfams">${famList(main)}</div>` : '')
     + [['A', 'op.grpA'], ['B', 'op.grpB'], ['C', 'op.grpC'], ['D', 'op.grpD'], ['E', 'op.grpE']].map(([c, k]) => `<div class="opgroup">${t(k)}</div><div class="opfams">${famList(grp(c))}</div>`).join('')
     + `<p class="ev small">${t('op.src')}</p>`;
 }
 
 export async function showOpenings() {
-  render();
+  await loadRep(); render();
   if (!book) { try { book = await loadBook(); guides = (await import('../data/guides.js')).GUIDES; } catch { $('op-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } render(); }
 }
 
 /** Apre la scheda Aperture sulla variante che corrisponde al nome (come lo scrive chess.com). */
 export async function openOpening(name) {
   try { book = book || await loadBook(); guides = (await import('../data/guides.js')).GUIDES; } catch { return; }
+  await loadRep();
   const row = book.lookup(name), fam = row && book.familyOf(row);
   $('op-q').value = '';
   cur = fam ? fam.name : null; focus = row ? row.name : null;
@@ -90,7 +110,22 @@ $('op-q').addEventListener('input', () => { cur = null; focus = null; render(); 
 $('op-out').addEventListener('click', (e) => {
   const f = e.target.closest('[data-fam]');
   if (f) { cur = f.dataset.fam; focus = null; $('op-q').value = ''; render(); window.scrollTo(0, 0); return; }
-  if (e.target.closest('#op-back')) { cur = null; focus = null; render(); }
+  if (e.target.closest('#op-back')) { cur = null; focus = null; render(); return; }
+  const sv = e.target.closest('[data-rep-save]');
+  if (sv) {   // salva / togli la linea per quel colore (si aggiorna solo il pulsante: l'anteprima aperta resta com'è)
+    const white = sv.dataset.white === '1', line = sv.dataset.rl;
+    rep = hasLine(rep, white, line) ? removeLine(rep, (white ? 'w:' : 'b:') + line) : addLine(rep, { line, name: sv.dataset.name, eco: sv.dataset.eco, white });
+    saveRep(); sv.setAttribute('aria-pressed', String(hasLine(rep, white, line)));
+    return;
+  }
+  const del = e.target.closest('[data-rep-del]');
+  if (del) { rep = removeLine(rep, del.dataset.repDel); saveRep(); render(); return; }
+  if (e.target.closest('#rep-train')) {
+    if (!me()) { $('rep-msg').textContent = t('p.needMe'); return; }
+    const items = rep.flatMap((x) => lineItems(x.line, x.white, me(), x.name, Date.now(), true));
+    chrome.storage.local.get('tr:items').then(({ 'tr:items': old = [] }) => chrome.storage.local.set({ 'tr:items': mergeItems(old, items) }))
+      .then(() => { $('rep-msg').textContent = t('rep.trained', { n: items.length }); });
+  }
 });
 document.addEventListener('click', (e) => {
   const b = e.target.closest && e.target.closest('[data-opening]');

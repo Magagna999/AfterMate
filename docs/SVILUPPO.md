@@ -168,6 +168,13 @@ Non verificato: Lichess reale (partite e confronto) e traduzioni da parte di mad
 - **Release automatica** (`.github/workflows/release.yml`): un tag `vX.Y.Z` uguale alla versione del manifest crea il pacchetto e lo allega a una release su GitHub. Non provata su GitHub: verificare alla prima release.
 - **Schede dello store** nelle 5 lingue in `store/LISTING.md` (italiano) e `store/listing/` (traduzioni non riviste da madrelingua).
 
+## Fase 15 – Repertorio, Anki, controlli
+- **Il mio repertorio** (`repertoire.js`, `views/openings.js`): «Salva nel repertorio» (Bianco/Nero) su ogni variante; le linee stanno in `chrome.storage.local` alla chiave `rep:lines`, sono incluse in esporta/importa (`backup.js`) e «Allena tutto il repertorio» crea esercizi `book` con `lineItems`. Servono lo username in alto (gli esercizi sono suoi): senza, il pulsante lo dice.
+- **Esporta per Anki** (`anki.js`, scheda Allenati): file `#separator:tab` con fronte (consegna, FEN, collegamento a Lichess), retro (mossa migliore, alternative) ed etichetta; ogni campo è escapato.
+- **Le aperture che giochi di più** (Progressi) e **scorciatoie da tastiera** (Impostazioni).
+- **Controlli nuovi**: etichette dei pulsanti brevi in ogni lingua (`tests/labels.test.mjs`), nessuno scorrimento orizzontale a 340 px in 5 lingue, accessibilità (nomi, alt, id), immagini promozionali (`scripts/promo-tiles.cjs` → `store/promo/`).
+- **Non fatto**: confronto visivo automatico degli screenshot (fragile con font e animazioni), scouting di utenti Lichess (richiede più lavoro e prove con dati reali), ottimizzazione dell'avvio del motore.
+
 ## Checklist prima di dire «fatto»
 1. `npm run lint && npm run typecheck && npm test && npm run test:e2e` tutti verdi (un test instabile si indaga, non si ignora).
 2. Screenshot reali del pannello (440 px) di ogni schermata toccata, in almeno due lingue: niente testi troncati, niente elementi fuori posto.

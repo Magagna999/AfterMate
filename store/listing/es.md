@@ -31,11 +31,12 @@ ChessKing añade un panel lateral a Chrome para mejorar en ajedrez: revisas tus 
 • Base de datos abierta de Lichess incluida (3865 aperturas y variantes), también sin conexión
 • Búsqueda por nombre o código ECO, vista previa de la posición, guías breves de 30 aperturas con nivel y línea principal (italiano e inglés)
 • «Aprender esta línea»: la línea se convierte en ejercicios de repaso
+• «Mi repertorio»: guarda las líneas que juegas (Blancas o Negras) y entrénalas todas juntas
 
 **Progreso y entrenamiento**
 • Precisión en el tiempo, fase en la que pierdes más puntos, errores recurrentes, aperturas por mejorar
 • Tus errores graves se convierten en ejercicios con repaso espaciado, objetivo diario y racha
-• Exporta e importa tus datos en un archivo de tu dispositivo
+• Exporta e importa tus datos en un archivo de tu dispositivo; exporta los ejercicios para Anki
 
 **Otras fuentes (opcionales)**
 • Selector chess.com | Lichess en la pestaña Partida (usuario de Lichess, lista de tus partidas, enlace de una partida) y PGN pegado: solo partidas terminadas; el permiso para lichess.org se pide solo cuando usas la función

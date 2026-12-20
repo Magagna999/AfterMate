@@ -55,7 +55,8 @@ export async function renderProgress() {
   const egW = s.endgames.filter((x) => x.n >= 2).sort((a, b) => b.loss - a.loss)[0];
   const ends = s.endgames.length ? `<div class="card"><h4>${icon('crown', 14)}${t('pr.endH')}</h4>${s.endgames.map((x) => `<div class="orow"><div class="t"><b>${t('eg.' + x.type)}</b><span class="ev">${t('pr.endLine', { n: x.n, l: x.loss.toFixed(1), p: pct(x.pct) })}</span></div>${scoreBar(x.pct)}</div>`).join('')}${egW ? `<p class="trend down">${esc(t('pr.endTip', { e: t('eg.' + egW.type) }))}</p>` : ''}</div>` : '';
   const opens = `<div class="card"><h4>${icon('book', 14)}${t('pr.openH')}</h4>${s.weakOpenings.length ? s.weakOpenings.map((x) => line(x.key, x, true)).join('') : `<span class="ev">${t('pr.openNone')}</span>`}</div>`;
-  out.innerHTML = hero + patCard + chart + phases + errs + split + ends + opens + `<button id="btn-reset" class="link">${icon('refresh', 14)}<span>${t('pr.reset')}</span></button>`;
+  const tops = s.topOpenings.length ? `<div class="card"><h4>${icon('crown', 14)}${t('pr.topH')}</h4>${s.topOpenings.map((x) => line(x.key, x, true)).join('')}</div>` : '';
+  out.innerHTML = hero + patCard + chart + phases + errs + split + ends + tops + opens + `<button id="btn-reset" class="link">${icon('refresh', 14)}<span>${t('pr.reset')}</span></button>`;
   $('btn-reset').addEventListener('click', async () => { if (confirm(t('pr.resetAsk'))) { await chrome.storage.local.remove('st:records'); renderProgress(); } });
 }
 
@@ -74,7 +75,7 @@ $('file-import').addEventListener('change', async (e) => {
   if (!f) return;
   try {
     const b = parseBackup(await f.text());
-    const cur = await chrome.storage.local.get(['st:records', 'tr:items', 'tr:days']);
+    const cur = await chrome.storage.local.get(['st:records', 'tr:items', 'tr:days', 'rep:lines']);
     await chrome.storage.local.set(mergeBackup(cur, b));
     setStatus($('data-status'), t('pr.importOk', { r: b.records.length, i: b.items.length }));
     renderProgress();

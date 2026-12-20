@@ -45,6 +45,8 @@ store/                 testi della scheda (italiano in LISTING.md, traduzioni in
 | `clock.js` | tempo per mossa dal PGN, zeitnot, errori sotto pressione |
 | `scouting.js`, `prep.js` | profilo e repertorio dell'avversario, piano di preparazione |
 | `endgame.js`, `progress.js` | tipo di finale, statistiche compatte per partita |
+| `repertoire.js` | repertorio personale: aggiunge, toglie, valida e unisce le linee salvate (max 100) |
+| `anki.js` | esporta gli esercizi in un file di testo importabile in Anki (HTML protetto) |
 | `training.js` | esercizi, ripasso a scatole (Leitner), serie di giorni |
 | `patterns.js` | schemi ricorrenti negli errori (dopo molte partite) |
 | `pgn.js`, `lichess.js` | lettura di un PGN incollato; partite di Lichess (elenco di un utente o una partita da link/ID, solo se terminate) |
