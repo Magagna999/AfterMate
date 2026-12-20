@@ -33,6 +33,7 @@ test('summarizeProgress: vuoto, andamento, fase peggiore, aperture', () => {
   assert.equal(s.worstPhase, 'middle');
   assert.equal(s.per100.blunder, 3.3);
   assert.equal(s.weakOpenings[0].key, 'Sicilian Defense');
+  assert.deepEqual(s.topOpenings.map((o) => [o.key, o.n]), [['Italian Game', 6], ['Sicilian Defense', 4]]);   // le più giocate, in ordine
   assert.equal(s.byColor.length, 2);
 });
 

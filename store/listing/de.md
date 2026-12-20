@@ -31,11 +31,12 @@ ChessKing fügt Chrome eine Seitenleiste hinzu, damit du dich im Schach verbesse
 • Offene Lichess-Datenbank enthalten (3865 Eröffnungen und Varianten), auch offline
 • Suche nach Name oder ECO-Code, Stellungsvorschau, Kurzleitfäden für 30 Haupteröffnungen mit Niveau und Hauptvariante (Italienisch und Englisch)
 • „Diese Variante lernen“: Die Variante wird zu Wiederholungsaufgaben
+• „Mein Repertoire“: Speichere die Linien, die du spielst (Weiß oder Schwarz), und trainiere sie gemeinsam
 
 **Fortschritt und Training**
 • Genauigkeit im Zeitverlauf, Phase mit den meisten Punktverlusten, wiederkehrende Fehler, Eröffnungen zum Verbessern
 • Deine Fehler werden zu Aufgaben mit zeitlich gestaffelter Wiederholung, Tagesziel und Serie
-• Daten in eine Datei auf deinem Gerät exportieren und importieren
+• Daten in eine Datei auf deinem Gerät exportieren und importieren; Aufgaben für Anki exportieren
 
 **Weitere Quellen (optional)**
 • Umschalter chess.com | Lichess im Tab Partie (Lichess-Benutzername, Liste deiner Partien, Partielink) und eingefügtes PGN: nur beendete Partien; die Berechtigung für lichess.org wird nur beim Benutzen der Funktion angefragt

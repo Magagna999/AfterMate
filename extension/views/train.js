@@ -3,6 +3,7 @@ import { Chess } from '../lib/chess.js';
 import { esc, icon } from '../ui.js';
 import { DAILY_GOAL, addPractice, dayKey, grade, isCorrect, pickDaily, pickDue, sanFor, streak } from '../training.js';
 import { t } from '../i18n.js';
+import { ankiTsv } from '../anki.js';
 
 // ---------- Allenamento ----------
 const loadDays = async () => ((await chrome.storage.local.get('tr:days'))['tr:days'] || {})[me().toLowerCase()] || {};
@@ -21,6 +22,14 @@ export async function trainHome(msg = '') {
   const goal = `<div class="goal"><div class="goalhead"><b>${icon('flame', 16)} ${t(st === 0 ? 'tr.streak0' : st === 1 ? 'tr.streak1' : 'tr.streak', { n: st })}</b><span>${t('tr.today', { n: Math.min(today, DAILY_GOAL), g: DAILY_GOAL })}</span></div><div class="gbar"><i style="width:${Math.min(100, Math.round((today / DAILY_GOAL) * 100))}%"></i></div></div>`;
   out.innerHTML = (msg ? `<div class="callout">${icon('info', 18)}<p>${esc(msg)}</p></div>` : '') + goal + `<div class="tstats"><div class="tile"><b>${due.length}</b><span>${t('tr.due')}</span></div><div class="tile"><b>${all.length}</b><span>${t('tr.total')}</span></div><div class="tile"><b>${learned}</b><span>${t('tr.mastered')}</span></div></div>`
     + (due.length ? `<button id="t-start" class="btn primary block"><span>${t('tr.start')}</span></button>` : `<div class="callout study"><img src="mascots/study-s.jpg" alt="" width="56" height="56"><p>${t('tr.none')}</p></div>`);
+  out.insertAdjacentHTML('beforeend', `<button type="button" id="t-anki" class="link">${t('tr.anki')}</button>`);
+  $('t-anki').addEventListener('click', () => {   // file di testo per «File → Importa» di Anki
+    const txt = ankiTsv(all, { findW: t('tr.findW'), findB: t('tr.findB'), link: t('tr.ankiLink'), also: t('tr.ankiAlso') });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], { type: 'text/tab-separated-values' }));
+    a.download = 'chessking-anki-' + new Date().toISOString().slice(0, 10) + '.txt';
+    a.click(); URL.revokeObjectURL(a.href);
+  });
   if (due.length) $('t-start').addEventListener('click', () => trainStart(today5, all));
 }
 function trainStart(list, items) { S.T = { list, i: 0, ok: 0, items }; $('train-home').innerHTML = ''; $('train-play').hidden = false; trainShow(); }

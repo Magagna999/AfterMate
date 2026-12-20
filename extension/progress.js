@@ -66,6 +66,6 @@ export function summarizeProgress(records, { minOpen = 3, maxOpen = 6 } = {}) {
     n: rs.length, avgAcc: avg(accs), best: Math.max(...accs), worst: Math.min(...accs), series: rs.map((r) => ({ t: r.t, acc: r.acc, score: r.score })),
     trend, phases, worstPhase: worstPhase && worstPhase[0], per100,
     byColor: group((r) => (r.white ? 'w' : 'b')), byTc: group((r) => r.tc),
-    endgames: endgames(rs), weakOpenings: ops, score: avg(rs.map((r) => r.score)),
+    endgames: endgames(rs), weakOpenings: ops, topOpenings: group((r) => r.opening).filter((o) => o.n >= minOpen && o.key).slice(0, 5), score: avg(rs.map((r) => r.score)),
   };
 }

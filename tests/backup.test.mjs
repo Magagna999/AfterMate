@@ -10,7 +10,17 @@ test('esporta e rilegge gli stessi dati', () => {
   const b = buildBackup(store, '1.0.0', 123);
   assert.equal(b.exportedAt, 123);
   assert.equal(b.settings.cc, undefined);
-  assert.deepEqual(parseBackup(JSON.stringify(b)), { records: store['st:records'], items: store['tr:items'], days: {}, settings: { me: 'Giulia', lang: 'en', board: 'blue' } });
+  assert.deepEqual(parseBackup(JSON.stringify(b)), { records: store['st:records'], items: store['tr:items'], days: {}, rep: [], settings: { me: 'Giulia', lang: 'en', board: 'blue' } });
+});
+
+test('il repertorio viene esportato, validato e unito senza duplicati', () => {
+  const rep = [{ id: 'w:e4 e5', line: 'e4 e5', name: 'x', eco: 'C20', white: true }];
+  const b = buildBackup({ 'st:records': [], 'tr:items': [], 'rep:lines': rep }, '1.1.0', 1);
+  const p = parseBackup(JSON.stringify({ ...b, rep: [...rep, { id: 1 }, null] }));
+  assert.deepEqual(p.rep, rep);
+  const m = mergeBackup({ 'rep:lines': [{ id: 'b:d4 d5', line: 'd4 d5', white: false }] }, p);
+  assert.deepEqual(m['rep:lines'].map((x) => x.id), ['b:d4 d5', 'w:e4 e5']);
+  assert.equal(mergeBackup({ 'rep:lines': rep }, p)['rep:lines'].length, 1);
 });
 
 test('file non valido o non ChessKing viene rifiutato', () => {

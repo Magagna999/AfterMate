@@ -27,6 +27,9 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
   importazione; incolli tu) e **Immagine da condividere** (PNG 1080×1080 con esito, precisione, errori e grafico).
 - **Partite di Lichess** (*facoltativo*): incolla il link di una partita terminata (o apri la partita su lichess.org dopo aver concesso il permesso) e viene analizzata come una di chess.com, con le stesse regole di fair play; solo scacchi standard. Si può anche caricare l'elenco delle proprie partite.
 - **Cosa si ripete** (scheda Progressi, dopo 12 partite): fase debole, colore, ritmo, effetto di una sconfitta, sviste ricorrenti, apertura debole, ognuno con un consiglio.
+- **Il mio repertorio** (scheda Aperture): da ogni variante «Salva nel repertorio» (Bianco o Nero); le linee salvate stanno in cima all'elenco, con anteprima, e «Allena tutto il repertorio» le trasforma in esercizi. Fa parte di esporta/importa dati.
+- **Esporta per Anki** (scheda Allenati): file di testo con fronte (consegna, posizione FEN e collegamento a Lichess), retro (mossa migliore e alternative) ed etichetta, da importare in Anki.
+- **Scorciatoie da tastiera** elencate nelle Impostazioni.
 - **Allenamento di oggi** (5 esercizi scelti tra i più utili) e **Impara questa linea**: la linea del piano di preparazione diventa esercizi.
 - **Fonte delle partite**: nella scheda Partita il selettore **chess.com | Lichess** sceglie da dove prendere le partite. Con Lichess inserisci il tuo utente e carichi le partite, oppure incolli il link di una partita terminata (il permesso si chiede solo al clic). Sotto, «Incolla un PGN» analizza un PGN (solo partite terminate).
 - **Primo avvio e novità**: una guida in 3 passi la prima volta, un riquadro «Novità» a ogni nuova versione; nelle Impostazioni trovi «Rivedi la guida iniziale» e «Segnala un problema o suggerisci un’idea» (apre le Issues di GitHub).

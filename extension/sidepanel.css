@@ -730,3 +730,10 @@ body{background:
 .wn ul{margin:6px 0 4px;padding-left:18px}
 .setlinks{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:10px 2px}
 .setlinks a.link{text-decoration:none}
+.keys{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:12.5px}.keys li{margin:4px 0}
+
+/* Repertorio: pulsanti «Salva» a due stati */
+.reprow{align-items:center;gap:8px}
+.repsave{border:1px solid var(--border-strong);border-radius:999px;padding:3px 12px;text-decoration:none;cursor:pointer;background:none}
+.repsave[aria-pressed=true]{background:var(--grad-hot);color:#2b1200;border-color:transparent;font-weight:700}
+.repsave[aria-pressed=true] span::before{content:"✓ "}

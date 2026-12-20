@@ -1,5 +1,6 @@
 // Esporta/importa progressi e allenamento in un file JSON (i dati vivono solo in chrome.storage.local).
 import { mergeItems } from './training.js';
+import { clean, MAX_LINES } from './repertoire.js';
 
 const FORMAT = 'chessking-backup';
 const SETTINGS = ['me', 'lang', 'board', 'speed', 'auto', 'engine'];
@@ -7,7 +8,7 @@ const SETTINGS = ['me', 'lang', 'board', 'speed', 'auto', 'engine'];
 export function buildBackup(store, version, now = Date.now()) {
   const settings = {};
   for (const k of SETTINGS) if (store[k] !== undefined) settings[k] = store[k];
-  return { format: FORMAT, version, exportedAt: now, records: store['st:records'] || [], items: store['tr:items'] || [], days: store['tr:days'] || {}, settings };
+  return { format: FORMAT, version, exportedAt: now, records: store['st:records'] || [], items: store['tr:items'] || [], days: store['tr:days'] || {}, rep: store['rep:lines'] || [], settings };
 }
 
 const okRecord = (r) => r && typeof r === 'object' && typeof r.id === 'string' && typeof r.me === 'string' && Number.isFinite(r.t);
@@ -22,7 +23,7 @@ export function parseBackup(text) {
   for (const k of SETTINGS) if (j.settings && typeof j.settings[k] in { string: 1, boolean: 1 } && j.settings[k] !== undefined) settings[k] = j.settings[k];
   const days = {};   // { utente: { 'AAAA-MM-GG': n } } con solo valori numerici
   if (j.days && typeof j.days === 'object') for (const [u, m] of Object.entries(j.days)) if (m && typeof m === 'object') days[u] = Object.fromEntries(Object.entries(m).filter(([k, n]) => /^\d{4}-\d{2}-\d{2}$/.test(k) && Number.isFinite(n)));
-  return { records: j.records.filter(okRecord), items: j.items.filter(okItem), days, settings };
+  return { records: j.records.filter(okRecord), items: j.items.filter(okItem), days, rep: clean(j.rep), settings };
 }
 
 // Unisce il backup ai dati attuali: i record con lo stesso id/utente non vengono duplicati, i progressi di ripasso esistenti prevalgono.
@@ -33,5 +34,7 @@ export function mergeBackup(store, b, capRecords = 400) {
   const items = mergeItems(store['tr:items'] || [], b.items);
   const days = { ...(store['tr:days'] || {}) };
   for (const [u, m] of Object.entries(b.days || {})) days[u] = Object.fromEntries(Object.entries({ ...days[u], ...m }).map(([k, n]) => [k, Math.max(n, (days[u] || {})[k] || 0)]));
-  return { 'st:records': records, 'tr:items': items, 'tr:days': days };
+  const have = new Set((store['rep:lines'] || []).map((x) => x.id));
+  const rep = [...(store['rep:lines'] || []), ...(b.rep || []).filter((x) => !have.has(x.id))].slice(0, MAX_LINES);
+  return { 'st:records': records, 'tr:items': items, 'tr:days': days, 'rep:lines': rep };
 }
