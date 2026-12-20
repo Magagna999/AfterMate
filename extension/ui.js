@@ -36,7 +36,6 @@ export const icon = (n, size = 18, cls = '') =>
 export const TC_ICON = { bullet: 'bolt', blitz: 'flame', rapid: 'clock', daily: 'sun' };
 
 // Logo: re stilizzato.
-export const LOGO = '<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bd25a"/><stop offset="1" stop-color="#5d8a34"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M16 5v4m-2-2h4M10 24h12l1-3H9zM11 21c-1-4 0-7 5-7s6 3 5 7" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 
 // Avatar con iniziale e colore stabile.
 export function avatar(name, size = 44) {
@@ -45,7 +44,11 @@ export function avatar(name, size = 44) {
   return `<div class="avatar" style="width:${size}px;height:${size}px;background:linear-gradient(135deg,hsl(${hue} 55% 46%),hsl(${(hue + 40) % 360} 60% 34%));font-size:${Math.round(size * 0.45)}px">${esc(String(name).slice(0, 1).toUpperCase() || '?')}</div>`;
 }
 
-// Anello di precisione (0-100).
+/**
+ * Anello di precisione (0-100).
+ * @param {number|null|undefined} value
+ * @param {{ size?: number, label?: string, color?: string }} [opts]
+ */
 export function ring(value, { size = 64, label = '', color } = {}) {
   const r = 26, c = 2 * Math.PI * r, v = value == null ? 0 : Math.max(0, Math.min(100, value));
   const col = color || (v >= 85 ? 'var(--c-best)' : v >= 70 ? 'var(--c-good)' : v >= 55 ? 'var(--c-inacc)' : 'var(--c-blunder)');

@@ -8,7 +8,7 @@ export const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀
   .replace(/[^a-z0-9]+/g, ' ').replace(/\bpawn opening\b/, 'pawn game').trim();
 
 /**
- * @param {Array<[string, string, string]>} data righe [eco, nome, mosse in SAN]
+ * @param {string[][]} data righe [eco, nome, mosse in SAN]
  */
 export function createBook(data) {
   /** @type {OpeningRow[]} */

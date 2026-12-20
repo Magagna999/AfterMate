@@ -7,7 +7,7 @@ export default [
   {
     files: ['extension/**/*.js'],
     languageOptions: { ecmaVersion: 2023, sourceType: 'module', globals: { ...globals.browser, chrome: 'readonly' } },
-    rules: { 'no-unused-vars': ['warn', { args: 'none', caughtErrors: 'none' }] },
+    rules: { 'no-unused-vars': ['error', { args: 'none', caughtErrors: 'none' }], eqeqeq: ['error', 'always', { null: 'ignore' }], 'prefer-const': 'error', 'no-var': 'error', 'no-return-await': 'error', 'no-useless-return': 'error' },
   },
   {
     files: ['tests/**/*.mjs', 'scripts/**/*.mjs', 'eslint.config.js'],

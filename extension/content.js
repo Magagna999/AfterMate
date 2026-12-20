@@ -34,7 +34,6 @@ chrome.runtime.onMessage.addListener((msg, _s, send) => {
   const idOf = () => (location.pathname.match(/\/(?:game\/)?(?:live|daily)\/(?:game\/)?(\d+)/) || [])[1] || null;
   let hinted = null, lastPath = location.pathname, timer = null;
   const check = () => {
-    if (location.pathname !== lastPath) { lastPath = location.pathname; hinted = null; }
     const id = idOf();
     if (!id || hinted === id) return;
     if (document.querySelector('[class*="game-over"], [data-cy*="game-over"], [class*="gameOver"]')) {
@@ -42,6 +41,11 @@ chrome.runtime.onMessage.addListener((msg, _s, send) => {
       try { chrome.runtime.sendMessage({ type: 'gameOverHint', gameId: id }).catch(() => {}); } catch { /* estensione ricaricata */ }
     }
   };
-  new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(check, 800); })
-    .observe(document.body, { childList: true, subtree: true });
+  // Il lavoro parte solo su una pagina di partita non ancora segnalata: sul resto di chess.com ogni modifica della pagina costa quasi nulla.
+  new MutationObserver(() => {
+    if (location.pathname !== lastPath) { lastPath = location.pathname; hinted = null; }
+    const id = idOf();
+    if (!id || hinted === id) return;
+    clearTimeout(timer); timer = setTimeout(check, 800);
+  }).observe(document.body, { childList: true, subtree: true });
 })();

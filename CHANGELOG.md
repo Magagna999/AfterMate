@@ -14,6 +14,10 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 ### Cambiato
 - Colori più vivaci e caldi; scacchiera di Allenati sempre sopra la barra in basso.
 - Il nome dell’estensione non contiene più «chess.com» (nome localizzato nelle 5 lingue).
+### Prestazioni e solidità
+- Cache a rotazione con limite di byte (mesi chess.com e analisi): non si supera più la quota di archiviazione del browser.
+- Lo script sulle pagine di chess.com lavora solo sulle pagine di partita.
+
 ### Rimosso
 - Il confronto con le partite dei maestri (richiedeva un permesso e non era affidabile).
 ### Sicurezza e qualità
