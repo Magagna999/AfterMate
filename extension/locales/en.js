@@ -103,7 +103,7 @@ export const EN = {
   'err.404': 'User not found on chess.com: check the username.', 'err.limit': 'chess.com is rate-limiting requests: try again in a few minutes.', 'err.server': 'chess.com is not responding right now: try again later.', 'err.net': 'Network unreachable: check your connection.',
   'p.error': 'Error: {msg}',
   'p.noGames': 'No games found for this user.',
-  'p.openGame': 'Open a game page on chess.com (…/game/live/ID). For Lichess paste the link under “More sources”.',
+  'p.openGame': 'Open a game page on chess.com (…/game/live/ID). For Lichess pick “Lichess” at the top and paste the link.',
   'p.notFound': 'Game not found among finished games (or still in progress). Engine analysis is disabled during a live game, out of respect for fair play.',
   'p.badPgn': 'Invalid PGN.',
   'p.running': 'Analysis in progress…',

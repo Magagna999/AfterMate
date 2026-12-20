@@ -107,7 +107,7 @@ export const IT = {
   'err.404': 'Utente non trovato su chess.com: controlla lo username.', 'err.limit': 'chess.com sta limitando le richieste: riprova tra qualche minuto.', 'err.server': 'chess.com non risponde in questo momento: riprova più tardi.', 'err.net': 'Rete non raggiungibile: controlla la connessione.',
   'p.error': 'Errore: {msg}',
   'p.noGames': 'Nessuna partita trovata per questo utente.',
-  'p.openGame': 'Apri una pagina di partita su chess.com (…/game/live/ID). Per Lichess incolla il link in «Altre fonti».',
+  'p.openGame': 'Apri una pagina di partita su chess.com (…/game/live/ID). Per Lichess scegli «Lichess» in alto e incolla il link.',
   'p.notFound': 'Partita non trovata tra quelle terminate (o ancora in corso). L\'analisi con motore è disattivata durante una partita in corso, per rispetto del fair play.',
   'p.badPgn': 'PGN non valido.',
   'p.running': 'Analisi in corso…',

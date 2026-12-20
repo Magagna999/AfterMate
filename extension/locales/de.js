@@ -103,7 +103,7 @@ export const DE = {
   'err.404': 'Benutzer auf chess.com nicht gefunden: Prüfe den Namen.', 'err.limit': 'chess.com begrenzt die Anfragen: Versuche es in ein paar Minuten erneut.', 'err.server': 'chess.com antwortet gerade nicht: Versuche es später erneut.', 'err.net': 'Netzwerk nicht erreichbar: Prüfe deine Verbindung.',
   'p.error': 'Fehler: {msg}',
   'p.noGames': 'Keine Partien für diesen Benutzer gefunden.',
-  'p.openGame': 'Öffne eine Partieseite auf chess.com (…/game/live/ID). Für Lichess füge den Link unter „Weitere Quellen“ ein.',
+  'p.openGame': 'Öffne eine Partieseite auf chess.com (…/game/live/ID). Für Lichess wähle oben „Lichess“ und füge den Link ein.',
   'p.notFound': 'Partie nicht unter den beendeten gefunden (oder noch im Gange). Die Engine-Analyse ist während einer laufenden Partie aus Fair-Play-Gründen deaktiviert.',
   'p.badPgn': 'Ungültiges PGN.',
   'p.running': 'Analyse läuft…',

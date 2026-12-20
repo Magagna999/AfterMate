@@ -103,7 +103,7 @@ export const FR = {
   'err.404': 'Utilisateur introuvable sur chess.com : vérifie le pseudo.', 'err.limit': 'chess.com limite les requêtes : réessaie dans quelques minutes.', 'err.server': 'chess.com ne répond pas pour le moment : réessaie plus tard.', 'err.net': 'Réseau inaccessible : vérifie ta connexion.',
   'p.error': 'Erreur : {msg}',
   'p.noGames': 'Aucune partie trouvée pour cet utilisateur.',
-  'p.openGame': 'Ouvre une page de partie sur chess.com (…/game/live/ID). Pour Lichess, collez le lien dans « Autres sources ».',
+  'p.openGame': 'Ouvre une page de partie sur chess.com (…/game/live/ID). Pour Lichess, choisis « Lichess » en haut et colle le lien.',
   'p.notFound': 'Partie introuvable parmi les parties terminées (ou encore en cours). L’analyse avec moteur est désactivée pendant une partie en cours, par respect du fair-play.',
   'p.badPgn': 'PGN invalide.',
   'p.running': 'Analyse en cours…',
