@@ -1,10 +1,11 @@
 // Rigenera i PDF di docs/ dai sorgenti in docs/pdf/ (richiede Playwright e i font Inter/Space Grotesk).
 //   node scripts/build-pdf.cjs            → entrambi
 //   node scripts/build-pdf.cjs guida      → solo la guida alla pubblicazione
+//   node scripts/build-pdf.cjs utente     → solo la guida all'uso
 const { chromium } = require('playwright');
 const path = require('path');
 const root = path.resolve(__dirname, '..');
-const DOCS = { cosa: ['cosa-puo-fare.html', 'ChessKing-cosa-puo-fare.pdf'], guida: ['guida-pubblicazione.html', 'ChessKing-guida-pubblicazione.pdf'] };
+const DOCS = { cosa: ['cosa-puo-fare.html', 'ChessKing-cosa-puo-fare.pdf'], guida: ['guida-pubblicazione.html', 'ChessKing-guida-pubblicazione.pdf'], utente: ['guida-utente.html', 'ChessKing-guida-utente.pdf'] };
 (async () => {
   const which = process.argv[2] ? [process.argv[2]] : Object.keys(DOCS);
   const b = await chromium.launch();
