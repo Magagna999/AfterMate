@@ -482,6 +482,37 @@ for (const lang of ['it', 'en', 'es', 'de', 'fr']) test(`nessuno scorrimento ori
   assert.deepEqual(errors, []);
 }, { lang }));
 
+test('script di contenuto: segnala «partita finita» una volta sola per partita e ignora le altre pagine', T, () => withPanel(async ({ ctx, page, errors }) => {
+  await page.evaluate(() => { window.__hints = []; chrome.runtime.onMessage.addListener((m) => { if (m && m.type === 'gameOverHint') window.__hints.push(m.gameId); }); });
+  await ctx.route('https://www.chess.com/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>x</title><body><div id="app"></div></body>' }));
+  const gp = await ctx.newPage();
+  await gp.goto('https://www.chess.com/home');                                           // pagina qualsiasi: nessun suggerimento
+  await gp.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<div class="game-over-modal"></div>')); await gp.waitForTimeout(1300);
+  assert.deepEqual(await page.evaluate(() => window.__hints), []);
+  await gp.goto('https://www.chess.com/game/live/4242');                                 // partita in corso: ancora niente
+  await gp.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<div class="board"></div>')); await gp.waitForTimeout(1300);
+  assert.deepEqual(await page.evaluate(() => window.__hints), []);
+  await gp.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<div class="game-over-modal"></div>'));   // compare «game over»
+  await page.waitForFunction(() => window.__hints.length === 1, null, { timeout: 5000 });
+  await gp.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<div class="more"></div>')); await gp.waitForTimeout(1300);
+  assert.deepEqual(await page.evaluate(() => window.__hints), ['4242']);                 // una sola volta
+  assert.deepEqual(errors, []);
+}));
+
+test('cache a rotazione sul vero chrome.storage: tiene solo gli elementi più recenti e rispetta i byte', T, () => withPanel(async ({ page, errors }) => {
+  const r = await page.evaluate(async () => {
+    const { lruPut } = await import(chrome.runtime.getURL('lru.js'));
+    for (let i = 0; i < 8; i++) await lruPut(chrome.storage.local, 'zz:index', 'zz:' + i, { pad: 'x'.repeat(300) }, { maxItems: 3, maxBytes: 1e6 });
+    const all = await chrome.storage.local.get(null);
+    const keys = Object.keys(all).filter((k) => k.startsWith('zz:') && k !== 'zz:index').sort();
+    await lruPut(chrome.storage.local, 'zz:index', 'zz:big', { pad: 'y'.repeat(2000) }, { maxItems: 9, maxBytes: 1000 });   // da solo supera il limite: resta solo lui
+    const after = Object.keys(await chrome.storage.local.get(null)).filter((k) => k.startsWith('zz:') && k !== 'zz:index');
+    return { keys, after };
+  });
+  assert.deepEqual(r.keys, ['zz:5', 'zz:6', 'zz:7']); assert.deepEqual(r.after, ['zz:big']);
+  assert.deepEqual(errors, []);
+}));
+
 test('selettore fonte: chess.com/Lichess visibile, cambia i campi e si ricorda', T, () => withPanel(async ({ page, reload, errors }) => {
   assert.equal(await page.isVisible('#li-box'), false); assert.equal(await page.isVisible('#btn-refresh'), true);
   await page.click('.srcsw [data-src=lichess]');

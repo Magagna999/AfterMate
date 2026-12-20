@@ -175,6 +175,13 @@ Non verificato: Lichess reale (partite e confronto) e traduzioni da parte di mad
 - **Controlli nuovi**: etichette dei pulsanti brevi in ogni lingua (`tests/labels.test.mjs`), nessuno scorrimento orizzontale a 340 px in 5 lingue, accessibilità (nomi, alt, id), immagini promozionali (`scripts/promo-tiles.cjs` → `store/promo/`).
 - **Non fatto**: confronto visivo automatico degli screenshot (fragile con font e animazioni), scouting di utenti Lichess (richiede più lavoro e prove con dati reali), ottimizzazione dell'avvio del motore.
 
+## Fase 16 – Efficienza del codice
+Misure fatte prima di cambiare (pannello su Chromium, dati simulati): avvio fino a «pronto» ≈ 0,2 s, memoria JS ≈ 3 MB, ricerca nelle 3865 aperture ≈ 3 ms, costruzione del libro ≈ 16 ms (una volta, al primo uso della scheda Aperture). Su questi punti non serviva intervenire; il tempo di analisi è dominato dal motore (`go movetime`).
+- **Cache con limite di byte** (`lru.js`): le cache di mesi chess.com (`cc:`) e di analisi (`an:`) avevano solo un limite di elementi; 24 mesi di un giocatore attivo potevano superare la quota di 10 MB di `chrome.storage.local` e le scritture fallivano in silenzio. Ora al massimo 12 mesi e 4 MB, 15 analisi e 3 MB; il vecchio formato del registro è letto e ripulito alla prima scrittura. Un solo codice per le due cache.
+- **Script di contenuto**: l'osservatore delle modifiche della pagina non fa più lavoro fuori dalle pagine di partita o dopo il suggerimento «partita finita» (prima rimetteva un timer a ogni modifica di qualsiasi pagina di chess.com). Nuovo test e2e con una pagina simulata.
+- **Qualità**: ESLint più severo (variabili inutilizzate come errore, `eqeqeq`, `prefer-const`, `no-var`), controllo dei tipi esteso a 9 moduli in più, rimosso codice morto (`LOGO`).
+- **Non fatto**: motore multi-thread (richiede un'altra build di Stockfish e intestazioni COOP/COEP), compressione dei dati delle aperture (≈ 90 KB nello zip), riscrittura del CSS (nessun vantaggio misurabile a runtime).
+
 ## Checklist prima di dire «fatto»
 1. `npm run lint && npm run typecheck && npm test && npm run test:e2e` tutti verdi (un test instabile si indaga, non si ignora).
 2. Screenshot reali del pannello (440 px) di ogni schermata toccata, in almeno due lingue: niente testi troncati, niente elementi fuori posto.

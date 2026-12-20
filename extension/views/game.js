@@ -1,4 +1,5 @@
 import { lichessGame } from '../lichess.js';
+import { lruPut } from '../lru.js';
 import { $, S, isWhite, errText, clickable, date, me, outcomeOf, pageInfo, resName, setStatus, useFull } from './shared.js';
 import { TC_ICON, esc, icon } from '../ui.js';
 import { Chess } from '../lib/chess.js';
@@ -77,13 +78,8 @@ $('btn-current').addEventListener('click', async () => {
 });
 
 async function saveCache(key, an) {
-  try {
-    const { 'an:index': idx = [] } = await chrome.storage.local.get('an:index');
-    const next = [key, ...idx.filter((k) => k !== key)];
-    const drop = next.splice(15);
-    if (drop.length) await chrome.storage.local.remove(drop);
-    await chrome.storage.local.set({ [key]: an, 'an:index': next });
-  } catch (e) { logErr('cache analisi', e); }
+  try { await lruPut(chrome.storage.local, 'an:index', key, an, { maxItems: 15, maxBytes: 3e6 }); }   // 15 analisi e 3 MB al massimo
+  catch (e) { logErr('cache analisi', e); }
 }
 
 // Segnale discreto a fine analisi se non stai guardando il pannello: un «✓» sull'icona (nessun permesso in più).
