@@ -24,6 +24,7 @@ extension/
     sources.js           selettore chess.com | Lichess (utente, elenco partite, link) e PGN incollato; Lichess è facoltativo
     intro.js             primo avvio (guida in 3 passi), «Novità» della versione, link per le segnalazioni
     openings.js          scheda Aperture: famiglie, ricerca, varianti, «Impara»
+    games.js, mates.js, endings.js   Partite celebri, Matti e Finali (dati in data/games.js, mates.js, endgames.js, generati da scripts/build-*.mjs)
     scout.js, progress.js, train.js   avversario, progressi, allenamento
   analysis.js …        MODULI PURI (niente DOM, dipendenze passate per parametro): si testano con node:test
   engine.js            wrapper UCI del worker Stockfish

@@ -140,7 +140,7 @@ $('next').addEventListener('click', () => goto(S.R.cur + 1));
 $('first').addEventListener('click', () => goto(0));
 $('last').addEventListener('click', () => goto(S.R.fens.length - 1));
 document.addEventListener('keydown', (e) => {
-  if (!S.R || $('review').hidden || ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (!S.R || $('review').hidden || $('tab-game').hidden || ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
   if (e.key === 'ArrowLeft') goto(S.R.cur - 1); else if (e.key === 'ArrowRight') goto(S.R.cur + 1);
   else if (e.key === 'Home') goto(0); else if (e.key === 'End') goto(S.R.fens.length - 1);
 });

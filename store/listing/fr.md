@@ -33,6 +33,7 @@ ChessKing ajoute un panneau latéral à Chrome pour progresser aux échecs : rev
 • Leçons pour 30 ouvertures : coups clés avec échiquier, pièges, que faire si l’adversaire dévie ; dans la revue, où la partie quitte la théorie
 • Problèmes pour chaque ouverture (coups clés et coups tactiques), avec révision espacée
 • « Apprendre cette ligne » : la ligne devient des exercices de révision
+• Parties célèbres (13), schémas de mat (26) et finales classiques, par niveau, avec exercices ; coups et positions de Wikipédia (CC BY-SA 4.0)
 • « Mon répertoire » : enregistre les lignes que tu joues (Blancs ou Noirs) et travaille-les toutes ensemble
 
 **Progrès et entraînement**

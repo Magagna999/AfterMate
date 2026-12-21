@@ -1,7 +1,6 @@
 // Finali classici: elenco per livello, posizione, verdetto controllato dal motore ed esercizio «trova la mossa migliore» (dove la mossa è unica).
-import { $, pieceSrc } from './shared.js';
+import { $, boardHtml } from './shared.js';
 import { esc, icon } from '../ui.js';
-import { Chess } from '../lib/chess.js';
 import { getLang, t } from '../i18n.js';
 import { cleanItems } from '../sanitize.js';
 import { mergeItems, endingItem } from '../training.js';
@@ -12,14 +11,6 @@ const txt = (e) => (getLang() === 'it' ? e.it : e.en);
 const verdict = (e) => t(e.result === 'white' ? 'op.winW' : e.result === 'black' ? 'op.winB' : 'gm.draw');
 const title = (e) => txt(e).split(/[:.(]/)[0].trim();
 
-function board(fen, hl) {
-  const rows = new Chess(fen).board(); let h = '';
-  for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
-    const p = rows[r][f], sq = 'abcdefgh'[f] + (8 - r);
-    h += `<div class="${(r + f) % 2 ? 'd' : 'l'}${hl && hl.includes(sq) ? ' hl' : ''}">${p ? `<img src="${pieceSrc(p)}" alt="">` : ''}</div>`;
-  }
-  return h;
-}
 function listHtml() {
   const chip = (v, k) => `<button type="button" class="gchip gf${lvl === v ? ' on' : ''}" data-el="${v}" aria-pressed="${lvl === v}">${t(k)}</button>`;
   const items = list.filter((e) => !lvl || e.level === lvl).map((e) => `<button type="button" class="opfam gcard" data-end="${esc(e.id)}"><b>${esc(title(e))}</b><span class="ev">${esc(t(e.fen.split(' ')[1] === 'w' ? 'eg.turnW' : 'eg.turnB'))} · ${esc(verdict(e))} · ${esc(t(LV[e.level - 1]))}</span></button>`).join('');
@@ -34,7 +25,7 @@ function detailHtml(e) {
     <h3 class="oph">${esc(title(e))}</h3>
     <div class="gchips"><span class="gchip">${esc(t(LV[e.level - 1]))}</span><span class="gchip">${esc(turn)}</span><span class="gchip">${esc(v)}</span></div>
     <div class="card"><p>${esc(txt(e))}</p></div>
-    <div class="mini big">${board(e.fen, hl)}</div>${e.puzzle ? `<p class="ev">${t('eg.find')}</p>` : ''}${sol}${train}
+    ${boardHtml(e.fen, hl)}${e.puzzle ? `<p class="ev">${t('eg.find')}</p>` : ''}${sol}${train}
     <p class="ev small">${t('mt.src')} <a href="${esc(e.source)}" target="_blank" rel="noopener noreferrer">Wikipedia</a> (CC BY-SA 4.0).</p>`;
 }
 function render() { $('eg-out').innerHTML = cur ? detailHtml(cur) : listHtml(); }

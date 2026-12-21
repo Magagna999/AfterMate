@@ -1,5 +1,6 @@
 // Helper condivisi e stato comune delle schede.
 import { t, getLang } from '../i18n.js';
+import { Chess } from '../lib/chess.js';
 import { esc } from '../ui.js';
 import { logErr } from '../errlog.js';
 import { errKey } from '../errtext.js';
@@ -50,5 +51,14 @@ export function clickable(el, fn) {
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e); } });
 }
 export const pieceSrc = (p) => `pieces/${p.color}${p.type}.svg`;
+// Scacchiera statica (HTML) per i visualizzatori di partite, matti e finali: `fen`, caselle evidenziate `hl`, `id` facoltativo.
+export function boardHtml(fen, hl, id = '') {
+  const rows = new Chess(fen).board(); let h = '';
+  for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
+    const p = rows[r][f], sq = 'abcdefgh'[f] + (8 - r);
+    h += `<div class="${(r + f) % 2 ? 'd' : 'l'}${hl && hl.includes(sq) ? ' hl' : ''}">${p ? `<img src="${pieceSrc(p)}" alt="">` : ''}</div>`;
+  }
+  return `<div class="mini big"${id ? ` id="${id}"` : ''} role="img" aria-label="${t('bd.aria')}">${h}</div>`;
+}
 export const pieceImg = (p) => { const im = document.createElement('img'); im.src = pieceSrc(p); im.alt = ''; return im; };
 export const uciMove = (u) => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });

@@ -31,6 +31,11 @@ I file del motore *lite* sono identici a quelli del pacchetto npm `stockfish@19.
 [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (dominio pubblico, licenza CC0): 3865 aperture e varianti,
 ogni linea verificata con chess.js; SHA-256 dei sorgenti concatenati `80a43d4f6fc50d30a3fa6398eac8f7d172420df1fd2ea92fbc94f19a96ccb22c`.
 
+`extension/data/games.js`, `extension/data/mates.js` e `extension/data/endgames.js` sono generati da `scripts/build-games.mjs`, `scripts/build-mates.mjs` e
+`scripts/build-endgames.mjs` a partire da pagine di [Wikipedia](https://en.wikipedia.org) (licenza [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)):
+se ne usano solo fatti (mosse delle partite, posizioni dei diagrammi, tratto e verdetto delle didascalie); i testi esplicativi sono nostri e ogni scheda
+nell'app cita la pagina di origine. Posizioni e mosse sono verificate con chess.js e analizzate con Stockfish.
+
 `extension/lib/chess.js` è `dist/esm/chess.js` del pacchetto npm `chess.js@1.4.0`, senza la sola riga finale del source map.
 
 Motore *completo* (opzionale, non nel repository; `npm run fetch-engine` ne verifica le impronte):
