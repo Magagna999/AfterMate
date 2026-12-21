@@ -4,14 +4,15 @@ import { esc, icon } from '../ui.js';
 import { DAILY_GOAL, addPractice, dayKey, grade, isCorrect, pickDaily, pickDue, sanFor, streak } from '../training.js';
 import { t } from '../i18n.js';
 import { ankiTsv } from '../anki.js';
+import { cleanDays, cleanItems } from '../sanitize.js';
 
 // ---------- Allenamento ----------
-const loadDays = async () => ((await chrome.storage.local.get('tr:days'))['tr:days'] || {})[me().toLowerCase()] || {};
+const loadDays = async () => cleanDays(cleanDays((await chrome.storage.local.get('tr:days'))['tr:days'])[me().toLowerCase()]);
 async function markPractice() {
-  const { 'tr:days': all = {} } = await chrome.storage.local.get('tr:days'), m = me().toLowerCase();
-  await chrome.storage.local.set({ 'tr:days': { ...all, [m]: addPractice(all[m] || {}, Date.now()) } });
+  const all = cleanDays((await chrome.storage.local.get('tr:days'))['tr:days']), m = me().toLowerCase();
+  await chrome.storage.local.set({ 'tr:days': { ...all, [m]: addPractice(cleanDays(all[m]), Date.now()) } });
 }
-async function loadItems() { return ((await chrome.storage.local.get('tr:items'))['tr:items'] || []).filter((x) => x.me === me().toLowerCase()); }
+async function loadItems() { return cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']).filter((x) => x.me === me().toLowerCase()); }
 export async function trainHome(msg = '') {
   const all = await loadItems(), due = pickDue(all, me(), Date.now(), 1000), today5 = pickDaily(all, me(), Date.now(), DAILY_GOAL);
   $('train-empty').hidden = all.length > 0; $('train-play').hidden = true;
@@ -91,7 +92,7 @@ async function tAnswer(uci) {
   $('t-show').hidden = true; $('t-next').hidden = false;
   $('t-next').firstElementChild.textContent = S.T.i + 1 >= S.T.list.length ? t('tr.again') : t('tr.next');
   const upd = grade(it, ok);
-  const all = ((await chrome.storage.local.get('tr:items'))['tr:items'] || []).map((x) => (x.id === upd.id && x.me === upd.me ? upd : x));
+  const all = cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']).map((x) => (x.id === upd.id && x.me === upd.me ? upd : x));
   await chrome.storage.local.set({ 'tr:items': all });
   await markPractice();
 }
@@ -103,7 +104,7 @@ $('t-show').addEventListener('click', () => {
   f.innerHTML = `${icon('info', 16)} ${esc(it.bestSan)}<small>${esc(it.kind === 'line' ? t('tr.lineNo', { best: it.bestSan }) : t('tr.noSub', { best: it.bestSan, ev: it.ev, played: it.playedSan, loss: Math.round(it.loss) }))}</small>`;
   $('t-show').hidden = true; $('t-next').hidden = false;
   $('t-next').firstElementChild.textContent = S.T.i + 1 >= S.T.list.length ? t('tr.again') : t('tr.next');
-  chrome.storage.local.get('tr:items').then(({ 'tr:items': a = [] }) => chrome.storage.local.set({ 'tr:items': a.map((x) => (x.id === it.id && x.me === it.me ? grade(it, false) : x)) })).then(markPractice);
+  chrome.storage.local.get('tr:items').then((r) => chrome.storage.local.set({ 'tr:items': cleanItems(r['tr:items']).map((x) => (x.id === it.id && x.me === it.me ? grade(it, false) : x)) })).then(markPractice);
 });
 $('t-next').addEventListener('click', () => {
   if (S.T.i + 1 >= S.T.list.length) {

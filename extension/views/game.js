@@ -119,7 +119,7 @@ export async function analyzeGame(g) {
   const ckey = `an:${gameIdOf(g) || g.url}:${movetime}:v2${useFull() ? 'f' : ''}`;
   const cached = (await chrome.storage.local.get(ckey))[ckey];
   S.R.finalMate = finalMate; S.R.finalTurn = rep.turn();
-  if (cached && cached.length === fens.length) {
+  if (Array.isArray(cached) && cached.length === fens.length) {
     S.R.an = cached;
     $('bar').style.width = '100%';
     $('progress').classList.add('done');

@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildBackup, parseBackup, mergeBackup } from '../extension/backup.js';
 
-const rec = (id, t, me = 'giulia') => ({ id, me, t });
-const item = (id, t, box = 0, me = 'giulia') => ({ id, me, t, box });
+const rec = (id, t, me = 'giulia') => ({ id, me, t, k: {}, ph: {}, moves: 30 });
+const item = (id, t, box = 0, me = 'giulia') => ({ id, me, t, box, fen: 'x', good: ['e2e4'], white: true });
 
 test('esporta e rilegge gli stessi dati', () => {
   const store = { 'st:records': [rec('a', 2)], 'tr:items': [item('x', 1)], me: 'Giulia', lang: 'en', board: 'blue', 'cc:foo': { big: 1 } };
@@ -51,4 +51,14 @@ test('i giorni di allenamento viaggiano nel backup e si uniscono prendendo il va
   const m = mergeBackup({ 'tr:days': { giulia: { '2026-06-10': 5 } } }, { records: [], items: [], days: { giulia: { '2026-06-10': 2, '2026-06-08': 3 }, marco: { '2026-06-01': 1 } } });
   assert.deepEqual(m['tr:days'], { giulia: { '2026-06-10': 5, '2026-06-08': 3 }, marco: { '2026-06-01': 1 } });
   assert.deepEqual(parseBackup('{"format":"chessking-backup","records":[],"items":[],"days":{"x":{"bad":1,"2026-01-01":"a"}}}').days, { x: {} });
+});
+
+import { cleanDays, cleanItems, cleanRecords } from '../extension/sanitize.js';
+test('i valori salvati rovinati diventano vuoti, le voci incomplete sono scartate', () => {
+  for (const bad of [null, undefined, 'x', 5, {}, true]) { assert.deepEqual(cleanItems(bad), []); assert.deepEqual(cleanRecords(bad), []); }
+  assert.deepEqual(cleanDays([1]), {}); assert.deepEqual(cleanDays('x'), {}); assert.deepEqual(cleanDays({ a: { '2026-01-01': 2 } }), { a: { '2026-01-01': 2 } });
+  assert.equal(cleanItems([null, 5, { id: 1 }, item('a', 1), { ...item('b', 1), good: [] }, { ...item('c', 1), fen: 7 }]).length, 1);
+  assert.equal(cleanRecords([null, { id: 'x' }, rec('a', 1), { ...rec('b', 1), k: null }]).length, 1);
+  assert.deepEqual(mergeBackup({ 'tr:items': 'rotto', 'st:records': { a: 1 }, 'tr:days': [1] }, { records: [], items: [], days: {}, rep: [] }),
+    { 'st:records': [], 'tr:items': [], 'tr:days': {}, 'rep:lines': [] });
 });
