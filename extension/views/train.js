@@ -41,7 +41,7 @@ function trainShow() {
   $('tbar').style.width = (S.T.i / S.T.list.length) * 100 + '%';
   $('tdot').className = 'dotc ' + (it.white ? 'w' : 'b');
   $('tfind').textContent = t(it.white ? 'tr.findW' : 'tr.findB');
-  $('tctx').textContent = t(it.book ? 'tr.ctxBook' : 'tr.ctx', { opp: it.opp, m: Math.floor(it.ply / 2) + 1 });
+  $('tctx').textContent = t(it.game ? 'tr.ctxGame' : it.book ? 'tr.ctxBook' : 'tr.ctx', { opp: it.opp, m: Math.floor(it.ply / 2) + 1 });
   $('tfeed').hidden = true; $('t-next').hidden = true; $('t-show').hidden = false; $('tarrows').innerHTML = '';
   tDraw();
 }

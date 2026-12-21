@@ -615,3 +615,28 @@ test('Lichess: analisi da link — permesso solo al clic, partita in corso rifiu
 }));
 
 });
+
+test('partite celebri: filtro per livello, viewer, esercizi in Allenati', T, () => withPanel(async ({ page, errors }) => {
+  await page.click('[data-tab=openings]');
+  await page.click('[data-study=games]');
+  await page.waitForSelector('.gcard');
+  const all = await page.locator('.gcard').count();
+  assert.ok(all >= 10);
+  await page.click('[data-gl="1"]');
+  const l1 = await page.locator('.gcard').count();
+  assert.ok(l1 > 0 && l1 < all);
+  await page.click('[data-gl="0"]');
+  await page.click('.gcard');
+  await page.waitForSelector('#gm-board img', { state: 'attached' });
+  assert.equal(await page.locator('#gm-board img').count(), 32);
+  await page.click('[data-go=last]');
+  assert.ok((await page.locator('#gm-board img').count()) < 32);
+  await page.keyboard.press('ArrowLeft');
+  await page.click('#gm-train');
+  await page.waitForFunction(() => /aggiunti/.test(document.querySelector('#gm-msg').textContent));
+  const items = await getStore(page, 'tr:items');
+  assert.ok(items.length >= 1 && items.every((x) => x.game && x.kind === 'line'));
+  await page.click('#gm-back'); await page.waitForSelector('.gcard');
+  await page.click('[data-study=openings]'); await page.waitForSelector('#op-q', { state: 'visible' });
+  assert.deepEqual(errors, []);
+}));

@@ -226,3 +226,9 @@ Misure fatte prima di cambiare (pannello su Chromium, dati simulati): avvio fino
 - **Pacchetto** provato: zip 1,8 MB, installato da zip senza errori, nome e versione corretti.
 - **Da fare a mano**: account sviluppatore, GitHub Pages per l'URL dell'informativa, diritti su icona e mascotte, prova su chess.com e Lichess reali.
 
+
+## Fase 21 – Partite celebri
+- `scripts/fetch-games.mjs` scarica da Wikipedia (curl, host `en.wikipedia.org` solo in fase di sviluppo, **non** nel plugin) il movetext e lo verifica: mosse legali, numerazione continua, cognomi, confronto con i diagrammi. Le pagine che non superano i controlli sono scartate.
+- `scripts/build-games.mjs` aggiunge apertura/ECO (database interno), valutazioni di Stockfish (300 ms a posizione), momenti critici e posizioni «trova la mossa» (mossa del vincitore unica, ≥ 80 cp sulla seconda) e scrive `extension/data/games.js`.
+- UI in `extension/views/games.js` (selettore Aperture | Partite celebri, filtro per livello, viewer con frecce ← →). Esercizi: `gameItems` in `training.js`.
+- Limiti: 13 partite; livello stimato dalla lunghezza; i testi «perché è famosa» sono sintesi nostre dalle voci di Wikipedia, non riviste da un giocatore forte.

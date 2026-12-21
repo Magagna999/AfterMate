@@ -92,6 +92,20 @@ export function puzzleItems(list, me, family, lang = 'it', now = Date.now()) {
   }));
 }
 
+// Esercizi «trova la mossa» da una partita celebre (data/games.js): posizioni già verificate dal motore, spiegazione in `note`.
+export function gameItems(g, lang = 'it', now = Date.now()) {
+  const who = (w) => (w ? g.white : g.black);
+  return g.quiz.map((q) => {
+    const white = q.fen.split(' ')[1] === 'w';
+    return {
+      id: `game-${g.id}-${q.ply}`, kind: 'line', me: '', fen: q.fen, white, good: q.good.slice(), bestSan: q.san, ev: '', played: '', playedSan: '', loss: 0, ply: q.ply - 1,
+      tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: `${g.white} – ${g.black}${g.year ? ` (${g.year})` : ''}`, box: 0, due: 0,
+      book: true, game: true, puzzle: 'game',
+      note: (lang === 'it' ? `Nella partita ${who(white)} gioca qui ${q.san}.` : `In the game ${who(white)} plays ${q.san} here.`),
+    };
+  });
+}
+
 export function mergeItems(old, fresh, cap = 300) {
   const byId = new Map(old.map((x) => [x.id, x]));
   fresh.forEach((x) => { if (!byId.has(x.id)) byId.set(x.id, x); });     // non sovrascrive i progressi di ripasso
