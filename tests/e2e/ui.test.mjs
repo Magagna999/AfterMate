@@ -658,3 +658,19 @@ test('schemi di matto: livelli, posizione, soluzione ed esercizio in Allenati', 
   assert.ok(items.length === 1 && items[0].mate && items[0].good.length === 1);
   assert.deepEqual(errors, []);
 }));
+
+test('finali classici: livelli, posizione, soluzione ed esercizio in Allenati', T, () => withPanel(async ({ page, errors }) => {
+  await page.click('[data-tab=openings]'); await page.click('[data-study=endings]');
+  await page.waitForSelector('[data-end]');
+  await page.click('[data-el="3"]');
+  assert.ok((await page.locator('[data-end]').count()) >= 1);
+  await page.click('[data-el="0"]');
+  await page.click('[data-end="philidor-w"]');
+  await page.waitForSelector('.mini.big img', { state: 'attached' });
+  await page.click('#eg-show'); await page.waitForSelector('.mini.big .hl', { state: 'attached' });
+  await page.click('#eg-train');
+  await page.waitForFunction(() => /Aggiunto/.test(document.querySelector('#eg-msg').textContent));
+  const items = await getStore(page, 'tr:items');
+  assert.ok(items.length === 1 && items[0].ending);
+  assert.deepEqual(errors, []);
+}));

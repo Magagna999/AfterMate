@@ -115,6 +115,15 @@ export function mateItem(m, lang = 'it', now = Date.now()) {
   };
 }
 
+// Esercizio «trova la mossa migliore» da un finale classico (data/endgames.js).
+export function endingItem(e, lang = 'it', now = Date.now()) {
+  if (!e.puzzle) return null;
+  return {
+    id: `end-${e.id}`, kind: 'line', me: '', fen: e.fen, white: e.fen.split(' ')[1] === 'w', good: e.puzzle.good.slice(), bestSan: e.puzzle.san, ev: '', played: '', playedSan: '', loss: 0, ply: 0,
+    tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: e.id, box: 0, due: 0, book: true, ending: true, puzzle: 'ending', note: String(lang === 'it' ? e.it : e.en).slice(0, 400),
+  };
+}
+
 export function mergeItems(old, fresh, cap = 300) {
   const byId = new Map(old.map((x) => [x.id, x]));
   fresh.forEach((x) => { if (!byId.has(x.id)) byId.set(x.id, x); });     // non sovrascrive i progressi di ripasso
