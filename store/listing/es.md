@@ -33,7 +33,7 @@ ChessKing añade un panel lateral a Chrome para mejorar en ajedrez: revisas tus 
 • Lecciones de 30 aperturas: jugadas clave con tablero, trampas, qué hacer si el rival se desvía; en la revisión, dónde la partida sale de la teoría
 • Puzles de cada apertura (jugadas clave y golpes tácticos), con repaso espaciado
 • «Aprender esta línea»: la línea se convierte en ejercicios de repaso
-• Partidas famosas (13), patrones de mate (26) y finales clásicos, por nivel, con ejercicios; jugadas y posiciones de Wikipedia (CC BY-SA 4.0)
+• Partidas famosas (17), patrones de mate (27) y finales clásicos, por nivel, con ejercicios; jugadas y posiciones de Wikipedia (CC BY-SA 4.0)
 • «Mi repertorio»: guarda las líneas que juegas (Blancas o Negras) y entrénalas todas juntas
 
 **Progreso y entrenamiento**

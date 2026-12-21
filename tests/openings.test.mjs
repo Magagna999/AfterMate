@@ -46,3 +46,13 @@ test('exit: dove la partita esce dal libro e quali mosse il libro conosceva', ()
   assert.equal(b.exit('e4 e5 Nf3 Nc6 Bc4 Bc5'.split(' ')), null);                    // tutta in libro
   assert.equal(b.exit(['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5', 'h3', 'h6']).inBook, 6);   // dopo l'uscita non conta più nulla
 });
+
+import { groupRows } from '../extension/openings.js';
+test('groupRows: varianti raggruppate per nome, linea base per prima', async () => {
+  const { OPENINGS } = await import('../extension/data/openings.js').then((m) => ({ OPENINGS: m.OPENINGS || Object.values(m)[0] }));
+  const b = createBook(OPENINGS), f = b.family('Sicilian Defense'), g = groupRows(f.rows);
+  assert.equal(g.reduce((n, x) => n + x.rows.length, 0), f.rows.length);      // nessuna riga persa
+  const naj = g.find((x) => x.title === 'Najdorf Variation');
+  assert.ok(naj && naj.rows.length > 3 && naj.rows[0].sub === '');            // base per prima
+  assert.ok(g[0].title === '' || g[0].eco <= g[g.length - 1].eco);
+});

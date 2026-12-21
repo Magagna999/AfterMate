@@ -107,12 +107,11 @@ export function gameItems(g, lang = 'it', now = Date.now()) {
 }
 
 // Esercizio «matto in 1» da uno schema (data/mates.js): posizione unica e verificata, spiegazione in `note`.
-export function mateItem(m, lang = 'it', now = Date.now()) {
-  if (!m.puzzle) return null;
-  return {
-    id: `mate-${m.id}`, kind: 'line', me: '', fen: m.puzzle.fen, white: true, good: [m.puzzle.uci], bestSan: m.puzzle.san, ev: '', played: '', playedSan: '', loss: 0, ply: 0,
+export function mateItems(m, lang = 'it', now = Date.now()) {
+  return (m.puzzles || []).map((p, i) => ({
+    id: `mate-${m.id}-${i}`, kind: 'line', me: '', fen: p.fen, white: true, good: [p.uci], bestSan: p.san, ev: '', played: '', playedSan: '', loss: 0, ply: 0,
     tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: m.name, box: 0, due: 0, book: true, mate: true, puzzle: 'mate', note: String(lang === 'it' ? m.it : m.en).slice(0, 400),
-  };
+  }));
 }
 
 // Esercizio «trova la mossa migliore» da un finale classico (data/endgames.js).
@@ -120,7 +119,7 @@ export function endingItem(e, lang = 'it', now = Date.now()) {
   if (!e.puzzle) return null;
   return {
     id: `end-${e.id}`, kind: 'line', me: '', fen: e.fen, white: e.fen.split(' ')[1] === 'w', good: e.puzzle.good.slice(), bestSan: e.puzzle.san, ev: '', played: '', playedSan: '', loss: 0, ply: 0,
-    tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: e.id, box: 0, due: 0, book: true, ending: true, puzzle: 'ending', note: String(lang === 'it' ? e.it : e.en).slice(0, 400),
+    tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: e.name[lang === 'it' ? 'it' : 'en'], box: 0, due: 0, book: true, ending: true, puzzle: 'ending', note: String(lang === 'it' ? e.it : e.en).slice(0, 400),
   };
 }
 

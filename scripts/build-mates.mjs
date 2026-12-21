@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { sections, firstDiagram, matedFen, mateInOne, isMate } from './mates-lib.mjs';
+import { Chess } from '../extension/lib/chess.js';
+import { sections, firstDiagram, matedFen, mateInOne, isMate, withKing } from './mates-lib.mjs';
 
 const dir = process.argv[2] || 'wiki', f = path.join(dir, 'Checkmate_pattern.txt');
 if (!fs.existsSync(f)) { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(f, execFileSync('curl', ['-sA', 'chess-lessons-build/1.0 (open-source project)', 'https://en.wikipedia.org/w/index.php?title=Checkmate_pattern&action=raw'], { maxBuffer: 1e8 })); }
@@ -40,6 +41,10 @@ const P = [
   ['Triangle mate', 'triangle', 3, 'Donna e torre disegnano un triangolo intorno al re: la donna dà matto vicino al re, protetta dalla torre.', 'Queen and rook draw a triangle around the king: the queen mates close to the king, protected by the rook.'],
   ['Vuković\'s mate', 'vukovic', 3, 'Torre, cavallo e re bianco: la torre dà matto accanto al re, protetta dal re, mentre il cavallo copre d8 e f8.', 'Rook, knight and white king: the rook mates next to the king, protected by the king, while the knight covers d8 and f8.'],
 ];
+// schemi il cui diagramma è la posizione PRIMA del matto (tocca al Bianco, matto in 1 unico): [nome, id, livello, it, en]
+const PRE = [
+  ['Epaulette mate', 'epaulette', 2, 'La donna dà matto davanti al re, mentre le due torri nere ai suoi lati gli tolgono le caselle di fuga: sembrano due spalline.', 'The queen mates in front of the king while Black\'s two rooks on either side take away its escape squares, like a pair of epaulettes.'],
+];
 const secs = new Map(sections(wiki).map((s) => [s.name, s]));
 const out = [];
 for (const [name, id, level, it, en] of P) {
@@ -48,12 +53,21 @@ for (const [name, id, level, it, en] of P) {
   const fen = matedFen(board); if (!isMate(fen)) throw new Error('non è matto: ' + name);
   const pre = mateInOne(board) || [];
   pre.sort((a, b) => a.uci.localeCompare(b.uci));
+  const pick = pre.length <= 3 ? pre : [pre[0], pre[Math.floor(pre.length / 2)], pre[pre.length - 1]];   // fino a 3 posizioni precedenti diverse
   const base = name.replace(/ \(.*\)$/, '');
-  out.push({ id, name: base, level, it, en, mated: fen, puzzle: pre[0] || null, source: 'https://en.wikipedia.org/wiki/Checkmate_pattern#' + encodeURIComponent(name.replace(/ /g, '_')) });
+  out.push({ id, name: base, level, it, en, mated: fen, puzzles: pick, source: 'https://en.wikipedia.org/wiki/Checkmate_pattern#' + encodeURIComponent(name.replace(/ /g, '_')) });
+}
+for (const [name, id, level, it, en] of PRE) {
+  const s = secs.get(name); if (!s) throw new Error('sezione mancante: ' + name);
+  const board = withKing(firstDiagram(s.text)), fen = `${board} w - - 0 1`, c = new Chess(fen);
+  const mates = c.moves({ verbose: true }).filter((m) => { const d = new Chess(fen); d.move(m); return d.isCheckmate(); });
+  if (mates.length !== 1) throw new Error('matto in 1 non unico: ' + name);
+  const m = mates[0]; c.move(m);
+  out.push({ id, name: name.replace(/ \(.*\)$/, ''), level, it, en, mated: c.fen(), puzzles: [{ fen, uci: m.from + m.to, san: m.san }], source: 'https://en.wikipedia.org/wiki/Checkmate_pattern#' + encodeURIComponent(name.replace(/ /g, '_')) });
 }
 const here = path.dirname(fileURLToPath(import.meta.url));
 fs.writeFileSync(path.join(here, '../extension/data/mates.js'), `// Schemi di matto, GENERATI da scripts/build-mates.mjs. Le posizioni vengono dai diagrammi di Wikipedia («Checkmate pattern», CC BY-SA 4.0): sono fatti,
-// i testi sono nostri. Ogni posizione è verificata con chess.js; l'esercizio «matto in 1» (puzzle) ha una soluzione unica. level: 1-3, scelto da noi (stima).
+// i testi sono nostri. Ogni posizione è verificata con chess.js; gli esercizi «matto in 1» (puzzles, fino a 3) hanno una soluzione unica. level: 1-3, scelto da noi (stima).
 export const MATES = ${JSON.stringify(out, null, 1)};
 `);
-console.log(out.length, 'schemi,', out.filter((m) => m.puzzle).length, 'con esercizio');
+console.log(out.length, 'schemi,', out.filter((m) => m.puzzles.length).length, 'con esercizio');

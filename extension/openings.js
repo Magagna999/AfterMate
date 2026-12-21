@@ -8,6 +8,26 @@ export const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀
   .replace(/[^a-z0-9]+/g, ' ').replace(/\bpawn opening\b/, 'pawn game').trim();
 
 /**
+ * Raggruppa le varianti di una famiglia secondo il nome: «Famiglia: Variante, Sottovariante, …» → gruppo «Variante», con la riga base
+ * (senza sottovariante) per prima. I gruppi sono in ordine di codice ECO, poi di lunghezza. Le righe senza variante (la famiglia stessa) vengono prima.
+ * @param {OpeningRow[]} rows
+ * @returns {{title:string, eco:string, rows:{row:OpeningRow, sub:string}[]}[]}
+ */
+export function groupRows(rows) {
+  const g = new Map();
+  for (const r of rows) {
+    const i = r.short.indexOf(','), title = i < 0 ? r.short : r.short.slice(0, i).trim(), sub = i < 0 ? '' : r.short.slice(i + 1).trim();
+    (g.get(title) || g.set(title, []).get(title)).push({ row: r, sub });
+  }
+  const out = [...g].map(([title, list]) => {
+    list.sort((a, b) => (a.sub ? 1 : 0) - (b.sub ? 1 : 0) || a.row.sans.length - b.row.sans.length || (a.row.eco < b.row.eco ? -1 : 1));
+    return { title, eco: list.map((x) => x.row.eco).sort()[0], rows: list, len: Math.min(...list.map((x) => x.row.sans.length)) };
+  });
+  out.sort((a, b) => (a.title ? 1 : 0) - (b.title ? 1 : 0) || (a.eco < b.eco ? -1 : a.eco > b.eco ? 1 : a.len - b.len || (a.title < b.title ? -1 : 1)));
+  return out.map(({ title, eco, rows: rs }) => ({ title, eco, rows: rs }));
+}
+
+/**
  * @param {string[][]} data righe [eco, nome, mosse in SAN]
  */
 export function createBook(data) {

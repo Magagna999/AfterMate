@@ -57,7 +57,7 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
 - Il database aperto di Lichess (CC0) è **dentro l'estensione**: 3865 aperture e varianti, 149 famiglie, anche senza connessione.
 - Cerca per nome o codice ECO (es. «Najdorf», «B90»), scorri le varianti, guarda la posizione su una scacchiera e premi **Impara con il Bianco / il Nero**: ogni tua mossa della linea diventa un esercizio in Allenati.
 - Per 30 aperture principali (Italiana, Spagnola, Siciliana, Francese, Caro-Kann, Gambetto di Donna, Londra, Indiana di Re…) c'è una **guida breve**: l'idea, il piano di gioco e cosa evitare (italiano e inglese).
-- **Partite celebri** (selettore in alto): 13 partite storiche per livello, da rigiocare mossa per mossa con grafico della valutazione, momenti critici e «Allena le mosse del vincitore». **Matti**: 26 schemi di matto con esercizio «matto in 1». **Finali**: Lucena, Philidor e re e pedone, con verdetto controllato da Stockfish. Mosse e posizioni da Wikipedia (CC BY-SA 4.0), testi nostri, livelli stimati.
+- **Partite celebri** (selettore in alto): 17 partite storiche per livello, da rigiocare mossa per mossa con grafico della valutazione, momenti critici e «Allena le mosse del vincitore». **Matti**: 27 schemi di matto con esercizio «matto in 1». **Finali**: 20 finali classici, con verdetto controllato da Stockfish. Mosse e posizioni da Wikipedia (CC BY-SA 4.0), testi nostri, livelli stimati.
 - Dai pulsanti con il libro nelle aperture dell'avversario, nelle aperture deboli dei Progressi e sopra la revisione si salta alla variante giusta.
 
 ### Scheda «Progressi»

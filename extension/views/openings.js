@@ -2,27 +2,36 @@
 // L'anteprima (details.lineprev) e il pulsante [data-learn] sono gestiti da scout.js, che li ascolta su tutto il documento.
 import { $ } from './shared.js';
 import { esc, icon } from '../ui.js';
-import { loadBook } from '../openings.js';
+import { loadBook, groupRows, norm } from '../openings.js';
 import { t, getLang } from '../i18n.js';
 import { addLine, byColor, clean, hasLine, removeLine } from '../repertoire.js';
 import { lineItems, mergeItems, puzzleItems } from '../training.js';
 import { cleanItems } from '../sanitize.js';
 import { me } from './shared.js';
 
-let guides = {}, lessons = {}, puzzles = {}, book = null, cur = null, focus = null, rep = [];      // famiglia aperta e variante da evidenziare
+let guides = {}, lessons = {}, puzzles = {}, book = null, cur = null, focus = null, rep = [], fq = '';      // famiglia aperta e variante da evidenziare
 const MAX_ROWS = 60;
 
 const loadRep = async () => { rep = clean((await chrome.storage.local.get('rep:lines'))['rep:lines']); };
 const saveRep = () => chrome.storage.local.set({ 'rep:lines': rep });
 const moves = (sans) => sans.map((s, i) => (i % 2 ? s : `${i / 2 + 1}.${s}`)).join(' ');
 
-function rowView(r, open) {
-  const line = r.sans.join(' '), label = r.short || r.name;
+function rowView(r, open, label = r.short || r.name) {
+  const line = r.sans.join(' ');
   const save = (white) => `<button type="button" class="link repsave" data-rep-save data-white="${white ? 1 : 0}" data-rl="${esc(line)}" data-name="${esc(r.name)}" data-eco="${esc(r.eco || '')}" aria-pressed="${hasLine(rep, white, line)}"><span>${t(white ? 'rep.w' : 'rep.b')}</span></button>`;
   const btn = (white) => `<button type="button" class="link learn" data-learn="${esc(line)}" data-white="${white ? 1 : 0}" data-opp="${esc(r.name)}" data-book="1">${icon('target', 14)}<span>${t(white ? 'op.learnW' : 'op.learnB')}</span></button>`;
   return `<details class="lineprev"${open ? ' open' : ''} data-line="${esc(line)}" data-flip="0" data-row="${esc(r.name)}"><summary><span class="opn">${esc(label)}</span><span class="ev">${esc(r.eco)}</span></summary>
     <div class="mini"></div><code class="opmoves">${esc(moves(r.sans))}</code><div class="learnrow">${btn(true)}${btn(false)}</div>
     <div class="learnrow reprow"><span class="ev">${t('rep.save')}</span>${save(true)}${save(false)}</div></details>`;
+}
+
+// Un gruppo = una variante con le sue sottovarianti (ognuna aggiunge mosse alla linea base). Con una sola riga si mostra la riga e basta.
+function groupView(g, q) {
+  const open = !!q || g.rows.some((x) => x.row.name === focus);
+  if (g.rows.length === 1) { const r = g.rows[0].row; return rowView(r, r.name === focus, r.short || t('op.base')); }
+  const eco = [...new Set(g.rows.map((x) => x.row.eco))].sort(), inner = g.rows.map((x) => rowView(x.row, x.row.name === focus, x.sub || t('op.base'))).join('');
+  return `<details class="opgrp"${open ? ' open' : ''}><summary><b>${esc(g.title || t('op.base'))}</b><span class="ev">${esc(eco[0])}${eco.length > 1 ? '–' + esc(eco[eco.length - 1]) : ''} · ${t('op.n', { n: g.rows.length })}</span></summary>
+    ${inner}</details>`;
 }
 
 // Repertorio personale: le linee salvate (per colore) con anteprima, rimozione e «Allena tutto».
@@ -99,14 +108,15 @@ function render() {
   if (cur) {
     const f = book.family(cur);
     if (f) {
-      const shown = f.rows.slice(0, MAX_ROWS), fr = focus && f.rows.find((r) => r.name === focus);
-      if (fr && !shown.includes(fr)) shown.splice(MAX_ROWS - 1, 1, fr);   // la variante cercata è sempre visibile
+      const q = norm(fq), groups = groupRows(f.rows).filter((g) => !q || norm(g.title).includes(q) || g.rows.some((x) => norm(x.row.name).includes(q)));
       out.innerHTML = `<button type="button" class="link" id="op-back">${icon('prev', 14)}<span>${t('op.back')}</span></button>
         <h3 class="oph">${esc(f.name)} <span class="ev">${esc(f.eco)}</span></h3>
         ${guideCard(f.name)}
-        ${shown.map((r) => rowView(r, r.name === focus)).join('')}
-        ${f.rows.length > shown.length ? `<p class="ev">${t('op.more', { n: f.rows.length - shown.length })}</p>` : ''}`;
-      const hit = out.querySelector('details[open]'); if (hit) hit.scrollIntoView({ block: 'center' });
+        <p class="ev">${t('op.howto')}</p>
+        ${f.rows.length > 12 ? `<input id="op-fq" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t('op.filter'))}" aria-label="${esc(t('op.filter'))}" value="${esc(fq)}">` : ''}
+        ${groups.map((g) => groupView(g, q)).join('') || `<p class="ev">${t('op.noVar')}</p>`}`;
+      const hit = out.querySelector('details.lineprev[open]'); if (hit) hit.scrollIntoView({ block: 'center' });
+      const fi = $('op-fq'); if (fi && fq) { fi.focus(); fi.setSelectionRange(fq.length, fq.length); }
       return;
     }
   }
@@ -133,11 +143,12 @@ export async function openOpening(name) {
   document.querySelector('.tab[data-tab="openings"]').click();
 }
 
-$('op-q').addEventListener('input', () => { cur = null; focus = null; render(); });
+$('op-q').addEventListener('input', () => { cur = null; focus = null; fq = ''; render(); });
+$('op-out').addEventListener('input', (e) => { if (e.target.id === 'op-fq') { fq = e.target.value; render(); } });
 $('op-out').addEventListener('click', (e) => {
   const f = e.target.closest('[data-fam]');
-  if (f) { cur = f.dataset.fam; focus = null; $('op-q').value = ''; render(); window.scrollTo(0, 0); return; }
-  if (e.target.closest('#op-back')) { cur = null; focus = null; render(); return; }
+  if (f) { cur = f.dataset.fam; focus = null; fq = ''; $('op-q').value = ''; render(); window.scrollTo(0, 0); return; }
+  if (e.target.closest('#op-back')) { cur = null; focus = null; fq = ''; render(); return; }
   const sv = e.target.closest('[data-rep-save]');
   if (sv) {   // salva / togli la linea per quel colore (si aggiorna solo il pulsante: l'anteprima aperta resta com'è)
     const white = sv.dataset.white === '1', line = sv.dataset.rl;
