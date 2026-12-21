@@ -36,3 +36,13 @@ test('famiglie e ricerca', () => {
   assert.equal(book.search('').families.length, book.families.length);
 });
 test('norm', () => assert.equal(norm('King’s Pawn Opening: Ruy Lopez'), 'kings pawn game ruy lopez'));
+
+test('exit: dove la partita esce dal libro e quali mosse il libro conosceva', () => {
+  const b = createBook(OPENINGS);
+  const e = b.exit('e4 e5 Nf3 Nc6 Bc4 Bc5 h3'.split(' '));
+  assert.equal(e.inBook, 6); assert.equal(e.played, 'h3');
+  assert.ok(e.options.length > 0 && e.options.every((o) => o.san && o.n > 0));
+  assert.ok(e.options.some((o) => o.san === 'c3'));                                 // la mossa più nota nell'Italiana
+  assert.equal(b.exit('e4 e5 Nf3 Nc6 Bc4 Bc5'.split(' ')), null);                    // tutta in libro
+  assert.equal(b.exit(['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5', 'h3', 'h6']).inBook, 6);   // dopo l'uscita non conta più nulla
+});

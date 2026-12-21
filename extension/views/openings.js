@@ -9,7 +9,7 @@ import { lineItems, mergeItems } from '../training.js';
 import { cleanItems } from '../sanitize.js';
 import { me } from './shared.js';
 
-let guides = {}, book = null, cur = null, focus = null, rep = [];      // famiglia aperta e variante da evidenziare
+let guides = {}, lessons = {}, book = null, cur = null, focus = null, rep = [];      // famiglia aperta e variante da evidenziare
 const MAX_ROWS = 60;
 
 const loadRep = async () => { rep = clean((await chrome.storage.local.get('rep:lines'))['rep:lines']); };
@@ -51,13 +51,30 @@ function guideFor(name) {
 }
 const LEVEL = ['op.lv1', 'op.lv2', 'op.lv3'];
 const STYLE = { classic: 'op.stClassic', open: 'op.stOpen', solid: 'op.stSolid', positional: 'op.stPositional', dynamic: 'op.stDynamic', tactical: 'op.stTactical' };
+// Lezione: mosse chiave commentate (ognuna con la sua scacchiera), trappole verificate e cosa fare se l'avversario devia.
+function lessonFor(name) {
+  if (lessons[name]) return lessons[name];
+  const k = Object.keys(lessons).filter((x) => name.startsWith(x + ' ')).sort((a, b) => b.length - a.length)[0];
+  return k ? lessons[k] : null;
+}
+function lessonHtml(name, g) {
+  const l = lessonFor(name); if (!l) return '';
+  const lang = getLang() === 'it' ? 'it' : 'en', flip = g.side === 'b', sans = l.line.split(' ');
+  const item = (line, fl, title, chip, body) => `<details class="lineprev lesson" data-line="${esc(line)}" data-flip="${fl ? 1 : 0}"><summary><span class="opn">${esc(title)}</span>${chip ? `<span class="ev">${esc(chip)}</span>` : ''}</summary><div class="mini"></div><p class="lsnote">${esc(body)}</p></details>`;
+  const label = (ply) => `${Math.ceil(ply / 2)}${ply % 2 ? '.' : '...'}${sans[ply - 1]}`;
+  const sec = (k, list) => (list.length ? `<h5 class="lsh">${t(k)}</h5>${list.join('')}` : '');
+  return sec('op.lsMoves', l.steps.map((s) => item(sans.slice(0, s.ply).join(' '), flip, label(s.ply), '', s[lang])))
+    + sec('op.lsTraps', (l.traps || []).map((x) => item(x.line, x.side === 'b', x.name[lang], t(x.side === 'w' ? 'op.winW' : 'op.winB'), x[lang])))
+    + sec('op.lsDev', (l.dev || []).map((x) => item(x.line, flip, x.name[lang], '', x[lang])));
+}
 function guideCard(name) {
   const g = guideFor(name); if (!g) return '';
   const [idea, plan, watch] = g[getLang() === 'it' ? 'it' : 'en'];
   const item = (ic, k, txt) => `<li>${icon(ic, 16)}<div><b>${t(k)}</b><br>${esc(txt)}</div></li>`;
   const chips = [t(g.side === 'w' ? 'op.sideW' : 'op.sideB'), t(LEVEL[g.level - 1]), t(STYLE[g.style])].map((x) => `<span class="gchip">${esc(x)}</span>`).join('');
+  const lesson = lessonHtml(name, g);
   const key = rowView({ sans: g.key.split(' '), name: name, eco: '', short: t('op.gKey') }, false);
-  return `<div class="card"><h4>${icon('bulb', 14)}${t('op.gTitle')}</h4><div class="gchips">${chips}</div><ul class="tips">${item('target', 'op.gIdea', idea)}${item('crown', 'op.gPlan', plan)}${item('alert', 'op.gWatch', watch)}</ul>${key}${['it', 'en'].includes(getLang()) ? '' : `<p class="ev small">${t('op.gLang')}</p>`}</div>`;
+  return `<div class="card"><h4>${icon('bulb', 14)}${t('op.gTitle')}</h4><div class="gchips">${chips}</div><ul class="tips">${item('target', 'op.gIdea', idea)}${item('crown', 'op.gPlan', plan)}${item('alert', 'op.gWatch', watch)}</ul>${key}${lesson}${['it', 'en'].includes(getLang()) ? '' : `<p class="ev small">${t('op.gLang')}</p>`}</div>`;
 }
 
 function render() {
@@ -94,12 +111,12 @@ function render() {
 
 export async function showOpenings() {
   await loadRep(); render();
-  if (!book) { try { book = await loadBook(); guides = (await import('../data/guides.js')).GUIDES; } catch { $('op-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } render(); }
+  if (!book) { try { book = await loadBook(); [guides, lessons] = await Promise.all([import('../data/guides.js').then((m) => m.GUIDES), import('../data/lessons.js').then((m) => m.LESSONS)]); } catch { $('op-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } render(); }
 }
 
 /** Apre la scheda Aperture sulla variante che corrisponde al nome (come lo scrive chess.com). */
 export async function openOpening(name) {
-  try { book = book || await loadBook(); guides = (await import('../data/guides.js')).GUIDES; } catch { return; }
+  try { book = book || await loadBook(); [guides, lessons] = await Promise.all([import('../data/guides.js').then((m) => m.GUIDES), import('../data/lessons.js').then((m) => m.LESSONS)]); } catch { return; }
   await loadRep();
   const row = book.lookup(name), fam = row && book.familyOf(row);
   $('op-q').value = '';
