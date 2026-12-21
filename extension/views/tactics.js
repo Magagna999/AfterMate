@@ -1,5 +1,5 @@
 // Tattica: motivi (scoperta, esca, interferenza, mulino) in posizioni di Wikipedia verificate dal motore. Si cerca la mossa; la soluzione si rivela.
-import { $, boardHtml, focusIn } from './shared.js';
+import { $, boardHtml, focusIn, levelChips } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { getLang, t } from '../i18n.js';
 import { cleanItems } from '../sanitize.js';
@@ -12,9 +12,8 @@ const nm = (x) => pick(x.name, CT.tactics?.[x.id]?.name, getLang());
 const tx = (x) => pick(x, CT.tactics?.[x.id]?.text, getLang());
 
 function listHtml() {
-  const chip = (v, k) => `<button type="button" class="gchip gf${lvl === v ? ' on' : ''}" data-tl="${v}" aria-pressed="${lvl === v}">${t(k)}</button>`;
   const items = list.filter((x) => !lvl || x.level === lvl).map((x) => `<button type="button" class="opfam gcard" data-tac="${esc(x.id)}"><b>${esc(nm(x))}</b><span class="ev">${esc(t('tc.' + x.motif))} · ${esc(t(x.fen.split(' ')[1] === 'w' ? 'eg.turnW' : 'eg.turnB'))} · ${esc(t(LV[x.level - 1]))}</span></button>`).join('');
-  return `<p class="ev">${t('tc.intro')}</p><div class="gchips">${chip(0, 'eg.all')}${chip(1, 'op.lv1')}${chip(2, 'op.lv2')}${chip(3, 'op.lv3')}</div><div class="opfams">${items}</div><p class="ev small">${t('tc.srcNote')}</p>`;
+  return `<p class="ev">${t('tc.intro')}</p>${levelChips('data-tl', lvl, 'eg.all')}<div class="opfams">${items}</div><p class="ev small">${t('tc.srcNote')}</p>`;
 }
 function detailHtml(x) {
   const hl = shown ? [x.good[0].slice(0, 2), x.good[0].slice(2, 4)] : null;

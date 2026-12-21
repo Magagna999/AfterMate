@@ -253,4 +253,8 @@ Misure fatte prima di cambiare (pannello su Chromium, dati simulati): avvio fino
 - `extension/data/content-i18n.js`: traduzioni es/de/fr di partite (evento e «perché è famosa»), matti, finali e tattica; `studytext.js` (`pick`) sceglie la lingua con ripiego sull'inglese. Il test `tests/content.test.mjs` verifica che ogni voce abbia le tre traduzioni e che le mosse citate (Qxf6+…) coincidano con l'originale.
 - Partite: 18 (+Kasparov contro il Mondo). Finali: 23 (+Lucena ponte alla quinta, Lucena di de la Villa, Philidor 1...Ra5: la mossa della didascalia è anche la migliore per il motore).
 - Guide alle aperture: `data/guides-i18n.js` (30 aperture × es/de/fr × 3 paragrafi), test di completezza e di coerenza delle mosse citate. Accessibilità: focus riportato su pulsante/elenco dopo ogni cambio di vista (`focusIn`), scorciatoie ← → documentate nelle Impostazioni.
-- Limiti: traduzioni non riviste da madrelingua; lezioni, trappole e puzzle delle aperture restano in italiano e inglese.
+- Lezioni sulle aperture: `data/lessons-i18n.js` (passi, trappole, deviazioni × es/de/fr), con test di struttura (stesso numero di voci dei dati originali) e di coerenza delle mosse citate. Codice: filtro di livello condiviso (`levelChips`) nelle quattro viste di studio.
+- Limiti: traduzioni non riviste da madrelingua; solo le spiegazioni dei puzzle (derivate dalle lezioni) restano in italiano e inglese.
+
+## Protezione del ramo main (da impostare a mano su GitHub)
+Il proxy di questa sessione non permette di creare regole sul repository: vanno impostate nell'interfaccia di GitHub (Settings → Rules → Rulesets → New branch ruleset): bersaglio il ramo predefinito (`main`), attiva «Restrict deletions» e «Block force pushes», e «Require status checks to pass» con i controlli `test` e `e2e`. Il flusso di lavoro (ramo di sviluppo → pull request → merge a controlli verdi) resta invariato.

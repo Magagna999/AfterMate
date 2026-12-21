@@ -54,6 +54,9 @@ export const pieceSrc = (p) => `pieces/${p.color}${p.type}.svg`;
 // Dopo aver ridisegnato un elenco/dettaglio, rimette il focus (da tastiera) su un elemento utile: altrimenti sparisce insieme al contenuto sostituito.
 export const focusIn = (outId, sel) => { const el = document.getElementById(outId)?.querySelector(sel); if (el) el.focus({ preventScroll: true }); };
 
+// Filtro per livello (Tutti / Principiante / Intermedio / Avanzato) delle viste di studio; `attr` è l'attributo data-* letto dal gestore dei clic.
+export const levelChips = (attr, cur, allKey) => `<div class="gchips">${[[0, allKey], [1, 'op.lv1'], [2, 'op.lv2'], [3, 'op.lv3']].map(([v, k]) => `<button type="button" class="gchip gf${cur === v ? ' on' : ''}" ${attr}="${v}" aria-pressed="${cur === v}">${t(k)}</button>`).join('')}</div>`;
+
 // Scacchiera statica (HTML) per i visualizzatori di partite, matti e finali: `fen`, caselle evidenziate `hl`, `id` facoltativo.
 export function boardHtml(fen, hl, id = '') {
   const rows = new Chess(fen).board(); let h = '';

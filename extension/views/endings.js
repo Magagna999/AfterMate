@@ -1,5 +1,5 @@
 // Finali classici: elenco per livello, posizione, verdetto controllato dal motore ed esercizio «trova la mossa migliore» (dove la mossa è unica).
-import { $, boardHtml, focusIn } from './shared.js';
+import { $, boardHtml, focusIn, levelChips } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { getLang, t } from '../i18n.js';
 import { cleanItems } from '../sanitize.js';
@@ -13,9 +13,8 @@ const verdict = (e) => t(e.result === 'white' ? 'op.winW' : e.result === 'black'
 const title = (e) => pick(e.name, CT.endings?.[e.id]?.name, getLang());
 
 function listHtml() {
-  const chip = (v, k) => `<button type="button" class="gchip gf${lvl === v ? ' on' : ''}" data-el="${v}" aria-pressed="${lvl === v}">${t(k)}</button>`;
   const items = list.filter((e) => !lvl || e.level === lvl).map((e) => `<button type="button" class="opfam gcard" data-end="${esc(e.id)}"><b>${esc(title(e))}</b><span class="ev">${esc(t(e.fen.split(' ')[1] === 'w' ? 'eg.turnW' : 'eg.turnB'))} · ${esc(verdict(e))} · ${esc(t(LV[e.level - 1]))}</span></button>`).join('');
-  return `<p class="ev">${t('eg.intro')}</p><div class="gchips">${chip(0, 'eg.all')}${chip(1, 'op.lv1')}${chip(2, 'op.lv2')}${chip(3, 'op.lv3')}</div><div class="opfams">${items}</div><p class="ev small">${t('eg.srcNote')}</p>`;
+  return `<p class="ev">${t('eg.intro')}</p>${levelChips('data-el', lvl, 'eg.all')}<div class="opfams">${items}</div><p class="ev small">${t('eg.srcNote')}</p>`;
 }
 function detailHtml(e) {
   const hl = e.puzzle && shown ? [e.puzzle.good[0].slice(0, 2), e.puzzle.good[0].slice(2, 4)] : null;

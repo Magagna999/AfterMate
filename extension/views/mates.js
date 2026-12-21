@@ -1,5 +1,5 @@
 // Schemi di matto: elenco per livello, posizione di matto, esercizio «matto in 1» con soluzione e invio ad Allenati.
-import { $, boardHtml, focusIn } from './shared.js';
+import { $, boardHtml, focusIn, levelChips } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { getLang, t } from '../i18n.js';
 import { cleanItems } from '../sanitize.js';
@@ -11,9 +11,8 @@ const LV = ['op.lv1', 'op.lv2', 'op.lv3'];
 const txt = (m) => pick(m, CT.mates?.[m.id], getLang());
 
 function listHtml() {
-  const chip = (v, k) => `<button type="button" class="gchip gf${lvl === v ? ' on' : ''}" data-ml="${v}" aria-pressed="${lvl === v}">${t(k)}</button>`;
   const items = list.filter((m) => !lvl || m.level === lvl).map((m) => `<button type="button" class="opfam gcard" data-mate="${esc(m.id)}"><b>${esc(m.name)}</b><span class="ev">${esc(t(LV[m.level - 1]))}</span></button>`).join('');
-  return `<p class="ev">${t('mt.intro')}</p><div class="gchips">${chip(0, 'mt.all')}${chip(1, 'op.lv1')}${chip(2, 'op.lv2')}${chip(3, 'op.lv3')}</div><div class="opfams">${items}</div><p class="ev small">${t('mt.srcNote')}</p>`;
+  return `<p class="ev">${t('mt.intro')}</p>${levelChips('data-ml', lvl, 'mt.all')}<div class="opfams">${items}</div><p class="ev small">${t('mt.srcNote')}</p>`;
 }
 function boardFor(m) {
   const p = m.puzzles[pi];

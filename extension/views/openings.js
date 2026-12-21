@@ -10,7 +10,7 @@ import { lineItems, mergeItems, puzzleItems } from '../training.js';
 import { cleanItems } from '../sanitize.js';
 import { me } from './shared.js';
 
-let gtr = {}, guides = {}, lessons = {}, puzzles = {}, book = null, cur = null, focus = null, rep = [], fq = '';      // famiglia aperta e variante da evidenziare
+let ltr = {}, gtr = {}, guides = {}, lessons = {}, puzzles = {}, book = null, cur = null, focus = null, rep = [], fq = '';      // famiglia aperta e variante da evidenziare
 const MAX_ROWS = 60;
 
 const loadRep = async () => { rep = clean((await chrome.storage.local.get('rep:lines'))['rep:lines']); };
@@ -78,13 +78,16 @@ function puzzleBtn(name) {
 }
 function lessonHtml(name, g) {
   const l = lessonFor(name); if (!l) return '';
-  const lang = getLang() === 'it' ? 'it' : 'en', flip = g.side === 'b', sans = l.line.split(' ');
+  const lg = getLang(), std = lg === 'it' || lg === 'en', T = ltr[name] || {}, flip = g.side === 'b', sans = l.line.split(' ');
+  // it/en dal dato; es/de/fr dalla traduzione (stesso ordine), con ripiego sull'inglese
+  const tx = (x, i, kind, field) => (std ? (field === 'n' ? x.name[lg] : x[lg]) : (T[kind]?.[i]?.[field]?.[GI[lg]] || (field === 'n' ? x.name.en : x.en)));
+  const stx = (s, i) => (std ? s[lg] : (T.s?.[i]?.[GI[lg]] || s.en));
   const item = (line, fl, title, chip, body) => `<details class="lineprev lesson" data-line="${esc(line)}" data-flip="${fl ? 1 : 0}"><summary><span class="opn">${esc(title)}</span>${chip ? `<span class="ev">${esc(chip)}</span>` : ''}</summary><div class="mini"></div><p class="lsnote">${esc(body)}</p></details>`;
   const label = (ply) => `${Math.ceil(ply / 2)}${ply % 2 ? '.' : '...'}${sans[ply - 1]}`;
   const sec = (k, list) => (list.length ? `<h5 class="lsh">${t(k)}</h5>${list.join('')}` : '');
-  return sec('op.lsMoves', l.steps.map((s) => item(sans.slice(0, s.ply).join(' '), flip, label(s.ply), '', s[lang])))
-    + sec('op.lsTraps', (l.traps || []).map((x) => item(x.line, x.side === 'b', x.name[lang], t(x.side === 'w' ? 'op.winW' : 'op.winB'), x[lang])))
-    + sec('op.lsDev', (l.dev || []).map((x) => item(x.line, flip, x.name[lang], '', x[lang])));
+  return sec('op.lsMoves', l.steps.map((s, i) => item(sans.slice(0, s.ply).join(' '), flip, label(s.ply), '', stx(s, i))))
+    + sec('op.lsTraps', (l.traps || []).map((x, i) => item(x.line, x.side === 'b', tx(x, i, 't', 'n'), t(x.side === 'w' ? 'op.winW' : 'op.winB'), tx(x, i, 't', 'x'))))
+    + sec('op.lsDev', (l.dev || []).map((x, i) => item(x.line, flip, tx(x, i, 'd', 'n'), '', tx(x, i, 'd', 'x'))));
 }
 function guideCard(name) {
   const g = guideFor(name); if (!g) return '';
@@ -132,7 +135,7 @@ function render() {
 const GI = { es: 0, de: 1, fr: 2 };
 async function loadData() {
   [guides, lessons, puzzles] = await Promise.all([import('../data/guides.js').then((m) => m.GUIDES), import('../data/lessons.js').then((m) => m.LESSONS), import('../data/puzzles.js').then((m) => m.PUZZLES)]);
-  if (needsContent(getLang())) gtr = (await import('../data/guides-i18n.js')).GUIDES_TR;
+  if (needsContent(getLang())) [gtr, ltr] = await Promise.all([import('../data/guides-i18n.js').then((m) => m.GUIDES_TR), import('../data/lessons-i18n.js').then((m) => m.LESSONS_TR)]);
 }
 
 export async function showOpenings() {

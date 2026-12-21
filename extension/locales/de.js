@@ -422,7 +422,7 @@ export const DE = {
   'wn.close': 'Schließen',
   'st.feedback': 'Problem melden oder Idee vorschlagen',
   'st.tour': 'Kurzanleitung erneut anzeigen',
-  'op.gLang': "Lektionen, Fallen und Rätsel sind auf Italienisch und Englisch geschrieben.",
+  'op.gLang': "Die Erklärungen der Rätsel sind auf Italienisch und Englisch geschrieben.",
   'op.sideW': 'Für Weiß',
   'op.sideB': 'Für Schwarz',
   'op.lv1': 'Einsteiger',

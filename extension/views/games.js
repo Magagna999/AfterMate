@@ -1,5 +1,5 @@
 // Studio di partite celebri: elenco per livello, partita da scorrere mossa per mossa, momenti critici e «trova la mossa del vincitore».
-import { $, boardHtml, focusIn } from './shared.js';
+import { $, boardHtml, focusIn, levelChips } from './shared.js';
 import { esc, icon, sparkArea } from '../ui.js';
 import { Chess } from '../lib/chess.js';
 import { getLang, t } from '../i18n.js';
@@ -20,10 +20,9 @@ function replay(g) {
 const boardNow = (id = '') => boardHtml(fens[ply], lasts[ply] ? [lasts[ply].from, lasts[ply].to] : null, id);
 
 function listHtml() {
-  const chip = (v, k) => `<button type="button" class="gchip gf${lvl === v ? ' on' : ''}" data-gl="${v}" aria-pressed="${lvl === v}">${t(k)}</button>`;
   const items = games.filter((g) => !lvl || g.level === lvl).map((g) => `<button type="button" class="opfam gcard" data-game="${esc(g.id)}"><b>${esc(g.white)} – ${esc(g.black)}</b>
     <span class="ev">${g.year || '?'} · ${esc(resTxt(g.result))} · ${esc(t(LV[g.level - 1]))}</span></button>`).join('');
-  return `<p class="ev">${t('gm.intro')}</p><div class="gchips">${chip(0, 'gm.all')}${chip(1, 'op.lv1')}${chip(2, 'op.lv2')}${chip(3, 'op.lv3')}</div><div class="opfams">${items}</div><p class="ev small">${t('gm.srcNote')}</p>`;
+  return `<p class="ev">${t('gm.intro')}</p>${levelChips('data-gl', lvl, 'gm.all')}<div class="opfams">${items}</div><p class="ev small">${t('gm.srcNote')}</p>`;
 }
 
 function moveListHtml(g) {

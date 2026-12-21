@@ -51,3 +51,18 @@ test('guide tradotte: ogni apertura ha es/de/fr con 3 paragrafi e le mosse citat
     });
   }
 });
+
+import { LESSONS } from '../extension/data/lessons.js';
+import { LESSONS_TR } from '../extension/data/lessons-i18n.js';
+test('lezioni tradotte: stessa struttura dei dati, es/de/fr per ogni testo, mosse citate coincidenti', () => {
+  const moves = (s) => (s.match(/\b[KQRBN][a-h]?x?[a-h][1-8][+#]?|\bO-O(?:-O)?\b|\b[a-h]x[a-h][1-8][+#]?(?:=[QRBN])?|\b[a-h][1-8][+#]?(?:=[QRBN])?\b/g) || []).filter((m) => /^[KQRBN]|^O-O/.test(m));
+  const tuple = (t, w) => { assert.ok(Array.isArray(t) && t.length === 3 && t.every((s) => typeof s === 'string' && s.length > 3), w); };
+  assert.deepEqual(Object.keys(LESSONS_TR).sort(), Object.keys(LESSONS).sort());
+  for (const [name, l] of Object.entries(LESSONS)) {
+    const T = LESSONS_TR[name];
+    assert.equal(T.s.length, l.steps.length, `${name}: passi`); assert.equal(T.t.length, (l.traps || []).length, `${name}: trappole`); assert.equal(T.d.length, (l.dev || []).length, `${name}: deviazioni`);
+    l.steps.forEach((s, i) => { tuple(T.s[i], `${name} s${i}`); T.s[i].forEach((x, k) => { for (const mv of moves(s.en)) assert.ok(x.includes(mv), `${name} s${i} [${k}]: manca ${mv}`); }); });
+    (l.traps || []).forEach((s, i) => { tuple(T.t[i].n, `${name} t${i}.n`); tuple(T.t[i].x, `${name} t${i}.x`); T.t[i].x.forEach((x, k) => { for (const mv of moves(s.en)) assert.ok(x.includes(mv), `${name} t${i} [${k}]: manca ${mv}`); }); });
+    (l.dev || []).forEach((s, i) => { tuple(T.d[i].n, `${name} d${i}.n`); tuple(T.d[i].x, `${name} d${i}.x`); T.d[i].x.forEach((x, k) => { for (const mv of moves(s.en)) assert.ok(x.includes(mv), `${name} d${i} [${k}]: manca ${mv}`); }); });
+  }
+});
