@@ -33,7 +33,7 @@ ChessKing adds a side panel to Chrome to help you improve at chess: review your 
 • Lessons for 30 openings: key moves with a board, traps, what to do when your opponent deviates; in the review, where the game leaves theory
 • Puzzles for every opening (key moves and tactical shots), trained with spaced review
 • “Learn this line”: the line becomes review exercises
-• Famous games (17), checkmate patterns (27) and classic endings, grouped by level, with exercises; moves and positions from Wikipedia (CC BY-SA 4.0)
+• Famous games (18), checkmate patterns (27), classic endings and tactics, grouped by level, with exercises; moves and positions from Wikipedia (CC BY-SA 4.0)
 • “My repertoire”: save the lines you play (White or Black) and train them all together
 
 **Progress and training**

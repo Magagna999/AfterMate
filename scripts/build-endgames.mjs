@@ -50,8 +50,11 @@ const E = [
   ['qp-horowitz-b', 'Queen_versus_pawn_endgame', '8/6KQ/8/8/8/2p5/8/k7', 'b', 'draw', 3, 'Donna contro pedone (Horowitz, 1957): tratto al Nero', 'Queen against pawn (Horowitz, 1957): Black to move', 'Con il tratto al Nero, 1...Kb2 pattisce.', 'With Black to move, 1...Kb2 draws.'],
   ['qp-black-to-move', 'Queen_versus_pawn_endgame', '3Q4/1K6/8/8/8/8/3kp3/8', 'b', 'lose', 3, 'Donna contro pedone: tratto al Nero', 'Queen against pawn: Black to move', 'Con il tratto al Nero il Bianco vince.', 'With Black to move, White wins.'],
   ['qp-lolli', 'Queen_versus_pawn_endgame', '8/8/8/8/6K1/6Q1/2p5/3k4', 'w', 'win', 3, 'Donna contro pedone (Lolli, 1763)', 'Queen against pawn (Lolli, 1763)', 'Con il tratto al Bianco la posizione è vinta.', 'With White to move the position is won.'],
+  ['lucena-bridge5', 'Lucena_position', '3K4/3P2k1/8/8/8/8/2r5/5R2', 'w', 'engine-win', 2, 'Lucena: il ponte alla quinta traversa', 'Lucena: the bridge on the fifth rank', 'Con il tratto al Bianco il «ponte» si può costruire sulla quinta traversa invece che sulla quarta (de la Villa). (Verdetto controllato da Stockfish.)', 'With White to move the “bridge” can be built on the fifth rank instead of the fourth (de la Villa). (Verdict checked by Stockfish.)'],
+  ['lucena-draw', 'Lucena_position', '4K3/4P1k1/8/8/8/8/r7/5R2', 'b', 'draw', 3, 'Quasi Lucena: tratto al Nero', 'Almost Lucena: Black to move', 'Posizione di de la Villa (10.4): con il tratto al Nero la partita è patta.', 'A de la Villa position (10.4): with Black to move the game is drawn.'],
+  ['philidor-ra5', 'Philidor_position', '8/4k3/1R6/8/4PK2/8/8/r7', 'b', 'draw', 2, 'Philidor: la difesa dalla terza traversa', 'Philidor: the third-rank defence', 'Con il tratto al Nero si pareggia con 1...Ra5 2.e5 Ra1, poi con scacchi da dietro.', 'With Black to move, 1...Ra5 2.e5 Ra1 draws, then Black checks from behind.'],
 ];
-// ((a) la disposizione deve comparire tra i diagrammi della pagina
+// (a) la disposizione deve comparire tra i diagrammi della pagina
 for (const [id, title, board] of E) if (!boards(page_(title)).includes(board)) throw new Error(`${id}: disposizione non trovata in ${title}`);
 
 const ext = path.join(root, 'extension');

@@ -3,11 +3,12 @@ import { $, boardHtml } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { getLang, t } from '../i18n.js';
 import { cleanItems } from '../sanitize.js';
+import { pick, needsContent } from '../studytext.js';
 import { mergeItems, mateItems } from '../training.js';
 
-let list = [], lvl = 0, cur = null, mode = 'mated', shown = false, pi = 0;
+let CT = {}, list = [], lvl = 0, cur = null, mode = 'mated', shown = false, pi = 0;
 const LV = ['op.lv1', 'op.lv2', 'op.lv3'];
-const txt = (m) => (getLang() === 'it' ? m.it : m.en);
+const txt = (m) => pick(m, CT.mates?.[m.id], getLang());
 
 function listHtml() {
   const chip = (v, k) => `<button type="button" class="gchip gf${lvl === v ? ' on' : ''}" data-ml="${v}" aria-pressed="${lvl === v}">${t(k)}</button>`;
@@ -35,7 +36,7 @@ function detailHtml(m) {
 }
 function render() { $('mt-out').innerHTML = cur ? detailHtml(cur) : listHtml(); }
 export async function showMates() {
-  if (!list.length) { try { list = (await import('../data/mates.js')).MATES; } catch { $('mt-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } }
+  if (!list.length) { try { list = (await import('../data/mates.js')).MATES; if (needsContent(getLang())) CT = (await import('../data/content-i18n.js')).CONTENT; } catch { $('mt-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } }
   render();
 }
 $('mt-out').addEventListener('click', (e) => {
@@ -46,7 +47,7 @@ $('mt-out').addEventListener('click', (e) => {
   if (e.target.closest('#mt-show')) { shown = true; render(); return; }
   if (e.target.closest('#mt-next')) { pi = (pi + 1) % cur.puzzles.length; shown = false; render(); return; }
   if (e.target.closest('#mt-train')) {
-    const its = mateItems(cur, getLang());
+    const its = mateItems(cur, getLang(), Date.now(), CT.mates?.[cur.id]);
     chrome.storage.local.get('tr:items').then((r) => chrome.storage.local.set({ 'tr:items': mergeItems(cleanItems(r['tr:items']), its) })).then(() => { $('mt-msg').textContent = t('mt.added'); });
   }
 });

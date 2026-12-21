@@ -4,10 +4,10 @@ import { esc, icon, sparkArea } from '../ui.js';
 import { Chess } from '../lib/chess.js';
 import { getLang, t } from '../i18n.js';
 import { cleanItems } from '../sanitize.js';
+import { pick, needsContent } from '../studytext.js';
 import { mergeItems, gameItems } from '../training.js';
 
-let games = [], lvl = 0, cur = null, ply = 0, fens = [], lasts = [];
-const L = () => (getLang() === 'it' ? 'it' : 'en');
+let CT = {}, games = [], lvl = 0, cur = null, ply = 0, fens = [], lasts = [];
 const LV = ['op.lv1', 'op.lv2', 'op.lv3'];
 const fmt = (x) => (x > 0 ? '+' : '') + x.toFixed(1);
 const resTxt = (r) => (r === '1-0' ? t('op.winW') : r === '0-1' ? t('op.winB') : t('gm.draw'));
@@ -30,14 +30,14 @@ function moveListHtml(g) {
   return g.moves.split(' ').map((m, i) => `${i % 2 ? '' : `<span class="mn">${i / 2 + 1}.</span>`}<button type="button" class="gmv${i + 1 === ply ? ' on' : ''}" data-ply="${i + 1}">${esc(m)}</button>`).join(' ');
 }
 function detailHtml(g) {
-  const lang = L(), ev = g.evals, e = ev[ply] ?? 0;
+  const ev = g.evals, e = ev[ply] ?? 0, tr = CT.games?.[g.id], why = pick(g.why, tr?.why, getLang()), evt = pick(g.event, tr?.event, getLang());
   const moments = g.moments.map((m) => `<button type="button" class="link gmom" data-ply="${m.ply}">${esc(label(g, m.ply))}: ${esc(t('gm.moment', { a: fmt(m.before), b: fmt(m.after) }))}</button>`).join('');
   const trainBtn = g.quiz.length ? `<button type="button" class="btn block" id="gm-train"><span>${t('gm.train', { n: g.quiz.length })}</span></button><p class="ev small" id="gm-msg" role="status"></p>` : '';
   return `<button type="button" class="link" id="gm-back">${icon('prev', 14)}<span>${t('gm.back')}</span></button>
     <h3 class="oph">${esc(g.white)} – ${esc(g.black)}</h3>
     <div class="gchips"><span class="gchip">${esc(resTxt(g.result))}</span><span class="gchip">${esc(t(LV[g.level - 1]))}</span><span class="gchip">${g.year || '?'}</span></div>
-    <p class="ev">${esc(g.event[lang])}${g.eco ? ` · ${esc(g.eco)} ${esc(g.opening)}` : ''}</p>
-    <div class="card"><h4>${icon('bulb', 14)}${t('gm.why')}</h4><p>${esc(g.why[lang])}</p></div>
+    <p class="ev">${esc(evt)}${g.eco ? ` · ${esc(g.eco)} ${esc(g.opening)}` : ''}</p>
+    <div class="card"><h4>${icon('bulb', 14)}${t('gm.why')}</h4><p>${esc(why)}</p></div>
     ${boardNow('gm-board')}
     <div class="controls"><button type="button" class="icon-btn" data-go="first" aria-label="${esc(t('h.first'))}">${icon('first', 18)}</button><button type="button" class="icon-btn" data-go="prev" aria-label="${esc(t('h.prev'))}">${icon('prev', 18)}</button>
       <span id="gm-lab">${ply ? esc(label(g, ply)) : '–'}</span><button type="button" class="icon-btn" data-go="next" aria-label="${esc(t('h.next'))}">${icon('next', 18)}</button><button type="button" class="icon-btn" data-go="last" aria-label="${esc(t('h.last'))}">${icon('last', 18)}</button></div>
@@ -63,7 +63,7 @@ function render() {
   out.innerHTML = cur ? detailHtml(cur) : listHtml();
 }
 export async function showGames() {
-  if (!games.length) { try { games = (await import('../data/games.js')).GAMES; } catch { $('gm-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } }
+  if (!games.length) { try { games = (await import('../data/games.js')).GAMES; if (needsContent(getLang())) CT = (await import('../data/content-i18n.js')).CONTENT; } catch { $('gm-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } }
   render();
 }
 

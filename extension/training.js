@@ -1,6 +1,7 @@
 // Allenamento sui propri errori (logica pura): posizioni in cui hai sbagliato + ripasso a intervalli.
 import { Chess } from './lib/chess.js';
 import { winPct } from './analysis.js';
+import { pick } from './studytext.js';
 
 export const DAY = 86400000;
 export const BOX_DAYS = [0, 1, 3, 7, 14, 30];
@@ -101,25 +102,33 @@ export function gameItems(g, lang = 'it', now = Date.now()) {
       id: `game-${g.id}-${q.ply}`, kind: 'line', me: '', fen: q.fen, white, good: q.good.slice(), bestSan: q.san, ev: '', played: '', playedSan: '', loss: 0, ply: q.ply - 1,
       tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: `${g.white} – ${g.black}${g.year ? ` (${g.year})` : ''}`, box: 0, due: 0,
       book: true, game: true, puzzle: 'game',
-      note: (lang === 'it' ? `Nella partita ${who(white)} gioca qui ${q.san}.` : `In the game ${who(white)} plays ${q.san} here.`),
+      note: ({ it: `Nella partita ${who(white)} gioca qui ${q.san}.`, es: `En la partida ${who(white)} juega aquí ${q.san}.`, de: `In der Partie spielt ${who(white)} hier ${q.san}.`, fr: `Dans la partie, ${who(white)} joue ici ${q.san}.` })[lang] || `In the game ${who(white)} plays ${q.san} here.`,
     };
   });
 }
 
 // Esercizio «matto in 1» da uno schema (data/mates.js): posizione unica e verificata, spiegazione in `note`.
-export function mateItems(m, lang = 'it', now = Date.now()) {
+export function mateItems(m, lang = 'it', now = Date.now(), tr) {
   return (m.puzzles || []).map((p, i) => ({
     id: `mate-${m.id}-${i}`, kind: 'line', me: '', fen: p.fen, white: true, good: [p.uci], bestSan: p.san, ev: '', played: '', playedSan: '', loss: 0, ply: 0,
-    tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: m.name, box: 0, due: 0, book: true, mate: true, puzzle: 'mate', note: String(lang === 'it' ? m.it : m.en).slice(0, 400),
+    tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: m.name, box: 0, due: 0, book: true, mate: true, puzzle: 'mate', note: pick(m, tr, lang).slice(0, 400),
   }));
 }
 
 // Esercizio «trova la mossa migliore» da un finale classico (data/endgames.js).
-export function endingItem(e, lang = 'it', now = Date.now()) {
+export function endingItem(e, lang = 'it', now = Date.now(), tr) {
   if (!e.puzzle) return null;
   return {
     id: `end-${e.id}`, kind: 'line', me: '', fen: e.fen, white: e.fen.split(' ')[1] === 'w', good: e.puzzle.good.slice(), bestSan: e.puzzle.san, ev: '', played: '', playedSan: '', loss: 0, ply: 0,
-    tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: e.name[lang === 'it' ? 'it' : 'en'], box: 0, due: 0, book: true, ending: true, puzzle: 'ending', note: String(lang === 'it' ? e.it : e.en).slice(0, 400),
+    tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: pick(e.name, tr?.name, lang), box: 0, due: 0, book: true, ending: true, puzzle: 'ending', note: pick(e, tr?.text, lang).slice(0, 400),
+  };
+}
+
+// Esercizio «trova la mossa» da un motivo tattico (data/tactics.js).
+export function tacticItem(x, lang = 'it', now = Date.now(), tr) {
+  return {
+    id: `tac-${x.id}`, kind: 'line', me: '', fen: x.fen, white: x.fen.split(' ')[1] === 'w', good: x.good.slice(), bestSan: x.san, ev: '', played: '', playedSan: '', loss: 0, ply: 0,
+    tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: pick(x.name, tr?.name, lang), box: 0, due: 0, book: true, drill: true, puzzle: 'tactic', note: pick(x, tr?.text, lang).slice(0, 400),
   };
 }
 

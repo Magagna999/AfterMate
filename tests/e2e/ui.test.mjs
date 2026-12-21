@@ -480,6 +480,15 @@ for (const lang of ['it', 'en', 'es', 'de', 'fr']) test(`nessuno scorrimento ori
   await wide('partita'); await page.click('.srcsw [data-src=lichess]'); await wide('lichess');
   for (const tab of ['scout', 'progress', 'train', 'openings']) { await page.click(`[data-tab=${tab}]`); await page.waitForTimeout(300); await wide(tab); }
   await page.click('.opfam[data-fam="Italian Game"]'); await wide('guida apertura');
+  await page.click('[data-tab=openings]'); await page.click('#op-back').catch(() => {});
+  const raw = async (where) => assert.deepEqual(await page.evaluate(() => (document.body.innerText.match(/\b(?:op|gm|mt|eg|tc|st|tr|rv|pt|pp|pc|pr|rep|wn|ob|src|bd)\.[A-Za-z][A-Za-z0-9]*\b/g) || [])), [], `${lang}: chiave non tradotta in ${where}`);
+  await page.click('[data-fam="Sicilian Defense"]'); await page.waitForSelector('details.opgrp'); await wide('famiglia raggruppata'); await raw('famiglia');
+  await page.click('#op-back');
+  for (const [sw, card, name] of [['games', '.gcard', 'partite'], ['mates', '[data-mate="backrank"]', 'matti'], ['endings', '[data-end="philidor-w"]', 'finali'], ['tactics', '[data-tac]', 'tattica']]) {
+    await page.click(`[data-study=${sw}]`); await page.waitForSelector(card); await wide(name + ' (elenco)'); await raw(name + ' (elenco)');
+    await page.locator(card).first().click(); await page.waitForTimeout(250); await wide(name + ' (dettaglio)'); await raw(name + ' (dettaglio)');
+    await page.click(`#${{ games: 'gm', mates: 'mt', endings: 'eg', tactics: 'tc' }[sw]}-back`);
+  }
   await page.click('#btn-settings'); await page.click('#tab-settings details.diag >> nth=0'); await wide('impostazioni');
   assert.deepEqual(errors, []);
 }, { lang }));
@@ -686,5 +695,22 @@ test('aperture: varianti raggruppate per nome, con filtro nella famiglia', T, ()
   assert.ok(titles.includes('Najdorf Variation') && titles.length < 10);
   await page.click('details.opgrp[open] details.lineprev summary');
   await page.waitForSelector('details.opgrp[open] details.lineprev[open] .mini img');
+  assert.deepEqual(errors, []);
+}));
+
+test('tattica: livelli, soluzione ed esercizio in Allenati', T, () => withPanel(async ({ page, errors }) => {
+  await page.click('[data-tab=openings]'); await page.click('[data-study=tactics]');
+  await page.waitForSelector('[data-tac]');
+  const all = await page.locator('[data-tac]').count();
+  await page.click('[data-tl="1"]');
+  const l1 = await page.locator('[data-tac]').count();
+  assert.ok(l1 > 0 && l1 < all);
+  await page.click('[data-tac]');
+  await page.waitForSelector('.mini.big img', { state: 'attached' });
+  await page.click('#tc-show'); await page.waitForSelector('.mini.big .hl', { state: 'attached' });
+  await page.click('#tc-train');
+  await page.waitForFunction(() => /Aggiunt/.test(document.querySelector('#tc-msg').textContent));
+  const items = await getStore(page, 'tr:items');
+  assert.ok(items.length === 1 && items[0].drill);
   assert.deepEqual(errors, []);
 }));
