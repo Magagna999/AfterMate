@@ -237,3 +237,8 @@ Misure fatte prima di cambiare (pannello su Chromium, dati simulati): avvio fino
 - `scripts/mates-lib.mjs` legge i diagrammi di «Checkmate pattern» (Wikipedia): se manca il re bianco lo aggiunge in una casa che non cambia il matto; verifica che sia scacco matto e cerca, «spostando indietro» un pezzo, una posizione precedente in cui il matto in 1 è unico.
 - `scripts/build-mates.mjs` (26 schemi scelti a mano, testi it/en nostri, livello nostro) scrive `extension/data/mates.js`. UI: `views/mates.js`; esercizi: `mateItem` in `training.js`.
 - Limiti: la posizione precedente è ricostruita dal programma (non è quella di una partita); i livelli sono una stima; finali (Lucena, Philidor…) non ancora coperti; testi non riletti da un istruttore.
+
+## Fase 23 – Finali classici
+- `scripts/build-endgames.mjs`: 6 posizioni (Lucena, 2 Philidor torre+pedone con tratto diverso, donna vs torre, torre+alfiere vs torre, re+pedone). Ogni disposizione deve comparire tra i diagrammi della pagina Wikipedia; Stockfish (6 s a posizione) conferma «vince/patta» (per Philidor 1749 trova matto in 19, come scritto dalla pagina). Esercizio solo se la mossa migliore è unica (≥ 150 cp sulla seconda): oggi solo Philidor con tratto al Bianco.
+- UI `views/endings.js`; esercizio `endingItem` in `training.js`.
+- Limiti: sono solo 6 finali; il verdetto del finale re+pedone non è nella didascalia ma solo del motore; livelli stimati; non riletti da un istruttore.
