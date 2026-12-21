@@ -29,9 +29,11 @@ test('trappole e deviazioni: linee giocabili, testi completi, il vincitore è w 
 });
 test('le trappole di matto finiscono davvero con un matto', () => {
   for (const tr of [LESSONS['Italian Game'].traps[0], LESSONS['Caro-Kann Defense'].traps[0]]) assert.ok(play(tr.line).isCheckmate(), tr.name.it);
+  assert.ok(play(LESSONS["Petrov's Defense"].traps[0].line).inCheck());   // 5.Nc6+ è scacco (e vince la donna)
 });
 test('le lezioni coprono le aperture più giocate', () => {
-  for (const n of ['Italian Game', 'Ruy Lopez', 'Sicilian Defense', 'French Defense', 'Caro-Kann Defense', "Queen's Gambit", 'London System']) assert.ok(LESSONS[n], n);
+  for (const n of ['Italian Game', 'Ruy Lopez', 'Sicilian Defense', 'French Defense', 'Caro-Kann Defense', "Queen's Gambit", 'London System', 'Scotch Game', "Petrov's Defense", 'Nimzo-Indian Defense', 'Catalan Opening']) assert.ok(LESSONS[n], n);
+  assert.ok(Object.keys(LESSONS).length >= 20);
 });
 
 test('se un commento comincia con una mossa numerata («6...Bb4+:»), è proprio la mossa mostrata', () => {
