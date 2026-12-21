@@ -2,9 +2,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-// Commenti HTML (segnaposto degli script) tolti; [testo](https://…) diventa un link; solo indirizzi https.
-const noComments = (s) => { let prev; do { prev = s; s = s.replace(/<!--[\s\S]*?-->/g, ''); } while (s !== prev); return s.replace(/<!--|-->/g, ''); };   // anche commenti annidati o rimasti a metà
-const inline = (s) => esc(noComments(s))
+// [testo](https://…) diventa un link; solo indirizzi https.
+// Segnaposto {{contact}}…{{/contact}} (compilati da set-links.mjs): i simboli si tolgono, il testo in mezzo resta.
+const unmark = (s) => s.replaceAll('{{contact}}', '').replaceAll('{{/contact}}', '');
+const inline = (s) => esc(unmark(s))
   .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
 

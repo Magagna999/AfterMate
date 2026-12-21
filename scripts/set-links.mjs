@@ -38,7 +38,7 @@ if (coffee !== null) {
 }
 if (contact !== null) {
   const words = { 'PRIVACY.md': 'Email', 'PRIVACY.en.md': 'Email' };
-  for (const f of Object.keys(words)) wr(f, rd(f).replace(/<!--contact-->[\s\S]*?<!--\/contact-->/g, `<!--contact-->${contact ? ` ${words[f]}: ${contact}.` : ''}<!--/contact-->`));
+  for (const f of Object.keys(words)) wr(f, rd(f).replace(/\{\{contact\}\}[\s\S]*?\{\{\/contact\}\}/g, `{{contact}}${contact ? ` ${words[f]}: ${contact}.` : ''}{{/contact}}`));
 }
 execFileSync('node', ['scripts/build-privacy.mjs'], { cwd: new URL('..', import.meta.url).pathname, stdio: 'inherit' });
 if (coffee !== null) console.log(coffee ? 'Link di sostegno attivato: ' + coffee : 'Link di sostegno disattivato.');

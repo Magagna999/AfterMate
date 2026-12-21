@@ -5,7 +5,7 @@
 **In breve:** ChessKing gira interamente sul tuo dispositivo. Lo sviluppatore **non riceve, non raccoglie e non vende alcun dato personale**: niente account, niente server, niente analitica, niente pubblicità. I dati che l’estensione salva restano nel tuo browser e li controlli tu.
 
 ## Chi è responsabile di cosa
-- **Sviluppatore del progetto:** Magagna999 (progetto indipendente e open source). **Contatto:** apri una segnalazione nel [repository del progetto](https://github.com/Magagna999/ChessKing/issues/new/choose). <!--contact--><!--/contact-->
+- **Sviluppatore del progetto:** Magagna999 (progetto indipendente e open source). **Contatto:** apri una segnalazione nel [repository del progetto](https://github.com/Magagna999/ChessKing/issues/new/choose). {{contact}}{{/contact}}
 - Poiché l’estensione non invia dati allo sviluppatore, lo sviluppatore non ha accesso ai dati che ChessKing salva sul tuo dispositivo: ne hai il pieno controllo.
 - I servizi che contatti su tua richiesta (chess.com, Lichess, GitHub) sono **titolari autonomi** dei dati che ricevono e hanno la loro informativa.
 

@@ -5,7 +5,7 @@
 **In short:** ChessKing runs entirely on your device. The developer **does not receive, collect or sell any personal data**: no accounts, no servers, no analytics, no ads. The data the extension saves stays in your browser and you control it.
 
 ## Who is responsible for what
-- **Project developer:** Magagna999 (independent, open-source project). **Contact:** open an issue in the [project repository](https://github.com/Magagna999/ChessKing/issues/new/choose). <!--contact--><!--/contact-->
+- **Project developer:** Magagna999 (independent, open-source project). **Contact:** open an issue in the [project repository](https://github.com/Magagna999/ChessKing/issues/new/choose). {{contact}}{{/contact}}
 - Because the extension sends no data to the developer, the developer has no access to what ChessKing saves on your device: you are in full control.
 - The services you contact at your request (chess.com, Lichess, GitHub) are **independent controllers** of the data they receive and have their own privacy notices.
 

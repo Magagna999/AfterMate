@@ -14,10 +14,10 @@ test('l’informativa ha le sezioni GDPR in italiano e in inglese e gli stessi l
   const links = (s) => [...s.matchAll(/\]\((https:[^)]+)\)/g)].map((m) => m[1]).sort();
   assert.deepEqual(links(it), links(en));
 });
-test('mdToHtml: link https, commenti HTML nascosti, nessun link non https', () => {
-  const h = mdToHtml('vedi [qui](https://example.com/a) e [no](javascript:alert(1)) x <!--c--><!--/c-->');
-  assert.match(h, /<a href="https:\/\/example\.com\/a">qui<\/a>/); assert.doesNotMatch(h, /<a href="javascript/); assert.doesNotMatch(h, /&lt;!--/);
-  assert.doesNotMatch(mdToHtml('a <!<!---->-- b --> c'), /&lt;!--|-->|<!--/);   // commenti annidati/spezzati: nulla di residuo
+test('mdToHtml: link https, segnaposto nascosti, nessun link non https', () => {
+  const h = mdToHtml('vedi [qui](https://example.com/a) e [no](javascript:alert(1)) x {{contact}} Email: a@b.it.{{/contact}}');
+  assert.match(h, /<a href="https:\/\/example\.com\/a">qui<\/a>/); assert.doesNotMatch(h, /<a href="javascript/); assert.doesNotMatch(h, /\{\{/); assert.match(h, /Email: a@b\.it\./);
+  assert.match(mdToHtml('a <!-- b --> c'), /&lt;!-- b --&gt;/);   // l'HTML scritto a mano non passa mai: viene sempre escapato
 });
 test('mdToHtml: titoli, elenchi, grassetto, codice ed escape', () => {
   const h = mdToHtml('# T\n\ntesto **b** `c` <x>\n\n- uno\n  seguito\n- due');
