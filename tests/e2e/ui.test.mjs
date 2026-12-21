@@ -523,6 +523,23 @@ test('dati salvati rovinati: nessun errore e le schede si aprono comunque', T, (
   assert.deepEqual(errors, []);
 }));
 
+test('privacy: informativa collegata nella lingua giusta, «Elimina tutti i dati» cancella tutto', T, () => withPanel(async ({ page, reload, errors }) => {
+  await page.click('#btn-settings');
+  assert.match(await page.getAttribute('#link-privacy', 'href'), /github\.com\/Magagna999\/ChessKing\/blob\/main\/PRIVACY\.md$/);
+  await setStore(page, { lang: 'en' }); await reload(); await page.click('#btn-settings');
+  assert.match(await page.getAttribute('#link-privacy', 'href'), /PRIVACY\.en\.md$/);
+  await setStore(page, { me: 'Giulia', 'rep:lines': [{ id: 'w:e4', line: 'e4', name: 'x', eco: 'B00', white: true }], 'st:records': [], 'tr:items': [], 'cc:x': { a: 1 }, 'an:y': [1] });
+  page.once('dialog', (d) => d.dismiss());                                           // annulla: non cancella
+  await page.click('#btn-wipe'); assert.equal(await getStore(page, 'me'), 'Giulia');
+  page.once('dialog', (d) => d.accept());
+  await Promise.all([page.waitForEvent('load'), page.click('#btn-wipe')]);
+  await page.waitForSelector('body[data-ready]', { state: 'attached' });
+  const left = await page.evaluate(() => chrome.storage.local.get(null).then((o) => Object.keys(o)));
+  for (const k of ['me', 'rep:lines', 'st:records', 'tr:items', 'cc:x', 'an:y']) assert.ok(!left.includes(k), `rimasto: ${k}`);
+  assert.equal(await page.isVisible('#onboard'), true);                              // ricomincia da capo
+  assert.deepEqual(errors, []);
+}));
+
 test('selettore fonte: chess.com/Lichess visibile, cambia i campi e si ricorda', T, () => withPanel(async ({ page, reload, errors }) => {
   assert.equal(await page.isVisible('#li-box'), false); assert.equal(await page.isVisible('#btn-refresh'), true);
   await page.click('.srcsw [data-src=lichess]');

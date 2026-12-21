@@ -4,31 +4,59 @@
 <style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#1a1740}code{background:#eee;padding:1px 4px;border-radius:4px}h1{font-size:28px}h2{margin-top:28px}</style>
 </head><body>
 <h1>Informativa sulla privacy – ChessKing</h1>
-<p><strong>Ultimo aggiornamento:</strong> 19 dicembre 2026</p>
-<p>ChessKing è un'estensione per browser che gira interamente sul tuo dispositivo.</p>
-<h2>Dati trattati</h2>
+<p><strong>Ultimo aggiornamento:</strong> 21 dicembre 2026</p>
+<p><strong>In breve:</strong> ChessKing gira interamente sul tuo dispositivo. Lo sviluppatore <strong>non riceve, non raccoglie e non vende alcun dato personale</strong>: niente account, niente server, niente analitica, niente pubblicità. I dati che l’estensione salva restano nel tuo browser e li controlli tu.</p>
+<h2>Chi è responsabile di cosa</h2>
 <ul>
-<li><strong>Username chess.com</strong> che inserisci, <strong>preferenze</strong> (velocità, lingua, motore, tema della scacchiera), <strong>analisi già calcolate</strong> (cache), <strong>statistiche delle tue partite analizzate</strong> (precisione, errori, aperture, finali) ed <strong>esercizi di allenamento</strong> generati dai tuoi errori: salvati solo nel <code>chrome.storage.local</code> del tuo browser. Non vengono inviati a nessun server nostro.</li>
-<li><strong>Pagina chess.com aperta:</strong> lo script di contenuto legge solo l'ID della partita e i nomi dei giocatori dall'URL e dalla pagina, per precompilare i campi. Cerca inoltre nella pagina la comparsa di un elemento “game over” (solo i nomi di classe) per sapere che la partita è finita. Non legge né trasmette mosse, messaggi o altri contenuti.</li>
+<li><strong>Sviluppatore del progetto:</strong> Magagna999 (progetto indipendente e open source). <strong>Contatto:</strong> apri una segnalazione nel <a href="https://github.com/Magagna999/ChessKing/issues/new/choose">repository del progetto</a>. </li>
+<li>Poiché l’estensione non invia dati allo sviluppatore, lo sviluppatore non ha accesso ai dati che ChessKing salva sul tuo dispositivo: ne hai il pieno controllo.</li>
+<li>I servizi che contatti su tua richiesta (chess.com, Lichess, GitHub) sono <strong>titolari autonomi</strong> dei dati che ricevono e hanno la loro informativa.</li>
 </ul>
-<h2>Comunicazioni di rete</h2>
-<p>L'estensione contatta <strong>solo</strong> le API pubbliche di chess.com (<code>https://api.chess.com/pub/…</code>) per scaricare profilo, statistiche e partite dell'username richiesto. Il motore Stockfish e la libreria di scacchi sono inclusi nell'estensione e funzionano in locale (WebAssembly): nessuna posizione viene inviata a servizi esterni, <strong>a meno che tu usi la funzione facoltativa su Lichess descritta qui sotto</strong>.</p>
-<h2>Lichess (facoltativo)</h2>
-<p>Due funzioni usano <code>https://lichess.org</code>, e <strong>solo se le usi</strong>: «Carica le mie partite da Lichess» (invia a Lichess il nome utente che hai scritto) e «Analizza questa partita» da link o da una scheda aperta su lichess.org (invia l'ID della partita). Chrome ti chiede il permesso la prima volta, al clic, e puoi revocarlo dal riquadro Lichess della scheda Partita. Si leggono solo partite <strong>terminate</strong>. Non vengono inviati username di chess.com, posizioni o altri dati; Lichess vede comunque il tuo indirizzo IP, come ogni sito. Vale l'[informativa di Lichess](https://lichess.org/privacy).</p>
-<h2>Cosa non facciamo</h2>
-<p>Nessuna raccolta di dati personali, nessuna analitica, nessun tracciamento, nessuna pubblicità, nessuna vendita o condivisione di dati con terzi, nessun server gestito da noi.</p>
-<h2>Partite da Lichess (facoltativo)</h2>
-<p>Nella scheda Partita, scegliendo «Lichess» nel selettore in alto, puoi caricare le tue partite pubbliche da Lichess. Solo quando premi «Carica le mie partite da Lichess» Chrome ti chiede il permesso per <code>https://lichess.org</code> e l'estensione invia a Lichess <strong>solo il nome utente Lichess che hai scritto</strong> per scaricare le tue partite terminate. Le partite restano sul tuo dispositivo. Puoi revocare il permesso con il pulsante apposito o da Chrome. Anche <strong>incollare un PGN</strong> è facoltativo e resta tutto in locale: nulla viene inviato.</p>
-<h2>Segno sull'icona</h2>
-<p>Se non stai guardando il pannello, a fine analisi l'icona della barra degli strumenti mostra un «✓». È solo un segno locale (nessuna notifica di sistema, nessun permesso in più) e si può disattivare nelle Impostazioni.</p>
-<h2>Appunti e Lichess</h2>
-<p>Il pulsante “Apri su Lichess” copia il PGN annotato negli appunti <strong>solo quando lo premi</strong> e apre la pagina <code>lichess.org/paste</code> in una nuova scheda: l'estensione non invia nulla a Lichess, sei tu a incollare il testo. L'immagine da condividere viene creata localmente e scaricata sul tuo dispositivo.</p>
-<h2>Segnalazioni e sito del progetto</h2>
-<p>Il link «Segnala un problema o suggerisci un’idea» nelle Impostazioni apre la pagina delle segnalazioni su GitHub in una nuova scheda: l’estensione non invia nulla da sola; ciò che scrivi lì lo pubblichi tu, secondo l’[informativa di GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Per lo stesso motivo non conviene inserire username o dati personali nelle segnalazioni. Lo stato della guida iniziale e della versione già vista sono salvati solo in locale.</p>
-<h2>Esportazione dei dati</h2>
-<p>Il pulsante “Esporta dati” (scheda Progressi) salva statistiche, esercizi e impostazioni in un file JSON sul tuo dispositivo; “Importa dati” lo rilegge. Il file non viene inviato a nessuno.</p>
-<h2>Controllo dei dati</h2>
-<p>Puoi cancellare le statistiche con il pulsante “Azzera statistiche” nella scheda Progressi, oppure username, cache ed esercizi rimuovendo l'estensione o i dati dalle impostazioni di Chrome.</p>
+<h2>Dati che restano sul tuo dispositivo</h2>
+<p>Salvati solo nel <code>chrome.storage.local</code> del tuo browser, mai inviati a nessun server nostro:</p>
+<ul>
+<li><strong>Username chess.com</strong> (e, se lo usi, Lichess) che scrivi, e le <strong>preferenze</strong> (lingua, velocità, motore, tema della scacchiera, selettore della fonte, stato della guida iniziale e della versione già vista);</li>
+<li><strong>analisi già calcolate</strong> e <strong>mesi di partite scaricati</strong> (cache a rotazione: al massimo 15 analisi e 12 mesi, entro pochi MB);</li>
+<li><strong>statistiche delle tue partite analizzate</strong> (precisione, errori, aperture, finali), <strong>esercizi di allenamento</strong> e serie di giorni, <strong>repertorio</strong> salvato.</li>
+</ul>
+<p><strong>Conservazione:</strong> fino a quando li cancelli tu (vedi «I tuoi diritti») o rimuovi l’estensione; le cache si svuotano da sole oltre i limiti indicati.</p>
+<h2>Pagina chess.com aperta</h2>
+<p>Lo script di contenuto legge solo l’ID della partita e i nomi dei giocatori dall’URL e dalla pagina, per precompilare i campi, e cerca la comparsa di un elemento «game over» (solo nomi di classe) per sapere che la partita è finita. Non legge né trasmette mosse, messaggi o altri contenuti.</p>
+<h2>Comunicazioni di rete e destinatari</h2>
+<ul>
+<li><strong>chess.com:</strong> l’estensione chiama solo le API pubbliche (<code>https://api.chess.com/pub/…</code>) per scaricare profilo, statistiche e partite pubbliche dell’username richiesto (anche di un avversario che vuoi studiare). chess.com vede il tuo indirizzo IP e l’username richiesto, come ogni sito.</li>
+<li><strong>Lichess (facoltativo):</strong> solo se usi «Carica le mie partite da Lichess» (invia il nome utente Lichess che hai scritto) o «Analizza questa partita» da link o scheda lichess.org (invia l’ID della partita). Chrome chiede il permesso la prima volta, al clic, e puoi revocarlo dal riquadro Lichess della scheda Partita. Si leggono solo partite <strong>terminate</strong>. Non vengono inviati username di chess.com, posizioni o altri dati.</li>
+<li><strong>GitHub (solo se clicchi):</strong> «Segnala un problema o suggerisci un’idea» apre la pagina delle segnalazioni in una nuova scheda; l’estensione non invia nulla da sola. Ciò che scrivi lì lo pubblichi tu: non inserire username o dati personali.</li>
+<li>Il motore Stockfish e la libreria di scacchi sono inclusi e funzionano in locale (WebAssembly): nessuna posizione viene inviata a servizi esterni.</li>
+<li><strong>Trasferimenti fuori dallo Spazio economico europeo:</strong> le richieste partono dal tuo browser verso quei servizi, che possono avere sede o fornitori fuori dall’UE (per esempio chess.com è gestito da una società con sede negli Stati Uniti). Per quei trasferimenti valgono le loro informative: <a href="https://www.chess.com/legal/privacy">chess.com</a>, <a href="https://lichess.org/privacy">Lichess</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>.</li>
+</ul>
+<h2>Base giuridica e archiviazione nel dispositivo</h2>
+<p>Poiché lo sviluppatore non tratta i tuoi dati, non c’è un trattamento da giustificare dal suo lato. Dal tuo lato, l’estensione usa l’archiviazione del browser solo per fornire il servizio che hai chiesto (<strong>strettamente necessaria</strong>, art. 5(3) direttiva ePrivacy: per questo non c’è un banner dei cookie), e il contatto con Lichess avviene solo con il tuo consenso esplicito (il permesso che Chrome ti chiede al clic).</p>
+<h2>Dati di altre persone</h2>
+<p>Quando studi un avversario, l’estensione mostra sul tuo dispositivo dati <strong>già pubblici</strong> su chess.com (username, rating, partite). Non vengono raccolti né inviati a nessuno; restano in una cache locale a rotazione che puoi cancellare.</p>
+<h2>Minori</h2>
+<p>ChessKing non è rivolta ai minori e non raccoglie dati. Chess.com e Lichess hanno i propri limiti di età e regole per i minori.</p>
+<h2>Decisioni automatizzate</h2>
+<p>Nessuna. Statistiche, valutazioni e consigli sono calcoli locali a scopo informativo e di allenamento.</p>
+<h2>I tuoi diritti e come esercitarli</h2>
+<p>Non avendo i tuoi dati, lo sviluppatore non può accedervi, modificarli o cancellarli per te: puoi farlo da solo, subito, nell’estensione.</p>
+<ul>
+<li><strong>Accesso e portabilità:</strong> «Esporta dati» (scheda Progressi) salva statistiche, esercizi, repertorio e impostazioni in un file JSON sul tuo dispositivo; «Importa dati» lo rilegge. Il file non viene inviato a nessuno.</li>
+<li><strong>Cancellazione:</strong> «Elimina tutti i dati» (Impostazioni) cancella tutto ciò che ChessKing ha salvato e revoca il permesso Lichess; «Azzera statistiche» (scheda Progressi) cancella solo le statistiche; rimuovere l’estensione o i dati del sito dalle impostazioni di Chrome cancella tutto.</li>
+<li><strong>Rettifica e opposizione:</strong> i dati sono quelli che hai scritto tu e li modifichi direttamente.</li>
+<li><strong>Verso chess.com, Lichess e GitHub:</strong> esercita i diritti presso di loro, secondo le loro informative.</li>
+<li><strong>Reclamo:</strong> puoi rivolgerti all’autorità di controllo del tuo Paese (in Italia il <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>).</li>
+</ul>
+<h2>Sicurezza</h2>
+<p>Tutto il codice è nel pacchetto (nessun codice remoto) e le richieste di rete usano solo HTTPS. Le informazioni salvate sono quelle del tuo profilo del browser: proteggi il tuo dispositivo e il tuo account del browser. Il «Rapporto diagnostico» (Impostazioni) contiene il tuo username e gli ID delle partite: controllalo prima di condividerlo.</p>
+<h2>Altre funzioni</h2>
+<ul>
+<li><strong>Segno sull’icona:</strong> a fine analisi, se non guardi il pannello, l’icona mostra un «✓». È solo un segno locale (nessuna notifica di sistema, nessun permesso in più) e si può disattivare.</li>
+<li><strong>Appunti e Lichess:</strong> «Apri su Lichess» copia il PGN annotato negli appunti solo quando lo premi e apre <code>lichess.org/paste</code> in una nuova scheda: sei tu a incollare il testo. L’immagine da condividere è creata localmente e scaricata sul tuo dispositivo.</li>
+<li><strong>PGN incollato:</strong> resta tutto in locale, nulla viene inviato.</li>
+</ul>
+<h2>Modifiche a questa informativa</h2>
+<p>Se cambia qualcosa di importante (per esempio un nuovo servizio contattato), la data qui sopra cambia e il riquadro «Novità» dell’estensione lo segnala. Le versioni precedenti sono nella cronologia del repository.</p>
 <h2>Contatti</h2>
-<p>Apri una segnalazione nel repository del progetto.</p>
+<p>Apri una segnalazione nel <a href="https://github.com/Magagna999/ChessKing/issues/new/choose">repository del progetto</a> (senza dati personali). Per segnalare una vulnerabilità usa la segnalazione privata indicata in <code>SECURITY.md</code>.</p>
 </body></html>

@@ -2,7 +2,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
+// [testo](https://…) diventa un link; solo indirizzi https.
+// Segnaposto {{contact}}…{{/contact}} (compilati da set-links.mjs): i simboli si tolgono, il testo in mezzo resta.
+const unmark = (s) => s.replaceAll('{{contact}}', '').replaceAll('{{/contact}}', '');
+const inline = (s) => esc(unmark(s))
+  .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
 
 export function mdToHtml(md) {
   const out = []; let list = false, para = [];
@@ -20,13 +25,17 @@ export function mdToHtml(md) {
   return out.join('\n');
 }
 
-export const page = (md) => `<!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ChessKing – Informativa sulla privacy</title>
+const TITLES = { it: 'ChessKing – Informativa sulla privacy', en: 'ChessKing – Privacy policy' };
+export const page = (md, lang = 'it') => `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${TITLES[lang]}</title>
 <style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#1a1740}code{background:#eee;padding:1px 4px;border-radius:4px}h1{font-size:28px}h2{margin-top:28px}</style>
 </head><body>
 ${mdToHtml(md)}
 </body></html>
 `;
 
-if (import.meta.url === `file://${process.argv[1]}`) writeFileSync('docs/privacy.html', page(readFileSync('PRIVACY.md', 'utf8')));
+if (import.meta.url === `file://${process.argv[1]}`) {
+  writeFileSync('docs/privacy.html', page(readFileSync('PRIVACY.md', 'utf8'), 'it'));
+  writeFileSync('docs/privacy-en.html', page(readFileSync('PRIVACY.en.md', 'utf8'), 'en'));
+}
