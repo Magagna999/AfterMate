@@ -106,6 +106,15 @@ export function gameItems(g, lang = 'it', now = Date.now()) {
   });
 }
 
+// Esercizio «matto in 1» da uno schema (data/mates.js): posizione unica e verificata, spiegazione in `note`.
+export function mateItem(m, lang = 'it', now = Date.now()) {
+  if (!m.puzzle) return null;
+  return {
+    id: `mate-${m.id}`, kind: 'line', me: '', fen: m.puzzle.fen, white: true, good: [m.puzzle.uci], bestSan: m.puzzle.san, ev: '', played: '', playedSan: '', loss: 0, ply: 0,
+    tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: m.name, box: 0, due: 0, book: true, mate: true, puzzle: 'mate', note: String(lang === 'it' ? m.it : m.en).slice(0, 400),
+  };
+}
+
 export function mergeItems(old, fresh, cap = 300) {
   const byId = new Map(old.map((x) => [x.id, x]));
   fresh.forEach((x) => { if (!byId.has(x.id)) byId.set(x.id, x); });     // non sovrascrive i progressi di ripasso

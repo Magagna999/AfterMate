@@ -640,3 +640,21 @@ test('partite celebri: filtro per livello, viewer, esercizi in Allenati', T, () 
   await page.click('[data-study=openings]'); await page.waitForSelector('#op-q', { state: 'visible' });
   assert.deepEqual(errors, []);
 }));
+
+test('schemi di matto: livelli, posizione, soluzione ed esercizio in Allenati', T, () => withPanel(async ({ page, errors }) => {
+  await page.click('[data-tab=openings]'); await page.click('[data-study=mates]');
+  await page.waitForSelector('[data-mate]');
+  const all = await page.locator('[data-mate]').count();
+  await page.click('[data-ml="1"]');
+  const l1 = await page.locator('[data-mate]').count();
+  assert.ok(l1 > 0 && l1 < all);
+  await page.click('[data-mate="backrank"]');
+  await page.waitForSelector('.mini.big img', { state: 'attached' });
+  await page.click('[data-mode=find]'); await page.click('#mt-show');
+  await page.waitForSelector('.mini.big .hl', { state: 'attached' });
+  await page.click('#mt-train');
+  await page.waitForFunction(() => /Aggiunto/.test(document.querySelector('#mt-msg').textContent));
+  const items = await getStore(page, 'tr:items');
+  assert.ok(items.length === 1 && items[0].mate && items[0].good.length === 1);
+  assert.deepEqual(errors, []);
+}));
