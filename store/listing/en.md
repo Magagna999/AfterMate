@@ -29,7 +29,7 @@ ChessKing adds a side panel to Chrome to help you improve at chess: review your 
 
 **Openings**
 • Open Lichess database included (3,865 openings and variations), works offline
-• Search by name or ECO code, position preview, short guides for 30 main openings with level and main line (Italian and English)
+• Search by name or ECO code, position preview, short guides for 30 main openings with level and main line (in 5 languages)
 • Lessons for 30 openings: key moves with a board, traps, what to do when your opponent deviates; in the review, where the game leaves theory
 • Puzzles for every opening (key moves and tactical shots), trained with spaced review
 • “Learn this line”: the line becomes review exercises

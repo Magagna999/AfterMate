@@ -1,5 +1,5 @@
 // Studio di partite celebri: elenco per livello, partita da scorrere mossa per mossa, momenti critici e «trova la mossa del vincitore».
-import { $, boardHtml } from './shared.js';
+import { $, boardHtml, focusIn } from './shared.js';
 import { esc, icon, sparkArea } from '../ui.js';
 import { Chess } from '../lib/chess.js';
 import { getLang, t } from '../i18n.js';
@@ -68,10 +68,10 @@ export async function showGames() {
 }
 
 $('gm-out').addEventListener('click', (e) => {
-  const f = e.target.closest('[data-gl]'); if (f) { lvl = +f.dataset.gl; render(); return; }
+  const f = e.target.closest('[data-gl]'); if (f) { lvl = +f.dataset.gl; render(); focusIn('gm-out', '.gf.on'); return; }
   const c = e.target.closest('[data-game]');
-  if (c) { cur = games.find((x) => x.id === c.dataset.game); ply = 0; replay(cur); render(); window.scrollTo(0, 0); return; }
-  if (e.target.closest('#gm-back')) { cur = null; render(); return; }
+  if (c) { cur = games.find((x) => x.id === c.dataset.game); ply = 0; replay(cur); render(); focusIn('gm-out', '#gm-back'); window.scrollTo(0, 0); return; }
+  if (e.target.closest('#gm-back')) { cur = null; render(); focusIn('gm-out', '.gcard'); return; }
   const m = e.target.closest('[data-ply]'); if (m) { ply = +m.dataset.ply; update(); return; }
   const go = e.target.closest('[data-go]');
   if (go) { const n = cur.plies; ply = go.dataset.go === 'first' ? 0 : go.dataset.go === 'last' ? n : Math.max(0, Math.min(n, ply + (go.dataset.go === 'next' ? 1 : -1))); update(); return; }

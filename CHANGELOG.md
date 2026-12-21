@@ -5,7 +5,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 ## [1.1.0] – dicembre 2026
 ### Aggiunto
 - **Tattica** (scheda Aperture → «Tattica»): 11 posizioni su scoperta, esche/attrazione, interferenza e mulino, da pagine di Wikipedia; per ognuna Stockfish trova come migliore la mossa indicata dalla pagina, con distacco di almeno 1,5 pedoni sulla seconda. Soluzione da rivelare, spiegazione, invio ad Allenati.
-- **Traduzioni** in spagnolo, tedesco e francese dei testi di partite, matti, finali e tattica (prima solo italiano e inglese).
+- **Traduzioni** in spagnolo, tedesco e francese dei testi di partite, matti, finali, tattica e delle 30 guide alle aperture (prima solo italiano e inglese); lezioni, trappole e puzzle restano in italiano e inglese.
 - **Varianti delle aperture raggruppate** per nome, con filtro nella famiglia.
 - **Finali classici** (scheda Aperture → «Finali»): 23 finali (Lucena, Philidor, re e pedone, donna contro pedone, alfiere «sbagliato»…), con livello, tratto, verdetto controllato da Stockfish ed esercizio «trova la mossa migliore» dove la mossa è unica. Posizioni e verdetti dalle didascalie di Wikipedia (CC BY-SA 4.0); testi nostri; livelli stimati.
 - **Schemi di matto** (scheda Aperture → «Matti»): 27 schemi (matto della donna e della torre, corridoio, affogato, Anastasia, Boden, Légal…) divisi per livello, con posizione di matto, esercizio «matto in 1» a soluzione unica e invio ad Allenati. Posizioni dai diagrammi di Wikipedia («Checkmate pattern», CC BY-SA 4.0), verificate con chess.js; testi nostri; livello scelto da noi (stima).

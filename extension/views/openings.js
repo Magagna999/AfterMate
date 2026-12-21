@@ -3,13 +3,14 @@
 import { $ } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { loadBook, groupRows, norm } from '../openings.js';
+import { needsContent } from '../studytext.js';
 import { t, getLang } from '../i18n.js';
 import { addLine, byColor, clean, hasLine, removeLine } from '../repertoire.js';
 import { lineItems, mergeItems, puzzleItems } from '../training.js';
 import { cleanItems } from '../sanitize.js';
 import { me } from './shared.js';
 
-let guides = {}, lessons = {}, puzzles = {}, book = null, cur = null, focus = null, rep = [], fq = '';      // famiglia aperta e variante da evidenziare
+let gtr = {}, guides = {}, lessons = {}, puzzles = {}, book = null, cur = null, focus = null, rep = [], fq = '';      // famiglia aperta e variante da evidenziare
 const MAX_ROWS = 60;
 
 const loadRep = async () => { rep = clean((await chrome.storage.local.get('rep:lines'))['rep:lines']); };
@@ -87,7 +88,7 @@ function lessonHtml(name, g) {
 }
 function guideCard(name) {
   const g = guideFor(name); if (!g) return '';
-  const [idea, plan, watch] = g[getLang() === 'it' ? 'it' : 'en'];
+  const lg = getLang(), [idea, plan, watch] = lg === 'it' || lg === 'en' ? g[lg] : (gtr[name]?.[GI[lg]] || g.en);
   const item = (ic, k, txt) => `<li>${icon(ic, 16)}<div><b>${t(k)}</b><br>${esc(txt)}</div></li>`;
   const chips = [t(g.side === 'w' ? 'op.sideW' : 'op.sideB'), t(LEVEL[g.level - 1]), t(STYLE[g.style])].map((x) => `<span class="gchip">${esc(x)}</span>`).join('');
   const lesson = lessonHtml(name, g) + puzzleBtn(name);
@@ -128,14 +129,20 @@ function render() {
     + `<p class="ev small">${t('op.src')}</p>`;
 }
 
+const GI = { es: 0, de: 1, fr: 2 };
+async function loadData() {
+  [guides, lessons, puzzles] = await Promise.all([import('../data/guides.js').then((m) => m.GUIDES), import('../data/lessons.js').then((m) => m.LESSONS), import('../data/puzzles.js').then((m) => m.PUZZLES)]);
+  if (needsContent(getLang())) gtr = (await import('../data/guides-i18n.js')).GUIDES_TR;
+}
+
 export async function showOpenings() {
   await loadRep(); render();
-  if (!book) { try { book = await loadBook(); [guides, lessons, puzzles] = await Promise.all([import('../data/guides.js').then((m) => m.GUIDES), import('../data/lessons.js').then((m) => m.LESSONS), import('../data/puzzles.js').then((m) => m.PUZZLES)]); } catch { $('op-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } render(); }
+  if (!book) { try { book = await loadBook(); await loadData(); } catch { $('op-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } render(); }
 }
 
 /** Apre la scheda Aperture sulla variante che corrisponde al nome (come lo scrive chess.com). */
 export async function openOpening(name) {
-  try { book = book || await loadBook(); [guides, lessons, puzzles] = await Promise.all([import('../data/guides.js').then((m) => m.GUIDES), import('../data/lessons.js').then((m) => m.LESSONS), import('../data/puzzles.js').then((m) => m.PUZZLES)]); } catch { return; }
+  try { book = book || await loadBook(); await loadData(); } catch { return; }
   await loadRep();
   const row = book.lookup(name), fam = row && book.familyOf(row);
   $('op-q').value = '';

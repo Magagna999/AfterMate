@@ -36,7 +36,7 @@ ChessKing aggiunge un pannello laterale a Chrome per migliorare agli scacchi: an
 
 **Aperture**
 • Database aperto di Lichess incluso (3865 aperture e varianti), anche senza connessione
-• Ricerca per nome o codice ECO, anteprima della posizione, guide brevi per 30 aperture principali, con livello e linea principale (italiano e inglese)
+• Ricerca per nome o codice ECO, anteprima della posizione, guide brevi per 30 aperture principali, con livello e linea principale (nelle 5 lingue)
 • Lezioni per 30 aperture: mosse chiave con scacchiera, trappole, cosa fare se l'avversario devia; nella revisione, dove la partita esce dalla teoria
 • Puzzle per ogni apertura (mosse chiave e colpi tattici), da allenare con ripasso a intervalli crescenti
 • «Impara questa linea»: la linea diventa esercizi di ripasso
@@ -83,7 +83,7 @@ Risposte consigliate: controllale con le domande che mostra il pannello al momen
 Giochi (o Strumenti)
 
 ## Lingue
-Interfaccia e scheda in italiano, inglese, spagnolo, tedesco e francese (`_locales/`). Le guide sulle aperture sono scritte solo in italiano e inglese.
+Interfaccia e scheda in italiano, inglese, spagnolo, tedesco e francese (`_locales/`). Le guide brevi sulle aperture sono nelle 5 lingue; lezioni, trappole e puzzle solo in italiano e inglese.
 
 ## Note per la revisione (campo facoltativo)
 Il motore è usato solo su partite terminate (verificato dall'archivio di chess.com o dallo stato della partita su Lichess). Nessun codice remoto, nessuna analitica. Il solo permesso facoltativo (lichess.org) è chiesto al clic dell'utente.

@@ -1,5 +1,5 @@
 // Finali classici: elenco per livello, posizione, verdetto controllato dal motore ed esercizio «trova la mossa migliore» (dove la mossa è unica).
-import { $, boardHtml } from './shared.js';
+import { $, boardHtml, focusIn } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { getLang, t } from '../i18n.js';
 import { cleanItems } from '../sanitize.js';
@@ -19,7 +19,7 @@ function listHtml() {
 }
 function detailHtml(e) {
   const hl = e.puzzle && shown ? [e.puzzle.good[0].slice(0, 2), e.puzzle.good[0].slice(2, 4)] : null;
-  const sol = e.puzzle ? (shown ? `<p class="ev" role="status"><b>${t('mt.sol')}:</b> ${esc(e.puzzle.san)}</p>` : `<button type="button" class="btn block" id="eg-show"><span>${t('mt.show')}</span></button>`) : '';
+  const sol = e.puzzle ? (shown ? `<p class="ev" role="status" tabindex="-1"><b>${t('mt.sol')}:</b> ${esc(e.puzzle.san)}</p>` : `<button type="button" class="btn block" id="eg-show"><span>${t('mt.show')}</span></button>`) : '';
   const train = e.puzzle ? `<button type="button" class="btn block" id="eg-train"><span>${t('eg.train')}</span></button><p class="ev small" id="eg-msg" role="status"></p>` : '';
   const turn = t(e.fen.split(' ')[1] === 'w' ? 'eg.turnW' : 'eg.turnB'), v = verdict(e);
   return `<button type="button" class="link" id="eg-back">${icon('prev', 14)}<span>${t('mt.back')}</span></button>
@@ -35,10 +35,10 @@ export async function showEndings() {
   render();
 }
 $('eg-out').addEventListener('click', (e) => {
-  const f = e.target.closest('[data-el]'); if (f) { lvl = +f.dataset.el; render(); return; }
-  const c = e.target.closest('[data-end]'); if (c) { cur = list.find((x) => x.id === c.dataset.end); shown = false; render(); window.scrollTo(0, 0); return; }
-  if (e.target.closest('#eg-back')) { cur = null; render(); return; }
-  if (e.target.closest('#eg-show')) { shown = true; render(); return; }
+  const f = e.target.closest('[data-el]'); if (f) { lvl = +f.dataset.el; render(); focusIn('eg-out', '.gf.on'); return; }
+  const c = e.target.closest('[data-end]'); if (c) { cur = list.find((x) => x.id === c.dataset.end); shown = false; render(); focusIn('eg-out', '#eg-back'); window.scrollTo(0, 0); return; }
+  if (e.target.closest('#eg-back')) { cur = null; render(); focusIn('eg-out', '.gcard'); return; }
+  if (e.target.closest('#eg-show')) { shown = true; render(); focusIn('eg-out', '[role=status]'); return; }
   if (e.target.closest('#eg-train')) {
     const it = endingItem(cur, getLang(), Date.now(), CT.endings?.[cur.id]);
     chrome.storage.local.get('tr:items').then((r) => chrome.storage.local.set({ 'tr:items': mergeItems(cleanItems(r['tr:items']), [it]) })).then(() => { $('eg-msg').textContent = t('mt.added'); });

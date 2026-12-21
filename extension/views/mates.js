@@ -1,5 +1,5 @@
 // Schemi di matto: elenco per livello, posizione di matto, esercizio «matto in 1» con soluzione e invio ad Allenati.
-import { $, boardHtml } from './shared.js';
+import { $, boardHtml, focusIn } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { getLang, t } from '../i18n.js';
 import { cleanItems } from '../sanitize.js';
@@ -25,7 +25,7 @@ function detailHtml(m) {
   const p = m.puzzles[pi], has = m.puzzles.length > 0;
   const tabs = has ? `<div class="gchips"><button type="button" class="gchip${mode === 'mated' ? ' on' : ''}" data-mode="mated">${t('mt.mated')}</button><button type="button" class="gchip${mode === 'find' ? ' on' : ''}" data-mode="find">${t('mt.find')}</button></div>` : '';
   const more = m.puzzles.length > 1 ? `<button type="button" class="link" id="mt-next">${t('mt.next', { i: pi + 1, n: m.puzzles.length })}</button>` : '';
-  const sol = mode === 'find' && p ? (shown ? `<p class="ev" role="status"><b>${t('mt.sol')}:</b> ${esc(p.san)}</p>` : `<button type="button" class="btn block" id="mt-show"><span>${t('mt.show')}</span></button>`) + more : '';
+  const sol = mode === 'find' && p ? (shown ? `<p class="ev" role="status" tabindex="-1"><b>${t('mt.sol')}:</b> ${esc(p.san)}</p>` : `<button type="button" class="btn block" id="mt-show"><span>${t('mt.show')}</span></button>`) + more : '';
   const train = has ? `<button type="button" class="btn block" id="mt-train"><span>${t('mt.train')}</span></button><p class="ev small" id="mt-msg" role="status"></p>` : '';
   return `<button type="button" class="link" id="mt-back">${icon('prev', 14)}<span>${t('mt.back')}</span></button>
     <h3 class="oph">${esc(m.name)}</h3>
@@ -40,11 +40,11 @@ export async function showMates() {
   render();
 }
 $('mt-out').addEventListener('click', (e) => {
-  const f = e.target.closest('[data-ml]'); if (f) { lvl = +f.dataset.ml; render(); return; }
-  const c = e.target.closest('[data-mate]'); if (c) { cur = list.find((x) => x.id === c.dataset.mate); mode = 'mated'; shown = false; pi = 0; render(); window.scrollTo(0, 0); return; }
-  if (e.target.closest('#mt-back')) { cur = null; render(); return; }
-  const md = e.target.closest('[data-mode]'); if (md) { mode = md.dataset.mode; shown = false; render(); return; }
-  if (e.target.closest('#mt-show')) { shown = true; render(); return; }
+  const f = e.target.closest('[data-ml]'); if (f) { lvl = +f.dataset.ml; render(); focusIn('mt-out', '.gf.on'); return; }
+  const c = e.target.closest('[data-mate]'); if (c) { cur = list.find((x) => x.id === c.dataset.mate); mode = 'mated'; shown = false; pi = 0; render(); focusIn('mt-out', '#mt-back'); window.scrollTo(0, 0); return; }
+  if (e.target.closest('#mt-back')) { cur = null; render(); focusIn('mt-out', '.gcard'); return; }
+  const md = e.target.closest('[data-mode]'); if (md) { mode = md.dataset.mode; shown = false; render(); focusIn('mt-out', '.gchip.on'); return; }
+  if (e.target.closest('#mt-show')) { shown = true; render(); focusIn('mt-out', '[role=status]'); return; }
   if (e.target.closest('#mt-next')) { pi = (pi + 1) % cur.puzzles.length; shown = false; render(); return; }
   if (e.target.closest('#mt-train')) {
     const its = mateItems(cur, getLang(), Date.now(), CT.mates?.[cur.id]);

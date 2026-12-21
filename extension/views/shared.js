@@ -51,6 +51,9 @@ export function clickable(el, fn) {
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e); } });
 }
 export const pieceSrc = (p) => `pieces/${p.color}${p.type}.svg`;
+// Dopo aver ridisegnato un elenco/dettaglio, rimette il focus (da tastiera) su un elemento utile: altrimenti sparisce insieme al contenuto sostituito.
+export const focusIn = (outId, sel) => { const el = document.getElementById(outId)?.querySelector(sel); if (el) el.focus({ preventScroll: true }); };
+
 // Scacchiera statica (HTML) per i visualizzatori di partite, matti e finali: `fen`, caselle evidenziate `hl`, `id` facoltativo.
 export function boardHtml(fen, hl, id = '') {
   const rows = new Chess(fen).board(); let h = '';
