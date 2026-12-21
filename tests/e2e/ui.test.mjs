@@ -39,6 +39,8 @@ test('analisi completa: precisione, mosse migliori, PGN, immagine e statistiche'
   await page.click('#btn-refresh'); await page.waitForSelector('#game-list li');
   await page.click('#game-list li:nth-child(1)');
   await page.waitForFunction(() => document.getElementById('progress').classList.contains('done'), null, { timeout: 120000 });
+  await page.waitForSelector('#rv-opening .exitbook');                                     // uscita dal libro delle aperture
+  assert.match(await page.textContent('#rv-opening .exitbook'), /Fuori dal libro: la teoria nota arriva alla mossa \d+\. Poi il (Bianco|Nero)/);
   assert.equal(await page.locator('#acc .accbox').count(), 2);
   assert.ok(await page.locator('#best li').count() >= 3);
   assert.ok(await page.locator('#mistakes li').count() >= 1);
@@ -442,7 +444,7 @@ test('repertorio: salva una linea per colore, resta dopo il riavvio, si allena e
   await page.click('[data-tab=openings]'); await page.waitForSelector('.opfam');
   assert.match(await page.textContent('#op-out'), /Salva nel repertorio|repertorio/);        // suggerimento a elenco vuoto
   await page.click('.opfam[data-fam="Italian Game"]');
-  await page.locator('details.lineprev').nth(1).locator('summary').click();
+  await page.locator('details.lineprev:not(.lesson)').nth(1).locator('summary').click();
   const w = page.locator('details.lineprev[open] [data-rep-save][data-white="1"]').first();
   await w.click(); assert.equal(await w.getAttribute('aria-pressed'), 'true');
   const stored = (await getStore(page, 'rep:lines'));
@@ -537,6 +539,25 @@ test('privacy: informativa collegata nella lingua giusta, «Elimina tutti i dati
   const left = await page.evaluate(() => chrome.storage.local.get(null).then((o) => Object.keys(o)));
   for (const k of ['me', 'rep:lines', 'st:records', 'tr:items', 'cc:x', 'an:y']) assert.ok(!left.includes(k), `rimasto: ${k}`);
   assert.equal(await page.isVisible('#onboard'), true);                              // ricomincia da capo
+  assert.deepEqual(errors, []);
+}));
+
+test('lezione di un’apertura: mosse chiave con scacchiera, trappole e deviazioni, in italiano e inglese', T, () => withPanel(async ({ page, reload, errors }) => {
+  await page.click('[data-tab=openings]'); await page.waitForSelector('.opfam'); await page.click('.opfam[data-fam="Italian Game"]');
+  assert.match(await page.textContent('.lessons, #op-out'), /Mosse chiave/);
+  const steps = page.locator('details.lesson');
+  assert.ok(await steps.count() >= 8);                                                       // 5 mosse + 2 trappole + 1 deviazione
+  await steps.first().locator('summary').click(); await steps.first().locator('.mini > div').first().waitFor();
+  assert.equal(await steps.first().locator('.mini > div').count(), 64);                      // scacchiera di 64 case
+  assert.match(await steps.first().locator('.lsnote').textContent(), /f7/);
+  assert.match(await page.textContent('#op-out'), /Matto di Légal/);
+  assert.match(await page.textContent('#op-out'), /Vince il Bianco/);
+  await setStore(page, { lang: 'en' }); await reload(); await page.click('[data-tab=openings]'); await page.click('.opfam[data-fam="Ruy Lopez"]');
+  assert.match(await page.textContent('#op-out'), /Key moves/); assert.match(await page.textContent('#op-out'), /Noah's Ark Trap/); assert.match(await page.textContent('#op-out'), /If your opponent deviates/);
+  await page.click('#op-back'); await page.click('.opfam[data-fam="Slav Defense"]');
+  assert.ok(await page.locator('details.lesson').count() >= 4);
+  await page.click('#op-back'); await page.click('.opfam[data-fam="Dutch Defense"]');                 // guida senza lezione: nessuna sezione lezione
+  assert.equal(await page.locator('details.lesson').count(), 0);
   assert.deepEqual(errors, []);
 }));
 

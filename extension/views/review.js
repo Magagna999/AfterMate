@@ -1,4 +1,4 @@
-import { $, S, clickable, kv, me, outcomeOf } from './shared.js';
+import { $, S, clickable, isWhite, kv, me, outcomeOf } from './shared.js';
 import { TC_ICON, avatar, esc, icon, ring, timeChart } from '../ui.js';
 import { TACTIC_TXT, accuracy } from '../analysis.js';
 import { fmtSecs, sideStats, timeUsed, troubleLimit } from '../clock.js';
@@ -30,6 +30,14 @@ async function openingLink() {
   try {
     const book = await loadBook(), row = R && R.sans && book.identify(R.sans);
     if (row && S.R === R) box.innerHTML = `<button type="button" class="link" data-opening="${esc(row.name)}">${icon('book', 14)}<span>${esc(row.eco)} · ${esc(row.name)}</span></button>`;
+    const ex = row && S.R === R && book.exit(R.sans);
+    if (ex && ex.inBook >= 4) {   // dalla quarta semi-mossa in poi ha senso dirlo; prima è solo l'inizio della partita
+      const mover = ex.inBook % 2 === 0 ? 'white' : 'black', mine = isWhite(R.g) === (mover === 'white');
+      const who = `${t(mover === 'white' ? 'p.white' : 'p.black')}${R.g.noStats ? '' : mine ? ` (${t('rv.exitMe')})` : ''}`;
+      const mv = `${Math.floor(ex.inBook / 2) + 1}${ex.inBook % 2 ? '...' : '.'}${ex.played}`;
+      const opts = ex.options.map((o) => o.san).join(', ');
+      box.insertAdjacentHTML('beforeend', `<p class="exitbook">${esc(t('rv.exit', { m: Math.ceil(ex.inBook / 2), who, mv }))}${opts ? ' ' + esc(t('rv.exitOpts', { opts })) : ''}</p>`);
+    }
   } catch { /* il libro è un extra: senza, la revisione resta com'è */ }
 }
 

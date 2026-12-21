@@ -27,6 +27,7 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
   importazione; incolli tu) e **Immagine da condividere** (PNG 1080×1080 con esito, precisione, errori e grafico).
 - **Partite di Lichess** (*facoltativo*): incolla il link di una partita terminata (o apri la partita su lichess.org dopo aver concesso il permesso) e viene analizzata come una di chess.com, con le stesse regole di fair play; solo scacchi standard. Si può anche caricare l'elenco delle proprie partite.
 - **Cosa si ripete** (scheda Progressi, dopo 12 partite): fase debole, colore, ritmo, effetto di una sconfitta, sviste ricorrenti, apertura debole, ognuno con un consiglio.
+- **Lezioni** (10 aperture: Italiana, Spagnola, Siciliana, Francese, Caro-Kann, Scandinava, Gambetto di Donna, Slava, Londra, Indiana di Re): mosse chiave commentate con la scacchiera, **trappole** verificate con Stockfish e cosa fare se l'avversario devia. In **revisione**, sotto il nome dell'apertura, «Fuori dal libro» dice dove la partita esce dalla teoria nota e quali mosse conosceva il libro.
 - **Il mio repertorio** (scheda Aperture): da ogni variante «Salva nel repertorio» (Bianco o Nero); le linee salvate stanno in cima all'elenco, con anteprima, e «Allena tutto il repertorio» le trasforma in esercizi. Fa parte di esporta/importa dati.
 - **Esporta per Anki** (scheda Allenati): file di testo con fronte (consegna, posizione FEN e collegamento a Lichess), retro (mossa migliore e alternative) ed etichetta, da importare in Anki.
 - **Scorciatoie da tastiera** elencate nelle Impostazioni.

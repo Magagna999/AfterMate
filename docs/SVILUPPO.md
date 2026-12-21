@@ -193,6 +193,13 @@ Misure fatte prima di cambiare (pannello su Chromium, dati simulati): avvio fino
 - **Controlli automatici**: `tests/network.test.mjs` (indirizzi consentiti, permessi), `tests/privacy.test.mjs` (sezioni GDPR in it/en, stessi link, pagine aggiornate), `tests/e2e` (cancellazione completa, link nella lingua giusta).
 - **Da decidere/fare a mano**: l'identità e il contatto pubblici dello sviluppatore (oggi: segnalazioni su GitHub; email facoltativa con `node scripts/set-links.mjs --contact <email>`); se un giorno ci fossero raccolta di dati, account, pubblicità o un server, serve rifare la valutazione (basi giuridiche, registro dei trattamenti, eventuale DPIA); per un parere vincolante rivolgersi a un legale o al Garante.
 
+## Fase 19 – Lezioni sulle aperture e uscita dal libro
+**Autocritica sulle guide precedenti:** tre frasi generiche per apertura, nessuna mossa spiegata, nessuna trappola, nessuna verifica con il motore (solo che la linea principale fosse legale), testi scritti da me senza revisione di un giocatore forte.
+- **Lezioni** (`data/lessons.js`, caricate solo alla scheda Aperture): per 10 aperture, 4–5 mosse chiave commentate (ognuna con la sua scacchiera), trappole e deviazioni. Le trappole e le linee sono state controllate con Stockfish (`node scripts/verify-lines.cjs traps|lessons|main`): i due matti sono matti, «Arca di Noè» ed «Elefante» valgono −4/−4,5, il Fegato fritto +1,2, tutte le linee principali sono tra −0,5 e +0,8. Il controllo ha già corretto un testo che prometteva un vantaggio al Bianco in una linea in realtà equilibrata (Londra).
+- **Test** (`tests/lessons.test.mjs`): linee legali, mosse chiave ordinate e dentro la linea, testi completi, matti veri e **numero di mossa del commento = mossa mostrata** (questo test ha trovato 4 errori di numerazione miei: «5...Bb4+» invece di 6, «9.c3» invece di 8, «7.h4» invece di 6, «6.Be3 e5 7.Nb3»).
+- **Uscita dal libro** (`openings.js → exit`, `views/review.js`): dalla quarta semi-mossa dice «la teoria nota arriva alla mossa N, poi il Bianco/Nero (tu) ha giocato X; il libro conosceva: …». Il libro elenca linee con un nome: un'uscita non è per forza un errore.
+- **Limiti**: solo 10 aperture su 30 hanno la lezione; le altre 20 restano con la guida breve. Testi solo in italiano e inglese e non rivisti da un giocatore forte: il motore controlla le mosse, non la qualità didattica. Il repertorio dell'avversario non è collegato alle lezioni.
+
 ## Checklist prima di dire «fatto»
 1. `npm run lint && npm run typecheck && npm test && npm run test:e2e` tutti verdi (un test instabile si indaga, non si ignora).
 2. Screenshot reali del pannello (440 px) di ogni schermata toccata, in almeno due lingue: niente testi troncati, niente elementi fuori posto.

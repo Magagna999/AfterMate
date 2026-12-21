@@ -35,6 +35,18 @@ export function createBook(data) {
   const famByName = new Map(families.map((f) => [f.name, f]));
   const famByKey = new Map(families.map((f) => [f.key, f]));
 
+  // Per ogni inizio di partita noto, quali mosse seguono nel libro (con quante varianti): costruito solo alla prima richiesta.
+  let next = null;
+  const nextMoves = () => {
+    if (next) return next;
+    next = new Map();
+    for (const r of rows) for (let k = 0; k < r.sans.length; k++) {
+      const key = r.sans.slice(0, k).join(' '), m = next.get(key) || next.set(key, new Map()).get(key);
+      m.set(r.sans[k], (m.get(r.sans[k]) || 0) + 1);
+    }
+    return next;
+  };
+
   return {
     size: rows.length, families,
     family: (name) => famByName.get(name) || null,
@@ -42,6 +54,19 @@ export function createBook(data) {
     identify(sans) {
       for (let n = Math.min(sans.length, maxLen); n > 0; n--) { const r = byMoves.get(sans.slice(0, n).join(' ')); if (r) return r; }
       return null;
+    },
+    /**
+     * Dove la partita esce dal libro: { inBook: semi-mosse conosciute, played: mossa giocata, options: [{san, n}] le mosse note
+     * in quel punto, dalle più frequenti }. null se tutta la partita è nel libro. Il libro elenca le linee con un nome:
+     * un'uscita non è per forza un errore.
+     */
+    exit(sans) {
+      const idx = nextMoves();
+      let n = 0;
+      while (n < sans.length && idx.get(sans.slice(0, n).join(' '))?.has(sans[n])) n++;
+      if (n >= sans.length) return null;
+      const opts = [...(idx.get(sans.slice(0, n).join(' ')) || [])].map(([san, c]) => ({ san, n: c })).sort((a, b) => b.n - a.n || (a.san < b.san ? -1 : 1));
+      return { inBook: n, played: sans[n], options: opts.slice(0, 3) };
     },
     /** Dal nome di chess.com («Italian Game Two Knights Defense») alla riga più vicina; null se non c'è. */
     lookup(name) {
