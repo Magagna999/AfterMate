@@ -318,6 +318,8 @@ export const ES = {
   'pp.learn': 'Aprender esta línea',
   'pp.learned': 'Añadido: {n} ejercicios en Entrena.',
   'src.h': 'Pegar un PGN',
+  'op.puzBtn': 'Entrenar los puzles de esta apertura ({n})',
+  'op.puzDone': '{n} puzles añadidos a Entrenar.',
   'rv.exit': 'Fuera del libro: la teoría conocida llega hasta la jugada {m}. Después las {who} jugaron {mv}.',
   'rv.exitOpts': 'El libro conocía: {opts}.',
   'rv.exitMe': 'tú',

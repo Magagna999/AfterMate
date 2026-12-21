@@ -31,6 +31,7 @@ ChessKing fügt Chrome eine Seitenleiste hinzu, damit du dich im Schach verbesse
 • Offene Lichess-Datenbank enthalten (3865 Eröffnungen und Varianten), auch offline
 • Suche nach Name oder ECO-Code, Stellungsvorschau, Kurzleitfäden für 30 Haupteröffnungen mit Niveau und Hauptvariante (Italienisch und Englisch)
 • Lektionen zu 30 Eröffnungen: Schlüsselzüge mit Brett, Fallen, was tun, wenn der Gegner abweicht; in der Auswertung, wo die Partie die Theorie verlässt
+• Rätsel zu jeder Eröffnung (Schlüsselzüge und taktische Schläge), mit gestaffelter Wiederholung
 • „Diese Variante lernen“: Die Variante wird zu Wiederholungsaufgaben
 • „Mein Repertoire“: Speichere die Linien, die du spielst (Weiß oder Schwarz), und trainiere sie gemeinsam
 

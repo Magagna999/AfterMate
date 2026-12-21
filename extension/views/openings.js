@@ -5,11 +5,11 @@ import { esc, icon } from '../ui.js';
 import { loadBook } from '../openings.js';
 import { t, getLang } from '../i18n.js';
 import { addLine, byColor, clean, hasLine, removeLine } from '../repertoire.js';
-import { lineItems, mergeItems } from '../training.js';
+import { lineItems, mergeItems, puzzleItems } from '../training.js';
 import { cleanItems } from '../sanitize.js';
 import { me } from './shared.js';
 
-let guides = {}, lessons = {}, book = null, cur = null, focus = null, rep = [];      // famiglia aperta e variante da evidenziare
+let guides = {}, lessons = {}, puzzles = {}, book = null, cur = null, focus = null, rep = [];      // famiglia aperta e variante da evidenziare
 const MAX_ROWS = 60;
 
 const loadRep = async () => { rep = clean((await chrome.storage.local.get('rep:lines'))['rep:lines']); };
@@ -57,6 +57,15 @@ function lessonFor(name) {
   const k = Object.keys(lessons).filter((x) => name.startsWith(x + ' ')).sort((a, b) => b.length - a.length)[0];
   return k ? lessons[k] : null;
 }
+// Puzzle della lezione (data/puzzles.js): si trasformano in esercizi di Allenati con il pulsante della guida.
+function puzzlesFor(name) {
+  const k = lessons[name] ? name : Object.keys(lessons).filter((x) => name.startsWith(x + ' ')).sort((a, b) => b.length - a.length)[0];
+  return k && puzzles[k] ? { key: k, list: puzzles[k] } : null;
+}
+function puzzleBtn(name) {
+  const p = puzzlesFor(name); if (!p) return '';
+  return `<button type="button" class="btn block" data-puz="${esc(p.key)}"><span>${t('op.puzBtn', { n: p.list.length })}</span></button>`;
+}
 function lessonHtml(name, g) {
   const l = lessonFor(name); if (!l) return '';
   const lang = getLang() === 'it' ? 'it' : 'en', flip = g.side === 'b', sans = l.line.split(' ');
@@ -72,7 +81,7 @@ function guideCard(name) {
   const [idea, plan, watch] = g[getLang() === 'it' ? 'it' : 'en'];
   const item = (ic, k, txt) => `<li>${icon(ic, 16)}<div><b>${t(k)}</b><br>${esc(txt)}</div></li>`;
   const chips = [t(g.side === 'w' ? 'op.sideW' : 'op.sideB'), t(LEVEL[g.level - 1]), t(STYLE[g.style])].map((x) => `<span class="gchip">${esc(x)}</span>`).join('');
-  const lesson = lessonHtml(name, g);
+  const lesson = lessonHtml(name, g) + puzzleBtn(name);
   const key = rowView({ sans: g.key.split(' '), name: name, eco: '', short: t('op.gKey') }, false);
   return `<div class="card"><h4>${icon('bulb', 14)}${t('op.gTitle')}</h4><div class="gchips">${chips}</div><ul class="tips">${item('target', 'op.gIdea', idea)}${item('crown', 'op.gPlan', plan)}${item('alert', 'op.gWatch', watch)}</ul>${key}${lesson}${['it', 'en'].includes(getLang()) ? '' : `<p class="ev small">${t('op.gLang')}</p>`}</div>`;
 }
@@ -111,12 +120,12 @@ function render() {
 
 export async function showOpenings() {
   await loadRep(); render();
-  if (!book) { try { book = await loadBook(); [guides, lessons] = await Promise.all([import('../data/guides.js').then((m) => m.GUIDES), import('../data/lessons.js').then((m) => m.LESSONS)]); } catch { $('op-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } render(); }
+  if (!book) { try { book = await loadBook(); [guides, lessons, puzzles] = await Promise.all([import('../data/guides.js').then((m) => m.GUIDES), import('../data/lessons.js').then((m) => m.LESSONS), import('../data/puzzles.js').then((m) => m.PUZZLES)]); } catch { $('op-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } render(); }
 }
 
 /** Apre la scheda Aperture sulla variante che corrisponde al nome (come lo scrive chess.com). */
 export async function openOpening(name) {
-  try { book = book || await loadBook(); [guides, lessons] = await Promise.all([import('../data/guides.js').then((m) => m.GUIDES), import('../data/lessons.js').then((m) => m.LESSONS)]); } catch { return; }
+  try { book = book || await loadBook(); [guides, lessons, puzzles] = await Promise.all([import('../data/guides.js').then((m) => m.GUIDES), import('../data/lessons.js').then((m) => m.LESSONS), import('../data/puzzles.js').then((m) => m.PUZZLES)]); } catch { return; }
   await loadRep();
   const row = book.lookup(name), fam = row && book.familyOf(row);
   $('op-q').value = '';
@@ -134,6 +143,14 @@ $('op-out').addEventListener('click', (e) => {
     const white = sv.dataset.white === '1', line = sv.dataset.rl;
     rep = hasLine(rep, white, line) ? removeLine(rep, (white ? 'w:' : 'b:') + line) : addLine(rep, { line, name: sv.dataset.name, eco: sv.dataset.eco, white });
     saveRep(); sv.setAttribute('aria-pressed', String(hasLine(rep, white, line)));
+    return;
+  }
+  const pz = e.target.closest('[data-puz]');
+  if (pz) {   // «Allena i puzzle»: ogni puzzle diventa un esercizio in Allenati (servono lo username: gli esercizi sono suoi)
+    if (!me()) { pz.querySelector('span').textContent = t('p.needMe'); return; }
+    const items = puzzleItems(puzzles[pz.dataset.puz] || [], me(), pz.dataset.puz, getLang());
+    chrome.storage.local.get('tr:items').then((r) => chrome.storage.local.set({ 'tr:items': mergeItems(cleanItems(r['tr:items']), items) }))
+      .then(() => { pz.querySelector('span').textContent = t('op.puzDone', { n: items.length }); pz.disabled = true; });
     return;
   }
   const del = e.target.closest('[data-rep-del]');

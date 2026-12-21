@@ -318,6 +318,8 @@ export const FR = {
   'pp.learn': 'Apprendre cette ligne',
   'pp.learned': 'Ajouté : {n} exercices dans Entraîne-toi.',
   'src.h': 'Coller un PGN',
+  'op.puzBtn': 'Travailler les problèmes de cette ouverture ({n})',
+  'op.puzDone': '{n} problèmes ajoutés à l’entraînement.',
   'rv.exit': 'Hors théorie : la théorie connue va jusqu’au coup {m}. Ensuite les {who} ont joué {mv}.',
   'rv.exitOpts': 'La théorie connaissait : {opts}.',
   'rv.exitMe': 'toi',

@@ -87,7 +87,7 @@ async function tAnswer(uci) {
   const san = sanFor(it.fen, uci), flip = tFlip();
   const f = $('tfeed'); f.hidden = false; f.className = 'tfeed ' + (ok ? 'ok' : 'no'); f.setAttribute('role', 'status');
   const sub = (it.kind === 'line') ? (ok ? t('tr.lineOk') : t('tr.lineNo', { best: it.bestSan })) : (ok ? t('tr.okSub', { san, ev: it.ev }) : t('tr.noSub', { best: it.bestSan, ev: it.ev, played: it.playedSan, loss: Math.round(it.loss) }));
-  f.innerHTML = `${icon(ok ? 'check' : 'alert', 16)} ${t(ok ? 'tr.ok' : 'tr.no')}<small>${esc(sub)}</small>`;
+  f.innerHTML = `${icon(ok ? 'check' : 'alert', 16)} ${t(ok ? 'tr.ok' : 'tr.no')}<small>${esc(sub)}</small>${it.note ? `<small class="tnote">${esc(it.note)}</small>` : ''}`;
   if (!ok) { const b = it.good[0]; $('tarrows').innerHTML = arrow(b.slice(0, 2), b.slice(2, 4), 'var(--arrow-1)', flip, 0.2); }
   $('t-show').hidden = true; $('t-next').hidden = false;
   $('t-next').firstElementChild.textContent = S.T.i + 1 >= S.T.list.length ? t('tr.again') : t('tr.next');
@@ -101,7 +101,7 @@ $('t-show').addEventListener('click', () => {
   const it = S.T.item; S.T.done = true;
   const b = it.good[0]; $('tarrows').innerHTML = arrow(b.slice(0, 2), b.slice(2, 4), 'var(--arrow-1)', tFlip(), 0.2);
   const f = $('tfeed'); f.hidden = false; f.className = 'tfeed no';
-  f.innerHTML = `${icon('info', 16)} ${esc(it.bestSan)}<small>${esc(it.kind === 'line' ? t('tr.lineNo', { best: it.bestSan }) : t('tr.noSub', { best: it.bestSan, ev: it.ev, played: it.playedSan, loss: Math.round(it.loss) }))}</small>`;
+  f.innerHTML = `${icon('info', 16)} ${esc(it.bestSan)}<small>${esc(it.kind === 'line' ? t('tr.lineNo', { best: it.bestSan }) : t('tr.noSub', { best: it.bestSan, ev: it.ev, played: it.playedSan, loss: Math.round(it.loss) }))}</small>${it.note ? `<small class="tnote">${esc(it.note)}</small>` : ''}`;
   $('t-show').hidden = true; $('t-next').hidden = false;
   $('t-next').firstElementChild.textContent = S.T.i + 1 >= S.T.list.length ? t('tr.again') : t('tr.next');
   chrome.storage.local.get('tr:items').then((r) => chrome.storage.local.set({ 'tr:items': cleanItems(r['tr:items']).map((x) => (x.id === it.id && x.me === it.me ? grade(it, false) : x)) })).then(markPractice);

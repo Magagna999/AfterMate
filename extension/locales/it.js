@@ -322,6 +322,8 @@ export const IT = {
   'pp.learn': 'Impara questa linea',
   'pp.learned': 'Aggiunta: {n} esercizi in Allenati.',
   'src.h': 'Incolla un PGN',
+  'op.puzBtn': 'Allena i puzzle di questa apertura ({n})',
+  'op.puzDone': '{n} puzzle aggiunti ad Allenati.',
   'rv.exit': 'Fuori dal libro: la teoria nota arriva alla mossa {m}. Poi il {who} ha giocato {mv}.',
   'rv.exitOpts': 'Il libro conosceva: {opts}.',
   'rv.exitMe': 'tu',

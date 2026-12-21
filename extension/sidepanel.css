@@ -744,3 +744,5 @@ body{background:
 .lesson .lsnote{margin:6px 2px 8px;color:var(--muted);font-size:12.5px;line-height:1.5}
 .lesson>summary{display:flex;justify-content:space-between;gap:8px}
 .exitbook{margin:6px 2px 2px;font-size:12px;color:var(--muted);line-height:1.45}
+.tfeed .tnote{margin-top:6px}
+.lessons+.btn,.card>.btn[data-puz]{margin-top:12px}
