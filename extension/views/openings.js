@@ -6,6 +6,7 @@ import { loadBook } from '../openings.js';
 import { t, getLang } from '../i18n.js';
 import { addLine, byColor, clean, hasLine, removeLine } from '../repertoire.js';
 import { lineItems, mergeItems } from '../training.js';
+import { cleanItems } from '../sanitize.js';
 import { me } from './shared.js';
 
 let guides = {}, book = null, cur = null, focus = null, rep = [];      // famiglia aperta e variante da evidenziare
@@ -123,7 +124,7 @@ $('op-out').addEventListener('click', (e) => {
   if (e.target.closest('#rep-train')) {
     if (!me()) { $('rep-msg').textContent = t('p.needMe'); return; }
     const items = rep.flatMap((x) => lineItems(x.line, x.white, me(), x.name, Date.now(), true));
-    chrome.storage.local.get('tr:items').then(({ 'tr:items': old = [] }) => chrome.storage.local.set({ 'tr:items': mergeItems(old, items) }))
+    chrome.storage.local.get('tr:items').then((r) => chrome.storage.local.set({ 'tr:items': mergeItems(cleanItems(r['tr:items']), items) }))
       .then(() => { $('rep-msg').textContent = t('rep.trained', { n: items.length }); });
   }
 });

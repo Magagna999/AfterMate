@@ -318,6 +318,7 @@ export const DE = {
   'pp.learn': 'Diese Variante lernen',
   'pp.learned': 'Hinzugefügt: {n} Übungen unter Trainieren.',
   'src.h': 'PGN einfügen',
+  'st.support': 'Spendiere mir einen Kaffee',
   'pr.topH': 'Die Eröffnungen, die du am häufigsten spielst',
   'rep.title': 'Mein Repertoire',
   'rep.hint': 'Tipp: Nutze bei den Varianten „Im Repertoire speichern“, um deine Linien hier zu sammeln und gemeinsam zu trainieren.',

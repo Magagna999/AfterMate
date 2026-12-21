@@ -7,6 +7,7 @@ import { h, raw } from '../html.js';
 import { findPatterns } from '../patterns.js';
 import { t } from '../i18n.js';
 import { logErr } from '../errlog.js';
+import { cleanItems, cleanRecords } from '../sanitize.js';
 import { buildBackup, mergeBackup, parseBackup } from '../backup.js';
 
 // ---------- Progressi nel tempo ----------
@@ -16,12 +17,12 @@ export async function recordProgress() {
   if (!m || !hasMe(S.R.g)) return;
   try {
     const rec = { ...gameRecord(S.R, S.R.cl, gameIdOf(S.R.g) || S.R.g.url), me: m };
-    const { 'st:records': all = [] } = await chrome.storage.local.get('st:records');
+    const all = cleanRecords((await chrome.storage.local.get('st:records'))['st:records']);
     const next = [rec, ...all.filter((x) => !(x.id === rec.id && x.me === m))].sort((a, b) => b.t - a.t).slice(0, 400);
     await chrome.storage.local.set({ 'st:records': next });
     const items = makeItems(S.R, S.R.cl, gameIdOf(S.R.g) || S.R.g.url, m);
     if (items.length) {
-      const { 'tr:items': old = [] } = await chrome.storage.local.get('tr:items');
+      const old = cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']);
       await chrome.storage.local.set({ 'tr:items': mergeItems(old, items) });
     }
   } catch (e) { logErr('progressi', e); }
@@ -30,7 +31,7 @@ export async function recordProgress() {
 export async function renderProgress() {
   const out = $('prog-out');
   const m = me().toLowerCase();
-  const { 'st:records': all = [] } = await chrome.storage.local.get('st:records');
+  const all = cleanRecords((await chrome.storage.local.get('st:records'))['st:records']);
   const s = summarizeProgress(all.filter((x) => x.me === m));
   $('prog-empty').hidden = !!s;
   if (!s) { out.innerHTML = m ? '' : `<div class="warnbox">${icon('info', 18)}<span>${t('pr.needMe')}</span></div>`; return; }

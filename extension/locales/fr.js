@@ -318,6 +318,7 @@ export const FR = {
   'pp.learn': 'Apprendre cette ligne',
   'pp.learned': 'Ajouté : {n} exercices dans Entraîne-toi.',
   'src.h': 'Coller un PGN',
+  'st.support': 'Offre-moi un café',
   'pr.topH': 'Les ouvertures que tu joues le plus',
   'rep.title': 'Mon répertoire',
   'rep.hint': 'Astuce : dans les variantes, utilise « Enregistrer dans le répertoire » pour garder ici tes lignes et les travailler toutes ensemble.',

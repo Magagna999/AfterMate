@@ -318,6 +318,7 @@ export const EN = {
   'pp.learn': 'Learn this line',
   'pp.learned': 'Added: {n} exercises in Train.',
   'src.h': 'Paste a PGN',
+  'st.support': 'Buy me a coffee',
   'pr.topH': 'The openings you play most',
   'rep.title': 'My repertoire',
   'rep.hint': 'Tip: in the variations use “Save to repertoire” to keep the lines you play here and train them all together.',

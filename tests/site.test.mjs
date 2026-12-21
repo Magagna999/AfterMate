@@ -8,7 +8,8 @@ for (const f of ['docs/index.html', 'docs/en.html']) {
     const html = readFileSync(f, 'utf8');
     assert.doesNotMatch(html, /<(script|iframe)\b/i);
     for (const m of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
-      if (/^https?:/.test(m[1])) { assert.match(m[1], /^https:\/\/github\.com\/Magagna999\/ChessKing/, m[1]); continue; }
+      // solo i nostri link e la pagina di donazione
+      if (/^https?:/.test(m[1])) { assert.match(m[1], /^https:\/\/(github\.com\/Magagna999\/ChessKing|(www\.)?buymeacoffee\.com\/)/, m[1]); continue; }
       assert.ok(existsSync('docs/' + m[1]), `manca docs/${m[1]}`);
     }
   });

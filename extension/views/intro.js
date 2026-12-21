@@ -1,8 +1,10 @@
 // Primo avvio (guida in 3 passi), «Novità» della versione e link per le segnalazioni.
 import { $ } from './shared.js';
+import { supportUrl } from '../config.js';
 
 const VER = chrome.runtime.getManifest().version;
 $('ver').textContent = 'ChessKing ' + VER;
+if (supportUrl()) { $('link-support').href = supportUrl(); $('link-support').hidden = false; }   // donazione volontaria: nessuna funzione dipende da essa
 const ob = $('onboard');
 const markSeen = () => chrome.storage.local.set({ onboarded: true, seenVersion: VER });
 // Con la guida aperta il resto della pagina non è raggiungibile (né col mouse né con Tab)

@@ -318,6 +318,7 @@ export const ES = {
   'pp.learn': 'Aprender esta línea',
   'pp.learned': 'Añadido: {n} ejercicios en Entrena.',
   'src.h': 'Pegar un PGN',
+  'st.support': 'Invítame a un café',
   'pr.topH': 'Las aperturas que más juegas',
   'rep.title': 'Mi repertorio',
   'rep.hint': 'Consejo: en las variantes usa «Guardar en el repertorio» para tener aquí las líneas que juegas y entrenarlas todas juntas.',

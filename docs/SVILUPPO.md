@@ -182,6 +182,10 @@ Misure fatte prima di cambiare (pannello su Chromium, dati simulati): avvio fino
 - **Qualità**: ESLint più severo (variabili inutilizzate come errore, `eqeqeq`, `prefer-const`, `no-var`), controllo dei tipi esteso a 9 moduli in più, rimosso codice morto (`LOGO`).
 - **Non fatto**: motore multi-thread (richiede un'altra build di Stockfish e intestazioni COOP/COEP), compressione dei dati delle aperture (≈ 90 KB nello zip), riscrittura del CSS (nessun vantaggio misurabile a runtime).
 
+## Fase 17 – Dati rovinati e link di sostegno
+- **Lettura prudente dei dati salvati** (`sanitize.js`): un test con valori rovinati in `chrome.storage.local` (stringhe al posto di elenchi, voci incomplete, tipi sbagliati) ha trovato errori reali (`filter is not a function` in Allenati, Progressi e import). Ora ogni lettura di `tr:items`, `st:records`, `tr:days`, `rep:lines` passa dai pulitori e scarta ciò che non serve; l'esportazione/importazione usa gli stessi controlli (più severi: un esercizio deve avere posizione e mosse).
+- **Link «Offrimi un caffè»**: `extension/config.js` (`SUPPORT_URL`, vuoto = nessun pulsante) e `scripts/set-links.mjs --coffee <https://…>` che aggiorna in un colpo codice, informativa privacy («Sostegno volontario»), README e sito; `--coffee ''` lo toglie. Un test controlla che, se il link c'è, la privacy lo dichiari. Nessuna funzione dipende dalla donazione.
+
 ## Checklist prima di dire «fatto»
 1. `npm run lint && npm run typecheck && npm test && npm run test:e2e` tutti verdi (un test instabile si indaga, non si ignora).
 2. Screenshot reali del pannello (440 px) di ogni schermata toccata, in almeno due lingue: niente testi troncati, niente elementi fuori posto.

@@ -158,7 +158,7 @@ test('tema scacchiera e pulsante Lichess dopo un’analisi', T, () => withPanel(
 
 test('dati: esporta, azzera e reimporta il backup', T, () => withPanel(async ({ page, errors, reload }) => {
   const recs = [64, 70, 66].map((a, i) => ({ id: 'd' + i, me: 'giulia', t: i, white: true, tc: 'blitz', opp: 'x', score: 1, acc: a, moves: 30, opening: 'Italian Game', ph: { opening: 1, middle: 2, end: 3 }, k: { blunder: 0, mistake: 0, inacc: 0, brill: 0 } }));
-  await setStore(page, { me: 'Giulia', 'st:records': recs, 'tr:items': [{ id: 'x1', me: 'giulia', t: 1, box: 2 }] }); await reload();
+  await setStore(page, { me: 'Giulia', 'st:records': recs, 'tr:items': [{ id: 'x1', me: 'giulia', t: 1, box: 2, fen: 'x', good: ['e2e4'], white: true }] }); await reload();
   await page.click('[data-tab=progress]');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#btn-export')]);
   assert.match(dl.suggestedFilename(), /^chessking-backup-\d{4}-\d{2}-\d{2}\.json$/);
@@ -510,6 +510,16 @@ test('cache a rotazione sul vero chrome.storage: tiene solo gli elementi più re
     return { keys, after };
   });
   assert.deepEqual(r.keys, ['zz:5', 'zz:6', 'zz:7']); assert.deepEqual(r.after, ['zz:big']);
+  assert.deepEqual(errors, []);
+}));
+
+test('dati salvati rovinati: nessun errore e le schede si aprono comunque', T, () => withPanel(async ({ page, reload, errors }) => {
+  await setStore(page, { me: 42, lang: 'xx', board: 'rosa', speed: 'veloce', 'tr:items': 'x', 'tr:days': [1, 2], 'st:records': { a: 1 }, 'rep:lines': { a: 1 }, 'cc:index': 'rotto', 'an:index': 7, src: 5, onboarded: 'forse', seenVersion: null });
+  await reload();
+  for (const tab of ['game', 'scout', 'progress', 'train', 'openings']) { await page.click(`[data-tab=${tab}]`); await page.waitForTimeout(400); assert.equal(await page.isVisible(`#tab-${tab}`), true, tab); }
+  await setStore(page, { 'tr:items': [null, 5, { id: 1 }, { id: 'a', me: 'x' }], 'st:records': [null, { id: 'x' }, { acc: 'no' }], 'rep:lines': [null, { id: 1 }, { id: 'w:x', line: 'zzz qqq', name: 'N', eco: 'E', white: true }] });
+  await reload();
+  for (const tab of ['progress', 'train', 'openings']) { await page.click(`[data-tab=${tab}]`); await page.waitForTimeout(400); assert.equal(await page.isVisible(`#tab-${tab}`), true, tab); }
   assert.deepEqual(errors, []);
 }));
 
