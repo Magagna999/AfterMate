@@ -124,8 +124,8 @@ export const GUIDES = {
   },
   "Queen's Indian Defense": {
     side: "b", level: 2, style: "positional", key: "d4 Nf6 c4 e6 Nf3 b6",
-    it: ["Il Nero fianchetta l'alfiere di donna con ...b6 e ...Bb7 e controlla e4 con le pedine e i pezzi. Difesa solida e flessibile.", "Sviluppa ...Bb7, ...Be7, arrocca e prepara ...d5 o ...c5. Obiettivo: un gioco chiaro e un buon controllo del centro.", "Dopo g3 il Bianco contrasta la diagonale: attento a non restare passivo. Evita di indebolire il centro con ...d5 troppo presto."],
-    en: ["Black fianchettoes the queen's bishop with ...b6 and ...Bb7 and controls e4 with pawns and pieces. A solid, flexible defence.", "Develop ...Bb7, ...Be7, castle and prepare ...d5 or ...c5. Aim for clear play and good control of the centre.", "After g3 White challenges the diagonal: do not stay passive. Avoid weakening the centre with ...d5 too soon."],
+    it: ["Il Nero fianchetta l'alfiere di donna con ...b6 e ...Bb7 e controlla e4 con i pedoni e i pezzi. Difesa solida e flessibile.", "Sviluppa ...Bb7, ...Be7, arrocca e prepara ...d5 o ...c5. Obiettivo: un gioco chiaro e un buon controllo del centro.", "Dopo g3 il Bianco contrasta la diagonale: attento a non restare passivo. Non avere fretta di giocare ...d5: prima sviluppa e tieni sotto controllo e4."],
+    en: ["Black fianchettoes the queen's bishop with ...b6 and ...Bb7 and controls e4 with pawns and pieces. A solid, flexible defence.", "Develop ...Bb7, ...Be7, castle and prepare ...d5 or ...c5. Aim for clear play and good control of the centre.", "After g3 White challenges the diagonal: do not stay passive. Do not rush ...d5: develop first and keep e4 under control."],
   },
   "Semi-Slav Defense": {
     side: "b", level: 3, style: "tactical", key: "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6",
@@ -149,7 +149,7 @@ export const GUIDES = {
   },
   "Bogo-Indian Defense": {
     side: "b", level: 2, style: "solid", key: "d4 Nf6 c4 e6 Nf3 Bb4+",
-    it: ["Il Nero dà scacco con ...Bb4+ dopo Nf3 e obbliga il Bianco a una scelta. Alternativa solida alla Nimzo-Indiana.", "Sviluppa ...b6, ...Bb7 o ...d5 e arrocca. Se il Bianco cambia l'alfiere, cerca ...Be7 e un gioco sano.", "Non lasciare che il Bianco prenda facilmente il centro con e4. Evita di cambiare l'alfiere senza una ragione precisa."],
-    en: ["Black checks with ...Bb4+ after Nf3 and forces White to choose. A solid alternative to the Nimzo-Indian.", "Develop with ...b6, ...Bb7 or ...d5 and castle. If White trades the bishop, aim for ...Be7 and a healthy game.", "Do not let White take the centre easily with e4. Avoid trading the bishop without a clear reason."],
+    it: ["Il Nero dà scacco con ...Bb4+ dopo Nf3 e obbliga il Bianco a una scelta. Alternativa solida alla Nimzo-Indiana.", "Sviluppa ...b6, ...Bb7 o ...d5 e arrocca. Dopo Bd2 puoi cambiare gli alfieri o ritirare ...Be7: entrambe le scelte sono solide.", "Non lasciare che il Bianco prenda facilmente il centro con e4. Evita di cambiare l'alfiere senza una ragione precisa."],
+    en: ["Black checks with ...Bb4+ after Nf3 and forces White to choose. A solid alternative to the Nimzo-Indian.", "Develop with ...b6, ...Bb7 or ...d5 and castle. After Bd2 you can trade bishops or retreat with ...Be7: both choices are solid.", "Do not let White take the centre easily with e4. Avoid trading the bishop without a clear reason."],
   },
 };

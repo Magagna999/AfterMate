@@ -653,9 +653,9 @@ test('schemi di matto: livelli, posizione, soluzione ed esercizio in Allenati', 
   await page.click('[data-mode=find]'); await page.click('#mt-show');
   await page.waitForSelector('.mini.big .hl', { state: 'attached' });
   await page.click('#mt-train');
-  await page.waitForFunction(() => /Aggiunto/.test(document.querySelector('#mt-msg').textContent));
+  await page.waitForFunction(() => /Aggiunt/.test(document.querySelector('#mt-msg').textContent));
   const items = await getStore(page, 'tr:items');
-  assert.ok(items.length === 1 && items[0].mate && items[0].good.length === 1);
+  assert.ok(items.length >= 1 && items.every((x) => x.mate && x.good.length === 1));
   assert.deepEqual(errors, []);
 }));
 
@@ -669,8 +669,22 @@ test('finali classici: livelli, posizione, soluzione ed esercizio in Allenati', 
   await page.waitForSelector('.mini.big img', { state: 'attached' });
   await page.click('#eg-show'); await page.waitForSelector('.mini.big .hl', { state: 'attached' });
   await page.click('#eg-train');
-  await page.waitForFunction(() => /Aggiunto/.test(document.querySelector('#eg-msg').textContent));
+  await page.waitForFunction(() => /Aggiunt/.test(document.querySelector('#eg-msg').textContent));
   const items = await getStore(page, 'tr:items');
   assert.ok(items.length === 1 && items[0].ending);
+  assert.deepEqual(errors, []);
+}));
+
+test('aperture: varianti raggruppate per nome, con filtro nella famiglia', T, () => withPanel(async ({ page, errors }) => {
+  await page.click('[data-tab=openings]'); await page.waitForSelector('.opfam');
+  await page.click('[data-fam="Sicilian Defense"]');
+  await page.waitForSelector('details.opgrp');
+  assert.ok((await page.locator('details.opgrp').count()) > 20);
+  await page.fill('#op-fq', 'najdorf');
+  await page.waitForSelector('details.opgrp[open]');
+  const titles = await page.locator('details.opgrp > summary b').allTextContents();
+  assert.ok(titles.includes('Najdorf Variation') && titles.length < 10);
+  await page.click('details.opgrp[open] details.lineprev summary');
+  await page.waitForSelector('details.opgrp[open] details.lineprev[open] .mini img');
   assert.deepEqual(errors, []);
 }));

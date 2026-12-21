@@ -760,3 +760,10 @@ button.gchip{cursor:pointer}button.gchip.on{background:var(--grad-hot);color:#2b
 .gmoms{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:8px}
 #study-sw{flex-wrap:wrap}
 #study-sw button{flex:1 1 auto;min-width:0;padding:7px 6px;font-size:13px;overflow-wrap:anywhere}
+/* varianti raggruppate */
+details.opgrp{margin:0 0 6px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+details.opgrp>summary{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;cursor:pointer;list-style:none}
+details.opgrp>summary::-webkit-details-marker{display:none}
+details.opgrp[open]>summary{border-bottom:1px solid var(--border)}
+details.opgrp>details.lineprev{margin:6px 8px}
+#op-fq{width:100%;margin:6px 0 10px;padding:9px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text)}

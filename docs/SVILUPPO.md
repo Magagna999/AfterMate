@@ -231,14 +231,19 @@ Misure fatte prima di cambiare (pannello su Chromium, dati simulati): avvio fino
 - `scripts/fetch-games.mjs` scarica da Wikipedia (curl, host `en.wikipedia.org` solo in fase di sviluppo, **non** nel plugin) il movetext e lo verifica: mosse legali, numerazione continua, cognomi, confronto con i diagrammi. Le pagine che non superano i controlli sono scartate.
 - `scripts/build-games.mjs` aggiunge apertura/ECO (database interno), valutazioni di Stockfish (300 ms a posizione), momenti critici e posizioni «trova la mossa» (mossa del vincitore unica, ≥ 80 cp sulla seconda) e scrive `extension/data/games.js`.
 - UI in `extension/views/games.js` (selettore Aperture | Partite celebri, filtro per livello, viewer con frecce ← →). Esercizi: `gameItems` in `training.js`.
-- Limiti: 13 partite; livello stimato dalla lunghezza; i testi «perché è famosa» sono sintesi nostre dalle voci di Wikipedia, non riviste da un giocatore forte.
+- Limiti: 17 partite; livello stimato dalla lunghezza; i testi «perché è famosa» sono sintesi nostre dalle voci di Wikipedia, non riviste da un giocatore forte.
 
 ## Fase 22 – Schemi di matto
 - `scripts/mates-lib.mjs` legge i diagrammi di «Checkmate pattern» (Wikipedia): se manca il re bianco lo aggiunge in una casa che non cambia il matto; verifica che sia scacco matto e cerca, «spostando indietro» un pezzo, una posizione precedente in cui il matto in 1 è unico.
-- `scripts/build-mates.mjs` (26 schemi scelti a mano, testi it/en nostri, livello nostro) scrive `extension/data/mates.js`. UI: `views/mates.js`; esercizi: `mateItem` in `training.js`.
+- `scripts/build-mates.mjs` (27 schemi scelti a mano, testi it/en nostri, livello nostro) scrive `extension/data/mates.js`. UI: `views/mates.js`; esercizi: `mateItem` in `training.js`.
 - Limiti: la posizione precedente è ricostruita dal programma (non è quella di una partita); i livelli sono una stima; finali (Lucena, Philidor…) non ancora coperti; testi non riletti da un istruttore.
 
 ## Fase 23 – Finali classici
 - `scripts/build-endgames.mjs`: 6 posizioni (Lucena, 2 Philidor torre+pedone con tratto diverso, donna vs torre, torre+alfiere vs torre, re+pedone). Ogni disposizione deve comparire tra i diagrammi della pagina Wikipedia; Stockfish (6 s a posizione) conferma «vince/patta» (per Philidor 1749 trova matto in 19, come scritto dalla pagina). Esercizio solo se la mossa migliore è unica (≥ 150 cp sulla seconda): oggi solo Philidor con tratto al Bianco.
 - UI `views/endings.js`; esercizio `endingItem` in `training.js`.
-- Limiti: sono solo 6 finali; il verdetto del finale re+pedone non è nella didascalia ma solo del motore; livelli stimati; non riletti da un istruttore.
+- Limiti: 20 finali; per le fortezze (alfiere sbagliato, torre e pedone contro alfiere, un’eccezione donna contro pedone) Stockfish non può confermare la patta: vale la didascalia di Wikipedia, il motore deve solo non smentirla (valutazione sotto 3 pedoni); il verdetto di re+pedone «davanti al pedone» è solo del motore; livelli stimati; non riletti da un istruttore.
+
+## Fase 24 – Revisione, più contenuti, varianti raggruppate
+- **Aperture**: le varianti di una famiglia sono raggruppate per nome (`groupRows` in `openings.js`): «Famiglia: Variante, Sottovariante» → un gruppo per variante con la linea base per prima, in ordine di codice ECO, filtro di ricerca nella famiglia. Prima erano un elenco piatto per lunghezza, con un tetto di 60 righe (la Najdorf, nella Siciliana, non si vedeva).
+- **Revisione dei testi**: riletti guide e lezioni; corretti 2 errori di sostanza nel Benoni (3.d5 non «chiude la diagonale»; il pedone e4 non c'è ancora a 5.cxd5), una frase fuorviante nella Nimzo-Indiana, un'incoerenza nella Indiana di Donna e nella Bogo-Indiana. Restano non riletti da un giocatore forte.
+- **Contenuti**: 17 partite (+Opera Game, Rotlewi–Rubinstein, Deep Blue–Kasparov 1996 g.1, Carlsen–Nepomniachtchi 2021 g.6; il parser accetta ora la mossa del Nero in un grassetto a parte), 27 schemi di matto con fino a 3 esercizi ciascuno, 20 finali.

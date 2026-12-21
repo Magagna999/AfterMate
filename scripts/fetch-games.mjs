@@ -33,7 +33,12 @@ export function movetext(wiki) {
   for (const line of s.split('\n')) {
     const starts = (x) => /^\s*\d+\s*\.{1,3}\s*[A-Za-z0]/.test(x);
     if (line.startsWith(';') && starts(line.slice(1))) parts.push(line.slice(1));
-    for (const m of line.matchAll(/'''(.+?)'''/g)) if (starts(m[1])) parts.push(m[1]);
+    let prev = false;   // mossa del Nero scritta in un grassetto a parte («'''22. g3''' (see diagram) '''Rxc3'''»): si accetta solo se è un'unica mossa SAN accanto a un segmento numerato; legalità e numerazione successiva la verificano
+    for (const m of line.matchAll(/'''(.+?)'''/g)) {
+      if (starts(m[1])) { parts.push(m[1]); prev = true; }
+      else if (prev && /^(O-O(-O)?|0-0(-0)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=[QRBN])?)[+#]?[!?]*$/.test(m[1].trim())) parts.push(m[1].trim());
+      else prev = false;
+    }
   }
   const tokens = parts.join(' ').replace(/(\d+)\s*(\.{1,3})\s+/g, '$1$2').replace(/\[\[[^\]|]*\|?([^\]]*)\]\]/g, '$1').replace(/&nbsp;|\u00a0/g, ' ').replace(/[!?]+/g, '').replace(/\(diagram\)/gi, '')
     .split(/\s+/).filter(Boolean);

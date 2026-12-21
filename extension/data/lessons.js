@@ -573,8 +573,8 @@ export const LESSONS = {
    },
    {
     "ply": 7,
-    "it": "4.e3 (Rubinstein): la scelta solida del Bianco: sviluppa Bd3 e Nf3 senza dare subito la coppia degli alfieri.",
-    "en": "4.e3 (Rubinstein): White's solid choice: Bd3 and Nf3 follow without immediately giving up the bishop pair."
+    "it": "4.e3 (Rubinstein): la scelta solida del Bianco: sviluppa Bd3 e Nf3 senza ancora decidere se accettare i pedoni doppiati.",
+    "en": "4.e3 (Rubinstein): White's solid choice: Bd3 and Nf3 follow without yet deciding whether to accept doubled pawns."
    },
    {
     "ply": 16,
@@ -883,13 +883,13 @@ export const LESSONS = {
    },
    {
     "ply": 5,
-    "it": "3.d5: il Bianco guadagna spazio e chiude la diagonale dell'alfiere nero in g7.",
-    "en": "3.d5: White gains space and blocks the long diagonal of Black's future g7 bishop."
+    "it": "3.d5: il Bianco guadagna spazio e chiude il centro: il pedone nero c5 non può più catturare in d4 e la struttura diventa asimmetrica.",
+    "en": "3.d5: White gains space and closes the centre: Black's c5 pawn can no longer capture on d4, and the structure becomes asymmetrical."
    },
    {
     "ply": 9,
-    "it": "5.cxd5: il Bianco ha una maggioranza di pedoni al centro (d5, e4); il Nero ne ha una sul lato di donna (a, b, c).",
-    "en": "5.cxd5: White has a central pawn majority (d5, e4); Black has one on the queenside (a, b, c)."
+    "it": "5.cxd5: il Bianco ha un pedone avanzato in d5 e giocherà e4 per costruire il centro; il Nero ha una maggioranza di pedoni sul lato di donna (a, b, c).",
+    "en": "5.cxd5: White has an advanced pawn on d5 and will play e4 to build the centre; Black has a pawn majority on the queenside (a, b, c)."
    },
    {
     "ply": 11,

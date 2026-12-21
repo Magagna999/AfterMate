@@ -9,7 +9,7 @@ let list = [], lvl = 0, cur = null, shown = false;
 const LV = ['op.lv1', 'op.lv2', 'op.lv3'];
 const txt = (e) => (getLang() === 'it' ? e.it : e.en);
 const verdict = (e) => t(e.result === 'white' ? 'op.winW' : e.result === 'black' ? 'op.winB' : 'gm.draw');
-const title = (e) => txt(e).split(/[:.(]/)[0].trim();
+const title = (e) => e.name[getLang() === 'it' ? 'it' : 'en'];
 
 function listHtml() {
   const chip = (v, k) => `<button type="button" class="gchip gf${lvl === v ? ' on' : ''}" data-el="${v}" aria-pressed="${lvl === v}">${t(k)}</button>`;
