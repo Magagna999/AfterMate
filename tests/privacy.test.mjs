@@ -17,6 +17,7 @@ test('l’informativa ha le sezioni GDPR in italiano e in inglese e gli stessi l
 test('mdToHtml: link https, commenti HTML nascosti, nessun link non https', () => {
   const h = mdToHtml('vedi [qui](https://example.com/a) e [no](javascript:alert(1)) x <!--c--><!--/c-->');
   assert.match(h, /<a href="https:\/\/example\.com\/a">qui<\/a>/); assert.doesNotMatch(h, /<a href="javascript/); assert.doesNotMatch(h, /&lt;!--/);
+  assert.doesNotMatch(mdToHtml('a <!<!---->-- b --> c'), /&lt;!--|-->|<!--/);   // commenti annidati/spezzati: nulla di residuo
 });
 test('mdToHtml: titoli, elenchi, grassetto, codice ed escape', () => {
   const h = mdToHtml('# T\n\ntesto **b** `c` <x>\n\n- uno\n  seguito\n- due');

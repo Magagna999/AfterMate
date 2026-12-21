@@ -3,7 +3,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Commenti HTML (segnaposto degli script) tolti; [testo](https://…) diventa un link; solo indirizzi https.
-const inline = (s) => esc(s.replace(/<!--[\s\S]*?-->/g, ''))
+const noComments = (s) => { let prev; do { prev = s; s = s.replace(/<!--[\s\S]*?-->/g, ''); } while (s !== prev); return s.replace(/<!--|-->/g, ''); };   // anche commenti annidati o rimasti a metà
+const inline = (s) => esc(noComments(s))
   .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
 

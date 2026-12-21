@@ -25,7 +25,7 @@ test('nel codice dell’estensione compaiono solo indirizzi della lista consenti
 });
 test('il manifest dichiara solo i siti dell’elenco e nessun permesso di rete in più', () => {
   const m = JSON.parse(readFileSync('extension/manifest.json', 'utf8'));
-  const hosts = [...(m.host_permissions || []), ...(m.optional_host_permissions || [])].map((h) => new URL(h.replace('*', 'x')).hostname);
+  const hosts = [...(m.host_permissions || []), ...(m.optional_host_permissions || [])].map((h) => new URL(h.replaceAll('*', 'x')).hostname);
   assert.deepEqual(hosts.sort(), ['api.chess.com', 'lichess.org', 'www.chess.com']);
   assert.deepEqual((m.permissions || []).sort(), ['sidePanel', 'storage']);
   assert.ok(!m.permissions.includes('tabs') && !m.permissions.includes('history') && !m.permissions.includes('cookies'));
