@@ -29,7 +29,7 @@ ChessKing añade un panel lateral a Chrome para mejorar en ajedrez: revisas tus 
 
 **Aperturas**
 • Base de datos abierta de Lichess incluida (3865 aperturas y variantes), también sin conexión
-• Búsqueda por nombre o código ECO, vista previa de la posición, guías breves de 30 aperturas con nivel y línea principal (italiano e inglés)
+• Búsqueda por nombre o código ECO, vista previa de la posición, guías breves de 30 aperturas con nivel y línea principal (en 5 idiomas)
 • Lecciones de 30 aperturas: jugadas clave con tablero, trampas, qué hacer si el rival se desvía; en la revisión, dónde la partida sale de la teoría
 • Puzles de cada apertura (jugadas clave y golpes tácticos), con repaso espaciado
 • «Aprender esta línea»: la línea se convierte en ejercicios de repaso

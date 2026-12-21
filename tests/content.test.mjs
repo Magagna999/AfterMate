@@ -38,3 +38,16 @@ test('pick: it/en dal dato, es/de/fr dalla traduzione, altrimenti inglese', () =
   assert.equal(pick(b, ['', 'x', 'y'], 'es'), 'hello');
   assert.ok(needsContent('es') && !needsContent('it') && !needsContent('en'));
 });
+
+import { GUIDES } from '../extension/data/guides.js';
+import { GUIDES_TR } from '../extension/data/guides-i18n.js';
+test('guide tradotte: ogni apertura ha es/de/fr con 3 paragrafi e le mosse citate coincidono', () => {
+  assert.deepEqual(Object.keys(GUIDES_TR).sort(), Object.keys(GUIDES).sort());
+  for (const [name, langs] of Object.entries(GUIDES_TR)) {
+    assert.equal(langs.length, 3, name);
+    langs.forEach((paras) => {
+      assert.equal(paras.length, 3, name); assert.ok(paras.every((p) => p.length > 20), name);
+      paras.forEach((p, i) => { for (const mv of GUIDES[name].en[i].match(/(?:\.\.\.|\b)[a-h]x?[a-h]?[1-8]\b|\b[KQRBN][a-h]?x?[a-h][1-8][+#]?|\bO-O\b/g) || []) if (/^[KQRBN]/.test(mv)) assert.ok(p.includes(mv), `${name}: manca ${mv}`); });
+    });
+  }
+});
