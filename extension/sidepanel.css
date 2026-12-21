@@ -737,3 +737,4 @@ body{background:
 .repsave{border:1px solid var(--border-strong);border-radius:999px;padding:3px 12px;text-decoration:none;cursor:pointer;background:none}
 .repsave[aria-pressed=true]{background:var(--grad-hot);color:#2b1200;border-color:transparent;font-weight:700}
 .repsave[aria-pressed=true] span::before{content:"✓ "}
+.setlinks .danger{color:var(--c-blunder)}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChessKing – Privacy policy</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#1a1740}code{background:#eee;padding:1px 4px;border-radius:4px}h1{font-size:28px}h2{margin-top:28px}</style>
+</head><body>
+<h1>Privacy policy – ChessKing</h1>
+<p><strong>Last updated:</strong> 21 December 2026</p>
+<p><strong>In short:</strong> ChessKing runs entirely on your device. The developer <strong>does not receive, collect or sell any personal data</strong>: no accounts, no servers, no analytics, no ads. The data the extension saves stays in your browser and you control it.</p>
+<h2>Who is responsible for what</h2>
+<ul>
+<li><strong>Project developer:</strong> Magagna999 (independent, open-source project). <strong>Contact:</strong> open an issue in the <a href="https://github.com/Magagna999/ChessKing/issues/new/choose">project repository</a>. </li>
+<li>Because the extension sends no data to the developer, the developer has no access to what ChessKing saves on your device: you are in full control.</li>
+<li>The services you contact at your request (chess.com, Lichess, GitHub) are <strong>independent controllers</strong> of the data they receive and have their own privacy notices.</li>
+</ul>
+<h2>Data that stays on your device</h2>
+<p>Saved only in your browser’s <code>chrome.storage.local</code>, never sent to any server of ours:</p>
+<ul>
+<li>the <strong>chess.com username</strong> (and, if you use it, Lichess) you type, and your <strong>preferences</strong> (language, speed, engine, board theme, game source selector, state of the quick start and of the version already seen);</li>
+<li><strong>analyses already computed</strong> and <strong>downloaded months of games</strong> (rotating cache: at most 15 analyses and 12 months, within a few MB);</li>
+<li><strong>statistics of the games you analyzed</strong> (accuracy, mistakes, openings, endgames), <strong>training exercises</strong> and day streaks, and your saved <strong>repertoire</strong>.</li>
+</ul>
+<p><strong>Retention:</strong> until you delete them (see “Your rights”) or remove the extension; caches empty themselves beyond the limits above.</p>
+<h2>The chess.com page you have open</h2>
+<p>The content script only reads the game ID and the players’ names from the URL and the page, to pre-fill fields, and looks for a “game over” element (class names only) to know that the game has ended. It does not read or transmit moves, messages or other content.</p>
+<h2>Network communication and recipients</h2>
+<ul>
+<li><strong>chess.com:</strong> the extension only calls the public API (<code>https://api.chess.com/pub/…</code>) to download the public profile, statistics and games of the requested username (including an opponent you want to study). chess.com sees your IP address and the requested username, like any website.</li>
+<li><strong>Lichess (optional):</strong> only if you use “Load my games from Lichess” (sends the Lichess username you typed) or “Analyze this game” from a link or a lichess.org tab (sends the game ID). Chrome asks for permission the first time, on click, and you can revoke it from the Lichess box in the Game tab. Only <strong>finished</strong> games are read. No chess.com usernames, positions or other data are sent.</li>
+<li><strong>GitHub (only if you click):</strong> “Report a problem or suggest an idea” opens the issues page in a new tab; the extension sends nothing by itself. What you write there you publish yourself: do not include usernames or personal data.</li>
+<li>The Stockfish engine and the chess library are included and run locally (WebAssembly): no position is sent to external services.</li>
+<li><strong>Transfers outside the European Economic Area:</strong> requests go from your browser to those services, which may be located or use providers outside the EU (for example chess.com is operated by a company based in the United States). Their own notices apply to those transfers: <a href="https://www.chess.com/legal/privacy">chess.com</a>, <a href="https://lichess.org/privacy">Lichess</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>.</li>
+</ul>
+<h2>Legal basis and storage on your device</h2>
+<p>Since the developer does not process your data, there is no processing for the developer to justify. On your side, the extension uses browser storage only to provide the service you asked for (<strong>strictly necessary</strong>, Art. 5(3) ePrivacy Directive: this is why there is no cookie banner), and contact with Lichess happens only with your explicit consent (the permission Chrome asks for on click).</p>
+<h2>Other people’s data</h2>
+<p>When you study an opponent, the extension shows on your device data that is <strong>already public</strong> on chess.com (username, rating, games). It is not collected or sent to anyone; it stays in a rotating local cache that you can delete.</p>
+<h2>Children</h2>
+<p>ChessKing is not aimed at children and collects no data. Chess.com and Lichess have their own age limits and rules for minors.</p>
+<h2>Automated decisions</h2>
+<p>None. Statistics, evaluations and tips are local calculations for information and training only.</p>
+<h2>Your rights and how to exercise them</h2>
+<p>Since the developer does not hold your data, the developer cannot access, change or delete it for you: you can do it yourself, right away, in the extension.</p>
+<ul>
+<li><strong>Access and portability:</strong> “Export data” (Progress tab) saves statistics, exercises, repertoire and settings to a JSON file on your device; “Import data” reads it back. The file is not sent to anyone.</li>
+<li><strong>Erasure:</strong> “Delete all data” (Settings) deletes everything ChessKing saved and revokes the Lichess permission; “Reset statistics” (Progress tab) deletes only the statistics; removing the extension or the site data in Chrome settings deletes everything.</li>
+<li><strong>Rectification and objection:</strong> the data is what you typed and you edit it directly.</li>
+<li><strong>Towards chess.com, Lichess and GitHub:</strong> exercise your rights with them, under their notices.</li>
+<li><strong>Complaint:</strong> you can contact the supervisory authority of your country (in Italy, the <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>).</li>
+</ul>
+<h2>Security</h2>
+<p>All code is in the package (no remote code) and network requests use HTTPS only. Saved information is that of your browser profile: protect your device and your browser account. The “Diagnostic report” (Settings) contains your username and game IDs: check it before sharing it.</p>
+<h2>Other features</h2>
+<ul>
+<li><strong>Icon badge:</strong> at the end of an analysis, if you are not looking at the panel, the icon shows a “✓”. It is only a local mark (no system notification, no extra permission) and can be turned off.</li>
+<li><strong>Clipboard and Lichess:</strong> “Open on Lichess” copies the annotated PGN to the clipboard only when you press it and opens <code>lichess.org/paste</code> in a new tab: you paste the text yourself. The share image is created locally and downloaded to your device.</li>
+<li><strong>Pasted PGN:</strong> everything stays local, nothing is sent.</li>
+</ul>
+<h2>Changes to this policy</h2>
+<p>If something important changes (for example a new service contacted), the date above changes and the extension’s “What’s new” box says so. Earlier versions are in the repository history.</p>
+<h2>Contact</h2>
+<p>Open an issue in the <a href="https://github.com/Magagna999/ChessKing/issues/new/choose">project repository</a> (without personal data). To report a vulnerability use the private report described in <code>SECURITY.md</code>.</p>
+</body></html>

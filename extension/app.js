@@ -11,7 +11,7 @@ import { renderProgress } from './views/progress.js';
 import { trainHome } from './views/train.js';
 import './views/scout.js';
 import './views/sources.js';
-import './views/intro.js';
+import { initIntro } from './views/intro.js';
 import { showOpenings } from './views/openings.js';
 
 
@@ -94,4 +94,5 @@ $('btn-copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('diag-out').textContent); $('btn-copy').lastChild.textContent = t('p.copied'); setTimeout(() => ($('btn-copy').lastChild.textContent = t('h.copy')), 1500); } catch { /* ignora */ }
 });
 
+await initIntro();
 document.body.dataset.ready = '1';   // il pannello è pronto: tutti i gestori sono collegati (usato dai test)

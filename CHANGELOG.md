@@ -14,6 +14,9 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 ### Cambiato
 - Colori più vivaci e caldi; scacchiera di Allenati sempre sopra la barra in basso.
 - Il nome dell’estensione non contiene più «chess.com» (nome localizzato nelle 5 lingue).
+### Privacy (GDPR)
+- Informativa completa in italiano e inglese; «Elimina tutti i dati» nelle Impostazioni; collegamento all'informativa nell'app; test che fanno rispettare gli indirizzi di rete dichiarati.
+
 ### Prestazioni e solidità
 - Lettura prudente dei dati salvati: valori rovinati non bloccano più il pannello.
 - Link facoltativo «Offrimi un caffè» nelle Impostazioni (attivabile con `scripts/set-links.mjs`).
