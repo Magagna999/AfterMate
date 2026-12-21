@@ -4,6 +4,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 
 ## [1.1.0] – dicembre 2026
 ### Aggiunto
+- **Schemi di matto** (scheda Aperture → «Matti»): 26 schemi (matto della donna e della torre, corridoio, affogato, Anastasia, Boden, Légal…) divisi per livello, con posizione di matto, esercizio «matto in 1» a soluzione unica e invio ad Allenati. Posizioni dai diagrammi di Wikipedia («Checkmate pattern», CC BY-SA 4.0), verificate con chess.js; testi nostri; livello scelto da noi (stima).
 - **Partite celebri** (scheda Aperture → «Partite celebri»): 13 partite storiche divise per livello (principiante/intermedio/avanzato), da rigiocare mossa per mossa con grafico della valutazione, momenti critici e «Allena le mosse del vincitore» (esercizi in Allenati). Mosse da Wikipedia (CC BY-SA 4.0), verificate (legalità, numerazione, diagrammi) e analizzate con Stockfish; i testi sono nostri. Il livello è una stima dalla lunghezza della partita.
 - Scheda **Aperture**: database di Lichess (3865 aperture e varianti, offline), ricerca, anteprima delle posizioni, «Impara questa linea».
 - **Guide scritte per 30 aperture** (italiano e inglese) con colore, livello, stile e linea principale.

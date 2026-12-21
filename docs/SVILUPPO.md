@@ -232,3 +232,8 @@ Misure fatte prima di cambiare (pannello su Chromium, dati simulati): avvio fino
 - `scripts/build-games.mjs` aggiunge apertura/ECO (database interno), valutazioni di Stockfish (300 ms a posizione), momenti critici e posizioni «trova la mossa» (mossa del vincitore unica, ≥ 80 cp sulla seconda) e scrive `extension/data/games.js`.
 - UI in `extension/views/games.js` (selettore Aperture | Partite celebri, filtro per livello, viewer con frecce ← →). Esercizi: `gameItems` in `training.js`.
 - Limiti: 13 partite; livello stimato dalla lunghezza; i testi «perché è famosa» sono sintesi nostre dalle voci di Wikipedia, non riviste da un giocatore forte.
+
+## Fase 22 – Schemi di matto
+- `scripts/mates-lib.mjs` legge i diagrammi di «Checkmate pattern» (Wikipedia): se manca il re bianco lo aggiunge in una casa che non cambia il matto; verifica che sia scacco matto e cerca, «spostando indietro» un pezzo, una posizione precedente in cui il matto in 1 è unico.
+- `scripts/build-mates.mjs` (26 schemi scelti a mano, testi it/en nostri, livello nostro) scrive `extension/data/mates.js`. UI: `views/mates.js`; esercizi: `mateItem` in `training.js`.
+- Limiti: la posizione precedente è ricostruita dal programma (non è quella di una partita); i livelli sono una stima; finali (Lucena, Philidor…) non ancora coperti; testi non riletti da un istruttore.

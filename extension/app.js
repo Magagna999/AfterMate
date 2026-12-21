@@ -14,6 +14,7 @@ import './views/sources.js';
 import { initIntro } from './views/intro.js';
 import { showOpenings } from './views/openings.js';
 import { showGames } from './views/games.js';
+import { showMates } from './views/mates.js';
 
 
 // Lingua: scelta salvata, altrimenti quella del browser (italiano → it, altrimenti en).
@@ -41,13 +42,13 @@ function showTab(name) {
   $('btn-settings').setAttribute('aria-pressed', name === 'settings');
   if (name === 'progress') renderProgress();
   if (name === 'train') trainHome();
-  if (name === 'openings') { showOpenings(); if (!$('study-games').hidden) showGames(); }
+  if (name === 'openings') { showOpenings(); if (!$('study-games').hidden) showGames(); if (!$('study-mates').hidden) showMates(); }
 }
 document.querySelectorAll('#study-sw button').forEach((b) => b.addEventListener('click', () => {
-  const g = b.dataset.study === 'games';
+  const k = b.dataset.study;
   document.querySelectorAll('#study-sw button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
-  $('study-games').hidden = !g; $('study-openings').hidden = g;
-  if (g) showGames();
+  $('study-games').hidden = k !== 'games'; $('study-mates').hidden = k !== 'mates'; $('study-openings').hidden = k !== 'openings';
+  if (k === 'games') showGames(); else if (k === 'mates') showMates();
 }));
 let lastTab = 'game';
 document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { lastTab = b.dataset.tab; showTab(lastTab); }));
