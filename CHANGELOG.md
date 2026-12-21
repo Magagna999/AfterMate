@@ -7,7 +7,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Scheda **Aperture**: database di Lichess (3865 aperture e varianti, offline), ricerca, anteprima delle posizioni, «Impara questa linea».
 - **Guide scritte per 30 aperture** (italiano e inglese) con colore, livello, stile e linea principale.
 - **Selettore chess.com | Lichess** nella scheda Partita: partite da Lichess per utente o da link (permesso facoltativo, chiesto solo al clic).
-- **Lezioni sulle aperture** (10 aperture): mosse chiave commentate con scacchiera, trappole verificate con Stockfish, deviazioni; **Fuori dal libro** nella revisione.
+- **Lezioni sulle aperture** (20 aperture): mosse chiave commentate con scacchiera, trappole verificate con Stockfish, deviazioni; **Fuori dal libro** nella revisione.
 - **Il mio repertorio** (scheda Aperture) con «Allena tutto il repertorio»; **Esporta per Anki** (scheda Allenati); scorciatoie da tastiera nelle Impostazioni.
 - **Primo avvio guidato** in 3 passi, riquadro **Novità** a ogni versione, link «Segnala un problema» e «Rivedi la guida iniziale».
 - Riquadro **In sintesi** nello scouting dell’avversario; linee del piano di preparazione e del repertorio allenabili.

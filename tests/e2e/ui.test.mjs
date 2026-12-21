@@ -556,7 +556,7 @@ test('lezione di un’apertura: mosse chiave con scacchiera, trappole e deviazio
   assert.match(await page.textContent('#op-out'), /Key moves/); assert.match(await page.textContent('#op-out'), /Noah's Ark Trap/); assert.match(await page.textContent('#op-out'), /If your opponent deviates/);
   await page.click('#op-back'); await page.click('.opfam[data-fam="Slav Defense"]');
   assert.ok(await page.locator('details.lesson').count() >= 4);
-  await page.click('#op-back'); await page.click('.opfam[data-fam="Dutch Defense"]');                 // guida senza lezione: nessuna sezione lezione
+  await page.click('#op-back'); await page.click('.opfam[data-fam="Benoni Defense"]');                // guida senza lezione: nessuna sezione lezione
   assert.equal(await page.locator('details.lesson').count(), 0);
   assert.deepEqual(errors, []);
 }));
