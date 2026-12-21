@@ -160,9 +160,16 @@
   </section>
 
   <section id="tab-openings" hidden>
+    <div class="srcsw" id="study-sw" role="group" data-i18n-aria="st.swAria" aria-label="Studio">
+      <button type="button" data-study="openings" class="on" aria-pressed="true" data-i18n="st.swOp">Aperture</button>
+      <button type="button" data-study="games" aria-pressed="false" data-i18n="st.swGm">Partite celebri</button>
+    </div>
+    <div id="study-games" hidden><div id="gm-out" aria-live="polite"></div></div>
+    <div id="study-openings">
     <div class="searchbar"><span data-icon="search"></span>
       <input id="op-q" type="search" autocomplete="off" spellcheck="false" placeholder="Cerca (es. Najdorf, B90)" data-i18n-ph="op.ph" aria-label="Cerca un'apertura" data-i18n-aria="op.search"></div>
     <div id="op-out" aria-live="polite"></div>
+    </div>
   </section>
 
   <section id="tab-train" hidden>

@@ -13,6 +13,7 @@ import './views/scout.js';
 import './views/sources.js';
 import { initIntro } from './views/intro.js';
 import { showOpenings } from './views/openings.js';
+import { showGames } from './views/games.js';
 
 
 // Lingua: scelta salvata, altrimenti quella del browser (italiano → it, altrimenti en).
@@ -40,8 +41,14 @@ function showTab(name) {
   $('btn-settings').setAttribute('aria-pressed', name === 'settings');
   if (name === 'progress') renderProgress();
   if (name === 'train') trainHome();
-  if (name === 'openings') showOpenings();
+  if (name === 'openings') { showOpenings(); if (!$('study-games').hidden) showGames(); }
 }
+document.querySelectorAll('#study-sw button').forEach((b) => b.addEventListener('click', () => {
+  const g = b.dataset.study === 'games';
+  document.querySelectorAll('#study-sw button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+  $('study-games').hidden = !g; $('study-openings').hidden = g;
+  if (g) showGames();
+}));
 let lastTab = 'game';
 document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { lastTab = b.dataset.tab; showTab(lastTab); }));
 $('btn-settings').addEventListener('click', () => showTab($('tab-settings').hidden ? 'settings' : lastTab));
