@@ -40,6 +40,7 @@ ChessKing aggiunge un pannello laterale a Chrome per migliorare agli scacchi: an
 • Lezioni per 30 aperture: mosse chiave con scacchiera, trappole, cosa fare se l'avversario devia; nella revisione, dove la partita esce dalla teoria
 • Puzzle per ogni apertura (mosse chiave e colpi tattici), da allenare con ripasso a intervalli crescenti
 • «Impara questa linea»: la linea diventa esercizi di ripasso
+• Partite celebri (13), schemi di matto (26) e finali classici, divisi per livello, con esercizi; mosse e posizioni da Wikipedia (CC BY-SA 4.0)
 • «Il mio repertorio»: salva le linee che giochi (Bianco o Nero) e allenale tutte insieme
 
 **Progressi e allenamento**

@@ -1,7 +1,6 @@
 // Schemi di matto: elenco per livello, posizione di matto, esercizio «matto in 1» con soluzione e invio ad Allenati.
-import { $, pieceSrc } from './shared.js';
+import { $, boardHtml } from './shared.js';
 import { esc, icon } from '../ui.js';
-import { Chess } from '../lib/chess.js';
 import { getLang, t } from '../i18n.js';
 import { cleanItems } from '../sanitize.js';
 import { mergeItems, mateItem } from '../training.js';
@@ -10,14 +9,6 @@ let list = [], lvl = 0, cur = null, mode = 'mated', shown = false;
 const LV = ['op.lv1', 'op.lv2', 'op.lv3'];
 const txt = (m) => (getLang() === 'it' ? m.it : m.en);
 
-function board(fen, hl) {
-  const rows = new Chess(fen).board(); let h = '';
-  for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
-    const p = rows[r][f], sq = 'abcdefgh'[f] + (8 - r);
-    h += `<div class="${(r + f) % 2 ? 'd' : 'l'}${hl && hl.includes(sq) ? ' hl' : ''}">${p ? `<img src="${pieceSrc(p)}" alt="">` : ''}</div>`;
-  }
-  return h;
-}
 function listHtml() {
   const chip = (v, k) => `<button type="button" class="gchip gf${lvl === v ? ' on' : ''}" data-ml="${v}" aria-pressed="${lvl === v}">${t(k)}</button>`;
   const items = list.filter((m) => !lvl || m.level === lvl).map((m) => `<button type="button" class="opfam gcard" data-mate="${esc(m.id)}"><b>${esc(m.name)}</b><span class="ev">${esc(t(LV[m.level - 1]))}</span></button>`).join('');
@@ -36,7 +27,7 @@ function detailHtml(m) {
     <h3 class="oph">${esc(m.name)}</h3>
     <div class="gchips"><span class="gchip">${esc(t(LV[m.level - 1]))}</span></div>
     <div class="card"><p>${esc(txt(m))}</p></div>
-    ${tabs}<div class="mini big">${board(b.fen, b.hl)}</div>${sol}${train}
+    ${tabs}${boardHtml(b.fen, b.hl)}${sol}${train}
     <p class="ev small">${t('mt.src')} <a href="${esc(m.source)}" target="_blank" rel="noopener noreferrer">Wikipedia</a> (CC BY-SA 4.0).</p>`;
 }
 function render() { $('mt-out').innerHTML = cur ? detailHtml(cur) : listHtml(); }

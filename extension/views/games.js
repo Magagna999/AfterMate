@@ -1,5 +1,5 @@
 // Studio di partite celebri: elenco per livello, partita da scorrere mossa per mossa, momenti critici e «trova la mossa del vincitore».
-import { $, pieceSrc } from './shared.js';
+import { $, boardHtml } from './shared.js';
 import { esc, icon, sparkArea } from '../ui.js';
 import { Chess } from '../lib/chess.js';
 import { getLang, t } from '../i18n.js';
@@ -17,14 +17,7 @@ function replay(g) {
   const c = new Chess(); fens = [c.fen()]; lasts = [null];
   for (const m of g.moves.split(' ')) { const mv = c.move(m); fens.push(c.fen()); lasts.push(mv); }
 }
-function boardHtml() {
-  const c = new Chess(fens[ply]), rows = c.board(), last = lasts[ply]; let h = '';
-  for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
-    const p = rows[r][f], sq = 'abcdefgh'[f] + (8 - r);
-    h += `<div class="${(r + f) % 2 ? 'd' : 'l'}${last && (sq === last.from || sq === last.to) ? ' hl' : ''}">${p ? `<img src="${pieceSrc(p)}" alt="">` : ''}</div>`;
-  }
-  return h;
-}
+const boardNow = (id = '') => boardHtml(fens[ply], lasts[ply] ? [lasts[ply].from, lasts[ply].to] : null, id);
 
 function listHtml() {
   const chip = (v, k) => `<button type="button" class="gchip gf${lvl === v ? ' on' : ''}" data-gl="${v}" aria-pressed="${lvl === v}">${t(k)}</button>`;
@@ -45,7 +38,7 @@ function detailHtml(g) {
     <div class="gchips"><span class="gchip">${esc(resTxt(g.result))}</span><span class="gchip">${esc(t(LV[g.level - 1]))}</span><span class="gchip">${g.year || '?'}</span></div>
     <p class="ev">${esc(g.event[lang])}${g.eco ? ` · ${esc(g.eco)} ${esc(g.opening)}` : ''}</p>
     <div class="card"><h4>${icon('bulb', 14)}${t('gm.why')}</h4><p>${esc(g.why[lang])}</p></div>
-    <div class="mini big" id="gm-board">${boardHtml()}</div>
+    ${boardNow('gm-board')}
     <div class="controls"><button type="button" class="icon-btn" data-go="first" aria-label="${esc(t('h.first'))}">${icon('first', 18)}</button><button type="button" class="icon-btn" data-go="prev" aria-label="${esc(t('h.prev'))}">${icon('prev', 18)}</button>
       <span id="gm-lab">${ply ? esc(label(g, ply)) : '–'}</span><button type="button" class="icon-btn" data-go="next" aria-label="${esc(t('h.next'))}">${icon('next', 18)}</button><button type="button" class="icon-btn" data-go="last" aria-label="${esc(t('h.last'))}">${icon('last', 18)}</button></div>
     <p class="ev gmev" id="gm-ev">${esc(t('gm.eval'))}: <b>${fmt(e)}</b></p>
@@ -58,7 +51,7 @@ function detailHtml(g) {
 
 function update() {   // si aggiorna solo la parte che cambia: scacchiera, etichetta, valutazione, mossa evidenziata
   const g = cur; if (!g) return;
-  $('gm-board').innerHTML = boardHtml();
+  $('gm-board').outerHTML = boardNow('gm-board');
   $('gm-lab').textContent = ply ? label(g, ply) : '–';
   $('gm-ev').innerHTML = `${esc(t('gm.eval'))}: <b>${fmt(g.evals[ply] ?? 0)}</b>`;
   document.querySelectorAll('#gm-moves .gmv').forEach((b) => b.classList.toggle('on', +b.dataset.ply === ply));
@@ -89,7 +82,7 @@ $('gm-out').addEventListener('click', (e) => {
   }
 });
 document.addEventListener('keydown', (e) => {   // frecce ← → anche qui, quando una partita è aperta
-  if (!cur || $('study-games').hidden || ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (!cur || $('tab-openings').hidden || $('study-games').hidden || ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
   if (e.key === 'ArrowLeft') ply = Math.max(0, ply - 1); else if (e.key === 'ArrowRight') ply = Math.min(cur.plies, ply + 1); else return;
   e.preventDefault(); update();
 });
