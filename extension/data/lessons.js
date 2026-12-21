@@ -38,6 +38,7 @@ export const LESSONS = {
      "en": "Légal's mate"
     },
     "side": "w",
+    "puzzle": 9,
     "line": "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5",
     "it": "Se il Nero ignora la minaccia e gioca 4...g6?, il Bianco sacrifica la donna: 5.Nxe5! Bxd1 6.Bxf7+ Ke7 7.Nd5 è matto con soli pezzi minori. Lezione: non lasciare un pezzo inchiodato (Bg4 contro Dd1) senza controllare cosa succede in e5.",
     "en": "If Black ignores the threat with 4...g6?, White sacrifices the queen: 5.Nxe5! Bxd1 6.Bxf7+ Ke7 7.Nd5 is mate with minor pieces only. Lesson: before pinning the queen with ...Bg4, check what happens on e5."
@@ -101,6 +102,7 @@ export const LESSONS = {
      "en": "Noah's Ark Trap"
     },
     "side": "b",
+    "puzzle": 22,
     "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4 c5 Qd5 Be6 Qc6+ Bd7 Qd5 c4",
     "it": "Contro la Spagnola con ...d6, se il Bianco gioca d4 in fretta, il Nero può intrappolare l'alfiere b3 con i pedoni: ...b5, ...c5 e ...c4. Il Nero vince un pezzo.",
     "en": "Against the Ruy Lopez with ...d6, if White rushes d4, Black can trap the b3 bishop with pawns: ...b5, ...c5 and ...c4. Black wins a piece."
@@ -233,6 +235,7 @@ export const LESSONS = {
      "en": "Mate on d6"
     },
     "side": "w",
+    "puzzle": 11,
     "line": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6 Nd6",
     "it": "Dopo 4...Nd7 5.Qe2 il Nero non deve giocare 5...Ngf6??: 6.Nd6 è matto, perché il cavallo in d7 blocca la fuga del re e la donna in e2 controlla la colonna e (il re non può andare in e7). Meglio 5...e6 o 5...Nb6.",
     "en": "After 4...Nd7 5.Qe2 Black must not play 5...Ngf6??: 6.Nd6 is mate, because the d7 knight blocks the king's escape and the queen on e2 controls the e-file (the king cannot go to e7). Better is 5...e6 or 5...Nb6."
@@ -313,6 +316,7 @@ export const LESSONS = {
      "en": "Elephant Trap"
     },
     "side": "b",
+    "puzzle": 12,
     "line": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8",
     "it": "Se il Bianco prende il pedone d5 con il cavallo (6.Nxd5?), il Nero dà scacco e vince un pezzo: 6...Nxd5! 7.Bxd8 Bb4+ 8.Qd2 Bxd2+ 9.Kxd2 Kxd8. La donna sembra persa ma il Nero la ricompra con interessi.",
     "en": "If White takes the d5 pawn with the knight (6.Nxd5?), Black checks and wins a piece: 6...Nxd5! 7.Bxd8 Bb4+ 8.Qd2 Bxd2+ 9.Kxd2 Kxd8. The queen seems lost but Black wins it back with interest."
@@ -551,6 +555,7 @@ export const LESSONS = {
      "en": "Queen trap on e7"
     },
     "side": "w",
+    "puzzle": 9,
     "line": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+",
     "it": "Se il Nero riprende subito 3...Nxe4? il Bianco gioca 4.Qe2! La donna attacca il cavallo: dopo 4...Nf6?? 5.Nc6+ scopre scacco e cattura la donna. Il Nero dovrebbe giocare 4...Qe7 e accettare di restare in svantaggio: per questo si gioca prima 3...d6.",
     "en": "If Black recaptures at once 3...Nxe4? White plays 4.Qe2! The queen attacks the knight: after 4...Nf6?? 5.Nc6+ discovers check and wins the queen. Black would have to play 4...Qe7 and accept a worse position: that is why 3...d6 comes first."
@@ -1081,6 +1086,7 @@ export const LESSONS = {
      "en": "Légal's mate"
     },
     "side": "w",
+    "puzzle": 9,
     "line": "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5",
     "it": "Contro 2...d6 il Bianco può giocare 3.Bc4. Se il Nero inchioda la donna con 3...Bg4 e poi gioca 4...g6?, 5.Nxe5! Bxd1 6.Bxf7+ Ke7 7.Nd5 è matto. Lezione: prima di inchiodare la donna, controlla cosa succede in e5.",
     "en": "Against 2...d6 White can play 3.Bc4. If Black pins the queen with 3...Bg4 and then plays 4...g6?, 5.Nxe5! Bxd1 6.Bxf7+ Ke7 7.Nd5 is mate. Lesson: before pinning the queen, check what happens on e5."

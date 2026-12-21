@@ -561,6 +561,21 @@ test('lezione di un’apertura: mosse chiave con scacchiera, trappole e deviazio
   assert.deepEqual(errors, []);
 }));
 
+test('puzzle di un’apertura: diventano esercizi di Allenati con la spiegazione della lezione', T, () => withPanel(async ({ page, reload, errors }) => {
+  await page.fill('#me', 'Giulia'); await page.dispatchEvent('#me', 'change');
+  await page.click('[data-tab=openings]'); await page.waitForSelector('.opfam'); await page.click('.opfam[data-fam="Caro-Kann Defense"]');
+  assert.match(await page.textContent('[data-puz]'), /Allena i puzzle di questa apertura \(\d+\)/);
+  await page.click('[data-puz]'); await page.waitForFunction(() => /puzzle aggiunti/.test(document.querySelector('[data-puz]').textContent));
+  const items = (await getStore(page, 'tr:items')).filter((x) => x.puzzle);
+  assert.ok(items.length >= 5 && items.some((x) => x.puzzle === 'tactic'));
+  await page.click('[data-tab=train]'); await page.click('#t-start');
+  await page.waitForSelector('#tboard [data-sq]'); await page.click('#t-show');
+  assert.ok((await page.textContent('#tfeed')).length > 60);                                  // soluzione + spiegazione della lezione
+  assert.equal(await page.locator('#tfeed .tnote').count(), 1);
+  await page.click('[data-tab=openings]'); await page.click('#op-back');                       // senza username: avviso, nessun errore
+  assert.deepEqual(errors, []);
+}));
+
 test('selettore fonte: chess.com/Lichess visibile, cambia i campi e si ricorda', T, () => withPanel(async ({ page, reload, errors }) => {
   assert.equal(await page.isVisible('#li-box'), false); assert.equal(await page.isVisible('#btn-refresh'), true);
   await page.click('.srcsw [data-src=lichess]');

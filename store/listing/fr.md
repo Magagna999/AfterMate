@@ -31,6 +31,7 @@ ChessKing ajoute un panneau latéral à Chrome pour progresser aux échecs : rev
 • Base de données ouverte de Lichess incluse (3865 ouvertures et variantes), même hors ligne
 • Recherche par nom ou code ECO, aperçu de la position, guides courts pour 30 ouvertures principales avec niveau et ligne principale (italien et anglais)
 • Leçons pour 30 ouvertures : coups clés avec échiquier, pièges, que faire si l’adversaire dévie ; dans la revue, où la partie quitte la théorie
+• Problèmes pour chaque ouverture (coups clés et coups tactiques), avec révision espacée
 • « Apprendre cette ligne » : la ligne devient des exercices de révision
 • « Mon répertoire » : enregistre les lignes que tu joues (Blancs ou Noirs) et travaille-les toutes ensemble
 

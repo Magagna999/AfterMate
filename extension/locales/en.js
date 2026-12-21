@@ -318,6 +318,8 @@ export const EN = {
   'pp.learn': 'Learn this line',
   'pp.learned': 'Added: {n} exercises in Train.',
   'src.h': 'Paste a PGN',
+  'op.puzBtn': 'Train the puzzles of this opening ({n})',
+  'op.puzDone': '{n} puzzles added to Train.',
   'rv.exit': 'Out of book: known theory goes up to move {m}. Then {who} played {mv}.',
   'rv.exitOpts': 'The book knew: {opts}.',
   'rv.exitMe': 'you',

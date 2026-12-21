@@ -318,6 +318,8 @@ export const DE = {
   'pp.learn': 'Diese Variante lernen',
   'pp.learned': 'Hinzugefügt: {n} Übungen unter Trainieren.',
   'src.h': 'PGN einfügen',
+  'op.puzBtn': 'Die Rätsel dieser Eröffnung trainieren ({n})',
+  'op.puzDone': '{n} Rätsel zum Training hinzugefügt.',
   'rv.exit': 'Außerhalb der Theorie: Die bekannte Theorie reicht bis Zug {m}. Dann spielte {who} {mv}.',
   'rv.exitOpts': 'Die Theorie kannte: {opts}.',
   'rv.exitMe': 'du',
