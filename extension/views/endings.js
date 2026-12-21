@@ -3,13 +3,14 @@ import { $, boardHtml } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { getLang, t } from '../i18n.js';
 import { cleanItems } from '../sanitize.js';
+import { pick, needsContent } from '../studytext.js';
 import { mergeItems, endingItem } from '../training.js';
 
-let list = [], lvl = 0, cur = null, shown = false;
+let CT = {}, list = [], lvl = 0, cur = null, shown = false;
 const LV = ['op.lv1', 'op.lv2', 'op.lv3'];
-const txt = (e) => (getLang() === 'it' ? e.it : e.en);
+const txt = (e) => pick(e, CT.endings?.[e.id]?.text, getLang());
 const verdict = (e) => t(e.result === 'white' ? 'op.winW' : e.result === 'black' ? 'op.winB' : 'gm.draw');
-const title = (e) => e.name[getLang() === 'it' ? 'it' : 'en'];
+const title = (e) => pick(e.name, CT.endings?.[e.id]?.name, getLang());
 
 function listHtml() {
   const chip = (v, k) => `<button type="button" class="gchip gf${lvl === v ? ' on' : ''}" data-el="${v}" aria-pressed="${lvl === v}">${t(k)}</button>`;
@@ -30,7 +31,7 @@ function detailHtml(e) {
 }
 function render() { $('eg-out').innerHTML = cur ? detailHtml(cur) : listHtml(); }
 export async function showEndings() {
-  if (!list.length) { try { list = (await import('../data/endgames.js')).ENDGAMES; } catch { $('eg-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } }
+  if (!list.length) { try { list = (await import('../data/endgames.js')).ENDGAMES; if (needsContent(getLang())) CT = (await import('../data/content-i18n.js')).CONTENT; } catch { $('eg-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } }
   render();
 }
 $('eg-out').addEventListener('click', (e) => {
@@ -39,7 +40,7 @@ $('eg-out').addEventListener('click', (e) => {
   if (e.target.closest('#eg-back')) { cur = null; render(); return; }
   if (e.target.closest('#eg-show')) { shown = true; render(); return; }
   if (e.target.closest('#eg-train')) {
-    const it = endingItem(cur, getLang());
+    const it = endingItem(cur, getLang(), Date.now(), CT.endings?.[cur.id]);
     chrome.storage.local.get('tr:items').then((r) => chrome.storage.local.set({ 'tr:items': mergeItems(cleanItems(r['tr:items']), [it]) })).then(() => { $('eg-msg').textContent = t('mt.added'); });
   }
 });

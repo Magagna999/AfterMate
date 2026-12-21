@@ -305,5 +305,52 @@ export const ENDGAMES = [
   "en": "With White to move the position is won.",
   "source": "https://en.wikipedia.org/wiki/Queen_versus_pawn_endgame",
   "puzzle": null
+ },
+ {
+  "id": "lucena-bridge5",
+  "level": 2,
+  "result": "white",
+  "fen": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1",
+  "name": {
+   "it": "Lucena: il ponte alla quinta traversa",
+   "en": "Lucena: the bridge on the fifth rank"
+  },
+  "it": "Con il tratto al Bianco il «ponte» si può costruire sulla quinta traversa invece che sulla quarta (de la Villa). (Verdetto controllato da Stockfish.)",
+  "en": "With White to move the “bridge” can be built on the fifth rank instead of the fourth (de la Villa). (Verdict checked by Stockfish.)",
+  "source": "https://en.wikipedia.org/wiki/Lucena_position",
+  "puzzle": null
+ },
+ {
+  "id": "lucena-draw",
+  "level": 3,
+  "result": "draw",
+  "fen": "4K3/4P1k1/8/8/8/8/r7/5R2 b - - 0 1",
+  "name": {
+   "it": "Quasi Lucena: tratto al Nero",
+   "en": "Almost Lucena: Black to move"
+  },
+  "it": "Posizione di de la Villa (10.4): con il tratto al Nero la partita è patta.",
+  "en": "A de la Villa position (10.4): with Black to move the game is drawn.",
+  "source": "https://en.wikipedia.org/wiki/Lucena_position",
+  "puzzle": {
+   "good": [
+    "a2a8"
+   ],
+   "san": "Ra8+"
+  }
+ },
+ {
+  "id": "philidor-ra5",
+  "level": 2,
+  "result": "draw",
+  "fen": "8/4k3/1R6/8/4PK2/8/8/r7 b - - 0 1",
+  "name": {
+   "it": "Philidor: la difesa dalla terza traversa",
+   "en": "Philidor: the third-rank defence"
+  },
+  "it": "Con il tratto al Nero si pareggia con 1...Ra5 2.e5 Ra1, poi con scacchi da dietro.",
+  "en": "With Black to move, 1...Ra5 2.e5 Ra1 draws, then Black checks from behind.",
+  "source": "https://en.wikipedia.org/wiki/Philidor_position",
+  "puzzle": null
  }
 ];
