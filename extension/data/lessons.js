@@ -746,5 +746,346 @@ export const LESSONS = {
   ],
   "traps": [],
   "dev": []
+ },
+ "Bishop's Opening": {
+  "line": "e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 Bd6 O-O O-O",
+  "steps": [
+   {
+    "ply": 3,
+    "it": "2.Bc4: l'alfiere punta f7 come nell'Italiana, ma il cavallo di re resta libero: il Bianco può trasporre in Italiana, Viennese o Gambetto di Re.",
+    "en": "2.Bc4: the bishop eyes f7 as in the Italian, but the king's knight stays free: White can transpose into the Italian, Vienna or King's Gambit."
+   },
+   {
+    "ply": 5,
+    "it": "3.d3: mossa solida: difende e4 e prepara Nf3 e O-O senza fretta.",
+    "en": "3.d3: a solid move: it defends e4 and prepares Nf3 and O-O without hurry."
+   },
+   {
+    "ply": 8,
+    "it": "4...d5: il Nero contesta subito il centro. Il Bianco non deve cedere la coppia degli alfieri troppo presto.",
+    "en": "4...d5: Black challenges the centre at once. White should not give up the bishop pair too early."
+   },
+   {
+    "ply": 9,
+    "it": "5.Bb3: l'alfiere si ritira ma resta sulla diagonale a2–g8: dopo O-O il Bianco ha un gioco comodo.",
+    "en": "5.Bb3: the bishop retreats but stays on the a2–g8 diagonal: after O-O White has a comfortable game."
+   }
+  ],
+  "traps": [],
+  "dev": [
+   {
+    "name": {
+     "it": "Il Nero gioca 2...Bc5",
+     "en": "Black plays 2...Bc5"
+    },
+    "line": "e4 e5 Bc4 Bc5 Nf3 Nc6 c3 Nf6 d3",
+    "it": "Se il Nero risponde 2...Bc5 e poi ...Nc6, si trasporta nel Giuoco Piano dell'Italiana: gioca c3, d3 (o d4) e segui il piano classico.",
+    "en": "If Black answers 2...Bc5 and then ...Nc6, the game transposes into the Giuoco Piano of the Italian: play c3, d3 (or d4) and follow the classical plan."
+   }
+  ]
+ },
+ "Four Knights Game": {
+  "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7",
+  "steps": [
+   {
+    "ply": 6,
+    "it": "3...Nf6: entrambi hanno sviluppato i cavalli prima degli alfieri. Posizione simmetrica e sicura, ottima per imparare lo sviluppo.",
+    "en": "3...Nf6: both sides have developed their knights before the bishops. A symmetrical, safe position, ideal for learning development."
+   },
+   {
+    "ply": 7,
+    "it": "4.Bb5: la Variante Spagnola: l'alfiere inchioda il cavallo c6, che difende e5.",
+    "en": "4.Bb5: the Spanish Variation: the bishop pins the c6 knight, which defends e5."
+   },
+   {
+    "ply": 8,
+    "it": "4...Bb4: il Nero copia la mossa: ora anche il cavallo c3 è inchiodato. Il gioco resta simmetrico.",
+    "en": "4...Bb4: Black copies the move: now the c3 knight is pinned too. Play stays symmetrical."
+   },
+   {
+    "ply": 13,
+    "it": "7.Bg5: inchioda il cavallo f6: il Nero risponde spesso con ...Bxc3 per far doppiare i pedoni.",
+    "en": "7.Bg5: pins the f6 knight: Black often answers with ...Bxc3 to double White's pawns."
+   },
+   {
+    "ply": 15,
+    "it": "8.bxc3: il Bianco ha pedoni doppiati ma la coppia degli alfieri e la colonna b aperta: le chances sono eque.",
+    "en": "8.bxc3: White has doubled pawns but the bishop pair and the open b-file: chances are equal."
+   }
+  ],
+  "traps": [],
+  "dev": [
+   {
+    "name": {
+     "it": "Il Bianco gioca 4.d4 (Scozzese dei Quattro Cavalli)",
+     "en": "White plays 4.d4 (Scotch Four Knights)"
+    },
+    "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5",
+    "it": "Nella Scozzese dei Quattro Cavalli il gioco si apre subito: dopo 4.d4 exd4 5.Nxd4 il Nero risponde ...Bb4, e dopo gli scambi sul c6 il Nero ha pedoni doppiati ma buon gioco con ...d5.",
+    "en": "In the Scotch Four Knights the game opens at once: after 4.d4 exd4 5.Nxd4 Black answers ...Bb4, and after the exchanges on c6 Black has doubled pawns but good play with ...d5."
+   }
+  ]
+ },
+ "Alekhine Defense": {
+  "line": "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6",
+  "steps": [
+   {
+    "ply": 2,
+    "it": "1...Nf6: il Nero attacca subito e4 e invita il Bianco a spingere in e5: è una difesa «ipermoderna».",
+    "en": "1...Nf6: Black attacks e4 at once and invites White to push e5: a “hypermodern” defence."
+   },
+   {
+    "ply": 3,
+    "it": "2.e5: il Bianco guadagna spazio con tempo sul cavallo.",
+    "en": "2.e5: White gains space with a tempo on the knight."
+   },
+   {
+    "ply": 4,
+    "it": "2...Nd5: il cavallo va al centro. Il Bianco continuerà con c4 per cacciarlo e prendere ancora più spazio.",
+    "en": "2...Nd5: the knight goes to the centre. White will continue with c4 to kick it and gain even more space."
+   },
+   {
+    "ply": 6,
+    "it": "3...d6: dopo 3.d4 il Nero attacca la punta della catena (e5). I pedoni bianchi avanzati sono forti ma anche bersagli.",
+    "en": "3...d6: after 3.d4 Black attacks the tip of the chain (e5). White's advanced pawns are strong but also targets."
+   },
+   {
+    "ply": 8,
+    "it": "4...Bg4: l'alfiere si sviluppa fuori dalla catena di pedoni e preme sul cavallo che difende il centro.",
+    "en": "4...Bg4: the bishop develops outside the pawn chain and presses on the knight that defends the centre."
+   }
+  ],
+  "traps": [],
+  "dev": [
+   {
+    "name": {
+     "it": "Quattro Pedoni (c4 e f4)",
+     "en": "Four Pawns Attack (c4 and f4)"
+    },
+    "line": "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Nc6 Be3 Bf5",
+    "it": "Con quattro pedoni avanzati (c4, d4, e4→e5, f4) il Bianco ha un grande centro ma deve difenderlo bene. Il Nero lo colpisce con ...dxe5, ...Nc6 e ...Bf5, e conta sugli errori di sviluppo del Bianco.",
+    "en": "With four advanced pawns (c4, d4, e5, f4) White has a big centre but must defend it well. Black hits it with ...dxe5, ...Nc6 and ...Bf5, counting on White's mistakes in development."
+   }
+  ]
+ },
+ "Benoni Defense": {
+  "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O",
+  "steps": [
+   {
+    "ply": 4,
+    "it": "2...c5: il Nero sfida subito il pedone d4. Se il Bianco avanza d5 si ottiene una struttura asimmetrica e gioco dinamico.",
+    "en": "2...c5: Black challenges the d4 pawn at once. If White advances d5 an unbalanced structure and dynamic play follow."
+   },
+   {
+    "ply": 5,
+    "it": "3.d5: il Bianco guadagna spazio e chiude la diagonale dell'alfiere nero in g7.",
+    "en": "3.d5: White gains space and blocks the long diagonal of Black's future g7 bishop."
+   },
+   {
+    "ply": 9,
+    "it": "5.cxd5: il Bianco ha una maggioranza di pedoni al centro (d5, e4); il Nero ne ha una sul lato di donna (a, b, c).",
+    "en": "5.cxd5: White has a central pawn majority (d5, e4); Black has one on the queenside (a, b, c)."
+   },
+   {
+    "ply": 11,
+    "it": "6.e4: il Bianco occupa il centro. Il Nero ha ancora la sua colonna e semiaperta e il gioco dell'alfiere in g7.",
+    "en": "6.e4: White takes the centre. Black still has the half-open e-file and the g7 bishop's activity."
+   },
+   {
+    "ply": 14,
+    "it": "7...Bg7: l'alfiere prende la diagonale lunga; il piano nero è ...b5, ...Re8 e il contrattacco sul lato di donna.",
+    "en": "7...Bg7: the bishop takes the long diagonal; Black's plan is ...b5, ...Re8 and queenside counterplay."
+   }
+  ],
+  "traps": [],
+  "dev": []
+ },
+ "Queen's Indian Defense": {
+  "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O Nc3 Ne4 Qc2 Nxc3 Qxc3 c5",
+  "steps": [
+   {
+    "ply": 6,
+    "it": "3...b6: prepara il fianchetto dell'alfiere di donna, che controllerà e4 e la diagonale lunga a8–h1.",
+    "en": "3...b6: prepares the queen's bishop fianchetto, which will control e4 and the long a8–h1 diagonal."
+   },
+   {
+    "ply": 7,
+    "it": "4.g3: il Bianco contrasta con il proprio fianchetto: l'alfiere g2 vuole neutralizzare l'alfiere nero in b7.",
+    "en": "4.g3: White answers with its own fianchetto: the g2 bishop wants to neutralise Black's b7 bishop."
+   },
+   {
+    "ply": 14,
+    "it": "7...Ne4: il cavallo va in e4 per cambiare pezzi e alleggerire la posizione, controllando il centro con poco spazio.",
+    "en": "7...Ne4: the knight goes to e4 to trade pieces and relieve the position, controlling the centre with little space."
+   },
+   {
+    "ply": 18,
+    "it": "9...c5: il Nero libera il gioco e colpisce il centro. Posizione equilibrata, strategica, senza grandi rischi tattici.",
+    "en": "9...c5: Black frees the game and hits the centre. A balanced, strategic position with few tactical risks."
+   }
+  ],
+  "traps": [],
+  "dev": []
+ },
+ "Réti Opening": {
+  "line": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5",
+  "steps": [
+   {
+    "ply": 1,
+    "it": "1.Nf3: una mossa flessibile: tiene aperte molte strade (Réti, Inglese, Indiana di Re invertita) e non impegna i pedoni centrali.",
+    "en": "1.Nf3: a flexible move: it keeps many paths open (Réti, English, reversed King's Indian) and does not commit the central pawns."
+   },
+   {
+    "ply": 3,
+    "it": "2.c4: attacca d5 dal fianco, come nel Gambetto di Donna, ma senza aver giocato d4.",
+    "en": "2.c4: attacks d5 from the flank, as in the Queen's Gambit, but without having played d4."
+   },
+   {
+    "ply": 5,
+    "it": "3.g3: il fianchetto: l'alfiere in g2 preme sulla diagonale lunga contro il centro nero.",
+    "en": "3.g3: the fianchetto: the g2 bishop presses along the long diagonal against Black's centre."
+   },
+   {
+    "ply": 11,
+    "it": "6.b3: il secondo alfiere si prepara in b2: i due alfieri premono sulle diagonali lunghe e il Bianco decide dopo come aprire il centro.",
+    "en": "6.b3: the second bishop prepares to go to b2: both bishops press on the long diagonals and White decides later how to open the centre."
+   }
+  ],
+  "traps": [],
+  "dev": []
+ },
+ "Modern Defense": {
+  "line": "e4 g6 d4 Bg7 Nc3 d6 Nf3 Nf6 Be2 O-O O-O c6",
+  "steps": [
+   {
+    "ply": 2,
+    "it": "1...g6: il Nero rimanda ogni decisione sul centro e prepara il fianchetto: la Moderna è flessibile e poco teorica.",
+    "en": "1...g6: Black postpones any decision about the centre and prepares the fianchetto: the Modern is flexible and light on theory."
+   },
+   {
+    "ply": 4,
+    "it": "2...Bg7: l'alfiere attacca d4 dalla diagonale lunga. Il Bianco può occupare il centro con pedoni: sarà il Nero a colpirlo dopo.",
+    "en": "2...Bg7: the bishop hits d4 along the long diagonal. White may occupy the centre with pawns: Black will hit it later."
+   },
+   {
+    "ply": 6,
+    "it": "3...d6: mossa elastica: il Nero può restare in Moderna (con ...a6 e ...b5) o trasporre in Pirc con ...Nf6.",
+    "en": "3...d6: a flexible move: Black can stay in the Modern (with ...a6 and ...b5) or transpose into the Pirc with ...Nf6."
+   },
+   {
+    "ply": 8,
+    "it": "4...Nf6: qui la Moderna diventa una Pirc classica: il Nero arrocca e poi colpisce il centro con ...c5, ...e5 o ...c6 e ...Qa5.",
+    "en": "4...Nf6: here the Modern becomes a classical Pirc: Black castles and then hits the centre with ...c5, ...e5 or ...c6 and ...Qa5."
+   }
+  ],
+  "traps": [],
+  "dev": []
+ },
+ "Bogo-Indian Defense": {
+  "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Nc3 Bxc3 Bxc3 Ne4",
+  "steps": [
+   {
+    "ply": 6,
+    "it": "3...Bb4+: la Bogo-Indiana: lo scacco costringe il Bianco a scegliere come pararlo (Bd2, Nbd2 o Nc3).",
+    "en": "3...Bb4+: the Bogo-Indian: the check forces White to choose how to meet it (Bd2, Nbd2 or Nc3)."
+   },
+   {
+    "ply": 7,
+    "it": "4.Bd2: la risposta più comune: l'alfiere para lo scacco e può poi riprendere in c3 senza rovinare i pedoni.",
+    "en": "4.Bd2: the most common reply: the bishop blocks the check and can recapture on c3 without wrecking the pawns."
+   },
+   {
+    "ply": 8,
+    "it": "4...Qe7: la donna difende l'alfiere e prepara ...Nc6 e ...Bxc3. È una mossa tipica di questa difesa.",
+    "en": "4...Qe7: the queen defends the bishop and prepares ...Nc6 and ...Bxc3. A typical move in this defence."
+   },
+   {
+    "ply": 14,
+    "it": "7...Ne4: dopo aver cambiato l'alfiere il Nero porta il cavallo in e4 e prende il controllo del centro. Gioco equilibrato.",
+    "en": "7...Ne4: after trading the bishop Black puts the knight on e4 and takes control of the centre. A balanced game."
+   }
+  ],
+  "traps": [],
+  "dev": []
+ },
+ "King's Gambit": {
+  "line": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6",
+  "steps": [
+   {
+    "ply": 3,
+    "it": "2.f4: il Gambetto di Re: il Bianco offre un pedone per aprire la colonna f e dominare il centro con d4.",
+    "en": "2.f4: the King's Gambit: White offers a pawn to open the f-file and dominate the centre with d4."
+   },
+   {
+    "ply": 4,
+    "it": "2...exf4: il Nero accetta il pedone. Il re bianco si indebolisce, ma il Bianco ottiene sviluppo e iniziativa.",
+    "en": "2...exf4: Black accepts the pawn. White's king is weakened, but White gets development and the initiative."
+   },
+   {
+    "ply": 6,
+    "it": "3...g5: il Nero cerca di tenere il pedone con la catena di pedoni; il Bianco risponde minando la catena.",
+    "en": "3...g5: Black tries to keep the pawn with a pawn chain; White replies by undermining it."
+   },
+   {
+    "ply": 7,
+    "it": "4.h4: attacca la catena g5: dopo ...g4 il cavallo salta in e5 con forte iniziativa (Kieseritzky).",
+    "en": "4.h4: attacks the g5 chain: after ...g4 the knight jumps to e5 with a strong initiative (Kieseritzky)."
+   },
+   {
+    "ply": 12,
+    "it": "6...d5: il Nero contrattacca al centro: il gioco è molto tattico e il Nero non deve avere fretta di aggrapparsi al pedone in più.",
+    "en": "6...d5: Black counterattacks in the centre: play is very tactical and Black should not cling to the extra pawn too eagerly."
+   }
+  ],
+  "traps": [],
+  "dev": [
+   {
+    "name": {
+     "it": "Il Nero rifiuta con 2...Bc5",
+     "en": "Black declines with 2...Bc5"
+    },
+    "line": "e4 e5 f4 Bc5 Nf3 d6 c3 Nf6 d4 Bb6",
+    "it": "Nel Gambetto Rifiutato il Nero evita il pedone e punta f2. Il Bianco sviluppa con Nf3 e c3 e prepara d4 senza lasciare il re in pericolo.",
+    "en": "In the Declined line Black avoids the pawn and aims at f2. White develops with Nf3 and c3 and prepares d4 without leaving the king in danger."
+   }
+  ]
+ },
+ "Philidor Defense": {
+  "line": "e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Qe2 c6",
+  "steps": [
+   {
+    "ply": 4,
+    "it": "2...d6: il Nero difende e5 con un pedone invece che con un pezzo: solido, ma lascia più spazio al Bianco.",
+    "en": "2...d6: Black defends e5 with a pawn instead of a piece: solid, but it leaves White more space."
+   },
+   {
+    "ply": 5,
+    "it": "3.d4: il Bianco sfida il centro. Se il Nero prende, il Bianco ha più spazio e uno sviluppo più rapido.",
+    "en": "3.d4: White challenges the centre. If Black takes, White has more space and faster development."
+   },
+   {
+    "ply": 8,
+    "it": "4...Nbd7: la variante Hanham: il cavallo difende e5 senza ostacolare l'alfiere c8; il Nero costruisce una posizione compatta.",
+    "en": "4...Nbd7: the Hanham Variation: the knight defends e5 without blocking the c8 bishop; Black builds a compact position."
+   },
+   {
+    "ply": 12,
+    "it": "6...O-O: il Nero arrocca e aspetta il momento di rompere con ...exd4 o ...c6 e ...d5.",
+    "en": "6...O-O: Black castles and waits for the moment to break with ...exd4 or ...c6 and ...d5."
+   }
+  ],
+  "traps": [
+   {
+    "name": {
+     "it": "Matto di Légal",
+     "en": "Légal's mate"
+    },
+    "side": "w",
+    "line": "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5",
+    "it": "Contro 2...d6 il Bianco può giocare 3.Bc4. Se il Nero inchioda la donna con 3...Bg4 e poi gioca 4...g6?, 5.Nxe5! Bxd1 6.Bxf7+ Ke7 7.Nd5 è matto. Lezione: prima di inchiodare la donna, controlla cosa succede in e5.",
+    "en": "Against 2...d6 White can play 3.Bc4. If Black pins the queen with 3...Bg4 and then plays 4...g6?, 5.Nxe5! Bxd1 6.Bxf7+ Ke7 7.Nd5 is mate. Lesson: before pinning the queen, check what happens on e5."
+   }
+  ],
+  "dev": []
  }
 };

@@ -33,7 +33,7 @@ test('le trappole di matto finiscono davvero con un matto', () => {
 });
 test('le lezioni coprono le aperture più giocate', () => {
   for (const n of ['Italian Game', 'Ruy Lopez', 'Sicilian Defense', 'French Defense', 'Caro-Kann Defense', "Queen's Gambit", 'London System', 'Scotch Game', "Petrov's Defense", 'Nimzo-Indian Defense', 'Catalan Opening']) assert.ok(LESSONS[n], n);
-  assert.ok(Object.keys(LESSONS).length >= 20);
+  assert.equal(Object.keys(LESSONS).length, Object.keys(GUIDES).length);   // ogni guida ha anche la lezione
 });
 
 test('se un commento comincia con una mossa numerata («6...Bb4+:»), è proprio la mossa mostrata', () => {
