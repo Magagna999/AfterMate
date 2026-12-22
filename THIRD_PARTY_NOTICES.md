@@ -41,6 +41,8 @@ nell'app cita la pagina di origine. Posizioni e mosse sono verificate con chess.
 
 `extension/data/strategy.js` è generato da `scripts/build-strategy.mjs` a partire da diagrammi di Wikipedia (CC BY-SA 4.0); i testi sono nostri.
 
+Gli stessi pezzi "cburnett" sono copiati in `docs/pieces/` per le scacchiere del sito, e il font Space Grotesk in `docs/fonts/` (licenze nelle stesse cartelle).
+
 `extension/lib/chess.js` è `dist/esm/chess.js` del pacchetto npm `chess.js@1.4.0`, senza la sola riga finale del source map.
 
 Motore *completo* (opzionale, non nel repository; `npm run fetch-engine` ne verifica le impronte):

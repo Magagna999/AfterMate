@@ -30,18 +30,11 @@ if (coffee !== null) {
   let readme = strip(rd('README.md'), /\n?<!--coffee-->[\s\S]*?<!--\/coffee-->\n?/);
   if (coffee) readme = readme.replace(/\n## Licenza/, `\n<!--coffee-->\n## Sostegno\nChessKing è gratuito. Se ti è utile puoi [offrirmi un caffè](${coffee}): è facoltativo e non sblocca nulla.\n<!--/coffee-->\n\n## Licenza`);
   wr('README.md', readme);
-  for (const [f, label] of [['docs/index.html', 'Offrimi un caffè'], ['docs/en.html', 'Buy me a coffee']]) {
-    let h = strip(rd(f), /<a class="coffee"[^>]*>.*?<\/a> · /);
-    if (coffee) h = h.replace('<footer>', `<footer><a class="coffee" href="${coffee}">☕ ${label}</a> · `);
-    // il riquadro «Ti è utile?» segue lo stesso indirizzo; senza link resta nascosto
-    h = h.replace(/<section class="support"(?: hidden)?>([\s\S]*?)<\/section>/, (_, inner) => `<section class="support"${coffee ? '' : ' hidden'}>${coffee ? inner.replace(/href="[^"]*"/, `href="${coffee}"`) : inner}</section>`);
-    wr(f, h);
-  }
 }
 if (contact !== null) {
   const words = { 'PRIVACY.md': 'Email', 'PRIVACY.en.md': 'Email' };
   for (const f of Object.keys(words)) wr(f, rd(f).replace(/\{\{contact\}\}[\s\S]*?\{\{\/contact\}\}/g, `{{contact}}${contact ? ` ${words[f]}: ${contact}.` : ''}{{/contact}}`));
 }
-execFileSync('node', ['scripts/build-privacy.mjs'], { cwd: new URL('..', import.meta.url).pathname, stdio: 'inherit' });
+for (const script of ['scripts/build-privacy.mjs', 'scripts/build-site.mjs']) execFileSync('node', [script], { cwd: new URL('..', import.meta.url).pathname, stdio: 'inherit' });
 if (coffee !== null) console.log(coffee ? 'Link di sostegno attivato: ' + coffee : 'Link di sostegno disattivato.');
 if (contact !== null) console.log(contact ? 'Email di contatto aggiunta all’informativa: ' + contact : 'Email di contatto tolta.');
