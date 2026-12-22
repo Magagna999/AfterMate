@@ -1,10 +1,9 @@
 // Finali classici: elenco per livello, posizione, verdetto controllato dal motore ed esercizio «trova la mossa migliore» (dove la mossa è unica).
-import { $, boardHtml, focusIn, levelChips } from './shared.js';
+import { $, boardHtml, focusIn, levelChips, saveItems, searchBox, applySearch } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { getLang, t } from '../i18n.js';
-import { cleanItems } from '../sanitize.js';
 import { pick, needsContent } from '../studytext.js';
-import { mergeItems, endingItem } from '../training.js';
+import { endingItem } from '../training.js';
 
 let CT = {}, list = [], lvl = 0, cur = null, shown = false;
 const LV = ['op.lv1', 'op.lv2', 'op.lv3'];
@@ -14,7 +13,7 @@ const title = (e) => pick(e.name, CT.endings?.[e.id]?.name, getLang());
 
 function listHtml() {
   const items = list.filter((e) => !lvl || e.level === lvl).map((e) => `<button type="button" class="opfam gcard" data-end="${esc(e.id)}"><b>${esc(title(e))}</b><span class="ev">${esc(t(e.fen.split(' ')[1] === 'w' ? 'eg.turnW' : 'eg.turnB'))} · ${esc(verdict(e))} · ${esc(t(LV[e.level - 1]))}</span></button>`).join('');
-  return `<p class="ev">${t('eg.intro')}</p>${levelChips('data-el', lvl, 'eg.all')}<div class="opfams">${items}</div><p class="ev small">${t('eg.srcNote')}</p>`;
+  return `<p class="ev">${t('eg.intro')}</p>${levelChips('data-el', lvl, 'eg.all')}${searchBox('eg-out')}<div class="opfams">${items}</div><p class="ev small">${t('eg.srcNote')}</p>`;
 }
 function detailHtml(e) {
   const hl = e.puzzle && shown ? [e.puzzle.good[0].slice(0, 2), e.puzzle.good[0].slice(2, 4)] : null;
@@ -28,7 +27,7 @@ function detailHtml(e) {
     ${boardHtml(e.fen, hl)}${e.puzzle ? `<p class="ev">${t('eg.find')}</p>` : ''}${sol}${train}
     <p class="ev small">${t('mt.src')} <a href="${esc(e.source)}" target="_blank" rel="noopener noreferrer">Wikipedia</a> (CC BY-SA 4.0).</p>`;
 }
-function render() { $('eg-out').innerHTML = cur ? detailHtml(cur) : listHtml(); }
+function render() { $('eg-out').innerHTML = cur ? detailHtml(cur) : listHtml(); applySearch('eg-out'); }
 export async function showEndings() {
   if (!list.length) { try { list = (await import('../data/endgames.js')).ENDGAMES; if (needsContent(getLang())) CT = (await import('../data/content-i18n.js')).CONTENT; } catch { $('eg-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } }
   render();
@@ -36,10 +35,10 @@ export async function showEndings() {
 $('eg-out').addEventListener('click', (e) => {
   const f = e.target.closest('[data-el]'); if (f) { lvl = +f.dataset.el; render(); focusIn('eg-out', '.gf.on'); return; }
   const c = e.target.closest('[data-end]'); if (c) { cur = list.find((x) => x.id === c.dataset.end); shown = false; render(); focusIn('eg-out', '#eg-back'); window.scrollTo(0, 0); return; }
-  if (e.target.closest('#eg-back')) { cur = null; render(); focusIn('eg-out', '.gcard'); return; }
+  if (e.target.closest('#eg-back')) { cur = null; render(); focusIn('eg-out', '.gcard:not([hidden])'); return; }
   if (e.target.closest('#eg-show')) { shown = true; render(); focusIn('eg-out', '[role=status]'); return; }
   if (e.target.closest('#eg-train')) {
     const it = endingItem(cur, getLang(), Date.now(), CT.endings?.[cur.id]);
-    chrome.storage.local.get('tr:items').then((r) => chrome.storage.local.set({ 'tr:items': mergeItems(cleanItems(r['tr:items']), [it]) })).then(() => { $('eg-msg').textContent = t('mt.added'); });
+    saveItems([it]).then((full) => { $('eg-msg').textContent = t('mt.added') + full; });
   }
 });

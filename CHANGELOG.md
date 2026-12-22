@@ -3,6 +3,11 @@
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le date sono quelle di sviluppo.
 
 ## [1.1.0] – dicembre 2026
+### Corretto
+- Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
+### Modificato
+- Allenati tiene fino a 2000 esercizi (prima 300); quando è pieno rimuove prima quelli già imparati e più vecchi e lo scrive.
+- Campo di ricerca negli elenchi di Partite celebri, Matti, Finali e Tattica.
 ### Aggiunto
 - **Guida utente** (PDF, 11 pagine) con la pagina su partite celebri, matti, finali e tattica e le varianti raggruppate; due nuovi screenshot per lo store (`8-partite`, `9-studio`).
 - **Tattica** (scheda Aperture → «Tattica»): 11 posizioni su scoperta, esche/attrazione, interferenza e mulino, da pagine di Wikipedia; per ognuna Stockfish trova come migliore la mossa indicata dalla pagina, con distacco di almeno 1,5 pedoni sulla seconda. Soluzione da rivelare, spiegazione, invio ad Allenati.

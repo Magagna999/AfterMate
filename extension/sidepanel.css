@@ -752,6 +752,8 @@ body{background:
 .gchip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
 button.gchip{cursor:pointer}button.gchip.on{background:var(--grad-hot);color:#2b1200;border-color:transparent}
 .gcard{display:block;width:100%;text-align:left;margin-bottom:6px}.gcard .ev{display:block}
+.gcard[hidden]{display:none}
+.studyq{width:100%;box-sizing:border-box;margin:0 0 8px;background:var(--surface);color:inherit;border:1px solid var(--border);border-radius:12px;padding:8px 12px;font:inherit}
 .mini.big{width:min(100%,max(240px,calc(100vh - 380px)))}
 .controls #gm-lab{min-width:64px;text-align:center;font-weight:700}
 .gmoves{line-height:2;font-size:13px}.gmoves .mn{color:var(--muted);margin:0 2px 0 6px}

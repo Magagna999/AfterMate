@@ -41,21 +41,22 @@ export function grade(item, ok, now = Date.now()) {
   return { ...item, box, due: ok ? now + BOX_DAYS[box] * DAY : now, seen: (item.seen || 0) + 1, hits: (item.hits || 0) + (ok ? 1 : 0) };
 }
 
+// Gli esercizi dei propri errori appartengono a un username; quelli di studio (partite, matti, finali, tattica) non ne hanno e valgono per tutti.
+export const isMine = (x, me) => x.me === '' || x.me === String(me).toLowerCase();
+
 export function pickDue(items, me, now = Date.now(), n = 10) {
-  const m = String(me).toLowerCase();
-  return items.filter((x) => x.me === m && x.due <= now)
+  return items.filter((x) => isMine(x, me) && x.due <= now)
     .sort((a, b) => a.box - b.box || b.loss - a.loss).slice(0, n);
 }
 
 // Esercizi di oggi: pochi (DAILY_GOAL), i più utili prima e non tutti dalla stessa partita.
 // Punteggio: scaduti > mai visti/sbagliati spesso > errori più gravi > più recenti; al massimo 2 per partita.
 export function pickDaily(items, me, now = Date.now(), n = 5, { perGame = 2 } = {}) {
-  const m = String(me).toLowerCase();
   const score = (x) => {
     const seen = x.seen || 0, miss = seen ? 1 - (x.hits || 0) / seen : 0.5;
     return 100 - x.box * 12 + miss * 30 + Math.min(x.loss || 0, 60) / 3 + Math.max(0, 10 - (now - (x.t || 0) * 1000) / (7 * DAY)) + (x.kind === 'line' ? 5 : 0);
   };
-  const due = items.filter((x) => x.me === m && x.due <= now).sort((a, b) => score(b) - score(a));
+  const due = items.filter((x) => isMine(x, me) && x.due <= now).sort((a, b) => score(b) - score(a));
   const out = [], per = new Map();
   for (const x of due) {
     const g = String(x.id).slice(0, String(x.id).lastIndexOf(':'));
@@ -132,10 +133,16 @@ export function tacticItem(x, lang = 'it', now = Date.now(), tr) {
   };
 }
 
-export function mergeItems(old, fresh, cap = 300) {
+// Tetto degli esercizi salvati (circa 430 byte l'uno: ~900 KB, ben dentro i 10 MB di chrome.storage.local insieme alle cache).
+export const MAX_ITEMS = 2000;
+export function mergeItems(old, fresh, cap = MAX_ITEMS) {
   const byId = new Map(old.map((x) => [x.id, x]));
   fresh.forEach((x) => { if (!byId.has(x.id)) byId.set(x.id, x); });     // non sovrascrive i progressi di ripasso
-  return [...byId.values()].sort((a, b) => b.t - a.t).slice(0, cap);
+  const all = [...byId.values()].sort((a, b) => b.t - a.t);
+  if (all.length <= cap) return all;
+  const learned = (x) => ((x.box || 0) >= 3 ? 1 : 0);     // se non ci stanno: escono prima quelli già imparati, poi i più vecchi
+  const keep = new Set([...all].sort((a, b) => learned(a) - learned(b)).slice(0, cap));
+  return all.filter((x) => keep.has(x));
 }
 
 // ---------- Costanza: giorni di allenamento ----------

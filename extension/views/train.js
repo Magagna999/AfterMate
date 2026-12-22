@@ -1,7 +1,7 @@
 import { $, S, arrow, me, pieceImg } from './shared.js';
 import { Chess } from '../lib/chess.js';
 import { esc, icon } from '../ui.js';
-import { DAILY_GOAL, addPractice, dayKey, grade, isCorrect, pickDaily, pickDue, sanFor, streak } from '../training.js';
+import { DAILY_GOAL, addPractice, dayKey, grade, isCorrect, pickDaily, pickDue, sanFor, streak, isMine } from '../training.js';
 import { t } from '../i18n.js';
 import { ankiTsv } from '../anki.js';
 import { cleanDays, cleanItems } from '../sanitize.js';
@@ -12,7 +12,7 @@ async function markPractice() {
   const all = cleanDays((await chrome.storage.local.get('tr:days'))['tr:days']), m = me().toLowerCase();
   await chrome.storage.local.set({ 'tr:days': { ...all, [m]: addPractice(cleanDays(all[m]), Date.now()) } });
 }
-async function loadItems() { return cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']).filter((x) => x.me === me().toLowerCase()); }
+async function loadItems() { return cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']).filter((x) => isMine(x, me())); }
 export async function trainHome(msg = '') {
   const all = await loadItems(), due = pickDue(all, me(), Date.now(), 1000), today5 = pickDaily(all, me(), Date.now(), DAILY_GOAL);
   $('train-empty').hidden = all.length > 0; $('train-play').hidden = true;

@@ -5,6 +5,9 @@ import { esc } from '../ui.js';
 import { logErr } from '../errlog.js';
 import { errKey } from '../errtext.js';
 import { parseLichessId } from '../lichess.js';
+import { mergeItems } from '../training.js';
+import { cleanItems } from '../sanitize.js';
+import { norm } from '../openings.js';
 
 export const S = { games: [], engine: null, run: 0, R: null, T: null };   // partita aperta (R), motore, elenco, sessione di allenamento (T)
 export const $ = (id) => document.getElementById(id);
@@ -56,6 +59,28 @@ export const focusIn = (outId, sel) => { const el = document.getElementById(outI
 
 // Filtro per livello (Tutti / Principiante / Intermedio / Avanzato) delle viste di studio; `attr` è l'attributo data-* letto dal gestore dei clic.
 export const levelChips = (attr, cur, allKey) => `<div class="gchips">${[[0, allKey], [1, 'op.lv1'], [2, 'op.lv2'], [3, 'op.lv3']].map(([v, k]) => `<button type="button" class="gchip gf${cur === v ? ' on' : ''}" ${attr}="${v}" aria-pressed="${cur === v}">${t(k)}</button>`).join('')}</div>`;
+
+// Aggiunge esercizi ad Allenati. Restituisce l'avviso (vuoto se c'era posto) da accodare al messaggio di conferma.
+export async function saveItems(fresh) {
+  const old = cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']);
+  const next = mergeItems(old, fresh);
+  await chrome.storage.local.set({ 'tr:items': next });
+  const removed = new Set([...old, ...fresh].map((x) => x.id)).size - next.length;
+  return removed > 0 ? ` ${t('tr.full', { n: removed })}` : '';
+}
+
+// Ricerca negli elenchi di studio: nasconde le schede senza ridisegnare (il cursore resta nel campo). Il testo cercato si ricorda per elenco.
+const queries = {};
+export const searchBox = (outId) => `<input type="search" class="studyq" data-q="${outId}" autocomplete="off" spellcheck="false" value="${esc(queries[outId] || '')}" placeholder="${esc(t('st.find'))}" aria-label="${esc(t('st.find'))}"><p class="ev noq" role="status" hidden>${t('st.noRes')}</p>`;
+export function applySearch(outId) {
+  const out = document.getElementById(outId), none = out && out.querySelector('.noq');
+  if (!none) return;
+  const words = norm(queries[outId] || '').split(' ').filter(Boolean);
+  let shown = 0;
+  out.querySelectorAll('.gcard').forEach((c) => { const hay = norm(`${c.textContent} ${c.dataset.k || ''}`); c.hidden = !words.every((w) => hay.includes(w)); if (!c.hidden) shown++; });
+  none.hidden = shown > 0;
+}
+document.addEventListener('input', (e) => { const q = e.target.dataset?.q; if (q) { queries[q] = e.target.value; applySearch(q); } });
 
 // Scacchiera statica (HTML) per i visualizzatori di partite, matti e finali: `fen`, caselle evidenziate `hl`, `id` facoltativo.
 export function boardHtml(fen, hl, id = '') {

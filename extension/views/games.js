@@ -1,11 +1,10 @@
 // Studio di partite celebri: elenco per livello, partita da scorrere mossa per mossa, momenti critici e «trova la mossa del vincitore».
-import { $, boardHtml, focusIn, levelChips } from './shared.js';
+import { $, boardHtml, focusIn, levelChips, saveItems, searchBox, applySearch } from './shared.js';
 import { esc, icon, sparkArea } from '../ui.js';
 import { Chess } from '../lib/chess.js';
 import { getLang, t } from '../i18n.js';
-import { cleanItems } from '../sanitize.js';
 import { pick, needsContent } from '../studytext.js';
-import { mergeItems, gameItems } from '../training.js';
+import { gameItems } from '../training.js';
 
 let CT = {}, games = [], lvl = 0, cur = null, ply = 0, fens = [], lasts = [];
 const LV = ['op.lv1', 'op.lv2', 'op.lv3'];
@@ -20,9 +19,9 @@ function replay(g) {
 const boardNow = (id = '') => boardHtml(fens[ply], lasts[ply] ? [lasts[ply].from, lasts[ply].to] : null, id);
 
 function listHtml() {
-  const items = games.filter((g) => !lvl || g.level === lvl).map((g) => `<button type="button" class="opfam gcard" data-game="${esc(g.id)}"><b>${esc(g.white)} – ${esc(g.black)}</b>
+  const items = games.filter((g) => !lvl || g.level === lvl).map((g) => `<button type="button" class="opfam gcard" data-game="${esc(g.id)}" data-k="${esc(`${g.opening} ${g.eco}`)}"><b>${esc(g.white)} – ${esc(g.black)}</b>
     <span class="ev">${g.year || '?'} · ${esc(resTxt(g.result))} · ${esc(t(LV[g.level - 1]))}</span></button>`).join('');
-  return `<p class="ev">${t('gm.intro')}</p>${levelChips('data-gl', lvl, 'gm.all')}<div class="opfams">${items}</div><p class="ev small">${t('gm.srcNote')}</p>`;
+  return `<p class="ev">${t('gm.intro')}</p>${levelChips('data-gl', lvl, 'gm.all')}${searchBox('gm-out')}<div class="opfams">${items}</div><p class="ev small">${t('gm.srcNote')}</p>`;
 }
 
 function moveListHtml(g) {
@@ -57,6 +56,9 @@ function update() {   // si aggiorna solo la parte che cambia: scacchiera, etich
 }
 
 function render() {
+  draw(); applySearch('gm-out');
+}
+function draw() {
   const out = $('gm-out');
   if (!games.length) { out.innerHTML = `<span class="ev">${t('op.loading')}</span>`; return; }
   out.innerHTML = cur ? detailHtml(cur) : listHtml();
@@ -70,14 +72,13 @@ $('gm-out').addEventListener('click', (e) => {
   const f = e.target.closest('[data-gl]'); if (f) { lvl = +f.dataset.gl; render(); focusIn('gm-out', '.gf.on'); return; }
   const c = e.target.closest('[data-game]');
   if (c) { cur = games.find((x) => x.id === c.dataset.game); ply = 0; replay(cur); render(); focusIn('gm-out', '#gm-back'); window.scrollTo(0, 0); return; }
-  if (e.target.closest('#gm-back')) { cur = null; render(); focusIn('gm-out', '.gcard'); return; }
+  if (e.target.closest('#gm-back')) { cur = null; render(); focusIn('gm-out', '.gcard:not([hidden])'); return; }
   const m = e.target.closest('[data-ply]'); if (m) { ply = +m.dataset.ply; update(); return; }
   const go = e.target.closest('[data-go]');
   if (go) { const n = cur.plies; ply = go.dataset.go === 'first' ? 0 : go.dataset.go === 'last' ? n : Math.max(0, Math.min(n, ply + (go.dataset.go === 'next' ? 1 : -1))); update(); return; }
   if (e.target.closest('#gm-train')) {
     const items = gameItems(cur, getLang());
-    chrome.storage.local.get('tr:items').then((r) => chrome.storage.local.set({ 'tr:items': mergeItems(cleanItems(r['tr:items']), items) }))
-      .then(() => { $('gm-msg').textContent = t('gm.trained', { n: items.length }); });
+    saveItems(items).then((full) => { $('gm-msg').textContent = t('gm.trained', { n: items.length }) + full; });
   }
 });
 document.addEventListener('keydown', (e) => {   // frecce ← → anche qui, quando una partita è aperta
