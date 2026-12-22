@@ -1,6 +1,5 @@
 // Helper condivisi e stato comune delle schede.
 import { t, getLang } from '../i18n.js';
-import { Chess } from '../lib/chess.js';
 import { esc } from '../ui.js';
 import { logErr } from '../errlog.js';
 import { errKey } from '../errtext.js';
@@ -84,7 +83,9 @@ document.addEventListener('input', (e) => { const q = e.target.dataset?.q; if (q
 
 // Scacchiera statica (HTML) per i visualizzatori di partite, matti e finali: `fen`, caselle evidenziate `hl`, `id` facoltativo.
 export function boardHtml(fen, hl, id = '') {
-  const rows = new Chess(fen).board(); let h = '';
+  // si legge solo la disposizione dei pezzi: i diagrammi strutturali possono non avere i re (chess.js li rifiuterebbe)
+  const rows = fen.split(' ')[0].split('/').map((row) => [...row].flatMap((ch) => (/\d/.test(ch) ? Array(+ch).fill(null) : [{ type: ch.toLowerCase(), color: ch === ch.toLowerCase() ? 'b' : 'w' }])));
+  let h = '';
   for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
     const p = rows[r][f], sq = 'abcdefgh'[f] + (8 - r);
     h += `<div class="${(r + f) % 2 ? 'd' : 'l'}${hl && hl.includes(sq) ? ' hl' : ''}">${p ? `<img src="${pieceSrc(p)}" alt="">` : ''}</div>`;

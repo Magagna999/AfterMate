@@ -790,3 +790,18 @@ test('tattica: forchette dai puzzle Lichess, soluzione nella lingua dell’app e
   assert.ok(it.id.startsWith('tac-li-') && /Fourchette/.test(it.opp) && /Solution complète/.test(it.note));
   assert.deepEqual(errors, []);
 }));
+
+test('mediogioco: diagrammi anche senza re, case evidenziate, esercizio in Allenati', T, () => withPanel(async ({ page, errors }) => {
+  await page.click('[data-tab=openings]'); await page.click('[data-study=strategy]'); await page.waitForSelector('[data-str]');
+  await page.click('[data-str="carlsbad"]');   // struttura senza re: la scacchiera si disegna lo stesso
+  await page.waitForSelector('#sg-out .mini img', { state: 'attached' });
+  assert.equal(await page.locator('#sg-out .mini img').count(), 14);
+  assert.equal(await page.locator('#sg-out .mini .hl').count(), 5);
+  await page.click('#sg-back'); await page.fill('#sg-out .studyq', 'breakthrough sfondamento');
+  await page.fill('#sg-out .studyq', 'sfondamento'); await page.locator('#sg-out .gcard:visible').first().click();
+  await page.click('#sg-show'); await page.click('#sg-train');
+  await page.waitForFunction(() => document.querySelector('#sg-msg').textContent.length > 0);
+  await page.click('[data-tab=train]'); await page.waitForSelector('#t-start');
+  await page.click('#t-start'); assert.match(await page.textContent('#tctx'), /Mediogioco/);
+  assert.deepEqual(errors, []);
+}));

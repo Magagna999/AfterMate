@@ -17,6 +17,7 @@ import { showGames } from './views/games.js';
 import { showMates } from './views/mates.js';
 import { showEndings } from './views/endings.js';
 import { showTactics } from './views/tactics.js';
+import { showStrategy } from './views/strategy.js';
 
 
 // Lingua: scelta salvata, altrimenti quella del browser (italiano → it, altrimenti en).
@@ -44,13 +45,13 @@ function showTab(name) {
   $('btn-settings').setAttribute('aria-pressed', name === 'settings');
   if (name === 'progress') renderProgress();
   if (name === 'train') trainHome();
-  if (name === 'openings') { showOpenings(); if (!$('study-games').hidden) showGames(); if (!$('study-mates').hidden) showMates(); if (!$('study-endings').hidden) showEndings(); if (!$('study-tactics').hidden) showTactics(); }
+  if (name === 'openings') { showOpenings(); if (!$('study-games').hidden) showGames(); if (!$('study-mates').hidden) showMates(); if (!$('study-endings').hidden) showEndings(); if (!$('study-tactics').hidden) showTactics(); if (!$('study-strategy').hidden) showStrategy(); }
 }
 document.querySelectorAll('#study-sw button').forEach((b) => b.addEventListener('click', () => {
   const k = b.dataset.study;
   document.querySelectorAll('#study-sw button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
-  $('study-games').hidden = k !== 'games'; $('study-mates').hidden = k !== 'mates'; $('study-endings').hidden = k !== 'endings'; $('study-tactics').hidden = k !== 'tactics'; $('study-openings').hidden = k !== 'openings';
-  if (k === 'games') showGames(); else if (k === 'mates') showMates(); else if (k === 'endings') showEndings(); else if (k === 'tactics') showTactics();
+  $('study-games').hidden = k !== 'games'; $('study-mates').hidden = k !== 'mates'; $('study-endings').hidden = k !== 'endings'; $('study-tactics').hidden = k !== 'tactics'; $('study-strategy').hidden = k !== 'strategy'; $('study-openings').hidden = k !== 'openings';
+  if (k === 'games') showGames(); else if (k === 'mates') showMates(); else if (k === 'endings') showEndings(); else if (k === 'tactics') showTactics(); else if (k === 'strategy') showStrategy();
 }));
 let lastTab = 'game';
 document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { lastTab = b.dataset.tab; showTab(lastTab); }));

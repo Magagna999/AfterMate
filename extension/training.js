@@ -137,11 +137,12 @@ export function tacticItem(x, lang = 'it', now = Date.now(), tr) {
 }
 
 // Tipo di esercizio, per filtrare e gestire Allenati.
-export const KINDS = ['error', 'opening', 'prep', 'game', 'mate', 'ending', 'tactic'];
+export const KINDS = ['error', 'opening', 'prep', 'game', 'mate', 'ending', 'tactic', 'strategy'];
 export function kindOf(x) {
   if (x.game) return 'game';
   if (x.mate) return 'mate';
   if (x.ending) return 'ending';
+  if (x.strategy) return 'strategy';
   if (x.drill) return 'tactic';
   if (x.book) return 'opening';
   return x.kind === 'line' ? 'prep' : 'error';
@@ -152,6 +153,16 @@ export const addRemoved = (list, ids, cap = 4000) => [...new Set([...list, ...id
 
 // Tetto degli esercizi salvati (circa 430 byte l'uno: ~900 KB, ben dentro i 10 MB di chrome.storage.local insieme alle cache).
 export const MAX_ITEMS = 2000;
+// Esercizio dalle lezioni di mediogioco (data/strategy.js).
+export function strategyItem(x, lang = 'it', now = Date.now()) {
+  if (!x.puzzle) return null;
+  const name = pick(x.name, x.tr?.name, lang);
+  return {
+    id: `str-${x.id}`, kind: 'line', me: '', fen: x.fen, white: x.fen.split(' ')[1] === 'w', good: x.puzzle.good.slice(), bestSan: x.puzzle.san, ev: '', played: '', playedSan: '', loss: 0, ply: 0,
+    tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: name, box: 0, due: 0, book: true, strategy: true, puzzle: 'strategy', note: pick(x, x.tr?.text, lang).slice(0, 400),
+  };
+}
+
 export function mergeItems(old, fresh, cap = MAX_ITEMS) {
   const byId = new Map(old.map((x) => [x.id, x]));
   fresh.forEach((x) => { if (!byId.has(x.id)) byId.set(x.id, x); });     // non sovrascrive i progressi di ripasso
