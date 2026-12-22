@@ -263,3 +263,8 @@ Il proxy di questa sessione non permette di creare regole sul repository: vanno 
 - Pages attivo su `main` / `docs` (verificato: pagina principale, `en.html`, informativa it/en, CSS, immagini e PDF rispondono 200; tutti i link e le immagini interni esistono). `docs/.nojekyll` evita l'elaborazione Jekyll; `docs/404.html` per gli indirizzi sbagliati; metadati Open Graph, canonical e hreflang sulle due pagine principali.
 - Il link «Informativa privacy» dell'estensione (onboarding, Impostazioni) ora apre la pagina web (`privacyUrl` in `config.js`) invece del file nel repository.
 - Nota: tutto `docs/` è pubblico, anche questo file (`SVILUPPO.md`) e i PDF; non vi si tengono dati personali.
+
+## Fase 27 – Guida utente e screenshot
+- `scripts/store-screenshots.cjs` genera anche `8-partite.png`, `9-studio.png` e i ritagli del pannello per partite, matti, finali, tattica e varianti raggruppate (didascalie nelle 5 lingue in `CAPS2`). Guida utente: nuova pagina 9, numerazione aggiornata (11 pagine).
+- Le varianti con lo stesso nome ma codici ECO diversi mostrano le ultime mosse accanto a «Linea base» per distinguerle.
+- Set consigliato per lo store (max 5): analisi, scouting, aperture, partite celebri, studio.

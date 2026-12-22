@@ -35,6 +35,15 @@ const CAPS = {
   fr: [['Les meilleurs coups, dans l’ordre', 'Analyse Stockfish 19 de tes parties terminées : flèches, évaluation et variantes.'], ['Étudie ton adversaire', 'Profil, classement, forme récente et conseils automatiques à partir de données publiques.'], ['Plan de préparation', 'Quoi jouer contre lui, à quoi s’attendre et comment utiliser sa pendule.'], ['Ouvertures avec guides', 'Base Lichess incluse, variantes avec aperçu et « Apprendre cette ligne ».'], ['Mesure tes progrès', 'Précision dans le temps, phase où tu perds le plus de points et ouvertures à améliorer.']],
 };
 const CAPT = CAPS[(process.env.LOC || 'it').slice(0, 2)] || CAPS.it;
+// Didascalie per le schermate delle sezioni di studio: [partite celebri, matti/finali/tattica]
+const CAPS2 = {
+  it: [['Partite celebri, mossa per mossa', '18 partite storiche per livello, con valutazione del motore e momenti critici.'], ['Matti, finali e tattica', 'Schemi da riconoscere ed esercizi «trova la mossa», divisi per difficoltà.']],
+  en: [['Famous games, move by move', '18 historic games by level, with engine evaluation and critical moments.'], ['Mates, endings and tactics', 'Patterns to recognise and “find the move” exercises, grouped by difficulty.']],
+  es: [['Partidas famosas, jugada a jugada', '18 partidas históricas por nivel, con evaluación del motor y momentos críticos.'], ['Mates, finales y táctica', 'Patrones para reconocer y ejercicios «encuentra la jugada», por dificultad.']],
+  de: [['Berühmte Partien, Zug für Zug', '18 historische Partien nach Stufe, mit Engine-Bewertung und kritischen Momenten.'], ['Matts, Endspiele und Taktik', 'Muster zum Erkennen und „Finde den Zug“-Übungen, nach Schwierigkeit geordnet.']],
+  fr: [['Parties célèbres, coup par coup', '18 parties historiques par niveau, avec évaluation du moteur et moments critiques.'], ['Mats, finales et tactique', 'Schémas à reconnaître et exercices « trouve le coup », classés par difficulté.']],
+};
+const CAPT2 = CAPS2[(process.env.LOC || 'it').slice(0, 2)] || CAPS2.it;
 const CAP = (t, s) => `<div style="position:fixed;left:60px;top:300px;width:560px;font:700 44px/1.15 system-ui;color:#fff">${t}<div style="font:400 22px/1.4 system-ui;color:#b8bcf0;margin-top:18px">${s}</div></div>`;
 const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60%)!important}body{max-width:440px;margin:0 60px 0 auto!important;background:var(--bg);box-shadow:0 0 60px #000a;min-height:100vh}.tabbar{left:auto!important;right:72px!important;width:416px!important}';
 
@@ -98,6 +107,36 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   await cap(...CAPT[3]);
   await page.waitForTimeout(500);
   await shot('7-aperture.png'); await panel('aperture.png');
+
+  // Aperture: varianti raggruppate (filtro «najdorf», gruppo aperto)
+  await open();
+  await page.click('[data-tab=openings]'); await page.waitForSelector('.opfam'); await page.click('.opfam[data-fam="Sicilian Defense"]');
+  await page.waitForSelector('details.opgrp'); await page.fill('#op-fq', 'najdorf'); await page.waitForTimeout(400);
+  await page.evaluate(() => { const g = document.querySelector('details.opgrp'); g.open = true; document.getElementById('op-fq').scrollIntoView({ block: 'start' }); window.scrollBy(0, -20); });
+  await page.waitForTimeout(500); await panel('gruppi.png');
+
+  // Partite celebri: la Sempreverde, alla mossa 22 (il Bianco sacrifica la donna)
+  const study = async (sw) => { await open(); await page.click('[data-tab=openings]'); await page.click(`[data-study=${sw}]`); };
+  await study('games'); await page.waitForSelector('.gcard'); await page.click('[data-game="evergreen"]');
+  await page.waitForSelector('#gm-moves'); await page.click('#gm-moves [data-ply="43"]');
+  await page.evaluate(() => { document.getElementById('gm-out').querySelector('h3').scrollIntoView({ block: 'start' }); window.scrollBy(0, 30); });
+  await cap(...CAPT2[0]); await page.waitForTimeout(600); await shot('8-partite.png'); await panel('partite.png');
+
+  // Matti: matto affogato, «trova il matto in 1» con la soluzione
+  await study('mates'); await page.waitForSelector('[data-mate="smothered"]'); await page.click('[data-mate="smothered"]');
+  await page.click('[data-mode=find]'); await page.click('#mt-show');
+  await page.evaluate(() => { document.getElementById('mt-out').querySelector('h3').scrollIntoView({ block: 'start' }); window.scrollBy(0, 20); });
+  await page.waitForTimeout(500); await panel('matti.png');
+
+  // Finali: Philidor, con il tratto al Bianco
+  await study('endings'); await page.waitForSelector('[data-end="philidor-w"]'); await page.click('[data-end="philidor-w"]'); await page.click('#eg-show');
+  await page.evaluate(() => { document.getElementById('eg-out').querySelector('h3').scrollIntoView({ block: 'start' }); window.scrollBy(0, 20); });
+  await page.waitForTimeout(500); await panel('finali.png');
+
+  // Tattica: l'attrazione Rf8+ (con la soluzione e la spiegazione)
+  await study('tactics'); await page.waitForSelector('[data-tac="decoy-rf8"]'); await page.click('[data-tac="decoy-rf8"]'); await page.click('#tc-show');
+  await page.evaluate(() => { document.getElementById('tc-out').querySelector('h3').scrollIntoView({ block: 'start' }); window.scrollBy(0, 20); });
+  await cap(...CAPT2[1]); await page.waitForTimeout(600); await shot('9-studio.png'); await panel('tattica.png');
 
   // Progressi: dati dimostrativi + partita realmente analizzata sopra
   await page.evaluate(async () => {

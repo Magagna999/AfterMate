@@ -4,6 +4,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 
 ## [1.1.0] – dicembre 2026
 ### Aggiunto
+- **Guida utente** (PDF, 11 pagine) con la pagina su partite celebri, matti, finali e tattica e le varianti raggruppate; due nuovi screenshot per lo store (`8-partite`, `9-studio`).
 - **Tattica** (scheda Aperture → «Tattica»): 11 posizioni su scoperta, esche/attrazione, interferenza e mulino, da pagine di Wikipedia; per ognuna Stockfish trova come migliore la mossa indicata dalla pagina, con distacco di almeno 1,5 pedoni sulla seconda. Soluzione da rivelare, spiegazione, invio ad Allenati.
 - **Traduzioni** in spagnolo, tedesco e francese dei testi di partite, matti, finali, tattica delle 30 guide e delle 30 lezioni sulle aperture (prima solo italiano e inglese); solo le spiegazioni dei puzzle restano in italiano e inglese.
 - **Varianti delle aperture raggruppate** per nome, con filtro nella famiglia.
