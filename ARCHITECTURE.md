@@ -36,7 +36,7 @@ extension/
   html.js              template h`…` che fa l'escape dei valori interpolati
   locales/             it, en, es, de, fr (+ index.js che le registra)
 tests/                 test veloci (node:test) e tests/e2e (Chromium con l'estensione caricata)
-scripts/               pacchetto per lo store, scarico del motore completo, schermate (per lingua), informativa, PDF
+scripts/               sito (build-site.mjs, testi in site-text.json), pacchetto per lo store, scarico del motore completo, schermate (per lingua), informativa, PDF
 docs/                  sito pubblico per GitHub Pages (index.html, en.html), informativa privacy, PDF; senza risorse esterne
 store/                 testi della scheda (italiano in LISTING.md, traduzioni in listing/), screenshot, icona
 .github/workflows/     test, CodeQL e release (tag vX.Y.Z → zip allegato a una release)

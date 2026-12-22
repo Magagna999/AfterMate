@@ -1,0 +1,294 @@
+{
+ "it": {
+  "pill": "Estensione Chrome · gratuita · open source",
+  "h1": "Impara dalle <span>tue partite</span>",
+  "lead": "Rivedi con Stockfish le partite finite, studia il prossimo avversario e trasforma i tuoi errori in esercizi. In un pannello accanto alla scacchiera.",
+  "alt": [
+   "Analisi di una partita con frecce sulla scacchiera",
+   "Profilo dell’avversario con consigli",
+   "Progressi: precisione nel tempo",
+   "Esercizio di tattica con soluzione spiegata"
+  ],
+  "fairt": "Fair play prima di tutto.",
+  "fair": "ChessKing analizza solo partite già terminate: il motore non parte mai su una partita in corso e non dà alcun aiuto mentre giochi.",
+  "stats": [
+   [
+    "3865",
+    "aperture e varianti"
+   ],
+   [
+    "119",
+    "puzzle sulle aperture"
+   ],
+   [
+    "18",
+    "partite celebri"
+   ],
+   [
+    "5",
+    "lingue"
+   ]
+  ],
+  "feats": [
+   [
+    "Prima di giocare",
+    "Studia chi hai di fronte",
+    "Dai dati pubblici di chess.com un quadro chiaro del prossimo avversario.",
+    [
+     [
+      "Profilo e forma",
+      "rating, andamento recente, scontri diretti"
+     ],
+     [
+      "Repertorio",
+      "le aperture che gioca e dove rende meno"
+     ],
+     [
+      "Piano di preparazione",
+      "cosa giocare e cosa aspettarti"
+     ]
+    ]
+   ],
+   [
+    "Dopo la partita",
+    "Vedi dove cresci",
+    "Ogni partita analizzata resta nel tuo browser e costruisce le statistiche.",
+    [
+     [
+      "Precisione nel tempo",
+      "e la fase in cui perdi più punti"
+     ],
+     [
+      "Errori ricorrenti",
+      "con un consiglio per ciascuno"
+     ],
+     [
+      "Allenamento",
+      "le sviste tornano come esercizi a intervalli crescenti"
+     ]
+    ]
+   ],
+   [
+    "Studia",
+    "Aperture, finali e tattica",
+    "Sezioni di studio divise per livello, con esercizi che finiscono in Allenati.",
+    [
+     [
+      "Aperture",
+      "guide e lezioni per 30 aperture"
+     ],
+     [
+      "Matti e finali",
+      "27 schemi di matto, 44 finali"
+     ],
+     [
+      "Tattica e mediogioco",
+      "posizioni spiegate, caso per caso"
+     ]
+    ]
+   ]
+  ],
+  "rev": [
+   "Rivedi",
+   "La revisione, mossa per mossa",
+   "Stockfish 19 gira sul tuo computer, senza inviare le partite a server di analisi.",
+   [
+    [
+     "Le 3 mosse migliori",
+     "con frecce e valutazione"
+    ],
+    [
+     "Errori, sviste e matti mancati",
+     "con la precisione di entrambi"
+    ],
+    [
+     "Tempo",
+     "quando hai giocato in fretta o in zeitnot"
+    ]
+   ]
+  ],
+  "more": "E in più",
+  "cards": [
+   [
+    "♟️",
+    "chess.com o Lichess",
+    "Scegli da dove prendere le partite. Il permesso per Lichess si chiede solo al clic."
+   ],
+   [
+    "🔒",
+    "I dati restano tuoi",
+    "Nessun account nostro, nessuna analitica, nessuna pubblicità."
+   ],
+   [
+    "🌍",
+    "5 lingue",
+    "Italiano, inglese, spagnolo, tedesco e francese; tema scuro e chiaro."
+   ]
+  ],
+  "inst": "Come installarlo",
+  "steps": [
+   "Apri la pagina di ChessKing sul Chrome Web Store e premi «Aggiungi».",
+   "Apri una partita terminata su chess.com.",
+   "Premi l’icona di ChessKing: si apre il pannello.",
+   "Scrivi il tuo username e inizia a rivedere le partite."
+  ],
+  "supt": "Ti è utile?",
+  "sup": "ChessKing è gratuito e nessuna funzione è a pagamento. Se vuoi, puoi aiutarmi a continuare a migliorarlo.",
+  "foot": "ChessKing è un progetto indipendente, non affiliato a Chess.com né a Lichess. Open source (GPL-3.0). Database delle aperture: Lichess (CC0).",
+  "soon": "In arrivo sul Chrome Web Store",
+  "add": "Aggiungi a Chrome",
+  "see": "Guarda le schermate",
+  "note": "Gratuita, senza account. Si installerà con un clic.",
+  "nav": [
+   "Home",
+   "Aperture",
+   "Schermate"
+  ]
+ },
+ "en": {
+  "pill": "Chrome extension · free · open source",
+  "h1": "Learn from <span>your own games</span>",
+  "lead": "Review your finished games with Stockfish, scout your next opponent and turn your mistakes into exercises. In a side panel next to the board.",
+  "alt": [
+   "Game analysis with arrows on the board",
+   "Opponent profile with tips",
+   "Progress: accuracy over time",
+   "Tactics exercise with explained solution"
+  ],
+  "fairt": "Fair play first.",
+  "fair": "ChessKing only analyses finished games: the engine never runs on a game in progress and gives no help while you play.",
+  "stats": [
+   [
+    "3,865",
+    "openings and variations"
+   ],
+   [
+    "119",
+    "opening puzzles"
+   ],
+   [
+    "18",
+    "famous games"
+   ],
+   [
+    "5",
+    "languages"
+   ]
+  ],
+  "feats": [
+   [
+    "Before you play",
+    "Know your opponent",
+    "A clear picture of your next opponent from public chess.com data.",
+    [
+     [
+      "Profile and form",
+      "ratings, recent results, head to head"
+     ],
+     [
+      "Repertoire",
+      "the openings they play and where they score less"
+     ],
+     [
+      "Preparation plan",
+      "what to play and what to expect"
+     ]
+    ]
+   ],
+   [
+    "After the game",
+    "See where you improve",
+    "Every analysed game stays in your browser and builds your statistics.",
+    [
+     [
+      "Accuracy over time",
+      "and the phase where you lose most points"
+     ],
+     [
+      "Recurring mistakes",
+      "with a tip for each"
+     ],
+     [
+      "Training",
+      "blunders come back as spaced exercises"
+     ]
+    ]
+   ],
+   [
+    "Study",
+    "Openings, endgames and tactics",
+    "Study sections grouped by level, with exercises that go into Training.",
+    [
+     [
+      "Openings",
+      "guides and lessons for 30 openings"
+     ],
+     [
+      "Mates and endings",
+      "27 mating patterns, 44 endings"
+     ],
+     [
+      "Tactics and middlegame",
+      "positions explained one by one"
+     ]
+    ]
+   ]
+  ],
+  "rev": [
+   "Review",
+   "Your game, move by move",
+   "Stockfish 19 runs on your computer; your games are not sent to any analysis server.",
+   [
+    [
+     "Top 3 moves",
+     "with arrows and evaluation"
+    ],
+    [
+     "Mistakes, blunders, missed mates",
+     "with accuracy for both players"
+    ],
+    [
+     "Time",
+     "where you rushed or were in time trouble"
+    ]
+   ]
+  ],
+  "more": "Also",
+  "cards": [
+   [
+    "♟️",
+    "chess.com or Lichess",
+    "Choose where your games come from. Lichess permission is asked only when you click."
+   ],
+   [
+    "🔒",
+    "Your data stays yours",
+    "No account with us, no analytics, no ads."
+   ],
+   [
+    "🌍",
+    "5 languages",
+    "Italian, English, Spanish, German and French; dark and light theme."
+   ]
+  ],
+  "inst": "How to install it",
+  "steps": [
+   "Open ChessKing’s page on the Chrome Web Store and press “Add”.",
+   "Open a finished game on chess.com.",
+   "Press the ChessKing icon: the side panel opens.",
+   "Type your username and start reviewing your games."
+  ],
+  "supt": "Finding it useful?",
+  "sup": "ChessKing is free and no feature is paid. If you like, you can help me keep improving it.",
+  "foot": "ChessKing is an independent project, not affiliated with Chess.com or Lichess. Open source (GPL-3.0). Openings database: Lichess (CC0).",
+  "soon": "Coming soon to the Chrome Web Store",
+  "add": "Add to Chrome",
+  "see": "See the screenshots",
+  "note": "Free, no account. It will install in one click.",
+  "nav": [
+   "Home",
+   "Openings",
+   "Screenshots"
+  ]
+ }
+}

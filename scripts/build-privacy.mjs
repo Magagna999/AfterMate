@@ -29,9 +29,14 @@ const TITLES = { it: 'ChessKing â€“ Informativa sulla privacy', en: 'ChessKing â
 export const page = (md, lang = 'it') => `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${TITLES[lang]}</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#1a1740}code{background:#eee;padding:1px 4px;border-radius:4px}h1{font-size:28px}h2{margin-top:28px}</style>
+<link rel="icon" href="img/logo.png"><link rel="stylesheet" href="site.css">
 </head><body>
+<div class="wrap">
+<header class="top"><a class="brand" href="${lang === 'en' ? 'en.html' : './'}"><img src="img/logo.png" alt=""><b>ChessKing</b></a><nav><a href="${lang === 'en' ? 'en.html' : './'}">Home</a><a href="${lang === 'en' ? 'privacy.html' : 'privacy-en.html'}">${lang === 'en' ? 'Italiano' : 'English'}</a></nav></header>
+<main class="doc">
 ${mdToHtml(md)}
+</main>
+</div>
 </body></html>
 `;
 
