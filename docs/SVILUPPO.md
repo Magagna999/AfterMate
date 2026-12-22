@@ -150,7 +150,7 @@ Non verificato: Lichess reale (partite e confronto) e traduzioni da parte di mad
 
 ## Da fare a mano
 1. Provare su chess.com reale (vedi sopra).
-2. Attivare **GitHub Pages** (Settings → Pages → cartella `/docs`) per ottenere l'indirizzo pubblico dell'informativa.
+2. **GitHub Pages** è già attivo (cartella `/docs`): l'indirizzo pubblico dell'informativa è pronto.
 3. Creare l'account sviluppatore Chrome e caricare lo zip di `npm run pack`.
 4. Decidere il merge della pull request.
 
@@ -224,7 +224,7 @@ Misure fatte prima di cambiare (pannello su Chromium, dati simulati): avvio fino
 - **Scheda dello store** (`store/LISTING.md`) riscritta: fair play in apertura, funzioni attuali, scopo unico, permessi, dichiarazione dati, note per la revisione.
 - **Screenshot**: 5 (analisi, scouting, piano, aperture, progressi), rigenerati con `scripts/store-screenshots.cjs`.
 - **Pacchetto** provato: zip 1,8 MB, installato da zip senza errori, nome e versione corretti.
-- **Da fare a mano**: account sviluppatore, GitHub Pages per l'URL dell'informativa, diritti su icona e mascotte, prova su chess.com e Lichess reali.
+- **Da fare a mano**: account sviluppatore, diritti su icona e mascotte, prova su chess.com e Lichess reali.
 
 
 ## Fase 21 – Partite celebri
@@ -258,3 +258,8 @@ Misure fatte prima di cambiare (pannello su Chromium, dati simulati): avvio fino
 
 ## Protezione del ramo main (da impostare a mano su GitHub)
 Il proxy di questa sessione non permette di creare regole sul repository: vanno impostate nell'interfaccia di GitHub (Settings → Rules → Rulesets → New branch ruleset): bersaglio il ramo predefinito (`main`), attiva «Restrict deletions» e «Block force pushes», e «Require status checks to pass» con i controlli `test` e `e2e`. Il flusso di lavoro (ramo di sviluppo → pull request → merge a controlli verdi) resta invariato.
+
+## Fase 26 – GitHub Pages
+- Pages attivo su `main` / `docs` (verificato: pagina principale, `en.html`, informativa it/en, CSS, immagini e PDF rispondono 200; tutti i link e le immagini interni esistono). `docs/.nojekyll` evita l'elaborazione Jekyll; `docs/404.html` per gli indirizzi sbagliati; metadati Open Graph, canonical e hreflang sulle due pagine principali.
+- Il link «Informativa privacy» dell'estensione (onboarding, Impostazioni) ora apre la pagina web (`privacyUrl` in `config.js`) invece del file nel repository.
+- Nota: tutto `docs/` è pubblico, anche questo file (`SVILUPPO.md`) e i PDF; non vi si tengono dati personali.
