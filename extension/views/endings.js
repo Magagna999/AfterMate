@@ -20,7 +20,7 @@ function detailHtml(e) {
   const sol = e.puzzle ? (shown ? `<p class="ev" role="status" tabindex="-1"><b>${t('mt.sol')}:</b> ${esc(e.puzzle.san)}</p>` : `<button type="button" class="btn block" id="eg-show"><span>${t('mt.show')}</span></button>`) : '';
   const train = e.puzzle ? `<button type="button" class="btn block" id="eg-train"><span>${t('eg.train')}</span></button><p class="ev small" id="eg-msg" role="status"></p>` : '';
   const turn = t(e.fen.split(' ')[1] === 'w' ? 'eg.turnW' : 'eg.turnB'), v = verdict(e);
-  return `<button type="button" class="link" id="eg-back">${icon('prev', 14)}<span>${t('mt.back')}</span></button>
+  return `<button type="button" class="link" id="eg-back">${icon('prev', 14)}<span>${t('eg.back')}</span></button>
     <h3 class="oph">${esc(title(e))}</h3>
     <div class="gchips"><span class="gchip">${esc(t(LV[e.level - 1]))}</span><span class="gchip">${esc(turn)}</span><span class="gchip">${esc(v)}</span></div>
     <div class="card"><p>${esc(txt(e))}</p></div>

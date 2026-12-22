@@ -268,3 +268,7 @@ Il proxy di questa sessione non permette di creare regole sul repository: vanno 
 - `scripts/store-screenshots.cjs` genera anche `8-partite.png`, `9-studio.png` e i ritagli del pannello per partite, matti, finali, tattica e varianti raggruppate (didascalie nelle 5 lingue in `CAPS2`). Guida utente: nuova pagina 9, numerazione aggiornata (11 pagine).
 - Le varianti con lo stesso nome ma codici ECO diversi mostrano le ultime mosse accanto a «Linea base» per distinguerle.
 - Set consigliato per lo store (max 5): analisi, scouting, aperture, partite celebri, studio.
+
+## Fase 30 – Finali di torri
+- 21 posizioni dalla pagina «Rook and pawn versus rook endgame» (disposizione verificata tra i diagrammi). Dove la didascalia non dice chi muove, il tratto è scelto da noi.
+- `scripts/tablebase.mjs`: verdetto ed esercizi di tutti i finali vengono dalle tablebase di Lichess (`tablebase.lichess.ovh`, solo in sviluppo, mai nel plugin). Esercizio solo se una sola mossa conserva il risultato. Superati i limiti del controllo col motore descritti sopra (fortezze).

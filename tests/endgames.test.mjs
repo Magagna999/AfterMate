@@ -22,3 +22,10 @@ test('endingItem: forma attesa', () => {
   assert.ok(it.ending && it.kind === 'line' && it.good.length === 1 && it.note);
   assert.equal(endingItem({ id: 'x', puzzle: null }), null);
 });
+
+test('finali di torri: presenti, cercabili col prefisso, con esercizi', () => {
+  const r = ENDGAMES.filter((e) => e.id.startsWith('r-'));
+  assert.ok(r.length >= 20);
+  assert.ok(r.every((e) => e.name.it.startsWith('Torri · ') && e.name.en.startsWith('Rooks · ')));
+  assert.ok(r.filter((e) => e.puzzle).length >= 7);
+});

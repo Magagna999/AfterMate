@@ -34,7 +34,7 @@ ogni linea verificata con chess.js; SHA-256 dei sorgenti concatenati `80a43d4f6f
 `extension/data/games.js`, `extension/data/mates.js` e `extension/data/endgames.js` sono generati da `scripts/build-games.mjs`, `scripts/build-mates.mjs` e
 `scripts/build-endgames.mjs` a partire da pagine di [Wikipedia](https://en.wikipedia.org) (licenza [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)):
 se ne usano solo fatti (mosse delle partite, posizioni dei diagrammi, tratto e verdetto delle didascalie); i testi esplicativi sono nostri e ogni scheda
-nell'app cita la pagina di origine. Posizioni e mosse sono verificate con chess.js e analizzate con Stockfish.
+nell'app cita la pagina di origine. Posizioni e mosse sono verificate con chess.js e analizzate con Stockfish; per i finali verdetti ed esercizi sono controllati, solo in fase di sviluppo, sulle tablebase di Lichess (tablebase.lichess.ovh).
 
 `extension/lib/chess.js` è `dist/esm/chess.js` del pacchetto npm `chess.js@1.4.0`, senza la sola riga finale del source map.
 
