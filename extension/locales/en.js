@@ -442,7 +442,6 @@ export const EN = {
   'wn.close': 'Close',
   'st.feedback': 'Report a problem or suggest an idea',
   'st.tour': 'Show the quick start again',
-  'op.gLang': "Puzzle explanations are written in Italian and English.",
   'op.sideW': 'For White',
   'op.sideB': 'For Black',
   'op.lv1': 'Beginner',

@@ -442,7 +442,6 @@ export const FR = {
   'wn.close': 'Fermer',
   'st.feedback': 'Signaler un problème ou proposer une idée',
   'st.tour': 'Revoir le guide de démarrage',
-  'op.gLang': "Les explications des puzzles sont rédigées en italien et en anglais.",
   'op.sideW': 'Pour les Blancs',
   'op.sideB': 'Pour les Noirs',
   'op.lv1': 'Débutant',

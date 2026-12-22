@@ -3,7 +3,7 @@
 import { $, me, saveItems } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { loadBook, groupRows, norm } from '../openings.js';
-import { needsContent } from '../studytext.js';
+import { needsContent, puzzleText } from '../studytext.js';
 import { t, getLang } from '../i18n.js';
 import { addLine, byColor, clean, hasLine, removeLine } from '../repertoire.js';
 import { lineItems, puzzleItems } from '../training.js';
@@ -96,7 +96,7 @@ function guideCard(name) {
   const chips = [t(g.side === 'w' ? 'op.sideW' : 'op.sideB'), t(LEVEL[g.level - 1]), t(STYLE[g.style])].map((x) => `<span class="gchip">${esc(x)}</span>`).join('');
   const lesson = lessonHtml(name, g) + puzzleBtn(name);
   const key = rowView({ sans: g.key.split(' '), name: name, eco: '', short: t('op.gKey') }, false);
-  return `<div class="card"><h4>${icon('bulb', 14)}${t('op.gTitle')}</h4><div class="gchips">${chips}</div><ul class="tips">${item('target', 'op.gIdea', idea)}${item('crown', 'op.gPlan', plan)}${item('alert', 'op.gWatch', watch)}</ul>${key}${lesson}${['it', 'en'].includes(getLang()) ? '' : `<p class="ev small">${t('op.gLang')}</p>`}</div>`;
+  return `<div class="card"><h4>${icon('bulb', 14)}${t('op.gTitle')}</h4><div class="gchips">${chips}</div><ul class="tips">${item('target', 'op.gIdea', idea)}${item('crown', 'op.gPlan', plan)}${item('alert', 'op.gWatch', watch)}</ul>${key}${lesson}</div>`;
 }
 
 function render() {
@@ -169,7 +169,8 @@ $('op-out').addEventListener('click', (e) => {
   const pz = e.target.closest('[data-puz]');
   if (pz) {   // «Allena i puzzle»: ogni puzzle diventa un esercizio in Allenati (servono lo username: gli esercizi sono suoi)
     if (!me()) { pz.querySelector('span').textContent = t('p.needMe'); return; }
-    const items = puzzleItems(puzzles[pz.dataset.puz] || [], me(), pz.dataset.puz, getLang());
+    const fam = pz.dataset.puz, lg = getLang();
+    const items = puzzleItems(puzzles[fam] || [], me(), fam, lg, Date.now(), (p) => puzzleText(p, lessons[fam], ltr[fam], lg));
     saveItems(items).then((full) => { pz.querySelector('span').textContent = t('op.puzDone', { n: items.length }) + full; pz.disabled = true; });
     return;
   }

@@ -66,3 +66,15 @@ test('lezioni tradotte: stessa struttura dei dati, es/de/fr per ogni testo, moss
     (l.dev || []).forEach((s, i) => { tuple(T.d[i].n, `${name} d${i}.n`); tuple(T.d[i].x, `${name} d${i}.x`); T.d[i].x.forEach((x, k) => { for (const mv of moves(s.en)) assert.ok(x.includes(mv), `${name} d${i} [${k}]: manca ${mv}`); }); });
   }
 });
+
+import { PUZZLES } from '../extension/data/puzzles.js';
+import { puzzleText } from '../extension/studytext.js';
+test('puzzle: ogni spiegazione ha la traduzione es/de/fr (ripresa dalla lezione)', () => {
+  for (const [fam, list] of Object.entries(PUZZLES)) for (const p of list) {
+    assert.ok([...LESSONS[fam].steps, ...(LESSONS[fam].traps || [])].some((s) => s.it === p.it && s.en === p.en), `${fam} ${p.ply}: testo diverso dalla lezione (rigenera o allinea i puzzle)`);
+    for (const lang of ['es', 'de', 'fr']) {
+      const x = puzzleText(p, LESSONS[fam], LESSONS_TR[fam], lang);
+      assert.ok(x && x !== p.en, `${fam} ${p.ply} ${lang}: senza traduzione`);
+    }
+  }
+});

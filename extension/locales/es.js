@@ -442,7 +442,6 @@ export const ES = {
   'wn.close': 'Cerrar',
   'st.feedback': 'Informar de un problema o sugerir una idea',
   'st.tour': 'Ver de nuevo la guía de inicio',
-  'op.gLang': "Las explicaciones de los puzles están escritas en italiano e inglés.",
   'op.sideW': 'Para Blancas',
   'op.sideB': 'Para Negras',
   'op.lv1': 'Principiante',
