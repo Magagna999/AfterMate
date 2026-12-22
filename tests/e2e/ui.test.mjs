@@ -774,3 +774,19 @@ test('puzzle: la spiegazione salvata è nella lingua dell’app', T, () => withP
   assert.equal(await page.locator('#op-out').getByText('Italienisch und Englisch').count(), 0);
   assert.deepEqual(errors, []);
 }));
+
+test('tattica: forchette dai puzzle Lichess, soluzione nella lingua dell’app e in Allenati', T, () => withPanel(async ({ page, reload, errors }) => {
+  await setStore(page, { lang: 'fr' }); await reload();
+  await page.click('[data-tab=openings]'); await page.click('[data-study=tactics]'); await page.waitForSelector('.gcard');
+  await page.fill('#tc-out .studyq', 'fourchette');
+  assert.equal(await page.locator('#tc-out .gcard:visible').count(), 15);
+  await page.locator('#tc-out .gcard:visible').first().click();
+  await page.click('#tc-show');
+  assert.match(await page.textContent('#tc-out'), /Solution complète/);
+  assert.match(await page.textContent('#tc-out'), /Lichess.*CC0/s);
+  await page.click('#tc-train');
+  await page.waitForFunction(() => document.querySelector('#tc-msg').textContent.length > 0);
+  const [it] = await getStore(page, 'tr:items');
+  assert.ok(it.id.startsWith('tac-li-') && /Fourchette/.test(it.opp) && /Solution complète/.test(it.note));
+  assert.deepEqual(errors, []);
+}));

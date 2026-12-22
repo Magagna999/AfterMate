@@ -36,6 +36,9 @@ ogni linea verificata con chess.js; SHA-256 dei sorgenti concatenati `80a43d4f6f
 se ne usano solo fatti (mosse delle partite, posizioni dei diagrammi, tratto e verdetto delle didascalie); i testi esplicativi sono nostri e ogni scheda
 nell'app cita la pagina di origine. Posizioni e mosse sono verificate con chess.js e analizzate con Stockfish; per i finali verdetti ed esercizi sono controllati, solo in fase di sviluppo, sulle tablebase di Lichess (tablebase.lichess.ovh).
 
+`extension/data/motifs.js` è generato da `scripts/build-motifs.mjs` a partire dal database pubblico dei puzzle di Lichess
+([database.lichess.org](https://database.lichess.org/#puzzles), licenza CC0).
+
 `extension/lib/chess.js` è `dist/esm/chess.js` del pacchetto npm `chess.js@1.4.0`, senza la sola riga finale del source map.
 
 Motore *completo* (opzionale, non nel repository; `npm run fetch-engine` ne verifica le impronte):

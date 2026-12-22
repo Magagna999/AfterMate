@@ -33,7 +33,7 @@ ChessKing fügt Chrome eine Seitenleiste hinzu, damit du dich im Schach verbesse
 • Lektionen zu 30 Eröffnungen: Schlüsselzüge mit Brett, Fallen, was tun, wenn der Gegner abweicht; in der Auswertung, wo die Partie die Theorie verlässt
 • Rätsel zu jeder Eröffnung (Schlüsselzüge und taktische Schläge), mit gestaffelter Wiederholung
 • „Diese Variante lernen“: Die Variante wird zu Wiederholungsaufgaben
-• Berühmte Partien (18), Mattbilder (27), klassische Endspiele und Taktik nach Stufe, mit Übungen; Züge und Stellungen von Wikipedia (CC BY-SA 4.0)
+• Berühmte Partien (18), Mattbilder (27), klassische Endspiele und Taktik nach Stufe, mit Übungen; Züge und Stellungen von Wikipedia (CC BY-SA 4.0) und Lichess-Aufgaben (CC0)
 • „Mein Repertoire“: Speichere die Linien, die du spielst (Weiß oder Schwarz), und trainiere sie gemeinsam
 
 **Fortschritt und Training**
