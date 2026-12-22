@@ -83,7 +83,7 @@ Risposte consigliate: controllale con le domande che mostra il pannello al momen
 Giochi (o Strumenti)
 
 ## Lingue
-Interfaccia e scheda in italiano, inglese, spagnolo, tedesco e francese (`_locales/`). Guide e lezioni sulle aperture sono nelle 5 lingue; solo le spiegazioni dei puzzle in italiano e inglese.
+Interfaccia e scheda in italiano, inglese, spagnolo, tedesco e francese (`_locales/`). Guide e lezioni sulle aperture sono nelle 5 lingue, puzzle compresi.
 
 ## Note per la revisione (campo facoltativo)
 Il motore è usato solo su partite terminate (verificato dall'archivio di chess.com o dallo stato della partita su Lichess). Nessun codice remoto, nessuna analitica. Il solo permesso facoltativo (lichess.org) è chiesto al clic dell'utente.

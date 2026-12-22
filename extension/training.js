@@ -86,11 +86,11 @@ export function lineItems(line, white, me, opp, now = Date.now(), book = false) 
 }
 
 // Esercizi dai puzzle di un'apertura (data/puzzles.js): stessa forma degli esercizi «linea», con la spiegazione della lezione in `note`.
-export function puzzleItems(list, me, family, lang = 'it', now = Date.now()) {
+export function puzzleItems(list, me, family, lang = 'it', now = Date.now(), note = (p) => p[lang === 'it' ? 'it' : 'en']) {
   return list.map((p) => ({
     id: `puz-${family}-${p.kind}-${p.ply}`, kind: 'line', me: String(me).toLowerCase(), fen: p.fen, white: !!p.white, good: p.good.slice(), bestSan: p.san,
     ev: '', played: '', playedSan: '', loss: 0, ply: p.ply - 1, tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: family, box: 0, due: 0,
-    book: true, puzzle: p.kind, note: String(p[lang === 'it' ? 'it' : 'en'] || '').slice(0, 400),
+    book: true, puzzle: p.kind, note: String(note(p) || '').slice(0, 400),
   }));
 }
 

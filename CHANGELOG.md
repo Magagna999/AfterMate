@@ -7,13 +7,15 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Le spiegazioni dei puzzle sulle aperture sono ora anche in spagnolo, tedesco e francese.
+- Corrette tre spiegazioni dei puzzle (Benoni, Nimzo-Indiana) rimaste nella versione precedente rispetto alle lezioni.
 - **Gestione di Allenati**: filtro per tipo di esercizio, elenco con ricerca, rimozione di un esercizio o di tutti quelli mostrati, con «Annulla». Gli errori rimossi non vengono riproposti dall'analisi.
 - Allenati tiene fino a 2000 esercizi (prima 300); quando è pieno rimuove prima quelli già imparati e più vecchi e lo scrive.
 - Campo di ricerca negli elenchi di Partite celebri, Matti, Finali e Tattica.
 ### Aggiunto
 - **Guida utente** (PDF, 11 pagine) con la pagina su partite celebri, matti, finali e tattica e le varianti raggruppate; due nuovi screenshot per lo store (`8-partite`, `9-studio`).
 - **Tattica** (scheda Aperture → «Tattica»): 11 posizioni su scoperta, esche/attrazione, interferenza e mulino, da pagine di Wikipedia; per ognuna Stockfish trova come migliore la mossa indicata dalla pagina, con distacco di almeno 1,5 pedoni sulla seconda. Soluzione da rivelare, spiegazione, invio ad Allenati.
-- **Traduzioni** in spagnolo, tedesco e francese dei testi di partite, matti, finali, tattica delle 30 guide e delle 30 lezioni sulle aperture (prima solo italiano e inglese); solo le spiegazioni dei puzzle restano in italiano e inglese.
+- **Traduzioni** in spagnolo, tedesco e francese dei testi di partite, matti, finali, tattica delle 30 guide e delle 30 lezioni sulle aperture (prima solo italiano e inglese).
 - **Varianti delle aperture raggruppate** per nome, con filtro nella famiglia.
 - **Finali classici** (scheda Aperture → «Finali»): 23 finali (Lucena, Philidor, re e pedone, donna contro pedone, alfiere «sbagliato»…), con livello, tratto, verdetto controllato da Stockfish ed esercizio «trova la mossa migliore» dove la mossa è unica. Posizioni e verdetti dalle didascalie di Wikipedia (CC BY-SA 4.0); testi nostri; livelli stimati.
 - **Schemi di matto** (scheda Aperture → «Matti»): 27 schemi (matto della donna e della torre, corridoio, affogato, Anastasia, Boden, Légal…) divisi per livello, con posizione di matto, esercizio «matto in 1» a soluzione unica e invio ad Allenati. Posizioni dai diagrammi di Wikipedia («Checkmate pattern», CC BY-SA 4.0), verificate con chess.js; testi nostri; livello scelto da noi (stima).

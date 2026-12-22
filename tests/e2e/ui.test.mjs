@@ -389,7 +389,7 @@ test('Lichess: partite caricate solo dopo il permesso e riconosciute come tue', 
   assert.deepEqual(errors, []);
 }));
 
-test('guide aperture: etichette, linea principale con anteprima, famiglie sorelle in elenco, nota lingua', T, () => withPanel(async ({ page, reload, errors }) => {
+test('guide aperture: etichette, linea principale con anteprima, famiglie sorelle in elenco, guida tradotta', T, () => withPanel(async ({ page, reload, errors }) => {
   await page.click('[data-tab=openings]'); await page.waitForSelector('.opfam');
   assert.ok(await page.locator('.opfam[data-fam="Queen\'s Gambit Declined"]').count() >= 1);        // anche le famiglie «sorelle» sono tra le principali
   await page.click('.opfam[data-fam="Italian Game"]');
@@ -397,7 +397,9 @@ test('guide aperture: etichette, linea principale con anteprima, famiglie sorell
   await page.click('.card > .lineprev > summary'); await page.waitForSelector('.card > .lineprev .mini img, .card > .lineprev .mini svg, .card > .lineprev .mini div');
   assert.match(await page.textContent('.card > .lineprev .opmoves'), /1\.e4 e5 2\.Nf3 Nc6 3\.Bc4 Bc5/);
   await setStore(page, { lang: 'de' }); await reload(); await page.click('[data-tab=openings]'); await page.click('.opfam[data-fam="Italian Game"]');
-  assert.match(await page.textContent('#op-out'), /Italienisch und Englisch/);
+  await page.waitForSelector('.card ul.tips');
+  assert.match(await page.textContent('.card ul.tips'), /Zentrum/);   // guida tradotta
+  assert.doesNotMatch(await page.textContent('#op-out'), /Italienisch und Englisch/);
   assert.deepEqual(errors, []);
 }));
 
@@ -759,5 +761,16 @@ test('allenati: filtro per tipo, rimozione con annulla e rimozione di tutti quel
   await page.waitForSelector('[data-undo]');
   await page.click('[data-undo]');
   await page.waitForSelector('.tmanage li', { state: 'attached' });
+  assert.deepEqual(errors, []);
+}));
+
+test('puzzle: la spiegazione salvata è nella lingua dell’app', T, () => withPanel(async ({ page, reload, errors }) => {
+  await setStore(page, { lang: 'de', me: 'Giulia' }); await reload();
+  await page.click('[data-tab=openings]'); await page.waitForSelector('.opfam');
+  await page.click('.opfam[data-fam="Italian Game"]'); await page.click('[data-puz]');
+  await page.waitForFunction(() => document.querySelector('[data-puz]').disabled);
+  const items = await getStore(page, 'tr:items');
+  assert.ok(items.some((x) => /Zentrum/.test(x.note)), 'spiegazione in tedesco');
+  assert.equal(await page.locator('#op-out').getByText('Italienisch und Englisch').count(), 0);
   assert.deepEqual(errors, []);
 }));

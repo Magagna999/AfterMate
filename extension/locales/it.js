@@ -446,7 +446,6 @@ export const IT = {
   'wn.close': 'Chiudi',
   'st.feedback': 'Segnala un problema o suggerisci un’idea',
   'st.tour': 'Rivedi la guida iniziale',
-  'op.gLang': "Le spiegazioni dei puzzle sono scritte in italiano e inglese.",
   'op.sideW': 'Per il Bianco',
   'op.sideB': 'Per il Nero',
   'op.lv1': 'Principiante',
