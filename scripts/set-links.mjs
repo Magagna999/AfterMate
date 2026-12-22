@@ -33,6 +33,8 @@ if (coffee !== null) {
   for (const [f, label] of [['docs/index.html', 'Offrimi un caffè'], ['docs/en.html', 'Buy me a coffee']]) {
     let h = strip(rd(f), /<a class="coffee"[^>]*>.*?<\/a> · /);
     if (coffee) h = h.replace('<footer>', `<footer><a class="coffee" href="${coffee}">☕ ${label}</a> · `);
+    // il riquadro «Ti è utile?» segue lo stesso indirizzo; senza link resta nascosto
+    h = h.replace(/<section class="support"(?: hidden)?>([\s\S]*?)<\/section>/, (_, inner) => `<section class="support"${coffee ? '' : ' hidden'}>${coffee ? inner.replace(/href="[^"]*"/, `href="${coffee}"`) : inner}</section>`);
     wr(f, h);
   }
 }

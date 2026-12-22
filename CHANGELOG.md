@@ -7,6 +7,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Sito pubblico ridisegnato: schermate leggibili del pannello, numeri principali, sezioni alternate, installazione a passi. «Scarica» ora punta allo zip del codice (la pagina delle release era vuota).
 - Attivato il link facoltativo «Offrimi un caffè» (https://buymeacoffee.com/chessking) nelle Impostazioni, nel README, sul sito e nell'informativa privacy.
 - Documentazione riallineata: conteggi dei test, mappa del codice, sito pubblico (mediogioco) e guida alla pubblicazione (screenshot consigliati).
 - **Screenshot dello store nelle 5 lingue** e immagini delle guide rigenerate (ora dopo la fine completa dell'analisi); la guida «Cosa può fare» ha una pagina sulle sezioni di studio.
