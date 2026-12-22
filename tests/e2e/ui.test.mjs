@@ -805,3 +805,12 @@ test('mediogioco: diagrammi anche senza re, case evidenziate, esercizio in Allen
   await page.click('#t-start'); assert.match(await page.textContent('#tctx'), /Mediogioco/);
   assert.deepEqual(errors, []);
 }));
+
+test('revisione: i contatori usano il singolare per 1 e il plurale per più', T, () => withPanel(async ({ page, errors }) => {
+  const chips = await page.evaluate(async () => {
+    const { t, setLang } = await import(chrome.runtime.getURL('i18n.js'));
+    return ['it', 'en', 'es', 'de', 'fr'].map((l) => { setLang(l); return [t('p.blunderOne'), t('p.blunderShort'), t('p.mistakeOne'), t('p.mistakeShort')].join('|'); });
+  });
+  assert.deepEqual(chips, ['svista|sviste|errore|errori', 'blunder|blunders|mistake|mistakes', 'metedura|meteduras|error|errores', 'Patzer|Patzer|Fehler|Fehler', 'gaffe|gaffes|erreur|erreurs']);
+  assert.deepEqual(errors, []);
+}));

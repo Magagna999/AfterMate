@@ -40,8 +40,6 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
 - **Approfondisci questa posizione**: rianalizza a fondo la posizione corrente (solo a revisione completata, non altera il riepilogo).
 - Cache delle analisi, velocità regolabile, 4 temi di scacchiera.
 
-![Errori e tattiche](store/screenshots/2-errori.png)
-
 ### Scheda «Avversario» – scouting dai dati pubblici
 - Profilo, rating e andamento nel tempo, forma recente, come vince e come perde, scontri diretti con te.
 - Aperture e **repertorio** (prima mossa, risposte a 1.e4/1.d4, linee più giocate con frequenza e punteggio).
@@ -121,10 +119,10 @@ npm run lint                          # ESLint
 npm run typecheck                     # tsc sui moduli puri (JSDoc)
 npm test                              # 107 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
 npm install && npx playwright install chromium
-npm run test:e2e                      # 25 test end-to-end in Chromium con l'estensione caricata e chess.com simulato
+npm run test:e2e                      # test end-to-end in Chromium con l'estensione caricata e chess.com simulato
 npm run pack                          # dist/chessking-<versione>.zip per il Chrome Web Store
-node scripts/store-screenshots.cjs    # rigenera gli screenshot 1280×800 (Playwright, dati di esempio)
-node scripts/build-pdf.cjs            # rigenera il PDF «cosa può fare» da docs/pdf/cosa-puo-fare.html
+node scripts/store-screenshots.cjs    # rigenera gli screenshot 1280×800 (dati di esempio; LOC=en-US, es-ES, de-DE, fr-FR per le altre lingue)
+node scripts/build-pdf.cjs            # rigenera i PDF di docs/ dai sorgenti in docs/pdf/
 ```
 Struttura di `extension/`:
 

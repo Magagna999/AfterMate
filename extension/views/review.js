@@ -78,7 +78,7 @@ export function summarize() {
     const k = { brill: 0, blunder: 0, mistake: 0, inacc: 0 };
     S.R.cl.forEach((c, i) => { if (c && i % 2 === par) { const kc = CL_CLASS(c); if (k[kc] !== undefined) k[kc]++; } });
     const chip = (n, col, txt) => (n ? `<span class="chipc"><i style="background:var(--c-${col})"></i>${n} ${txt}</span>` : '');
-    return chip(k.brill, 'brill', t('p.brillShort')) + chip(k.blunder, 'blunder', t('p.blunderShort')) + chip(k.mistake, 'mistake', t('p.mistakeShort')) + chip(k.inacc, 'inacc', t('p.inaccShort')) || '<span class="ev">' + t('p.noErr') + '</span>';
+    return chip(k.brill, 'brill', t('p.brillShort')) + chip(k.blunder, 'blunder', t(k.blunder === 1 ? 'p.blunderOne' : 'p.blunderShort')) + chip(k.mistake, 'mistake', t(k.mistake === 1 ? 'p.mistakeOne' : 'p.mistakeShort')) + chip(k.inacc, 'inacc', t('p.inaccShort')) || '<span class="ev">' + t('p.noErr') + '</span>';
   };
   const box = (name, c, v, par) => `<div class="accbox">${ring(v, { size: 60 })}<div><small><span class="dot ${c}"></span>${esc(name)}</small><div class="chips">${counts(par)}</div></div></div>`;
   $('acc').innerHTML = box(S.R.g.white.username, 'w', ac.w, 0) + box(S.R.g.black.username, 'b', ac.b, 1);

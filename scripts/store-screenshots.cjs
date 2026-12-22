@@ -1,7 +1,8 @@
 // Genera gli screenshot 1280x800 per il Chrome Web Store con dati di esempio (richiede `playwright`).
+// Lingua con LOC (it-IT predefinita, en-US, es-ES, de-DE, fr-FR): l'italiano va in store/screenshots/, le altre in store/screenshots/<lingua>/.
 const { chromium } = require('playwright');
 const path = require('path');
-const dir = path.resolve(__dirname, '../extension'), outDir = path.resolve(__dirname, '../store/screenshots');
+const dir = path.resolve(__dirname, '../extension'), lang = (process.env.LOC || 'it').slice(0, 2), outDir = path.resolve(__dirname, '../store/screenshots', lang === 'it' ? '' : lang);
 require('fs').mkdirSync(outDir, { recursive: true });
 
 const H = (eco) => `[Event "Live Chess"]\n[White "Giulia"]\n[Black "Marco"]\n[ECOUrl "https://www.chess.com/openings/${eco}"]\n\n`;
@@ -74,7 +75,7 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   await page.fill('#me', 'Giulia'); await page.dispatchEvent('#me', 'change');
   await page.click('#btn-refresh'); await page.waitForSelector('#game-list li');
   await page.click('#game-list li:nth-child(1)');
-  await page.waitForFunction(() => document.getElementById('bar').style.width === '100%', null, { timeout: 120000 });
+  await page.waitForFunction(() => document.getElementById('progress').classList.contains('done'), null, { timeout: 120000 });   // anche l'approfondimento
   await page.locator('#moves .mv').nth(10).click();
   if (process.env.DEBUG_DEPTH) console.log('DEPTH', (await page.innerText('#best')).replace(/\n+/g, ' | '));
   await page.evaluate(() => { document.getElementById('graph').scrollIntoView({ block: 'start' }); window.scrollBy(0, -150); });

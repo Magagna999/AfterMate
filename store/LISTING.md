@@ -1,6 +1,6 @@
 # Scheda Chrome Web Store
 
-Versione del pacchetto: **1.1.0**. Screenshot da caricare (max 5, 1280×800): `store/screenshots/` → 1-analisi, 3-scouting, 7-aperture, 8-partite, 9-studio (di riserva: 5-progressi, 6-piano). Icona: `store/icon-1024.png` (128 px nel pacchetto).
+Versione del pacchetto: **1.1.0**. Screenshot da caricare (max 5, 1280×800): `store/screenshots/` → 1-analisi, 3-scouting, 7-aperture, 8-partite, 9-studio (di riserva: 5-progressi, 6-piano). Per le schede nelle altre lingue: stessi nomi in `store/screenshots/en/`, `es/`, `de/`, `fr/`. Icona: `store/icon-1024.png` (128 px nel pacchetto).
 
 ## Nome (campo localizzato `extName`)
 - it: ChessKing – Analisi e scouting scacchi
