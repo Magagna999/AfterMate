@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeItems, isCorrect, grade, pickDue, mergeItems, DAY } from '../extension/training.js';
+import { makeItems, isCorrect, grade, pickDue, pickDaily, mergeItems, DAY, MAX_ITEMS } from '../extension/training.js';
 
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const line = (uci, cp) => ({ cp, mate: null, depth: 12, pv: [uci] });
@@ -57,7 +57,7 @@ test('streak: giorni consecutivi, regge se oggi non ci si è ancora allenati, si
   assert.ok(DAILY_GOAL > 0);
 });
 
-import { pickDaily, lineItems } from '../extension/training.js';
+import { lineItems } from '../extension/training.js';
 const it2 = (id, o = {}) => ({ id, me: 'me', box: 0, due: 0, loss: 20, t: 1e9, seen: 0, hits: 0, ...o });
 test('pickDaily: solo scaduti, al più 2 per partita, prima i più utili', () => {
   const items = [it2('g1:1'), it2('g1:2'), it2('g1:3', { loss: 90 }), it2('g2:1', { box: 4, due: 1e15 }), it2('g3:1', { box: 3 }), it2('g4:1', { seen: 4, hits: 0 })];
@@ -74,4 +74,16 @@ test('lineItems: un esercizio per ogni mossa tua nella linea', () => {
   const b = lineItems('1.e4 e5 2.Nf3 Nc6', false, 'me', 'rival');
   assert.deepEqual(b.map((x) => x.bestSan), ['e5', 'Nc6']);
   assert.deepEqual(lineItems('1.e4 Zz9 2.Nf3', true, 'me', 'r').map((x) => x.bestSan), ['e4']); // linea rotta: si ferma
+});
+
+test('esercizi di studio (senza username) valgono per chiunque, quelli degli errori solo per il loro utente', () => {
+  const items = [{ id: 'mate-x-0', me: '', due: 0, box: 0, loss: 0, t: 1 }, { id: 'g:1', me: 'altro', due: 0, box: 0, loss: 0, t: 1 }];
+  assert.deepEqual(pickDue(items, 'Giulia', 1000).map((x) => x.id), ['mate-x-0']);
+  assert.deepEqual(pickDaily(items, 'Giulia', 1000).map((x) => x.id), ['mate-x-0']);
+});
+test('mergeItems: al tetto escono prima gli esercizi già imparati, poi i più vecchi', () => {
+  const old = [{ id: 'vecchio', box: 0, t: 1 }, { id: 'imparato', box: 4, t: 8 }, { id: 'medio', box: 1, t: 5 }];
+  assert.deepEqual(mergeItems(old, [{ id: 'nuovo', box: 0, t: 9 }], 3).map((x) => x.id), ['nuovo', 'medio', 'vecchio']);
+  assert.deepEqual(mergeItems(old, [{ id: 'nuovo', box: 0, t: 9 }], 2).map((x) => x.id), ['nuovo', 'medio']);
+  assert.equal(mergeItems(old, [], MAX_ITEMS).length, 3);
 });

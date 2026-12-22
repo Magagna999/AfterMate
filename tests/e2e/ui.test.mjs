@@ -714,3 +714,23 @@ test('tattica: livelli, soluzione ed esercizio in Allenati', T, () => withPanel(
   assert.ok(items.length === 1 && items[0].drill);
   assert.deepEqual(errors, []);
 }));
+
+test('studio: ricerca negli elenchi; l’esercizio aggiunto si vede in Allenati anche con lo username; avviso se è pieno', T, () => withPanel(async ({ page, errors }) => {
+  await page.fill('#me', 'Giulia'); await page.dispatchEvent('#me', 'change');
+  await page.click('[data-tab=openings]'); await page.click('[data-study=games]'); await page.waitForSelector('.gcard');
+  const q = page.locator('#gm-out .studyq');
+  await q.fill('kasparov 1999');   // Topalov e «il Mondo»
+  assert.equal(await page.locator('#gm-out .gcard:visible').count(), 2);
+  await q.fill('zzzz');
+  assert.equal(await page.locator('#gm-out .gcard:visible').count(), 0);
+  assert.ok(await page.locator('#gm-out .noq').isVisible());
+  await q.fill('');
+  assert.ok((await page.locator('#gm-out .gcard:visible').count()) >= 10);
+  await setStore(page, { 'tr:items': Array.from({ length: 2000 }, (_, i) => ({ id: 'x' + i, me: 'giulia', box: 4, due: 9e12, t: i, fen: START, white: true, good: ['e2e4'], kind: 'line', loss: 0, ply: 0, opp: 'x' })) });
+  await page.click('[data-study=tactics]'); await page.click('#tc-out [data-tac]'); await page.click('#tc-train');
+  await page.waitForFunction(() => /2000/.test(document.querySelector('#tc-msg').textContent));
+  assert.equal((await getStore(page, 'tr:items')).length, 2000);
+  await page.click('[data-tab=train]');
+  await page.waitForSelector('#t-start');
+  assert.deepEqual(errors, []);
+}));

@@ -1,14 +1,12 @@
 // Scheda «Aperture»: elenco delle famiglie, ricerca, varianti con anteprima della posizione e «Impara questa linea».
 // L'anteprima (details.lineprev) e il pulsante [data-learn] sono gestiti da scout.js, che li ascolta su tutto il documento.
-import { $ } from './shared.js';
+import { $, me, saveItems } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { loadBook, groupRows, norm } from '../openings.js';
 import { needsContent } from '../studytext.js';
 import { t, getLang } from '../i18n.js';
 import { addLine, byColor, clean, hasLine, removeLine } from '../repertoire.js';
-import { lineItems, mergeItems, puzzleItems } from '../training.js';
-import { cleanItems } from '../sanitize.js';
-import { me } from './shared.js';
+import { lineItems, puzzleItems } from '../training.js';
 
 let ltr = {}, gtr = {}, guides = {}, lessons = {}, puzzles = {}, book = null, cur = null, focus = null, rep = [], fq = '';      // famiglia aperta e variante da evidenziare
 const MAX_ROWS = 60;
@@ -172,8 +170,7 @@ $('op-out').addEventListener('click', (e) => {
   if (pz) {   // «Allena i puzzle»: ogni puzzle diventa un esercizio in Allenati (servono lo username: gli esercizi sono suoi)
     if (!me()) { pz.querySelector('span').textContent = t('p.needMe'); return; }
     const items = puzzleItems(puzzles[pz.dataset.puz] || [], me(), pz.dataset.puz, getLang());
-    chrome.storage.local.get('tr:items').then((r) => chrome.storage.local.set({ 'tr:items': mergeItems(cleanItems(r['tr:items']), items) }))
-      .then(() => { pz.querySelector('span').textContent = t('op.puzDone', { n: items.length }); pz.disabled = true; });
+    saveItems(items).then((full) => { pz.querySelector('span').textContent = t('op.puzDone', { n: items.length }) + full; pz.disabled = true; });
     return;
   }
   const del = e.target.closest('[data-rep-del]');
@@ -181,8 +178,7 @@ $('op-out').addEventListener('click', (e) => {
   if (e.target.closest('#rep-train')) {
     if (!me()) { $('rep-msg').textContent = t('p.needMe'); return; }
     const items = rep.flatMap((x) => lineItems(x.line, x.white, me(), x.name, Date.now(), true));
-    chrome.storage.local.get('tr:items').then((r) => chrome.storage.local.set({ 'tr:items': mergeItems(cleanItems(r['tr:items']), items) }))
-      .then(() => { $('rep-msg').textContent = t('rep.trained', { n: items.length }); });
+    saveItems(items).then((full) => { $('rep-msg').textContent = t('rep.trained', { n: items.length }) + full; });
   }
 });
 document.addEventListener('click', (e) => {

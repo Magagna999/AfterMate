@@ -1,11 +1,10 @@
-import { $, errText, pieceSrc, TC_LABEL, date, kv, me, pageInfo, pct, resName, setStatus } from './shared.js';
+import { $, errText, pieceSrc, TC_LABEL, date, kv, me, pageInfo, pct, resName, saveItems, setStatus } from './shared.js';
 import { Chess } from '../lib/chess.js';
 import { TC_ICON, avatar, donut, esc, icon, scoreBar, sparkArea, wdlBar } from '../ui.js';
 import { fmtSecs } from '../clock.js';
 import { prepPlan, sansOfLine } from '../prep.js';
 import { scout } from '../chesscom.js';
-import { lineItems, mergeItems } from '../training.js';
-import { cleanItems } from '../sanitize.js';
+import { lineItems } from '../training.js';
 import { t } from '../i18n.js';
 
 // ---------- Scouting ----------
@@ -142,7 +141,6 @@ document.addEventListener('click', async (e) => {
   e.preventDefault();
   if (!me()) { b.querySelector('span').textContent = t('p.needMe'); return; }   // serve lo username (gli esercizi sono suoi)
   const items = lineItems(b.dataset.learn, b.dataset.white === '1', me(), b.dataset.opp || $('opp').value.trim() || '?', Date.now(), !!b.dataset.book);
-  const old = cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']);
-  await chrome.storage.local.set({ 'tr:items': mergeItems(old, items) });
-  b.querySelector('span').textContent = t('pp.learned', { n: items.length }); b.disabled = true;
+  const full = await saveItems(items);
+  b.querySelector('span').textContent = t('pp.learned', { n: items.length }) + full; b.disabled = true;
 });
