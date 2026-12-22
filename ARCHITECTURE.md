@@ -26,9 +26,12 @@ extension/
     openings.js          scheda Aperture: famiglie, ricerca, varianti, «Impara»
     games.js, mates.js, endings.js, tactics.js, strategy.js   Partite celebri, Matti, Finali, Tattica e Mediogioco (dati in data/games.js, mates.js, endgames.js, tactics.js, motifs.js, strategy.js, generati da scripts/build-*.mjs; traduzioni es/de/fr in data/content-i18n.js, guides-i18n.js e lessons-i18n.js, scelta della lingua in studytext.js)
     scout.js, progress.js, train.js   avversario, progressi, allenamento
+    manage.js            «Gestisci esercizi»: cerca, rimuovi, annulla
   analysis.js …        MODULI PURI (niente DOM, dipendenze passate per parametro): si testano con node:test
   engine.js            wrapper UCI del worker Stockfish
   data/openings.js     database delle aperture (Lichess, CC0), generato da scripts/build-openings.mjs, caricato solo quando serve
+  data/guides.js, lessons.js, puzzles.js   guide e lezioni (scritte a mano) e puzzle delle aperture (scripts/build-puzzles.cjs)
+  config.js, build.js  indirizzi del sito e delle donazioni; indicatore del pacchetto con motore completo
   lib/ engine/ pieces/ fonts/   codice e risorse di terzi (impronte SHA-256 in THIRD_PARTY_NOTICES.md)
   html.js              template h`…` che fa l'escape dei valori interpolati
   locales/             it, en, es, de, fr (+ index.js che le registra)
@@ -57,6 +60,11 @@ store/                 testi della scheda (italiano in LISTING.md, traduzioni in
 | `watcher.js` | decide quando avviare l'analisi automatica a fine partita |
 | `errlog.js`, `errtext.js` | errori ignorati ma registrati; messaggi d'errore comprensibili |
 | `i18n.js` | `t(chiave, variabili)` e applicazione delle traduzioni al DOM |
+| `sanitize.js` | lettura prudente dei dati salvati: un valore rovinato non blocca il pannello |
+| `lru.js` | cache a rotazione con limite di elementi e di byte |
+| `share.js` | dati e disegno dell'immagine da condividere |
+| `ui.js` | componenti grafici come stringhe HTML/SVG (icone, anelli, grafici) |
+| `studytext.js` | sceglie la lingua dei testi di studio |
 
 Le viste importano i moduli puri, mai il contrario.
 
@@ -65,7 +73,7 @@ Le viste importano i moduli puri, mai il contrario.
 |---|---|
 | `me`, `lang`, `board`, `speed`, `auto`, `engine`, `notify`, `lichessUser` | impostazioni |
 | `st:records` | una riga compatta per partita analizzata (progressi) |
-| `tr:items`, `tr:days` | esercizi con la scatola di ripasso; esercizi svolti per giorno |
+| `tr:items`, `tr:days`, `tr:removed` | esercizi con la scatola di ripasso (max 2000); esercizi svolti per giorno; rimossi a mano |
 | `an:*` | analisi in cache (al massimo 15, le più vecchie escono) |
 | `cc:*`, `cc:index` | mesi di archivio chess.com in cache (al massimo 24) |
 
