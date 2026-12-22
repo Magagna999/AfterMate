@@ -1,6 +1,6 @@
 # Privacy policy – ChessKing
 
-**Last updated:** 21 December 2026
+**Last updated:** 22 December 2026
 
 **In short:** ChessKing runs entirely on your device. The developer **does not receive, collect or sell any personal data**: no accounts, no servers, no analytics, no ads. The data the extension saves stays in your browser and you control it.
 
@@ -57,6 +57,9 @@ All code is in the package (no remote code) and network requests use HTTPS only.
 
 ## Changes to this policy
 If something important changes (for example a new service contacted), the date above changes and the extension’s “What’s new” box says so. Earlier versions are in the repository history.
+
+## Voluntary support
+The Settings contain a “Buy me a coffee” link (https://buymeacoffee.com/chessking) that opens the Buy Me a Coffee donation page in a new tab. It is optional, no feature depends on it and the extension sends nothing by itself: any payment data is handled only by Buy Me a Coffee, under its own policy.
 
 ## Contact
 Open an issue in the [project repository](https://github.com/Magagna999/ChessKing/issues/new/choose) (without personal data). To report a vulnerability use the private report described in `SECURITY.md`.

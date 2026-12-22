@@ -1,6 +1,6 @@
 // Impostazioni di progetto modificabili in un solo punto. Si cambiano con `node scripts/set-links.mjs --coffee <indirizzo>`.
 /** Pagina per le donazioni volontarie (Buy Me a Coffee). Vuota = nessun pulsante nell'interfaccia. */
-export const SUPPORT_URL = '';
+export const SUPPORT_URL = 'https://buymeacoffee.com/chessking';
 
 /** Sito pubblico (GitHub Pages, cartella docs): lì vive l'informativa privacy come pagina web. */
 export const SITE = 'https://magagna999.github.io/ChessKing';

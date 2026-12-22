@@ -165,6 +165,11 @@ Il racconto passo passo di come è stato costruito, con le decisioni prese e i l
 ## Sicurezza e contributi
 Come segnalare una vulnerabilità: [`SECURITY.md`](SECURITY.md). Per contribuire: [`CONTRIBUTING.md`](CONTRIBUTING.md) e [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Le impronte SHA-256 del motore e delle librerie sono in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) e controllate da un test.
 
+<!--coffee-->
+## Sostegno
+ChessKing è gratuito. Se ti è utile puoi [offrirmi un caffè](https://buymeacoffee.com/chessking): è facoltativo e non sblocca nulla.
+<!--/coffee-->
+
 ## Licenza
 GPL-3.0-or-later (include Stockfish, GPL). Licenze di terze parti in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 Progetto indipendente, non affiliato a Chess.com.

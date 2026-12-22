@@ -1,6 +1,6 @@
 # Informativa sulla privacy – ChessKing
 
-**Ultimo aggiornamento:** 21 dicembre 2026
+**Ultimo aggiornamento:** 22 dicembre 2026
 
 **In breve:** ChessKing gira interamente sul tuo dispositivo. Lo sviluppatore **non riceve, non raccoglie e non vende alcun dato personale**: niente account, niente server, niente analitica, niente pubblicità. I dati che l’estensione salva restano nel tuo browser e li controlli tu.
 
@@ -57,6 +57,9 @@ Tutto il codice è nel pacchetto (nessun codice remoto) e le richieste di rete u
 
 ## Modifiche a questa informativa
 Se cambia qualcosa di importante (per esempio un nuovo servizio contattato), la data qui sopra cambia e il riquadro «Novità» dell’estensione lo segnala. Le versioni precedenti sono nella cronologia del repository.
+
+## Sostegno volontario
+Nelle Impostazioni c’è un link «Offrimi un caffè» (https://buymeacoffee.com/chessking) che apre in una nuova scheda la pagina di donazione su Buy Me a Coffee. È facoltativo, nessuna funzione dipende da esso e l’estensione non invia nulla da sola: eventuali dati di pagamento li gestisce solo Buy Me a Coffee, secondo la sua informativa.
 
 ## Contatti
 Apri una segnalazione nel [repository del progetto](https://github.com/Magagna999/ChessKing/issues/new/choose) (senza dati personali). Per segnalare una vulnerabilità usa la segnalazione privata indicata in `SECURITY.md`.
