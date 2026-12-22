@@ -27,10 +27,12 @@ function rowView(r, open, label = r.short || r.name) {
 }
 
 // Un gruppo = una variante con le sue sottovarianti (ognuna aggiunge mosse alla linea base). Con una sola riga si mostra la riga e basta.
+// Ultime due semi-mosse di una linea («6.Bg5», «5...a6 6.Be3»): distinguono righe base con lo stesso nome e codici ECO diversi.
+const tail = (sans) => { const out = []; for (let i = Math.max(0, sans.length - 2); i < sans.length; i++) out.push(i % 2 === 0 ? `${i / 2 + 1}.${sans[i]}` : (out.length ? sans[i] : `${(i + 1) / 2}...${sans[i]}`)); return out.join(' '); };
 function groupView(g, q) {
   const open = !!q || g.rows.some((x) => x.row.name === focus);
   if (g.rows.length === 1) { const r = g.rows[0].row; return rowView(r, r.name === focus, r.short || t('op.base')); }
-  const eco = [...new Set(g.rows.map((x) => x.row.eco))].sort(), inner = g.rows.map((x) => rowView(x.row, x.row.name === focus, x.sub || t('op.base'))).join('');
+  const eco = [...new Set(g.rows.map((x) => x.row.eco))].sort(), inner = g.rows.map((x, i) => rowView(x.row, x.row.name === focus, x.sub || (i === 0 ? t('op.base') : `${t('op.base')} · ${tail(x.row.sans)}`))).join('');
   return `<details class="opgrp"${open ? ' open' : ''}><summary><b>${esc(g.title || t('op.base'))}</b><span class="ev">${esc(eco[0])}${eco.length > 1 ? '–' + esc(eco[eco.length - 1]) : ''} · ${t('op.n', { n: g.rows.length })}</span></summary>
     ${inner}</details>`;
 }

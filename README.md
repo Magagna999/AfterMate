@@ -58,6 +58,9 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
 - Cerca per nome o codice ECO (es. «Najdorf», «B90»), scorri le varianti, guarda la posizione su una scacchiera e premi **Impara con il Bianco / il Nero**: ogni tua mossa della linea diventa un esercizio in Allenati.
 - Per 30 aperture principali (Italiana, Spagnola, Siciliana, Francese, Caro-Kann, Gambetto di Donna, Londra, Indiana di Re…) c'è una **guida breve**: l'idea, il piano di gioco e cosa evitare (nelle 5 lingue).
 - **Partite celebri** (selettore in alto): 18 partite storiche per livello, da rigiocare mossa per mossa con grafico della valutazione, momenti critici e «Allena le mosse del vincitore». **Matti**: 27 schemi di matto con esercizio «matto in 1». **Finali**: 23 finali classici, con verdetto controllato da Stockfish. **Tattica**: 11 motivi (scacco di scoperta, esche, interferenza, mulino) in posizioni di Wikipedia dove Stockfish conferma la mossa della pagina. Mosse e posizioni da Wikipedia (CC BY-SA 4.0), testi nostri, livelli stimati. I testi di questi contenuti sono in italiano, inglese, spagnolo, tedesco e francese (traduzioni non riviste da madrelingua); anche le guide brevi e le lezioni delle 30 aperture (mosse chiave, trappole, deviazioni) sono tradotte in spagnolo, tedesco e francese (stesse cautele); solo le spiegazioni dei puzzle restano in italiano e inglese.
+![Partite celebri](store/screenshots/8-partite.png)
+![Matti, finali e tattica](store/screenshots/9-studio.png)
+
 - Dai pulsanti con il libro nelle aperture dell'avversario, nelle aperture deboli dei Progressi e sopra la revisione si salta alla variante giusta.
 
 ### Scheda «Progressi»

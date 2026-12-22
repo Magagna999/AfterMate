@@ -30,7 +30,7 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 .tight{padding-top:14mm;font-size:9.6pt}.tight h2{margin-bottom:5mm}.tight h3{margin:4mm 0 1.5mm}.tight .cols{grid-template-columns:1fr 50mm}.tight .shot{width:50mm}.tight li{margin:1mm 0}
 .foot{position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font-size:8pt;color:#8a89b4}
 .imgs{display:flex;gap:6mm;justify-content:center;margin:5mm 0 1mm}
-.imgs figure{margin:0;width:62mm}.imgs.two figure{width:70mm}.imgs.four figure{width:42mm}.imgs.sm figure{width:58mm}
+.imgs figure{margin:0;width:62mm}.imgs.two figure{width:70mm}.imgs.four figure{width:42mm}.imgs.sm figure{width:58mm}.imgs.two.sm figure{width:50mm}
 .imgs img{width:100%;border-radius:4mm;display:block;box-shadow:0 3mm 8mm rgba(30,20,100,.28)}
 .imgs figcaption{font-size:8pt;color:#6b6a8f;text-align:center;margin-top:2mm}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;position:relative;padding-left:9mm;margin:2.2mm 0}
@@ -44,7 +44,7 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
   <h1>Guida all’uso</h1>
   <p>Come funziona ChessKing, passo dopo passo, con le schermate dell’estensione.</p>
   <span class="pill">Versione 1.1 · Chrome · pannello laterale</span>
-  <div class="toc"><div>1 · Installazione e primo avvio</div><div>2 · Scegliere una partita</div><div>3 · Leggere la revisione</div><div>4 · Mosse migliori ed errori</div><div>5 · Lichess e PGN</div><div>6 · Studiare l’avversario</div><div>7 · Progressi e allenamento</div><div>8 · Aperture e guide</div><div>9 · Impostazioni e problemi comuni</div></div>
+  <div class="toc"><div>1 · Installazione e primo avvio</div><div>2 · Scegliere una partita</div><div>3 · Leggere la revisione</div><div>4 · Mosse migliori ed errori</div><div>5 · Lichess e PGN</div><div>6 · Studiare l’avversario</div><div>7 · Progressi e allenamento</div><div>8 · Aperture e guide</div><div>9 · Partite, matti, finali e tattica</div><div>10 · Impostazioni e problemi comuni</div></div>
 </section>
 <section class="page pg"><div class="kick">1 · Per cominciare</div><h2>Installazione e primo avvio</h2>
 <ol class="steps"><li>Estrai lo zip in una cartella che non cancellerai. Apri <code>chrome://extensions</code> (su Edge: <code>edge://extensions</code>) e attiva «Modalità sviluppatore».</li>
@@ -103,14 +103,22 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 <ol class="steps"><li>L’elenco comincia dalle aperture <b>principali</b> (quelle con la lampadina hanno una guida), poi i gruppi ECO A–E: oltre 3800 aperture e varianti, anche senza connessione.</li>
 <li>Cerca per nome o codice ECO (per esempio «Najdorf» o «B90»), oppure apri una famiglia.</li>
 <li>La <b>guida</b> mostra per ogni apertura se si gioca col Bianco o col Nero, il livello (principiante, intermedio, avanzato), lo stile, l’idea, il piano di gioco e cosa evitare, più la <b>linea principale</b> con anteprima.</li>
-<li>Sotto ci sono le varianti: tocca una riga per vedere la posizione e premi <b>Impara col Bianco / col Nero</b> per allenarla.</li>
+<li>Sotto ci sono le varianti, <b>raggruppate per nome</b>: ogni gruppo è una variante (per esempio «Najdorf Variation») e, aprendolo, vedi la <b>linea base</b> e le sue sottovarianti, che aggiungono mosse. Le famiglie grandi hanno un campo per cercare una variante. Tocca una riga per vedere la posizione e premi <b>Impara col Bianco / col Nero</b> per allenarla.</li>
 <li><b>Lezioni</b> (30 aperture): sotto la guida trovi le <b>mosse chiave</b> con la scacchiera, le <b>trappole</b> da conoscere e cosa fare se l’avversario devia.</li>
 <li><b>Puzzle</b>: in fondo alla lezione, «Allena i puzzle di questa apertura» li aggiunge ad Allenati (mosse chiave e colpi tattici delle trappole, con la spiegazione dopo la risposta).</li>
 <li><b>Il mio repertorio</b>: sotto ogni variante «Salva nel repertorio» (Bianco o Nero). Le linee salvate compaiono in cima all’elenco; «Allena tutto il repertorio» le trasforma in esercizi.</li></ol>
 <div class="imgs two sm"><figure><img src="img/guida/16-aperture.png" alt=""><figcaption>L’elenco delle aperture</figcaption></figure><figure><img src="img/guida/17-guida-apertura.png" alt=""><figcaption>La guida di una famiglia</figcaption></figure></div>
-<div class="tip">Le guide sono scritte in italiano e in inglese e sono consigli generali, non teoria completa.</div><div class="foot"><span>ChessKing – guida all’uso</span><span>9</span></div></section>
-<section class="page pg"><div class="kick">9 · Impostazioni</div><h2>Impostazioni, privacy e problemi comuni</h2>
-<p>L’ingranaggio in alto apre le Impostazioni: lingua (italiano, inglese, spagnolo, tedesco, francese), tema della scacchiera, velocità di analisi, analisi automatica, segno sull’icona a fine analisi, «Rivedi la guida iniziale» e «Segnala un problema o suggerisci un’idea».</p>
+<div class="tip">Guide e lezioni sono nelle cinque lingue (traduzioni non riviste da madrelingua; solo le spiegazioni dei puzzle restano in italiano e inglese). Sono consigli generali, non teoria completa.</div><div class="foot"><span>ChessKing – guida all’uso</span><span>9</span></div></section>
+<section class="page pg"><div class="kick">9 · Scheda «Aperture»</div><h2>Partite, matti, finali e tattica</h2>
+<p>In alto, nella scheda Aperture, un selettore porta da <b>Aperture</b> a <b>Partite celebri</b>, <b>Matti</b>, <b>Finali</b> e <b>Tattica</b>. Ogni elenco si filtra per livello (principiante, intermedio, avanzato); i livelli sono indicativi.</p>
+<ol class="steps"><li><b>Partite celebri</b>: 18 partite storiche (l’Immortale, la Sempreverde, Byrne–Fischer, Kasparov–Topalov…). Scorri le mosse coi pulsanti o con le frecce ← →, guarda il grafico della valutazione e i <b>momenti critici</b> (toccali per saltarci). «Allena le mosse del vincitore» porta in Allenati le posizioni in cui la mossa del vincitore è unica.</li>
+<li><b>Matti</b>: 27 schemi con la posizione di matto, la spiegazione e fino a tre esercizi «trova il matto in 1» (la soluzione si rivela con un tocco).</li>
+<li><b>Finali</b>: 23 posizioni classiche (Lucena, Philidor, re e pedone, donna contro pedone, alfiere «sbagliato»…) con chi muove e il verdetto, controllato da Stockfish.</li>
+<li><b>Tattica</b>: 11 posizioni su scoperta, esche, interferenza e mulino: trova la mossa, poi leggi la spiegazione.</li></ol>
+<div class="imgs four"><figure><img src="img/guida/20-partite.png" alt=""><figcaption>Una partita celebre</figcaption></figure><figure><img src="img/guida/21-matti.png" alt=""><figcaption>Uno schema di matto</figcaption></figure><figure><img src="img/guida/22-finali.png" alt=""><figcaption>Un finale classico</figcaption></figure><figure><img src="img/guida/23-tattica.png" alt=""><figcaption>Un motivo tattico</figcaption></figure></div>
+<div class="tip"><b>Da dove vengono.</b> Mosse e posizioni sono ricavate da Wikipedia (licenza CC BY-SA 4.0, fonte indicata in ogni scheda) e controllate dal programma: mosse legali e, per matti, finali e tattica, verifica con Stockfish. I testi esplicativi sono nostri e non sono stati riletti da un giocatore forte.</div><div class="foot"><span>ChessKing – guida all’uso</span><span>10</span></div></section>
+<section class="page pg"><div class="kick">10 · Impostazioni</div><h2>Impostazioni, privacy e problemi comuni</h2>
+<p>L’ingranaggio in alto apre le Impostazioni: lingua (italiano, inglese, spagnolo, tedesco, francese), tema della scacchiera, velocità di analisi, analisi automatica, segno sull’icona a fine analisi, «Scorciatoie da tastiera» (← → nella revisione e nelle partite celebri), «Rivedi la guida iniziale» e «Segnala un problema o suggerisci un’idea».</p>
 <div class="imgs"><figure style="width:46mm"><img src="img/guida/18-impostazioni.png" alt=""><figcaption>Impostazioni</figcaption></figure></div>
 <h3>Se qualcosa non funziona</h3>
 <table><tr><th>Problema</th><th>Cosa fare</th></tr>
@@ -119,5 +127,5 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 <tr><td>Lichess non carica</td><td>Concedi il permesso quando Chrome lo chiede; controlla l’utente o il link.</td></tr>
 <tr><td>Voglio cancellare tutto</td><td>Impostazioni → «Elimina tutti i dati» (cancella statistiche, esercizi, repertorio, cache e impostazioni e revoca il permesso Lichess).</td></tr>
 <tr><td>Altro</td><td>Impostazioni → Diagnostica → copia il rapporto, poi «Segnala un problema» (senza dati personali).</td></tr></table>
-<div class="note"><b>Privacy.</b> Tutto gira nel tuo browser: nessun account, nessuna analitica. ChessKing contatta solo le API pubbliche di chess.com e, solo se lo chiedi tu, lichess.org. È un progetto indipendente, non affiliato a Chess.com né a Lichess.</div><div class="foot"><span>ChessKing – guida all’uso</span><span>10</span></div></section>
+<div class="note"><b>Privacy.</b> Tutto gira nel tuo browser: nessun account, nessuna analitica. ChessKing contatta solo le API pubbliche di chess.com e, solo se lo chiedi tu, lichess.org. È un progetto indipendente, non affiliato a Chess.com né a Lichess.</div><div class="foot"><span>ChessKing – guida all’uso</span><span>11</span></div></section>
 </body></html>
