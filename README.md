@@ -8,7 +8,7 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
 
 ![Analisi partita](store/screenshots/1-analisi.png)
 
-> **Stato del progetto.** Il codice è completo e coperto da 107 test automatici veloci e 25 test end-to-end (eseguiti anche in CI
+> **Stato del progetto.** Il codice è completo e coperto da 171 test automatici veloci e 63 test end-to-end (eseguiti anche in CI
 > su GitHub); l'interfaccia è stata verificata in Chromium con dati simulati. Non è ancora stato provato su chess.com reale (l'ambiente di sviluppo non ci può accedere): al primo uso
 > esegui la **Diagnostica** (vedi sotto) e segnala eventuali problemi.
 
@@ -117,7 +117,7 @@ conviene con velocità «Profonda».
 ```bash
 npm run lint                          # ESLint
 npm run typecheck                     # tsc sui moduli puri (JSDoc)
-npm test                              # 107 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
+npm test                              # 171 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
 npm install && npx playwright install chromium
 npm run test:e2e                      # test end-to-end in Chromium con l'estensione caricata e chess.com simulato
 npm run pack                          # dist/chessking-<versione>.zip per il Chrome Web Store
@@ -132,7 +132,8 @@ Struttura di `extension/`:
 | `analysis.js`, `clock.js`, `endgame.js` | valutazione mosse, tempo, finali (puri) |
 | `scouting.js`, `prep.js` | profilo avversario e piano di preparazione (puri) |
 | `progress.js`, `training.js`, `share.js` | statistiche, esercizi, immagine (parte pura testata) |
-| `app.js`, `views/*.js` | interfaccia del pannello: bootstrap, tab Partita / Avversario / Progressi / Allenamento |
+| `app.js`, `views/*.js` | interfaccia del pannello: bootstrap, tab Partita / Avversario / Progressi / Allenati / Aperture |
+| `openings.js`, `studytext.js`, `data/*.js` | libro delle aperture; lingua dei testi di studio; aperture, lezioni, partite, matti, finali, tattica e mediogioco |
 | `backup.js` | esporta/importa progressi e allenamento in un file JSON (parte pura testata) |
 | `watcher.js` | avvio automatico a fine partita (timer iniettabili) |
 | `chesscom.js` | client delle API pubbliche (throttling, cache, errori) |
@@ -141,10 +142,10 @@ Struttura di `extension/`:
 | `errlog.js`, `errtext.js` | registro degli errori ignorati e messaggi d'errore comprensibili |
 | `diagnostics.js`, `content.js`, `background.js` | diagnostica, script di pagina, pannello laterale |
 
-I test end-to-end (`tests/e2e/`) coprono: le partite Lichess (permesso solo al clic, partita in corso rifiutata), tutte le schede in italiano/inglese e tema chiaro/scuro, errore dell'API, analisi completa con export di PGN e immagine, stima del tempo e annullamento, analisi approfondita, scouting, allenamento da tastiera, progressi, esportazione/importazione dei dati, lingua e tema, Lichess, schemi ricorrenti, allenamento di oggi, impara-una-linea, PGN incollato, partite da Lichess, accesso da tastiera, analisi automatica a fine partita e content script su pagine chess.com simulate e protezione da HTML iniettato nei dati di chess.com. Due test statici controllano anche che i campi esterni nell'HTML passino sempre da `esc()` e che i contrasti rispettino il livello AA.
+I test end-to-end (`tests/e2e/`) coprono: le partite Lichess (permesso solo al clic, partita in corso rifiutata), tutte le schede in italiano/inglese e tema chiaro/scuro, errore dell'API, analisi completa con export di PGN e immagine, stima del tempo e annullamento, analisi approfondita, scouting, allenamento da tastiera, progressi, esportazione/importazione dei dati, lingua e tema, Lichess, schemi ricorrenti, allenamento di oggi, impara-una-linea, PGN incollato, partite da Lichess, accesso da tastiera, analisi automatica a fine partita e content script su pagine chess.com simulate protezione da HTML iniettato nei dati di chess.com e le sezioni di studio (aperture, partite celebri, matti, finali, tattica, mediogioco). Due test statici controllano anche che i campi esterni nell'HTML passino sempre da `esc()` e che i contrasti rispettino il livello AA.
 
 Le funzioni pure ricevono le dipendenze per parametro, quindi si testano senza browser; `tests/i18n.test.mjs` verifica che
-ogni testo esista in entrambe le lingue con gli stessi segnaposto.
+ogni testo esista in tutte le lingue con gli stessi segnaposto.
 
 ## Privacy
 Nessun server, nessuna analitica. Username, preferenze, cache, statistiche ed esercizi stanno solo nel
