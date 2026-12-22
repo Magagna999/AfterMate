@@ -734,3 +734,30 @@ test('studio: ricerca negli elenchi; l’esercizio aggiunto si vede in Allenati 
   await page.waitForSelector('#t-start');
   assert.deepEqual(errors, []);
 }));
+
+test('allenati: filtro per tipo, rimozione con annulla e rimozione di tutti quelli mostrati', T, () => withPanel(async ({ page, errors }) => {
+  const item = (id, extra) => ({ id, me: '', box: 0, due: 0, t: 1, fen: START, white: true, good: ['e2e4'], bestSan: 'e4', kind: 'line', loss: 0, ply: 0, opp: id, ...extra });
+  await setStore(page, { 'tr:items': [item('a', { mate: true, book: true }), item('b', { mate: true, book: true }), item('c', { drill: true, book: true })] });
+  await page.click('[data-tab=train]'); await page.waitForSelector('#t-kinds');
+  await page.click('[data-kind=mate]');
+  await page.waitForFunction(() => document.querySelector('.tile:nth-child(2) b')?.textContent === '2');
+  await page.click('.tmanage summary');
+  assert.equal(await page.locator('.tmanage li').count(), 2);
+  await page.click('.tmanage [data-del="0"]');
+  await page.waitForFunction(() => document.querySelectorAll('.tmanage li').length === 1);
+  assert.equal((await getStore(page, 'tr:items')).length, 2);
+  assert.equal((await getStore(page, 'tr:removed')).length, 1);
+  await page.click('[data-undo]');
+  await page.waitForFunction(() => document.querySelectorAll('.tmanage li').length === 2);
+  assert.equal((await getStore(page, 'tr:removed')).length, 0);
+  await page.click('.tmanage [data-all]');
+  assert.equal((await getStore(page, 'tr:items')).length, 3);   // il primo tocco chiede solo conferma
+  await page.click('.tmanage [data-all]');
+  await page.waitForFunction(() => !document.querySelector('[data-kind=mate]'));
+  assert.deepEqual((await getStore(page, 'tr:items')).map((x) => x.id), ['c']);
+  await page.click('.tmanage [data-del="0"]');   // svuotato tutto: resta «Annulla»
+  await page.waitForSelector('[data-undo]');
+  await page.click('[data-undo]');
+  await page.waitForSelector('.tmanage li', { state: 'attached' });
+  assert.deepEqual(errors, []);
+}));

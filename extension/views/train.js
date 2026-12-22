@@ -1,10 +1,11 @@
 import { $, S, arrow, me, pieceImg } from './shared.js';
 import { Chess } from '../lib/chess.js';
 import { esc, icon } from '../ui.js';
-import { DAILY_GOAL, addPractice, dayKey, grade, isCorrect, pickDaily, pickDue, sanFor, streak, isMine } from '../training.js';
+import { DAILY_GOAL, addPractice, dayKey, grade, isCorrect, pickDaily, pickDue, sanFor, streak, isMine, kindOf, KINDS } from '../training.js';
 import { t } from '../i18n.js';
 import { ankiTsv } from '../anki.js';
 import { cleanDays, cleanItems } from '../sanitize.js';
+import { canUndo, ctxText, manage } from './manage.js';
 
 // ---------- Allenamento ----------
 const loadDays = async () => cleanDays(cleanDays((await chrome.storage.local.get('tr:days'))['tr:days'])[me().toLowerCase()]);
@@ -13,15 +14,24 @@ async function markPractice() {
   await chrome.storage.local.set({ 'tr:days': { ...all, [m]: addPractice(cleanDays(all[m]), Date.now()) } });
 }
 async function loadItems() { return cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']).filter((x) => isMine(x, me())); }
+let kind = '';   // filtro per tipo di esercizio ('' = tutti)
 export async function trainHome(msg = '') {
-  const all = await loadItems(), due = pickDue(all, me(), Date.now(), 1000), today5 = pickDaily(all, me(), Date.now(), DAILY_GOAL);
-  $('train-empty').hidden = all.length > 0; $('train-play').hidden = true;
+  const every = await loadItems();
+  if (kind && !every.some((x) => kindOf(x) === kind)) kind = '';
+  const all = kind ? every.filter((x) => kindOf(x) === kind) : every, due = pickDue(all, me(), Date.now(), 1000), today5 = pickDaily(all, me(), Date.now(), DAILY_GOAL);
+  $('train-empty').hidden = every.length > 0; $('train-play').hidden = true;
   const out = $('train-home');
-  if (!all.length) { out.innerHTML = ''; return; }
+  if (!every.length) {   // tutto rimosso: resta solo «Annulla»
+    out.innerHTML = '';
+    if (canUndo()) { $('train-empty').hidden = true; const box = document.createElement('div'); out.append(box); manage(box, [], trainHome); }
+    return;
+  }
+  const present = KINDS.filter((k) => every.some((x) => kindOf(x) === k));
+  const chips = present.length > 1 ? `<div class="gchips" id="t-kinds">${['', ...present].map((k) => `<button type="button" class="gchip gf${kind === k ? ' on' : ''}" data-kind="${k}" aria-pressed="${kind === k}">${t(k ? 'tr.k.' + k : 'tr.k.all')} (${k ? every.filter((x) => kindOf(x) === k).length : every.length})</button>`).join('')}</div>` : '';
   const learned = all.filter((x) => x.box >= 3).length;
   const days = await loadDays(), st = streak(days), today = days[dayKey(Date.now())] || 0;
   const goal = `<div class="goal"><div class="goalhead"><b>${icon('flame', 16)} ${t(st === 0 ? 'tr.streak0' : st === 1 ? 'tr.streak1' : 'tr.streak', { n: st })}</b><span>${t('tr.today', { n: Math.min(today, DAILY_GOAL), g: DAILY_GOAL })}</span></div><div class="gbar"><i style="width:${Math.min(100, Math.round((today / DAILY_GOAL) * 100))}%"></i></div></div>`;
-  out.innerHTML = (msg ? `<div class="callout">${icon('info', 18)}<p>${esc(msg)}</p></div>` : '') + goal + `<div class="tstats"><div class="tile"><b>${due.length}</b><span>${t('tr.due')}</span></div><div class="tile"><b>${all.length}</b><span>${t('tr.total')}</span></div><div class="tile"><b>${learned}</b><span>${t('tr.mastered')}</span></div></div>`
+  out.innerHTML = (msg ? `<div class="callout">${icon('info', 18)}<p>${esc(msg)}</p></div>` : '') + goal + chips + `<div class="tstats"><div class="tile"><b>${due.length}</b><span>${t('tr.due')}</span></div><div class="tile"><b>${all.length}</b><span>${t('tr.total')}</span></div><div class="tile"><b>${learned}</b><span>${t('tr.mastered')}</span></div></div>`
     + (due.length ? `<button id="t-start" class="btn primary block"><span>${t('tr.start')}</span></button>` : `<div class="callout study"><img src="mascots/study-s.jpg" alt="" width="56" height="56"><p>${t('tr.none')}</p></div>`);
   out.insertAdjacentHTML('beforeend', `<button type="button" id="t-anki" class="link">${t('tr.anki')}</button>`);
   $('t-anki').addEventListener('click', () => {   // file di testo per «File → Importa» di Anki
@@ -32,6 +42,8 @@ export async function trainHome(msg = '') {
     a.click(); URL.revokeObjectURL(a.href);
   });
   if (due.length) $('t-start').addEventListener('click', () => trainStart(today5, all));
+  out.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind; trainHome().then(() => out.querySelector('#t-kinds .on')?.focus()); }));
+  const box = document.createElement('div'); out.append(box); manage(box, all, trainHome);
 }
 function trainStart(list, items) { S.T = { list, i: 0, ok: 0, items }; $('train-home').innerHTML = ''; $('train-play').hidden = false; trainShow(); }
 $('t-quit').addEventListener('click', () => { S.T = null; trainHome(); });
@@ -41,7 +53,7 @@ function trainShow() {
   $('tbar').style.width = (S.T.i / S.T.list.length) * 100 + '%';
   $('tdot').className = 'dotc ' + (it.white ? 'w' : 'b');
   $('tfind').textContent = t(it.white ? 'tr.findW' : 'tr.findB');
-  $('tctx').textContent = t(it.drill ? 'tr.ctxTac' : it.ending ? 'tr.ctxEnd' : it.mate ? 'tr.ctxMate' : it.game ? 'tr.ctxGame' : it.book ? 'tr.ctxBook' : 'tr.ctx', { opp: it.opp, m: Math.floor(it.ply / 2) + 1 });
+  $('tctx').textContent = ctxText(it);
   $('tfeed').hidden = true; $('t-next').hidden = true; $('t-show').hidden = false; $('tarrows').innerHTML = '';
   tDraw();
 }

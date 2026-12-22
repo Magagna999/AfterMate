@@ -21,7 +21,8 @@ export async function recordProgress() {
     const next = [rec, ...all.filter((x) => !(x.id === rec.id && x.me === m))].sort((a, b) => b.t - a.t).slice(0, 400);
     await chrome.storage.local.set({ 'st:records': next });
     const items = makeItems(S.R, S.R.cl, gameIdOf(S.R.g) || S.R.g.url, m);
-    if (items.length) await saveItems(items);
+    const gone = new Set((await chrome.storage.local.get('tr:removed'))['tr:removed'] || []), fresh = items.filter((x) => !gone.has(x.id));
+    if (fresh.length) await saveItems(fresh);
   } catch (e) { logErr('progressi', e); }
 }
 
