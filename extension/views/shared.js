@@ -12,7 +12,9 @@ export const S = { games: [], engine: null, run: 0, R: null, T: null };   // par
 export const $ = (id) => document.getElementById(id);
 export const errText = (e) => { const k = errKey(e); return k ? t(k) : t('p.error', { msg: (e && e.message) || e }); };
 export const pct = (x) => Math.round(x * 100) + '%';
-export const date = (ts) => (ts ? new Date(ts * 1000).toLocaleDateString(getLang() === 'it' ? 'it-IT' : 'en-GB') : '–');
+// Formato di date e numeri nella lingua dell'interfaccia.
+export const localeTag = () => ({ it: 'it-IT', es: 'es-ES', de: 'de-DE', fr: 'fr-FR' })[getLang()] || 'en-GB';
+export const date = (ts) => (ts ? new Date(ts * 1000).toLocaleDateString(localeTag()) : '–');
 export const kv = (k, v) => `<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`;
 export const resName = (r) => { const k = 'res.' + r, v = t(k); return v === k ? r : v; };
 export const outcomeOf = (r) => (r === 'win' ? 'w' : ['agreed', 'repetition', 'stalemate', 'insufficient', '50move', 'timevsinsufficient'].includes(r) ? 'd' : 'l');

@@ -280,3 +280,7 @@ Il proxy di questa sessione non permette di creare regole sul repository: vanno 
 ## Fase 32 – Mediogioco
 - `scripts/build-strategy.mjs`: 22 lezioni da diagrammi di Wikipedia. Le case evidenziate sono calcolate dalla posizione (pedone isolato, arretrato, passato, doppiato, colonne aperte e semiaperte, avamposto, torre in settima); se la caratteristica manca la generazione si ferma. Per i passati il risultato coincide con la didascalia. Due esercizi (sfondamento di pedoni, due torri in settima) confermati da Stockfish.
 - Limiti: i piani delle strutture sono riassunti dalla pagina «Pawn structure» e **non** sono verificati da un motore; testi e traduzioni non riletti da un giocatore forte o da un madrelingua. La scacchiera dei visualizzatori non usa più chess.js (i diagrammi strutturali non hanno i re).
+
+## Fase 33 – Screenshot nelle 5 lingue
+- `scripts/store-screenshots.cjs` salva le lingue diverse dall'italiano in `store/screenshots/<lingua>/`. Aspetta la fine dell'approfondimento (prima lo scatto poteva mostrare la barra ancora in corso).
+- Guardando gli scatti sono emersi e sono stati corretti: singolare/plurale nei contatori della revisione, formato delle date in es/de/fr.

@@ -1,13 +1,13 @@
 import { lichessGame } from '../lichess.js';
 import { lruPut } from '../lru.js';
-import { $, S, isWhite, errText, clickable, date, me, outcomeOf, pageInfo, resName, setStatus, useFull } from './shared.js';
+import { $, S, isWhite, errText, clickable, date, me, outcomeOf, pageInfo, resName, setStatus, useFull, localeTag } from './shared.js';
 import { TC_ICON, esc, icon } from '../ui.js';
 import { Chess } from '../lib/chess.js';
 import { Engine } from '../engine.js';
 import { annotatedPgn, classify as classifyImpl, evalWhite as evalWhiteImpl, refine } from '../analysis.js';
 import { fmtSecs } from '../clock.js';
 import { gameIdOf, recentGames } from '../chesscom.js';
-import { getLang, t } from '../i18n.js';
+import { t } from '../i18n.js';
 import { logErr } from '../errlog.js';
 import { recordProgress } from './progress.js';
 import { renderShareBlob, shareData } from '../share.js';
@@ -159,7 +159,7 @@ function backToList() { $('review').hidden = true; $('game-list').hidden = false
 
 $('btn-share').addEventListener('click', async () => {
   if (!S.R || !S.R.cl) return;
-  const L = { locale: getLang() === 'it' ? 'it-IT' : 'en-GB', acc: t('sh.acc'), blunder: t('sh.blunder'), mistake: t('sh.mistake'), inacc: t('sh.inacc'), brill: t('sh.brill'), footer: t('sh.footer') };
+  const L = { locale: localeTag(), acc: t('sh.acc'), blunder: t('sh.blunder'), mistake: t('sh.mistake'), inacc: t('sh.inacc'), brill: t('sh.brill'), footer: t('sh.footer') };
   const blob = await renderShareBlob(shareData(S.R, S.R.cl), L, 'icons/logo.png');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
