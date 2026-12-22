@@ -39,6 +39,8 @@ nell'app cita la pagina di origine. Posizioni e mosse sono verificate con chess.
 `extension/data/motifs.js` è generato da `scripts/build-motifs.mjs` a partire dal database pubblico dei puzzle di Lichess
 ([database.lichess.org](https://database.lichess.org/#puzzles), licenza CC0).
 
+`extension/data/strategy.js` è generato da `scripts/build-strategy.mjs` a partire da diagrammi di Wikipedia (CC BY-SA 4.0); i testi sono nostri.
+
 `extension/lib/chess.js` è `dist/esm/chess.js` del pacchetto npm `chess.js@1.4.0`, senza la sola riga finale del source map.
 
 Motore *completo* (opzionale, non nel repository; `npm run fetch-engine` ne verifica le impronte):

@@ -14,7 +14,7 @@ const tx = (x) => pick(x, trOf(x)?.text, getLang());
 
 function listHtml() {
   const items = list.filter((x) => !lvl || x.level === lvl).map((x) => `<button type="button" class="opfam gcard" data-tac="${esc(x.id)}"><b>${esc(hideMove(nm(x), x.san))}</b><span class="ev">${esc(t('tc.' + x.motif))} · ${esc(t(x.fen.split(' ')[1] === 'w' ? 'eg.turnW' : 'eg.turnB'))} · ${esc(t(LV[x.level - 1]))}</span></button>`).join('');
-  return `<p class="ev">${t('tc.intro')}</p>${levelChips('data-tl', lvl, 'eg.all')}${searchBox('tc-out')}<div class="opfams">${items}</div><p class="ev small">${t('tc.srcNote')}</p>`;
+  return `<p class="ev">${t('tc.intro')}</p>${levelChips('data-tl', lvl, 'tr.k.all')}${searchBox('tc-out')}<div class="opfams">${items}</div><p class="ev small">${t('tc.srcNote')}</p>`;
 }
 function detailHtml(x) {
   const lichess = x.id.startsWith('li-');

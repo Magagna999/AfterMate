@@ -6,7 +6,7 @@ import { addRemoved, hideMove, kindOf } from '../training.js';
 import { cleanItems } from '../sanitize.js';
 
 const PAGE = 30;
-export const ctxText = (it) => t(it.drill ? 'tr.ctxTac' : it.ending ? 'tr.ctxEnd' : it.mate ? 'tr.ctxMate' : it.game ? 'tr.ctxGame' : it.book ? 'tr.ctxBook' : 'tr.ctx', { opp: it.drill ? hideMove(it.opp, it.bestSan) : it.opp, m: Math.floor(it.ply / 2) + 1 });
+export const ctxText = (it) => t(it.strategy ? 'tr.ctxStr' : it.drill ? 'tr.ctxTac' : it.ending ? 'tr.ctxEnd' : it.mate ? 'tr.ctxMate' : it.game ? 'tr.ctxGame' : it.book ? 'tr.ctxBook' : 'tr.ctx', { opp: it.drill ? hideMove(it.opp, it.bestSan) : it.opp, m: Math.floor(it.ply / 2) + 1 });
 const same = (a, b) => a.id === b.id && a.me === b.me;
 
 let open = false, query = '', limit = PAGE, armed = false, undo = null;

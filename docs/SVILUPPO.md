@@ -276,3 +276,7 @@ Il proxy di questa sessione non permette di creare regole sul repository: vanno 
 ## Fase 31 – Forchette, inchiodature, infilate
 - Le pagine Wikipedia sui tre motivi hanno solo diagrammi illustrativi: la fonte è il database dei puzzle di Lichess (CC0, `database.lichess.org`, solo in sviluppo). `scripts/build-motifs.mjs` ne legge l'inizio (~119 mila puzzle; serve `pip install zstandard`), tiene quelli con un solo tema fra i tre, popolarità ≥ 90, ≥ 1000 partite, deviazione ≤ 80, e ricontrolla la soluzione con Stockfish (migliore, ≥ 150 cp sulla seconda). 5 per motivo e livello = 45 posizioni in `data/motifs.js`.
 - Tema e punteggio sono di Lichess; la spiegazione è la definizione del motivo più la soluzione completa. In Allenati si allena la prima mossa.
+
+## Fase 32 – Mediogioco
+- `scripts/build-strategy.mjs`: 22 lezioni da diagrammi di Wikipedia. Le case evidenziate sono calcolate dalla posizione (pedone isolato, arretrato, passato, doppiato, colonne aperte e semiaperte, avamposto, torre in settima); se la caratteristica manca la generazione si ferma. Per i passati il risultato coincide con la didascalia. Due esercizi (sfondamento di pedoni, due torri in settima) confermati da Stockfish.
+- Limiti: i piani delle strutture sono riassunti dalla pagina «Pawn structure» e **non** sono verificati da un motore; testi e traduzioni non riletti da un giocatore forte o da un madrelingua. La scacchiera dei visualizzatori non usa più chess.js (i diagrammi strutturali non hanno i re).

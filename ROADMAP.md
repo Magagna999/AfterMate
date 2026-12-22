@@ -8,6 +8,7 @@ In ordine consigliato. «Io» = lo può fare Claude; «Tu» = serve una persona.
 - Corretto: gli esercizi di studio non comparivano in Allenati a chi aveva uno username.
 - Gestione di Allenati: filtro per tipo, rimozione con «Annulla».
 - Spiegazioni dei puzzle nelle 5 lingue.
+- Mediogioco: 22 lezioni.
 - Tattica: 45 posizioni di forchetta, inchiodatura e infilata.
 - Finali di torri pratici (21 posizioni) e verifica di tutti i finali con le tablebase.
 
@@ -19,12 +20,7 @@ In ordine consigliato. «Io» = lo può fare Claude; «Tu» = serve una persona.
 ## 2. Qualità di ciò che c'è
 4. **Rilettura dei testi** (Tu): un giocatore forte per i contenuti, un madrelingua per le traduzioni.
 
-## 3. Nuovi contenuti
-Ogni voce va verificata con fonti e con Stockfish, poi tradotta nelle 5 lingue.
-
-5. **Strategia di mediogioco** (Io): struttura di pedoni, colonne aperte, case deboli. È la parte più difficile da verificare col motore.
-
-## 4. Più avanti
-6. **Screenshot dello store nelle altre lingue** (Io).
-7. **Link Buy Me a Coffee** (Tu lo crei, io lo attivo con `scripts/set-links.mjs`).
-8. **Firefox** (Io): richiede di adattare il pannello laterale.
+## 3. Più avanti
+5. **Screenshot dello store nelle altre lingue** (Io).
+6. **Link Buy Me a Coffee** (Tu lo crei, io lo attivo con `scripts/set-links.mjs`).
+7. **Firefox** (Io): richiede di adattare il pannello laterale.
