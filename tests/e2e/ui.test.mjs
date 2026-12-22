@@ -536,9 +536,9 @@ test('dati salvati rovinati: nessun errore e le schede si aprono comunque', T, (
 
 test('privacy: informativa collegata nella lingua giusta, «Elimina tutti i dati» cancella tutto', T, () => withPanel(async ({ page, reload, errors }) => {
   await page.click('#btn-settings');
-  assert.match(await page.getAttribute('#link-privacy', 'href'), /github\.com\/Magagna999\/ChessKing\/blob\/main\/PRIVACY\.md$/);
+  assert.match(await page.getAttribute('#link-privacy', 'href'), /magagna999\.github\.io\/ChessKing\/privacy\.html$/);
   await setStore(page, { lang: 'en' }); await reload(); await page.click('#btn-settings');
-  assert.match(await page.getAttribute('#link-privacy', 'href'), /PRIVACY\.en\.md$/);
+  assert.match(await page.getAttribute('#link-privacy', 'href'), /ChessKing\/privacy-en\.html$/);
   await setStore(page, { me: 'Giulia', 'rep:lines': [{ id: 'w:e4', line: 'e4', name: 'x', eco: 'B00', white: true }], 'st:records': [], 'tr:items': [], 'cc:x': { a: 1 }, 'an:y': [1] });
   page.once('dialog', (d) => d.dismiss());                                           // annulla: non cancella
   await page.click('#btn-wipe'); assert.equal(await getStore(page, 'me'), 'Giulia');

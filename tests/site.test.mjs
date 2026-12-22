@@ -9,7 +9,7 @@ for (const f of ['docs/index.html', 'docs/en.html']) {
     assert.doesNotMatch(html, /<(script|iframe)\b/i);
     for (const m of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
       // solo i nostri link e la pagina di donazione
-      if (/^https?:/.test(m[1])) { assert.match(m[1], /^https:\/\/(github\.com\/Magagna999\/ChessKing|(www\.)?buymeacoffee\.com\/)/, m[1]); continue; }
+      if (/^https?:/.test(m[1])) { assert.match(m[1], /^https:\/\/(github\.com\/Magagna999\/ChessKing|magagna999\.github\.io\/ChessKing\/|(www\.)?buymeacoffee\.com\/)/, m[1]); continue; }
       assert.ok(existsSync('docs/' + m[1]), `manca docs/${m[1]}`);
     }
   });

@@ -5,7 +5,7 @@ import path from 'node:path';
 
 // L'informativa privacy promette che l'estensione contatta solo chess.com, (su richiesta) Lichess e, con un clic dell'utente,
 // GitHub / la pagina di donazione. Questo test fa rispettare la promessa: ogni indirizzo http(s) scritto nel codice dev'essere in elenco.
-const ALLOWED = new Set(['api.chess.com', 'www.chess.com', 'lichess.org', 'github.com', 'buymeacoffee.com', 'www.buymeacoffee.com', 'www.w3.org']);
+const ALLOWED = new Set(['api.chess.com', 'www.chess.com', 'lichess.org', 'github.com', 'magagna999.github.io', 'buymeacoffee.com', 'www.buymeacoffee.com', 'www.w3.org']);
 const SKIP = ['lib', 'engine', 'pieces', 'fonts', 'mascots', 'icons', 'data'];
 const files = [];
 (function walk(d) {

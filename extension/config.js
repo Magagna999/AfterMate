@@ -2,9 +2,9 @@
 /** Pagina per le donazioni volontarie (Buy Me a Coffee). Vuota = nessun pulsante nell'interfaccia. */
 export const SUPPORT_URL = '';
 
-/** Informativa sulla privacy: finché il sito (GitHub Pages) non è attivo punta al file nel repository. */
-const REPO = 'https://github.com/Magagna999/ChessKing';
-export const privacyUrl = (lang) => `${REPO}/blob/main/${lang === 'it' ? 'PRIVACY.md' : 'PRIVACY.en.md'}`;
+/** Sito pubblico (GitHub Pages, cartella docs): lì vive l'informativa privacy come pagina web. */
+export const SITE = 'https://magagna999.github.io/ChessKing';
+export const privacyUrl = (lang) => `${SITE}/${lang === 'it' ? 'privacy.html' : 'privacy-en.html'}`;
 
 /** Accetta solo indirizzi https semplici (niente spazi, niente caratteri che rompono l'HTML). */
 export const validUrl = (u) => (/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[A-Za-z0-9._~\-/%?=&#+]*)?$/i.test(String(u || '')) ? String(u) : '');
