@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeItems, isCorrect, grade, pickDue, pickDaily, mergeItems, DAY, MAX_ITEMS } from '../extension/training.js';
+import { makeItems, isCorrect, grade, pickDue, pickDaily, mergeItems, DAY, MAX_ITEMS, kindOf, addRemoved, hideMove } from '../extension/training.js';
 
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const line = (uci, cp) => ({ cp, mate: null, depth: 12, pv: [uci] });
@@ -86,4 +86,22 @@ test('mergeItems: al tetto escono prima gli esercizi già imparati, poi i più v
   assert.deepEqual(mergeItems(old, [{ id: 'nuovo', box: 0, t: 9 }], 3).map((x) => x.id), ['nuovo', 'medio', 'vecchio']);
   assert.deepEqual(mergeItems(old, [{ id: 'nuovo', box: 0, t: 9 }], 2).map((x) => x.id), ['nuovo', 'medio']);
   assert.equal(mergeItems(old, [], MAX_ITEMS).length, 3);
+});
+
+test('kindOf e addRemoved', () => {
+  const k = (x) => kindOf({ kind: 'line', ...x });
+  assert.deepEqual([k({ game: true, book: true }), k({ mate: true, book: true }), k({ ending: true }), k({ drill: true }), k({ book: true }), k({}), kindOf({})], ['game', 'mate', 'ending', 'tactic', 'opening', 'prep', 'error']);
+  assert.deepEqual(addRemoved(['a', 'b'], ['b', 'c']), ['a', 'b', 'c']);
+  assert.deepEqual(addRemoved(['a', 'b'], ['c'], 2), ['b', 'c']);
+});
+
+test('i nomi della tattica non svelano la mossa', async () => {
+  const { TACTICS } = await import('../extension/data/tactics.js');
+  const { CONTENT } = await import('../extension/data/content-i18n.js');
+  for (const x of TACTICS) for (const n of [x.name.it, x.name.en, ...CONTENT.tactics[x.id].name]) {
+    const out = hideMove(n, x.san);
+    assert.ok(!out.includes(x.san), `${x.id}: «${out}»`);
+    assert.ok(out.length > 3);
+  }
+  assert.equal(hideMove('Attrazione: Rh1+ (A–B, 1972)', 'Rh1+'), 'Attrazione (A–B, 1972)');
 });

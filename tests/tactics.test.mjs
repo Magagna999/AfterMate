@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Chess } from '../extension/lib/chess.js';
 import { TACTICS } from '../extension/data/tactics.js';
-import { tacticItem } from '../extension/training.js';
+import { tacticItem, hideMove } from '../extension/training.js';
 
 test('tattica: posizioni legali, mossa chiave legale e coerente con la SAN', () => {
   assert.ok(TACTICS.length >= 10);
@@ -18,5 +18,5 @@ test('tattica: posizioni legali, mossa chiave legale e coerente con la SAN', () 
 });
 test('tacticItem: forma attesa, senza toccare il campo tactic', () => {
   const x = TACTICS[0], it = tacticItem(x, 'it', 1000);
-  assert.ok(it.drill && it.kind === 'line' && it.tactic === null && it.good.length === 1 && it.note && it.opp === x.name.it);
+  assert.ok(it.drill && it.kind === 'line' && it.tactic === null && it.good.length === 1 && it.note && it.opp === hideMove(x.name.it, x.san) && !it.opp.includes(x.san));
 });

@@ -125,13 +125,30 @@ export function endingItem(e, lang = 'it', now = Date.now(), tr) {
   };
 }
 
+// I nomi dei motivi tattici contengono la mossa («Attrazione: Rf8+ (…)»): la si toglie finché la soluzione non è svelata.
+export const hideMove = (name, san) => String(name).replace(new RegExp(`\\s*:\\s*(?:\\d+\\.\\.\\.)?${String(san).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[!?]*`), '');
+
 // Esercizio «trova la mossa» da un motivo tattico (data/tactics.js).
 export function tacticItem(x, lang = 'it', now = Date.now(), tr) {
   return {
     id: `tac-${x.id}`, kind: 'line', me: '', fen: x.fen, white: x.fen.split(' ')[1] === 'w', good: x.good.slice(), bestSan: x.san, ev: '', played: '', playedSan: '', loss: 0, ply: 0,
-    tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: pick(x.name, tr?.name, lang), box: 0, due: 0, book: true, drill: true, puzzle: 'tactic', note: pick(x, tr?.text, lang).slice(0, 400),
+    tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: hideMove(pick(x.name, tr?.name, lang), x.san), box: 0, due: 0, book: true, drill: true, puzzle: 'tactic', note: pick(x, tr?.text, lang).slice(0, 400),
   };
 }
+
+// Tipo di esercizio, per filtrare e gestire Allenati.
+export const KINDS = ['error', 'opening', 'prep', 'game', 'mate', 'ending', 'tactic'];
+export function kindOf(x) {
+  if (x.game) return 'game';
+  if (x.mate) return 'mate';
+  if (x.ending) return 'ending';
+  if (x.drill) return 'tactic';
+  if (x.book) return 'opening';
+  return x.kind === 'line' ? 'prep' : 'error';
+}
+
+// Esercizi rimossi a mano: l'analisi non li ripropone (un'aggiunta voluta dalle schede di studio invece sì).
+export const addRemoved = (list, ids, cap = 4000) => [...new Set([...list, ...ids])].slice(-cap);
 
 // Tetto degli esercizi salvati (circa 430 byte l'uno: ~900 KB, ben dentro i 10 MB di chrome.storage.local insieme alle cache).
 export const MAX_ITEMS = 2000;

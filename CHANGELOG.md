@@ -4,8 +4,10 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 
 ## [1.1.0] – dicembre 2026
 ### Corretto
+- Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- **Gestione di Allenati**: filtro per tipo di esercizio, elenco con ricerca, rimozione di un esercizio o di tutti quelli mostrati, con «Annulla». Gli errori rimossi non vengono riproposti dall'analisi.
 - Allenati tiene fino a 2000 esercizi (prima 300); quando è pieno rimuove prima quelli già imparati e più vecchi e lo scrive.
 - Campo di ricerca negli elenchi di Partite celebri, Matti, Finali e Tattica.
 ### Aggiunto

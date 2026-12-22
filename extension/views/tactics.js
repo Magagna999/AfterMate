@@ -3,7 +3,7 @@ import { $, boardHtml, focusIn, levelChips, saveItems, searchBox, applySearch } 
 import { esc, icon } from '../ui.js';
 import { getLang, t } from '../i18n.js';
 import { pick, needsContent } from '../studytext.js';
-import { tacticItem } from '../training.js';
+import { tacticItem, hideMove } from '../training.js';
 
 let CT = {}, list = [], lvl = 0, cur = null, shown = false;
 const LV = ['op.lv1', 'op.lv2', 'op.lv3'];
@@ -11,7 +11,7 @@ const nm = (x) => pick(x.name, CT.tactics?.[x.id]?.name, getLang());
 const tx = (x) => pick(x, CT.tactics?.[x.id]?.text, getLang());
 
 function listHtml() {
-  const items = list.filter((x) => !lvl || x.level === lvl).map((x) => `<button type="button" class="opfam gcard" data-tac="${esc(x.id)}"><b>${esc(nm(x))}</b><span class="ev">${esc(t('tc.' + x.motif))} · ${esc(t(x.fen.split(' ')[1] === 'w' ? 'eg.turnW' : 'eg.turnB'))} · ${esc(t(LV[x.level - 1]))}</span></button>`).join('');
+  const items = list.filter((x) => !lvl || x.level === lvl).map((x) => `<button type="button" class="opfam gcard" data-tac="${esc(x.id)}"><b>${esc(hideMove(nm(x), x.san))}</b><span class="ev">${esc(t('tc.' + x.motif))} · ${esc(t(x.fen.split(' ')[1] === 'w' ? 'eg.turnW' : 'eg.turnB'))} · ${esc(t(LV[x.level - 1]))}</span></button>`).join('');
   return `<p class="ev">${t('tc.intro')}</p>${levelChips('data-tl', lvl, 'eg.all')}${searchBox('tc-out')}<div class="opfams">${items}</div><p class="ev small">${t('tc.srcNote')}</p>`;
 }
 function detailHtml(x) {
