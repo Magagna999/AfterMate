@@ -1,14 +1,12 @@
-// Genera extension/data/endgames.js: finali classici da Wikipedia (Lucena, Philidor…). Da Wikipedia si prendono posizione, tratto e verdetto scritti nella
-// didascalia del diagramma (fatti); i testi sono nostri. Ogni posizione è controllata (a) contro il diagramma della pagina e (b) con Stockfish
-// (vince / patta). L'esercizio «trova la mossa» c'è solo se la mossa migliore è unica. Uso: node scripts/build-endgames.mjs <cartella-cache>
-import { chromium } from 'playwright';
+// Genera extension/data/endgames.js: finali classici e di torri da Wikipedia (Lucena, Philidor…). Da Wikipedia si prendono posizione, tratto e verdetto scritti nella
+// didascalia del diagramma (fatti); i testi sono nostri. Ogni posizione è controllata (a) contro il diagramma della pagina e (b) con le tablebase di
+// Lichess (vince / patta, esatto). L'esercizio «trova la mossa» c'è solo se una sola mossa conserva il risultato. Uso: node scripts/build-endgames.mjs <cartella-cache>
 import fs from 'node:fs';
-import { mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { Chess } from '../extension/lib/chess.js';
+import { probe, outcome, keeping } from './tablebase.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), dir = process.argv[2] || 'wiki';
 const page_ = (title) => { const f = path.join(dir, title + '.txt'); if (!fs.existsSync(f)) { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(f, execFileSync('curl', ['-sA', 'chess-lessons-build/1.0 (open-source project)', `https://en.wikipedia.org/w/index.php?title=${title}&action=raw`], { maxBuffer: 1e8 })); } return fs.readFileSync(f, 'utf8'); };
@@ -27,8 +25,8 @@ function boards(w) {
   }
   return out;
 }
-// [id, pagina, disposizione, tratto, verdetto (win = vince chi muove, lose = perde chi muove, draw, draw-caption = patta dalla didascalia, il motore non la smentisce (valutazione sotto 3 pedoni: Stockfish non vede le fortezze), engine-win = solo il motore), livello, nome it, nome en, testo it, testo en]
-// Posizione, tratto e verdetto sono quelli della didascalia del diagramma, tranne dove indicato «engine».
+// [id, pagina, disposizione, tratto, verdetto per chi muove (win, lose, draw; draw-caption e engine-win valgono draw e win), livello, nome it, nome en, testo it, testo en]
+// Posizione e verdetto vengono dalla didascalia del diagramma; dove la didascalia non dice chi muove, il tratto è scelto da noi e il verdetto è delle tablebase.
 const E = [
   ['lucena', 'Lucena_position', '1K1k4/1P6/8/8/8/8/r7/2R5', 'w', 'win', 2, 'Posizione di Lucena', 'Lucena position', 'Torre e pedone in settima contro torre, con il re forte davanti al pedone. Il Bianco vince col metodo del «ponte» con la torre.', 'Rook and a pawn on the seventh against a rook, with the strong king in front of the pawn. White wins with the “bridge” method.'],
   ['philidor-w', 'Philidor_position', '4k3/R7/8/3KP3/5r2/8/8/8', 'w', 'win', 2, 'Torre e pedone contro torre: tratto al Bianco', 'Rook and pawn against rook: White to move', 'Posizione di Philidor (1777). Con il tratto al Bianco la posizione è vinta.', 'A Philidor (1777) position. With White to move it is won.'],
@@ -53,37 +51,43 @@ const E = [
   ['lucena-bridge5', 'Lucena_position', '3K4/3P2k1/8/8/8/8/2r5/5R2', 'w', 'engine-win', 2, 'Lucena: il ponte alla quinta traversa', 'Lucena: the bridge on the fifth rank', 'Con il tratto al Bianco il «ponte» si può costruire sulla quinta traversa invece che sulla quarta (de la Villa). (Verdetto controllato da Stockfish.)', 'With White to move the “bridge” can be built on the fifth rank instead of the fourth (de la Villa). (Verdict checked by Stockfish.)'],
   ['lucena-draw', 'Lucena_position', '4K3/4P1k1/8/8/8/8/r7/5R2', 'b', 'draw', 3, 'Quasi Lucena: tratto al Nero', 'Almost Lucena: Black to move', 'Posizione di de la Villa (10.4): con il tratto al Nero la partita è patta.', 'A de la Villa position (10.4): with Black to move the game is drawn.'],
   ['philidor-ra5', 'Philidor_position', '8/4k3/1R6/8/4PK2/8/8/r7', 'b', 'draw', 2, 'Philidor: la difesa dalla terza traversa', 'Philidor: the third-rank defence', 'Con il tratto al Nero si pareggia con 1...Ra5 2.e5 Ra1, poi con scacchi da dietro.', 'With Black to move, 1...Ra5 2.e5 Ra1 draws, then Black checks from behind.'],
+  ['r-rule5', 'Rook_and_pawn_versus_rook_endgame', '3r4/8/8/6k1/3P4/3K4/8/5R2', 'w', 'win', 2, 'Torri · Regola del cinque', 'Rooks · Rule of five', 'Somma la traversa del pedone (la quarta) al numero di colonne di cui il re avversario è tagliato fuori: se supera cinque di solito si vince. Qui il Bianco vince.', 'Add the rank of the pawn (the fourth) to the number of files the defending king is cut off: if the sum is more than five it is usually a win. Here White wins.'],
+  ['r-knight-pawn', 'Rook_and_pawn_versus_rook_endgame', '1r6/8/4k3/8/1P6/1K6/8/3R4', 'b', 'draw', 3, 'Torri · Pedone di cavallo (Chéron, 1923)', 'Rooks · Knight pawn (Chéron, 1923)', 'La regola del cinque sembrerebbe valere, ma il Nero pareggia: con il pedone di cavallo il re bianco non ha spazio per manovrare.', 'The rule of five seems to apply, but Black draws: with a knight pawn the white king has no room to manoeuvre.'],
+  ['r-bishop-pawn', 'Rook_and_pawn_versus_rook_endgame', '4K3/2k1P3/8/8/8/8/3R4/5r2', 'w', 'win', 2, 'Torri · Pedone di alfiere o centrale: vincere senza ponte', 'Rooks · Bishop or central pawn: winning without the bridge', 'Con il re sulla casa di promozione e un pedone c, d, e o f il Bianco vince anche senza costruire il ponte, per esempio portando la torre in ottava.', 'With the king on the promotion square and a c-, d-, e- or f-pawn, White wins even without building the bridge, for instance by bringing the rook to the eighth rank.'],
+  ['r-checks', 'Rook_and_pawn_versus_rook_endgame', '8/8/8/2k5/8/4K3/3R1P1r/8', 'w', 'win', 2, 'Torri · Torre messa male (Capablanca)', 'Rooks · Badly placed rook (Capablanca)', 'Il Bianco vince perché la torre nera non è in posizione per dare scacchi di fronte.', 'White wins because Black’s rook is not in position to give checks from the front.'],
+  ['r-back-rank', 'Rook_and_pawn_versus_rook_endgame', '1r4k1/R7/5KP1/8/8/8/8/8', 'b', 'draw', 2, 'Torri · Difesa dell’ultima traversa', 'Rooks · Back-rank defence', 'Con un pedone di torre o di cavallo e il re davanti al pedone, la torre resta sulla prima traversa e impedisce gli scacchi: patta.', 'With a rook or knight pawn and the defending king in front of it, the rook stays on the back rank and stops the checks: a draw.'],
+  ['r-averbakh-w', 'Rook_and_pawn_versus_rook_endgame', '1r3k2/R7/5P2/6K1/8/8/8/8', 'w', 'win', 3, 'Torri · Averbakh e Kopaev: tratto al Bianco', 'Rooks · Averbakh and Kopaev: White to move', 'Il re nero è davanti al pedone ma la torre non riesce a raggiungere la difesa di Philidor: con il tratto il Bianco vince.', 'The black king is in front of the pawn but the rook cannot reach the Philidor defence: White to move wins.'],
+  ['r-averbakh-b', 'Rook_and_pawn_versus_rook_endgame', '1r3k2/R7/5P2/6K1/8/8/8/8', 'b', 'draw', 3, 'Torri · Averbakh e Kopaev: tratto al Nero', 'Rooks · Averbakh and Kopaev: Black to move', 'La stessa posizione con il tratto al Nero è patta: conta chi muove.', 'The same position with Black to move is a draw: it matters who moves.'],
+  ['r-tarrasch-draw', 'Rook_and_pawn_versus_rook_endgame', '8/4K1k1/4P3/8/8/8/r7/3R4', 'b', 'draw', 3, 'Torri · Difesa di Tarrasch (1906)', 'Rooks · Tarrasch’s defence (1906)', 'Il re sta sul lato corto e la torre è lontana sul lato lungo, da dove può dare scacchi laterali: patta.', 'The king is on the short side and the rook far away on the long side, from where it can check sideways: a draw.'],
+  ['r-tarrasch-lose', 'Rook_and_pawn_versus_rook_endgame', '8/4K1k1/4P3/8/8/8/1r6/3R4', 'b', 'lose', 3, 'Torri · Torre troppo vicina (Grigoriev, 1937)', 'Rooks · Rook too close (Grigoriev, 1937)', 'Come nella difesa di Tarrasch, ma con la torre in b2 invece che in a2: manca la distanza per gli scacchi e il Nero perde.', 'As in Tarrasch’s defence, but with the rook on b2 instead of a2: there is not enough checking distance and Black loses.'],
+  ['r-last-rank', 'Rook_and_pawn_versus_rook_endgame', '1r6/R2KPk2/8/8/8/8/8/8', 'b', 'draw', 3, 'Torri · Difesa dell’ultima traversa con pedone in settima', 'Rooks · Last-rank defence, pawn on the seventh', 'Il Nero pareggia tenendo la torre sull’ultima traversa: una sola mossa la salva.', 'Black draws by keeping the rook on the last rank: only one move holds.'],
+  ['r-frontal', 'Rook_and_pawn_versus_rook_endgame', '1r6/4k3/8/8/6P1/6K1/5R2/8', 'w', 'draw', 2, 'Torri · Difesa frontale', 'Rooks · Frontal defence', 'La torre in ottava dà scacchi di fronte al re bianco: con il pedone poco avanzato il Nero pareggia. Servono almeno tre traverse tra pedone e torre.', 'The rook on the eighth rank checks the white king from the front: with a pawn that is not far advanced Black draws. There should be at least three ranks between pawn and rook.'],
+  ['r-emms-w', 'Rook_and_pawn_versus_rook_endgame', '1r6/3k4/8/8/5P2/5K2/4R3/8', 'w', 'win', 3, 'Torri · Emms: tratto al Bianco', 'Rooks · Emms: White to move', 'Con il tratto il Bianco vince, e una sola mossa lo permette.', 'With the move White wins, and only one move does it.'],
+  ['r-emms-b', 'Rook_and_pawn_versus_rook_endgame', '1r6/3k4/8/8/5P2/5K2/4R3/8', 'b', 'draw', 3, 'Torri · Emms: tratto al Nero', 'Rooks · Emms: Black to move', 'La stessa posizione con il tratto al Nero è patta.', 'The same position with Black to move is a draw.'],
+  ['r-rook-pawn-draw', 'Rook_and_pawn_versus_rook_endgame', 'K7/P3k3/8/8/8/8/3R4/1r6', 'b', 'draw', 2, 'Torri · Pedone di torre: patta', 'Rooks · Rook pawn: a draw', 'Il re bianco è chiuso davanti al proprio pedone di torre e il re nero è abbastanza vicino: patta.', 'The white king is stuck in front of its own rook pawn and the black king is close enough: a draw.'],
+  ['r-rook-pawn-win', 'Rook_and_pawn_versus_rook_endgame', 'K7/P4k2/8/8/8/4R3/8/1r6', 'w', 'win', 2, 'Torri · Pedone di torre: re tagliato lontano', 'Rooks · Rook pawn: king cut off far away', 'Stesso pedone di torre, ma il re nero è tagliato più lontano: il Bianco vince.', 'The same rook pawn, but the black king is cut off further away: White wins.'],
+  ['r-vancura', 'Rook_and_pawn_versus_rook_endgame', 'R7/6k1/P4r2/8/2K5/8/8/8', 'b', 'draw', 3, 'Torri · Posizione di Vančura', 'Rooks · Vančura position', 'Contro torre e pedone di torre con la torre davanti al pedone: la torre nera attacca il pedone di lato, da lontano, e toglie riparo al re bianco.', 'Against rook and rook pawn with the rook in front of the pawn: the black rook attacks the pawn from the side, from a distance, and denies the white king any shelter.'],
+  ['r-purdy-w', 'Rook_and_pawn_versus_rook_endgame', '7k/R7/P7/8/8/8/5K2/r7', 'w', 'win', 3, 'Torri · Purdy: tratto al Bianco', 'Rooks · Purdy: White to move', 'Torre davanti al proprio pedone di torre, il finale più comune secondo Purdy. Con il tratto il Bianco vince, con una sola mossa.', 'Rook in front of its own rook pawn, the most common rook ending according to Purdy. White to move wins, with only one move.'],
+  ['r-purdy-b', 'Rook_and_pawn_versus_rook_endgame', '7k/R7/P7/8/8/8/5K2/r7', 'b', 'draw', 3, 'Torri · Purdy: tratto al Nero', 'Rooks · Purdy: Black to move', 'La stessa posizione con il tratto al Nero è patta.', 'The same position with Black to move is a draw.'],
+  ['r-grigoriev-win', 'Rook_and_pawn_versus_rook_endgame', '8/1r2K3/4P1k1/8/8/8/8/R7', 'w', 'win', 3, 'Torri · Grigoriev: torre in a1', 'Rooks · Grigoriev: rook on a1', 'Studio di Grigoriev (1937): con la torre in a1 il Bianco vince.', 'Grigoriev’s study (1937): with the rook on a1 White wins.'],
+  ['r-grigoriev-draw', 'Rook_and_pawn_versus_rook_endgame', '8/1r2K3/4P1k1/8/R7/8/8/8', 'w', 'draw', 3, 'Torri · Grigoriev: torre in a4', 'Rooks · Grigoriev: rook on a4', 'Quasi la stessa posizione, ma con la torre in a4: è patta.', 'Almost the same position, but with the rook on a4: a draw.'],
+  ['r-levenfish', 'Rook_and_pawn_versus_rook_endgame', '8/8/R3Pk1K/7P/8/8/8/4r3', 'w', 'win', 3, 'Torri · Levenfish e Smyslov: due pedoni', 'Rooks · Levenfish and Smyslov: two pawns', 'Torre e due pedoni contro torre: con il tratto il Bianco vince, ma solo con la mossa giusta del re.', 'Rook and two pawns against rook: White to move wins, but only with the right king move.'],
 ];
 // (a) la disposizione deve comparire tra i diagrammi della pagina
 for (const [id, title, board] of E) if (!boards(page_(title)).includes(board)) throw new Error(`${id}: disposizione non trovata in ${title}`);
 
-const ext = path.join(root, 'extension');
-const ctx = await chromium.launchPersistentContext(mkdtempSync(path.join(tmpdir(), 'be-')), { headless: false, args: ['--headless=new', '--no-sandbox', `--disable-extensions-except=${ext}`, `--load-extension=${ext}`] });
-const sw = ctx.serviceWorkers()[0] || await ctx.waitForEvent('serviceworker'); const eid = sw.url().split('/')[2];
-const pg = await ctx.newPage(); await pg.goto(`chrome-extension://${eid}/sidepanel.html`);
-const fens = E.map(([, , b, s]) => `${b} ${s} - - 0 1`);
-const res = await pg.evaluate(async (list) => {
-  const { Engine } = await import(chrome.runtime.getURL('engine.js')); const e = new Engine(); const o = [];
-  for (const f of list) o.push((await e.analyze(f, 6000)).map((l) => ({ cp: l.cp, mate: l.mate, uci: l.pv[0] })));
-  e.destroy(); return o;
-}, fens);
-await ctx.close();
-
+// (b) verdetto ed esercizio dalle tablebase (esatte fino a 7 pezzi): l'esercizio c'è solo se UNA sola mossa conserva vittoria o patta.
 const out = [];
-E.forEach(([id, title, board, side, verdict, level, nameIt, nameEn, it, en], i) => {
-  const lines = res[i], top = lines[0], fen = fens[i];
-  const pov = (l) => (l.mate !== null && l.mate !== undefined ? (l.mate > 0 ? 10000 : -10000) : l.cp);  // dal punto di vista di chi muove
-  const v = pov(top), won = v >= 300, drawn = Math.abs(v) <= 60;
-  const lost = v <= -300, ok = verdict.endsWith('win') ? won : verdict === 'draw' ? drawn : verdict === 'draw-caption' ? Math.abs(v) < 300 : verdict === 'lose' ? lost : false;
-  console.log(id, side, 'eval', v, 'mate', top.mate, 'best', top.uci, 'second', lines[1] ? pov(lines[1]) : '-', ok ? 'OK' : 'MISMATCH');
-  if (!ok) throw new Error(`${id}: il motore non conferma «${verdict}»`);
-  // esercizio: mossa migliore unica (le alternative perdono almeno 150 cp rispetto alla migliore, o cambiano l'esito)
-  const second = lines[1] ? pov(lines[1]) : -100000, unique = verdict !== 'lose' && (lines.length === 1 || v - second >= 150);
-  const c = new Chess(fen), mv = c.move({ from: top.uci.slice(0, 2), to: top.uci.slice(2, 4), promotion: top.uci[4] });
-  out.push({ id, level, result: won ? (side === 'w' ? 'white' : 'black') : lost ? (side === 'w' ? 'black' : 'white') : 'draw', fen, name: { it: nameIt, en: nameEn }, it, en, source: 'https://en.wikipedia.org/wiki/' + title, puzzle: unique ? { good: [top.uci], san: mv.san } : null });
-});
+for (const [id, title, board, side, verdict, level, nameIt, nameEn, it, en] of E) {
+  const fen = `${board} ${side} - - 0 1`, tb = probe(fen, dir), o = outcome(tb.category), expected = verdict.startsWith('draw') ? 'draw' : verdict === 'lose' ? 'loss' : 'win';
+  if (o !== expected) throw new Error(`${id}: le tablebase dicono «${tb.category}», atteso «${verdict}»`);
+  const best = keeping(tb), unique = o !== 'loss' && best.length === 1;
+  const c = new Chess(fen), mv = unique ? c.move({ from: best[0].uci.slice(0, 2), to: best[0].uci.slice(2, 4), promotion: best[0].uci[4] }) : null;
+  const result = o === 'draw' ? 'draw' : (o === 'win') === (side === 'w') ? 'white' : 'black';
+  out.push({ id, level, result, fen, name: { it: nameIt, en: nameEn }, it, en, source: 'https://en.wikipedia.org/wiki/' + title, puzzle: unique ? { good: [best[0].uci], san: mv.san } : null });
+}
 fs.writeFileSync(path.join(root, 'extension/data/endgames.js'), `// Finali classici, GENERATI da scripts/build-endgames.mjs. Posizioni, tratto e verdetto dalle didascalie dei diagrammi di Wikipedia (CC BY-SA 4.0): sono fatti;
-// i testi sono nostri. Controllati con Stockfish (vince/patta). level: 1-3, scelto da noi (stima). puzzle: mossa migliore unica (≥ 150 cp sulla seconda).
+// i testi sono nostri. Verdetti controllati con le tablebase di Lichess (esatti). level: 1-3, scelto da noi (stima). puzzle: l’unica mossa che conserva il risultato.
 export const ENDGAMES = ${JSON.stringify(out, null, 1)};
 `);
 console.log(out.length, 'finali,', out.filter((x) => x.puzzle).length, 'con esercizio');
