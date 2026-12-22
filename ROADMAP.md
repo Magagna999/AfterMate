@@ -10,6 +10,7 @@ In ordine consigliato. «Io» = lo può fare Claude; «Tu» = serve una persona.
 - Spiegazioni dei puzzle nelle 5 lingue.
 - Mediogioco: 22 lezioni.
 - Screenshot dello store nelle 5 lingue.
+- Link Buy Me a Coffee attivo (Impostazioni, README, sito, informativa).
 - Tattica: 45 posizioni di forchetta, inchiodatura e infilata.
 - Finali di torri pratici (21 posizioni) e verifica di tutti i finali con le tablebase.
 
@@ -22,5 +23,4 @@ In ordine consigliato. «Io» = lo può fare Claude; «Tu» = serve una persona.
 4. **Rilettura dei testi** (Tu): un giocatore forte per i contenuti, un madrelingua per le traduzioni.
 
 ## 3. Più avanti
-5. **Link Buy Me a Coffee** (Tu lo crei, io lo attivo con `scripts/set-links.mjs`).
-6. **Firefox** (Io): richiede di adattare il pannello laterale.
+5. **Firefox** (Io): richiede di adattare il pannello laterale.
