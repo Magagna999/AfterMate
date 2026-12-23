@@ -9,6 +9,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Approfondimenti: aggiunta la Partita Scozzese (Classica, Potter, Mieses, Steinitz, gambetti, due partite del mondiale 1990).
 - Approfondimenti: aggiunta la Difesa Scandinava (3...Qa5, 3...Qd6, 3...Qd8, 2...Nf6, portoghese, gambetti, trappola).
 - Approfondimenti: aggiunta la Difesa Est-Indiana (Classica, Sämisch, quattro pedoni, Averbach, fianchetto, tre partite del mondiale 1990).
 - Approfondimenti: aggiunto il Sistema di Londra (contro ...d5 e ...Nf6, Jobava, sacrificio greco, tre partite modello).

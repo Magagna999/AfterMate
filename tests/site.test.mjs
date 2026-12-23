@@ -14,7 +14,7 @@ for (const f of [...Object.keys(buildSite()).map((n) => 'docs/' + n), 'docs/404.
     assert.doesNotMatch(html, /<iframe\b/i);
     // solo gli approfondimenti hanno uno script, il nostro (deepdive.js), più il blocco di testi in JSON
     const scripts = [...html.matchAll(/<script\b[^>]*>/gi)].map((m) => m[0]);
-    assert.deepEqual(scripts, /(approfondimenti|deep-dives)(-caro-kann|-italiana|-italian|-siciliana|-sicilian|-gambetto-donna|-queens-gambit|-francese|-french|-londra|-london|-scandinava|-scandinavian|-est-indiana|-kings-indian)?\.html$/.test(f) ? ['<script type="application/json" id="dd-text">', '<script src="deepdive.js">'] : []);
+    assert.deepEqual(scripts, /(approfondimenti|deep-dives)(-caro-kann|-italiana|-italian|-siciliana|-sicilian|-gambetto-donna|-queens-gambit|-francese|-french|-londra|-london|-scozzese|-scotch|-scandinava|-scandinavian|-est-indiana|-kings-indian)?\.html$/.test(f) ? ['<script type="application/json" id="dd-text">', '<script src="deepdive.js">'] : []);
     for (const m of html.matchAll(/(?:src|href)="([^"#]+)(?:#[^"]*)?"/g)) {
       // solo i nostri link e la pagina di donazione
       if (/^https?:/.test(m[1])) { assert.match(m[1], /^https:\/\/(github\.com\/Magagna999\/AfterMate|magagna999\.github\.io\/AfterMate\/|(www\.)?buymeacoffee\.com\/|en\.wikipedia\.org\/wiki\/)/, m[1]); continue; }

@@ -5744,5 +5744,411 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Scotch Game": {
+  "repertoire": [
+   {
+    "white": true,
+    "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 Ne5 Be2 Qg6 O-O d6 f3 O-O Nd2 d5"
+   },
+   {
+    "white": false,
+    "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O O-O Bg5 c6 Qf3 Be7"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "L'apertura del centro",
+       "en": "Opening the centre"
+      },
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4",
+      "side": "w",
+      "it": "Con 3.d4 il Bianco apre il centro subito. Il cavallo in d4 e lo spazio danno gioco; il Nero ha due risposte principali, 4...Bc5 e 4...Nf6.",
+      "en": "With 3.d4 White opens the centre at once. The knight on d4 and the space give play; Black's main replies are 4...Bc5 and 4...Nf6.",
+      "w": {
+       "it": "Usare il centro e lo sviluppo, spesso con Nxc6 per doppiare i pedoni.",
+       "en": "Use the centre and development, often with Nxc6 to double the pawns."
+      },
+      "b": {
+       "it": "Attaccare il cavallo d4 e poi aprire con ...d5.",
+       "en": "Attack the d4 knight and then strike with ...d5."
+      },
+      "x": {
+       "it": "Il Nero non lasci il Bianco con un centro libero. Il Bianco non lasci il cavallo d4 senza difese.",
+       "en": "Black should not leave White a free centre. White should not leave the d4 knight undefended."
+      },
+      "h": {
+       "it": "Il nome viene da una partita per corrispondenza tra Edimburgo e Londra del 1824; la menzionò già Ercole del Rio nel 1750.",
+       "en": "The name comes from an 1824 correspondence match between Edinburgh and London; Ercole del Rio mentioned it in 1750."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "4...Bc5 (classica)",
+     "en": "4...Bc5 (Classical)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea classica con 5.Be3",
+       "en": "The traditional 5.Be3 line"
+      },
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 Ne5 Be2 Qg6 O-O d6 f3 O-O Nd2 d5",
+      "side": "b",
+      "it": "Il Nero preme su d4 con donna, alfiere e cavallo. La linea richiede conoscenza, ma offre gioco a entrambi.",
+      "en": "Black bears down on d4 with queen, bishop and knight. The line needs knowledge but offers play to both.",
+      "w": {
+       "it": "c3, Bc4 e sviluppo ordinato.",
+       "en": "c3, Bc4 and tidy development."
+      },
+      "b": {
+       "it": "...Nge7, ...Ne5 e ...Qg6.",
+       "en": "...Nge7, ...Ne5 and ...Qg6."
+      },
+      "x": {
+       "it": "Il Nero non giochi 5...Nf6: perde un alfiere.",
+       "en": "Black must not play 5...Nf6: it drops a bishop."
+      },
+      "h": {
+       "it": "Riportata in voga negli anni '90 da Kasparov, tra gli altri.",
+       "en": "Revived in the 1990s by Kasparov, among others."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di Potter (5.Nb3)",
+       "en": "The Potter Variation (5.Nb3)"
+      },
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 a4 a6 Nc3 d6 Qe2 Nge7 Be3 Bxe3 Qxe3 O-O",
+      "side": "w",
+      "it": "Il cavallo si ritira guadagnando un tempo sull'alfiere, con gioco tranquillo.",
+      "en": "The knight retreats with tempo on the bishop, for a quieter game.",
+      "w": {
+       "it": "a4 e Nc3 con spazio.",
+       "en": "a4 and Nc3 with space."
+      },
+      "b": {
+       "it": "...a6, ...d6, ...Nge7 e arrocco.",
+       "en": "...a6, ...d6, ...Nge7 and castling."
+      },
+      "x": {
+       "it": "Il Nero non lasci l'alfiere b6 intrappolato.",
+       "en": "Black should not let the b6 bishop be trapped."
+      }
+     },
+     {
+      "name": {
+       "it": "La mossa intermedia (5.Nxc6)",
+       "en": "The zwischenzug line (5.Nxc6)"
+      },
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Ne7 Qf4 Be6 Qxf6 gxf6",
+      "side": "b",
+      "it": "Dopo 5.Nxc6 il Nero non riprende subito: prima 5...Qf6 con la minaccia di matto in f2.",
+      "en": "After 5.Nxc6 Black does not recapture at once: first 5...Qf6 with a mate threat on f2.",
+      "w": {
+       "it": "Cambiare le donne e giocare un finale tranquillo.",
+       "en": "Trade queens for a calm ending."
+      },
+      "b": {
+       "it": "...Qf6, poi ...dxc6 o ...Qxf2 se la minaccia resta.",
+       "en": "...Qf6, then ...dxc6, or ...Qxf2 if the threat stands."
+      },
+      "x": {
+       "it": "Il Bianco non dimentichi f2.",
+       "en": "White must not forget f2."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "4...Nf6",
+     "en": "4...Nf6"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La variante di Mieses (6.e5)",
+       "en": "The Mieses Variation (6.e5)"
+      },
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 g6 f4 f6 Ba3 Qf7",
+      "side": "w",
+      "it": "Posizioni aspre: il Bianco spinge in e5, il Nero usa l'alfiere in a6 e la colonna.",
+      "en": "Sharp positions: White pushes e5, Black uses the bishop on a6.",
+      "w": {
+       "it": "c4, b3 e sostegno di e5 con f4.",
+       "en": "c4, b3 and f4 to back e5."
+      },
+      "b": {
+       "it": "...Ba6, ...Nb6 o ...g6, poi arrocco lungo.",
+       "en": "...Ba6, ...Nb6 or ...g6, then castle long."
+      },
+      "x": {
+       "it": "Il Nero non lasci il cavallo d5 senza casa di ritirata.",
+       "en": "Black needs a retreat for the d5 knight."
+      },
+      "h": {
+       "it": "Kasparov e Karpov la giocarono nel mondiale del 1990.",
+       "en": "Kasparov and Karpov contested it in the 1990 world championship."
+      }
+     },
+     {
+      "name": {
+       "it": "Quattro Cavalli Scozzese (5.Nc3)",
+       "en": "Scotch Four Knights (5.Nc3)"
+      },
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O O-O Bg5 c6 Qf3 Be7",
+      "side": "b",
+      "it": "Trasposizione tranquilla: dopo ...Bb4 e ...d5 il Nero ha un gioco sano.",
+      "en": "A calm transposition: after ...Bb4 and ...d5 Black has a sound game.",
+      "w": {
+       "it": "Bd3, arrocco e Bg5.",
+       "en": "Bd3, castle and Bg5."
+      },
+      "b": {
+       "it": "...d5 e ...c6 per tenere il centro.",
+       "en": "...d5 and ...c6 to hold the centre."
+      },
+      "x": {
+       "it": "Il Nero non si lasci doppiare i pedoni senza compenso.",
+       "en": "Black should get play for the doubled pawns."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La donna in h4",
+     "en": "The queen to h4"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La variante di Steinitz (4...Qh4)",
+       "en": "The Steinitz Variation (4...Qh4)"
+      },
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5 Bxc3+ bxc3 Kd8 O-O Nf6 c4",
+      "side": "w",
+      "it": "Il Nero prende e4 presto, ma resta indietro nello sviluppo e perde l'arrocco.",
+      "en": "Black grabs e4 early but falls behind in development and loses castling.",
+      "w": {
+       "it": "Nb5 e sviluppo veloce, contro il re in d8.",
+       "en": "Nb5 and fast development against the king on d8."
+      },
+      "b": {
+       "it": "Sviluppare di corsa e riparare il re.",
+       "en": "Develop quickly and shelter the king."
+      },
+      "x": {
+       "it": "Il Nero non sottovaluti la compensazione bianca.",
+       "en": "Black should not underrate White's compensation."
+      },
+      "h": {
+       "it": "Porta il nome di Wilhelm Steinitz.",
+       "en": "Named after Wilhelm Steinitz."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Gambetti",
+     "en": "Gambits"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il gambetto Scozzese (4.Bc4)",
+       "en": "The Scotch Gambit (4.Bc4)"
+      },
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O Bc5 f3 Ng5",
+      "side": "w",
+      "it": "Il Bianco sviluppa prima di riprendere il pedone. Si arriva spesso alla Difesa dei Due Cavalli.",
+      "en": "White develops before recapturing the pawn, often reaching the Two Knights.",
+      "w": {
+       "it": "e5 e Bb5, poi recuperare il pedone.",
+       "en": "e5 and Bb5, then regain the pawn."
+      },
+      "b": {
+       "it": "...Nf6, ...d5 e ...Ne4.",
+       "en": "...Nf6, ...d5 and ...Ne4."
+      },
+      "x": {
+       "it": "Il Bianco non resti indietro a causa di f2.",
+       "en": "White should watch out for f2."
+      }
+     },
+     {
+      "name": {
+       "it": "Il gambetto Göring (4.c3)",
+       "en": "The Göring Gambit (4.c3)"
+      },
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 c3 dxc3 Nxc3 Bb4 Bc4 d6 O-O Bxc3 bxc3 Bg4 Qb3 Bxf3 gxf3",
+      "side": "w",
+      "it": "Un pedone per linee aperte, sul modello del gambetto danese.",
+      "en": "A pawn for open lines, like the Danish Gambit.",
+      "w": {
+       "it": "Bc4, Qb3 contro f7 e b7.",
+       "en": "Bc4, Qb3 against f7 and b7."
+      },
+      "b": {
+       "it": "...Bb4 e cambi per semplificare.",
+       "en": "...Bb4 and trades to simplify."
+      },
+      "x": {
+       "it": "Il Nero non lasci f7 indifeso.",
+       "en": "Black should not leave f7 weak."
+      }
+     },
+     {
+      "name": {
+       "it": "Gambetto Göring rifiutato (4...d5)",
+       "en": "Göring declined (4...d5)"
+      },
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Bg4 Be2 Bb4+ Nc3 Bxf3 Bxf3 Qc4",
+      "side": "b",
+      "it": "Il Nero risponde al centro invece di prendere: soluzione pulita.",
+      "en": "Black counters in the centre instead of taking: a clean solution.",
+      "w": {
+       "it": "Sviluppo e centro.",
+       "en": "Development and centre."
+      },
+      "b": {
+       "it": "...d5, ...Bg4 e ...Bb4+.",
+       "en": "...d5, ...Bg4 and ...Bb4+."
+      },
+      "x": {
+       "it": "Il Bianco non resti senza casa per il re.",
+       "en": "White should not get stuck with the king in the centre."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Un'alternativa",
+     "en": "An alternative"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La variante di Lolli (3...Nxd4)",
+       "en": "The Lolli Variation (3...Nxd4)"
+      },
+      "line": "e4 e5 Nf3 Nc6 d4 Nxd4 Nxd4 exd4 Qxd4 Ne7 Nc3 Nc6 Qe3 g6 Bd2 Bg7",
+      "side": "b",
+      "it": "Il Nero cambia subito il cavallo. La donna bianca resta centrale, e il Bianco ha un piccolo vantaggio.",
+      "en": "Black trades knights at once. White's queen stays central and White has a small edge.",
+      "w": {
+       "it": "Sviluppare con tempi sulla donna.",
+       "en": "Develop; keep the queen active."
+      },
+      "b": {
+       "it": "...Ne7-c6 e fianchetto.",
+       "en": "...Ne7-c6 and fianchetto."
+      },
+      "x": {
+       "it": "Il Nero non sottovaluti la donna bianca al centro.",
+       "en": "Black should not underrate the central white queen."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Ercole del Rio la menzionò nel suo trattato del 1750.",
+    "en": "Ercole del Rio mentioned it in his 1750 treatise."
+   },
+   {
+    "it": "Il nome viene da una partita per corrispondenza tra Edimburgo e Londra del 1824.",
+    "en": "The name comes from an 1824 correspondence match between Edinburgh and London."
+   },
+   {
+    "it": "Comune nell'Ottocento, verso il 1900 era poco giocata perché si pensava che aprisse il centro troppo presto.",
+    "en": "Common in the 19th century, by 1900 it had fallen out of favour as it was thought to open the centre too early."
+   },
+   {
+    "it": "Alla fine del Novecento Garry Kasparov la rilanciò.",
+    "en": "In the late 20th century Garry Kasparov revived it."
+   },
+   {
+    "it": "L'hanno sostenuta anche Jan Timman e Sergei Rublevsky.",
+    "en": "Jan Timman and Sergei Rublevsky have also championed it."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Scotch_Game",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1990"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Kasparov – Karpov, mondiale 1990 (partita 14)",
+     "en": "Kasparov – Karpov, world championship 1990 (game 14)"
+    },
+    "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 O-O-O g3 Re8 Bb2 f6 Bg2 fxe5 O-O h5 Qd2 Nf6 Qa5 Bb7 Ba3 Qe6 Bxf8 Rhxf8 Qxa7 Qg4 Na3 h4 Nc2 h3 Bh1 Ne4 a4 Nc3 Rae1 Ne2+ Rxe2 Qxe2 Nb4 d5 cxd5 cxd5 Bxd5 Bxd5 Nxd5 Qc2 Qa6+ Kd7 Ne3 Qe4 Rc1 Rb8 Qf1 Rxb3 Qxh3+ Kd8 Qh5 Kc8 Qd1 Rxe3 fxe3 Qxe3+ Kh1 Qe4+ Kg1 Qe3+ Kh1 Qe4+ Kg1 Rd8 Qc2",
+    "side": "w",
+    "it": "La Scozzese torna in un mondiale: una Mieses combattuta che finisce patta.",
+    "en": "The Scotch returns to a world championship: a fighting Mieses that ends drawn.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1990",
+    "notes": {
+     "11": [
+      "6.e5: la variante di Mieses.",
+      "6.e5: the Mieses Variation."
+     ],
+     "18": [
+      "Il Nero arrocca lungo.",
+      "Black castles long."
+     ],
+     "29": [
+      "La donna bianca entra in a5.",
+      "The white queen heads to a5."
+     ],
+     "81": [
+      "La partita finisce patta.",
+      "The game ends drawn."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Kasparov – Karpov, mondiale 1990 (partita 16)",
+     "en": "Kasparov – Karpov, world championship 1990 (game 16)"
+    },
+    "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nd2 Qe6 b3 a5 Bb2 Bb4 a3 Bxd2+ Qxd2 d5 cxd5 cxd5 Rc1 O-O Rxc7 Qg6 f3 Bf5 g4 Bb1 Bb5 Rac8 Rxc8 Rxc8 O-O h5 h3 hxg4 hxg4 Bc2 Qd4 Qe6 Rf2 Rc7 Rh2 Nd7 b4 axb4 axb4 Nf8 Bf1 Bb3 Bd3 Bc4 Bf5 Qe7 Qd2 Rc6 Bd4 Ra6 Bb1 Ra3 Rh3 Rb3 Bc2 Qxb4 Qf2 Ng6 e6 Rb1+ Bxb1 Qxb1+ Kh2 fxe6 Qb2 Qxb2+ Bxb2 Nf4 Rh4 Nd3 Bc3 e5 Kg3 d4 Bd2 Bd5 Rh5 Kf7 Ba5 Ke6 Rh8 Nb2 Re8+ Kd6 Bb4+ Kc6 Rc8+ Kd7 Rc5 Ke6 Rc7 g6 Re7+ Kf6 Rd7 Ba2 Ra7 Bc4 Ba5 Bd3 f4 exf4+ Kxf4 Bc2 Ra6+ Kf7 Ke5 Nd3+ Kxd4 Nf2 g5 Bf5 Bd2 Ke7 Kd5 Ne4 Ra7+ Ke8 Be3 Nc3+ Ke5 Kd8 Bb6+ Ke8 Rc7 Ne4 Be3 Ng3 Bf4 Nh5 Ra7 Kf8 Bh2 Ng7 Bg1 Nh5 Bc5+ Kg8 Kd6 Kf8 Bd4 Bg4 Be5 Bf5 Rh7 Kg8 Rc7 Kf8 Kc6 Kg8 Re7 Kf8 Bd6 Kg8 Re8+ Kf7 Re7+ Kg8 Be5 Kf8 Ra7 Bg4 Kd6 Bh3 Ra3 Bg4 Re3 Bf5 Kc7 Kf7 Kd8 Bg4 Bb2 Be6 Bc3 Bf5 Re7+ Kf8 Be5 Bd3 Ra7 Be4 Rc7 Bb1 Bd6+ Kg8 Ke7",
+    "side": "w",
+    "it": "Una lunghissima partita di finale, vinta da Kasparov dopo 102 mosse.",
+    "en": "A marathon endgame, won by Kasparov in 102 moves.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1990",
+    "notes": {
+     "16": [
+      "8...Nb6: il Nero cambia ritirata.",
+      "8...Nb6: a different retreat."
+     ],
+     "31": [
+      "La torre entra in c7.",
+      "The rook lands on c7."
+     ],
+     "75": [
+      "Il Bianco rompe nel finale con e6.",
+      "White breaks through with e6."
+     ],
+     "203": [
+      "102.Ke7: il Nero abbandona.",
+      "102.Ke7 and Black resigns."
+     ]
+    }
+   }
+  ]
  }
 };
