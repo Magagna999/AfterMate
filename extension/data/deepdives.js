@@ -7807,5 +7807,352 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "King's Gambit": {
+  "repertoire": [
+   {
+    "white": true,
+    "line": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6 d4 Nh5 O-O Qxh4 Qe1 Qxe1 Rxe1+ O-O"
+   },
+   {
+    "white": true,
+    "line": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6 Nxc6 d4 Bd6 O-O O-O"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Un pedone per l'iniziativa",
+       "en": "A pawn for the initiative"
+      },
+      "line": "e4 e5 f4",
+      "side": "w",
+      "it": "Il Bianco offre il pedone f per prendere il centro e aprire la colonna f contro f7, al prezzo di un re più scoperto.",
+      "en": "White offers the f-pawn to take the centre and open the f-file against f7, at the cost of a looser king.",
+      "w": {
+       "it": "Centro, sviluppo rapido e attacco su f7.",
+       "en": "Centre, quick development and an attack on f7."
+      },
+      "b": {
+       "it": "Restituire il pedone o tenerlo con ...g5.",
+       "en": "Return the pawn or keep it with ...g5."
+      },
+      "x": {
+       "it": "Il Bianco non trascuri il proprio re.",
+       "en": "White must not neglect his own king."
+      },
+      "h": {
+       "it": "È una delle aperture più antiche: compare già in Lucena nel 1497.",
+       "en": "One of the oldest openings: already in Lucena, 1497."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Accettato con 3.Nf3 g5",
+     "en": "Accepted with 3.Nf3 g5"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il Gambetto Kieseritzky (4.h4)",
+       "en": "The Kieseritzky Gambit (4.h4)"
+      },
+      "line": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6 d4 Nh5 O-O Qxh4 Qe1 Qxe1 Rxe1+ O-O",
+      "side": "w",
+      "it": "La linea principale moderna: il Bianco attacca la catena di pedoni.",
+      "en": "The main line today: White attacks the pawn chain.",
+      "w": {
+       "it": "Ne5, Bc4 e arrocco veloce.",
+       "en": "Ne5, Bc4 and quick castling."
+      },
+      "b": {
+       "it": "...d5, ...Bd6 e cambio delle donne per tenere il pedone.",
+       "en": "...d5, ...Bd6 and a queen trade to keep the pawn."
+      },
+      "x": {
+       "it": "Il Nero non resti col re al centro.",
+       "en": "Black should not leave the king in the centre."
+      },
+      "h": {
+       "it": "La resero popolare Kieseritzky negli anni 1840 e Steinitz; Spassky ci batté Fischer nel 1960.",
+       "en": "Kieseritzky popularised it in the 1840s and Steinitz used it; Spassky beat Fischer with it in 1960."
+      }
+     },
+     {
+      "name": {
+       "it": "Il Gambetto Muzio",
+       "en": "The Muzio Gambit"
+      },
+      "line": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 O-O gxf3 Qxf3 Qf6 e5 Qxe5 d3 Bh6",
+      "side": "w",
+      "it": "Il Bianco sacrifica il cavallo per un attacco: romantico e rischioso.",
+      "en": "White sacrifices a knight for the attack: romantic and risky.",
+      "w": {
+       "it": "Sviluppo e attacco su f7.",
+       "en": "Development and an attack on f7."
+      },
+      "b": {
+       "it": "...Qf6, ...Qxe5 e ...Bh6 per difendersi.",
+       "en": "...Qf6, ...Qxe5 and ...Bh6 to defend."
+      },
+      "x": {
+       "it": "Con difesa precisa il Nero è meglio: il Bianco conta sugli errori.",
+       "en": "With accurate defence Black is better: White relies on mistakes."
+      }
+     },
+     {
+      "name": {
+       "it": "La disposizione con 4.Bc4 Bg7",
+       "en": "The 4.Bc4 Bg7 set-up"
+      },
+      "line": "e4 e5 f4 exf4 Nf3 g5 Bc4 Bg7 h4 h6 d4 d6 Nc3 c6",
+      "side": "w",
+      "it": "Il Bianco sviluppa, poi h4 e d4 contro la catena.",
+      "en": "White develops, then h4 and d4 against the chain.",
+      "w": {
+       "it": "Apertura della colonna h e centro.",
+       "en": "Open the h-file and hold the centre."
+      },
+      "b": {
+       "it": "...h6, ...d6 e ...c6.",
+       "en": "...h6, ...d6 and ...c6."
+      },
+      "x": {
+       "it": "Il Nero non avanzi i pedoni senza sostegno.",
+       "en": "Black should not over-advance the pawns."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altre difese del gambetto accettato",
+     "en": "Other defences to the accepted gambit"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La difesa Fischer (3...d6)",
+       "en": "The Fischer Defence (3...d6)"
+      },
+      "line": "e4 e5 f4 exf4 Nf3 d6 d4 g5 h4 g4 Ng1 Qf6",
+      "side": "b",
+      "it": "Il Nero prepara ...g5 senza permettere Ne5.",
+      "en": "Black prepares ...g5 without allowing Ne5.",
+      "w": {
+       "it": "d4 e h4 contro la catena.",
+       "en": "d4 and h4 against the chain."
+      },
+      "b": {
+       "it": "...g5, ...g4 e ...Qf6.",
+       "en": "...g5, ...g4 and ...Qf6."
+      },
+      "x": {
+       "it": "Il Nero non perda tempo con la donna.",
+       "en": "Black should not waste time with the queen."
+      },
+      "h": {
+       "it": "Fischer la sostenne in un celebre articolo, «A Bust to the King's Gambit».",
+       "en": "Fischer championed it in his article \"A Bust to the King's Gambit\"."
+      }
+     },
+     {
+      "name": {
+       "it": "La difesa moderna (3...d5)",
+       "en": "The Modern Defence (3...d5)"
+      },
+      "line": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6 Nxc6 d4 Bd6 O-O O-O",
+      "side": "b",
+      "it": "Il Nero restituisce il pedone per uno sviluppo facile.",
+      "en": "Black returns the pawn for easy development.",
+      "w": {
+       "it": "Centro e coppia degli alfieri.",
+       "en": "Centre and bishop pair."
+      },
+      "b": {
+       "it": "...Nf6, ...Bd6 e arrocco.",
+       "en": "...Nf6, ...Bd6 and castling."
+      },
+      "x": {
+       "it": "Il Nero non cerchi di tenere il pedone a tutti i costi.",
+       "en": "Black should not cling to the pawn."
+      }
+     },
+     {
+      "name": {
+       "it": "Il Gambetto d'Alfiere (3.Bc4)",
+       "en": "The Bishop's Gambit (3.Bc4)"
+      },
+      "line": "e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6 Bb3 d5 exd5 cxd5 d4 Bd6",
+      "side": "w",
+      "it": "L'alfiere esce subito verso f7; il Nero può dare scacco in h4.",
+      "en": "The bishop heads for f7 at once; Black may check on h4.",
+      "w": {
+       "it": "Sviluppo e attacco.",
+       "en": "Development and attack."
+      },
+      "b": {
+       "it": "...Nf6, ...c6 e ...d5.",
+       "en": "...Nf6, ...c6 and ...d5."
+      },
+      "x": {
+       "it": "Il Bianco accetta di muovere il re se serve.",
+       "en": "White must be ready to move the king."
+      },
+      "h": {
+       "it": "Compare nella «partita immortale» Anderssen–Kieseritzky del 1851.",
+       "en": "It features in the 1851 \"Immortal Game\", Anderssen–Kieseritzky."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Gambetto rifiutato",
+     "en": "Declined gambit"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il controgambetto Falkbeer (2...d5)",
+       "en": "The Falkbeer Countergambit (2...d5)"
+      },
+      "line": "e4 e5 f4 d5 exd5 e4 d3 Nf6 dxe4 Nxe4 Nf3 Bc5",
+      "side": "b",
+      "it": "Il Nero restituisce l'iniziativa con ...d5 e ...e4.",
+      "en": "Black seizes the initiative with ...d5 and ...e4.",
+      "w": {
+       "it": "Demolire il pedone e4.",
+       "en": "Undermine the e4 pawn."
+      },
+      "b": {
+       "it": "Sviluppo rapido e ...Bc5.",
+       "en": "Quick development and ...Bc5."
+      },
+      "x": {
+       "it": "Il Bianco non giochi 3.fxe5, che perde per ...Qh4+.",
+       "en": "White must not play 3.fxe5, which loses to ...Qh4+."
+      },
+      "h": {
+       "it": "Prende il nome dal maestro austriaco Ernst Falkbeer.",
+       "en": "Named after the Austrian master Ernst Falkbeer."
+      }
+     },
+     {
+      "name": {
+       "it": "La difesa classica (2...Bc5)",
+       "en": "The Classical Defence (2...Bc5)"
+      },
+      "line": "e4 e5 f4 Bc5 Nf3 d6 c3 Nf6 d4 exd4 cxd4 Bb6 Nc3 O-O",
+      "side": "b",
+      "it": "L'alfiere impedisce al Bianco di arroccare corto presto.",
+      "en": "The bishop keeps White from castling short early.",
+      "w": {
+       "it": "c3 e d4 per costruire il centro.",
+       "en": "c3 and d4 to build the centre."
+      },
+      "b": {
+       "it": "...d6, ...Nf6 e ...Bb6.",
+       "en": "...d6, ...Nf6 and ...Bb6."
+      },
+      "x": {
+       "it": "Il Bianco non giochi fxe5 con la diagonale aperta.",
+       "en": "White should not take on e5 with the diagonal open."
+      }
+     },
+     {
+      "name": {
+       "it": "Il rifiuto con 2...d6",
+       "en": "Declining with 2...d6"
+      },
+      "line": "e4 e5 f4 d6 Nf3 exf4 d4 g5 Bc4 Bg7",
+      "side": "b",
+      "it": "Il Nero difende e5 e può prendere in seguito.",
+      "en": "Black defends e5 and may capture later.",
+      "w": {
+       "it": "d4 e sviluppo.",
+       "en": "d4 and development."
+      },
+      "b": {
+       "it": "...g5 e ...Bg7.",
+       "en": "...g5 and ...Bg7."
+      },
+      "x": {
+       "it": "Il Nero non resti troppo passivo.",
+       "en": "Black should not become too passive."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Compare già nel libro di Lucena del 1497 e Polerio la studiò nel Seicento.",
+    "en": "It already appears in Lucena's book of 1497, and Polerio studied it in the 17th century."
+   },
+   {
+    "it": "Il primo a pubblicarne l'analisi fu il prete spagnolo Ruy López; Greco la usò brillantemente nel Seicento.",
+    "en": "The Spanish priest Ruy López first published analysis of it; Greco used it brilliantly in the early 1600s."
+   },
+   {
+    "it": "Fu al suo apice nell'era romantica: la usarono Anderssen e Morphy.",
+    "en": "Its peak was the Romantic era: Anderssen and Morphy used it."
+   },
+   {
+    "it": "Declinò quando la difesa migliorò; Steinitz la considerava logicamente difettosa.",
+    "en": "It declined as defensive technique improved; Steinitz held it logically flawed."
+   },
+   {
+    "it": "Nel Novecento l'hanno giocata Alekhine, Keres, Tal, Spassky e anche Fischer.",
+    "en": "In the 20th century Alekhine, Keres, Tal, Spassky and even Fischer played it."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/King%27s_Gambit",
+   "https://en.wikipedia.org/wiki/Immortal_Game"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Anderssen – Kieseritzky, «la partita immortale» (1851)",
+     "en": "Anderssen – Kieseritzky, the Immortal Game (1851)"
+    },
+    "line": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 b5 Bxb5 Nf6 Nf3 Qh6 d3 Nh5 Nh4 Qg5 Nf5 c6 g4 Nf6 Rg1 cxb5 h4 Qg6 h5 Qg5 Qf3 Ng8 Bxf4 Qf6 Nc3 Bc5 Nd5 Qxb2 Bd6 Bxg1 e5 Qxa1+ Ke2 Na6 Nxg7+ Kd8 Qf6+ Nxf6 Be7#",
+    "side": "w",
+    "it": "Il Bianco sacrifica un alfiere, due torri e la donna e dà matto: l'emblema dell'era romantica.",
+    "en": "White sacrifices a bishop, both rooks and the queen and mates: the emblem of the Romantic era.",
+    "source": "https://en.wikipedia.org/wiki/Immortal_Game",
+    "notes": {
+     "5": [
+      "3.Bc4: il Gambetto d'Alfiere.",
+      "3.Bc4: the Bishop's Gambit."
+     ],
+     "8": [
+      "4...b5: il controgambetto di Bryan.",
+      "4...b5: the Bryan Countergambit."
+     ],
+     "35": [
+      "18.Bd6: il Bianco lascia le torri.",
+      "18.Bd6: White leaves the rooks en prise."
+     ],
+     "43": [
+      "22.Qf6+: l'ultimo sacrificio.",
+      "22.Qf6+: the final sacrifice."
+     ],
+     "45": [
+      "23.Be7: scacco matto.",
+      "23.Be7: checkmate."
+     ]
+    }
+   }
+  ]
  }
 };
