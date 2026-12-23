@@ -385,7 +385,7 @@ export const FR = {
   'rv.exitMe': 'toi',
   'op.lsMoves': 'Coups clés',
   'op.lsTraps': 'Pièges à connaître',
-  'op.history': "Histoire", 'op.story': "Un peu d’histoire", 'op.storySrc': "Faits historiques reformulés d’après :", 'op.whys': "Le pourquoi de chaque coup", 'op.planW': "Plan des Blancs", 'op.planB': "Plan des Noirs",
+  'op.history': "Histoire", 'op.story': "Un peu d’histoire", 'op.storySrc': "Faits historiques reformulés d’après :", 'op.models': "Parties modèles", 'op.whys': "Le pourquoi de chaque coup", 'op.planW': "Plan des Blancs", 'op.planB': "Plan des Noirs",
   'op.deepTitle': "Approfondissement", 'op.deepTrain': "S’entraîner sur les lignes conseillées",
   'op.lsDev': 'Si l’adversaire dévie',
   'op.winW': 'Les Blancs gagnent',

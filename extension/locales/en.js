@@ -385,7 +385,7 @@ export const EN = {
   'rv.exitMe': 'you',
   'op.lsMoves': 'Key moves',
   'op.lsTraps': 'Traps to know',
-  'op.history': "History", 'op.story': "A bit of history", 'op.storySrc': "Historical facts rewritten from:", 'op.whys': "Why each move", 'op.planW': "White's plan", 'op.planB': "Black's plan",
+  'op.history': "History", 'op.story': "A bit of history", 'op.storySrc': "Historical facts rewritten from:", 'op.models': "Model games", 'op.whys': "Why each move", 'op.planW': "White's plan", 'op.planB': "Black's plan",
   'op.deepTitle': "Deep dive", 'op.deepTrain': "Train the recommended lines",
   'op.lsDev': 'If your opponent deviates',
   'op.winW': 'White wins',

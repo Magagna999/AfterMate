@@ -939,6 +939,139 @@ export const DEEPDIVES = {
    "https://en.wikipedia.org/wiki/Ruy_L%C3%B3pez_de_Segura",
    "https://en.wikipedia.org/wiki/Marshall_Attack",
    "https://en.wikipedia.org/wiki/Berlin_Defence_(chess)"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Fischer – Spassky 1972: la Breyer",
+     "en": "Fischer – Spassky 1972: the Breyer"
+    },
+    "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 b4 Bf8 a4 Nb6 a5 Nbd7 Bb2 Qb8 Rb1 c5 bxc5 dxc5 dxe5 Nxe5 Nxe5 Qxe5 c4 Qf4 Bxf6 Qxf6 cxb5 Red8 Qc1 Qc3 Nf3 Qxa5 Bb3 axb5 Qf4 Rd7 Ne5 Qc7 Rbd1 Re7 Bxf7+ Rxf7 Qxf7+ Qxf7 Nxf7 Bxe4 Rxe4 Kxf7 Rd7+ Kf6 Rb7 Ra1+ Kh2 Bd6+ g3 b4 Kg2 h5 Rb6 Rd1 Kf3 Kf7 Ke2 Rd5 f4 g6 g4 hxg4 hxg4 g5 f5 Be5 Rb5 Kf6 Rexb4 Bd4 Rb6+ Ke5 Kf3 Rd8 Rb8 Rd7 R4b7 Rd6 Rb6 Rd7 Rg6 Kd5 Rxg5 Be5 f6 Kd4 Rb1",
+    "side": "w",
+    "it": "Decima partita del mondiale di Reykjavík, vinta dal Bianco. Si vede la pressione paziente sull'ala di donna, poi il passaggio al finale.",
+    "en": "Game 10 of the Reykjavik world championship, won by White. Watch the patient queenside pressure, then the move into an endgame.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1972",
+    "notes": {
+     "18": [
+      "La manovra Breyer: il cavallo torna indietro per ridistribuirsi in d7 e lasciare spazio al pedone c.",
+      "The Breyer manoeuvre: the knight steps back to redeploy to d7 and free the c-pawn."
+     ],
+     "25": [
+      "Il Bianco guadagna spazio sull'ala di donna.",
+      "White gains space on the queenside."
+     ],
+     "29": [
+      "Il pedone caccia il cavallo b6 e fissa la catena nera.",
+      "The pawn chases the b6 knight and clamps down on Black's queenside."
+     ],
+     "50": [
+      "Il Nero prende un pedone, ma il Bianco ottiene l'iniziativa contro il re.",
+      "Black grabs a pawn, but White gets the initiative against the king."
+     ],
+     "51": [
+      "La mossa che mette sotto pressione f7: l'alfiere torna sulla diagonale verso il re.",
+      "Pressure on f7: the bishop returns to the diagonal aimed at the king."
+     ],
+     "59": [
+      "Il Bianco trasforma l'attacco in un finale in cui ha la qualità in più (torre contro alfiere).",
+      "White turns the attack into an endgame where White is the exchange up (rook against bishop)."
+     ],
+     "80": [
+      "Secondo il motore è l'errore decisivo: da qui il Bianco è chiaramente in vantaggio.",
+      "According to the engine this is the decisive slip: from here White is clearly better."
+     ],
+     "111": [
+      "Il Nero abbandona.",
+      "Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Kasparov – Karpov 1990: la Zaitsev",
+     "en": "Kasparov – Karpov 1990: the Zaitsev"
+    },
+    "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4 Nb4 Bb1 c5 d5 Nd7 Ra3 f5 Rae3 Nf6 Nh2 Kh8 b3 bxa4 bxa4 c4 Bb2 fxe4 Nxe4 Nfxd5 Rg3 Re6 Ng4 Qe8 Nxh6 c3 Nf5 cxb2 Qg4 Bc8 Qh4+ Rh6 Nxh6 gxh6 Kh2 Qe5 Ng5 Qf6 Re8 Bf5 Qxh6+ Qxh6 Nf7+ Kh7 Bxf5+ Qg6 Bxg6+ Kg7 Rxa8 Be7 Rb8 a5 Be4+ Kxf7 Bxd5+",
+    "side": "w",
+    "it": "Ventesima partita del mondiale del 1990, vinta dal Bianco con un attacco sul re. Kasparov vinse poi il match 12½-11½.",
+    "en": "Game 20 of the 1990 world championship, won by White with a kingside attack. Kasparov went on to win the match 12½-11½.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1990",
+    "notes": {
+     "18": [
+      "La Zaitsev: l'alfiere si sviluppa subito e il Nero lotta per e4.",
+      "The Zaitsev: the bishop develops at once and Black fights for e4."
+     ],
+     "31": [
+      "Il Bianco chiude il centro e prende spazio.",
+      "White closes the centre and takes space."
+     ],
+     "33": [
+      "La torre sale in terza traversa: di lì potrà passare sull'ala di re.",
+      "The rook lifts to the third rank, ready to swing across to the kingside."
+     ],
+     "47": [
+      "La torre arriva in g3, puntata sul re nero.",
+      "The rook reaches g3, aimed at the black king."
+     ],
+     "51": [
+      "Il cavallo piomba in h6: se il Nero lo prende, il suo re resta scoperto.",
+      "The knight jumps into h6: if Black takes it, the black king is exposed."
+     ],
+     "56": [
+      "Secondo il motore è l'errore decisivo: il vantaggio del Bianco diventa enorme.",
+      "According to the engine this is the decisive mistake: White's edge becomes huge."
+     ],
+     "65": [
+      "La torre entra in ottava: minacce che il Nero non può parare senza grandi perdite.",
+      "The rook enters the eighth rank with threats Black cannot meet without heavy losses."
+     ],
+     "81": [
+      "Il Nero abbandona.",
+      "Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Deep Blue – Kasparov 1997: la Smyslov",
+     "en": "Deep Blue – Kasparov 1997: the Smyslov"
+    },
+    "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 h6 d4 Re8 Nbd2 Bf8 Nf1 Bd7 Ng3 Na5 Bc2 c5 b3 Nc6 d5 Ne7 Be3 Ng6 Qd2 Nh7 a4 Nh4 Nxh4 Qxh4 Qe2 Qd8 b4 Qc7 Rec1 c4 Ra3 Rec8 Rca1 Qd8 f4 Nf6 fxe5 dxe5 Qf1 Ne8 Qf2 Nd6 Bb6 Qe8 R3a2 Be7 Bc5 Bf8 Nf5 Bxf5 exf5 f6 Bxd6 Bxd6 axb5 axb5 Be4 Rxa2 Qxa2 Qd7 Qa7 Rc7 Qb6 Rb7 Ra8+ Kf7 Qa6 Qc7 Qc6 Qb6+ Kf1 Rb8 Ra6",
+    "side": "w",
+    "it": "Seconda partita della rivincita. Esempio di stretta posizionale: il Bianco guadagna spazio e controlla la colonna a.",
+    "en": "Game 2 of the rematch. A model positional squeeze: White gains space and takes over the a-file.",
+    "source": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov",
+    "notes": {
+     "18": [
+      "La Smyslov: il Nero impedisce Bg5 e prepara ...Re8 e ...Bf8.",
+      "The Smyslov: Black stops Bg5 and prepares ...Re8 and ...Bf8."
+     ],
+     "23": [
+      "La classica manovra del cavallo: d2-f1-g3, verso l'ala di re.",
+      "The classic knight tour: d2-f1-g3, heading for the kingside."
+     ],
+     "31": [
+      "Il centro si chiude: ora contano le spinte sulle ali.",
+      "The centre closes: now the flank pawn breaks matter."
+     ],
+     "47": [
+      "Il Bianco si prepara a raddoppiare le torri sulla colonna a.",
+      "White gets ready to double rooks on the a-file."
+     ],
+     "51": [
+      "La rottura sull'ala di re: il Bianco gioca su due fronti.",
+      "The kingside break: White now plays on both wings."
+     ],
+     "73": [
+      "L'alfiere domina il centro e la posizione nera è sempre più stretta.",
+      "The bishop dominates the centre and Black is increasingly cramped."
+     ],
+     "89": [
+      "Il Nero abbandona. In realtà poteva pattare per scacco perpetuo: se ne accorsero solo dopo.",
+      "Black resigns. In fact a draw by perpetual check was available: it was only found afterwards."
+     ]
+    }
+   }
   ]
  },
  "Caro-Kann Defense": {
@@ -1390,6 +1523,90 @@ export const DEEPDIVES = {
    "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence",
    "https://en.wikipedia.org/wiki/Horatio_Caro",
    "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Mieses – Kann 1885: la Spinta",
+     "en": "Mieses – Kann 1885: the Advance"
+    },
+    "line": "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 f4 c5 c3 Nc6 Nf3 Qb6 O-O Nh6 b3 cxd4 cxd4 Nf5 Bb2 Rc8 a3 Ncxd4 Nxd4 Bc5 Rd1 Nxd4 Bxd4 Bxd4+ Qxd4 Rc1 Kf2 Rxd1 Qxb6 axb6 Ke2 Rc1 Kd2 Rg1 g3 Kd7 a4 Rc8 b4 Rcc1",
+    "side": "b",
+    "it": "La partita con cui Marcus Kann, tra i due che danno il nome all'apertura, batté Jacques Mieses in 24 mosse ad Amburgo.",
+    "en": "The game in which Marcus Kann, one of the two players the opening is named after, beat Jacques Mieses in 24 moves in Hamburg.",
+    "source": "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence",
+    "notes": {
+     "8": [
+      "Il Nero cambia il suo alfiere campochiaro con quello attivo del Bianco.",
+      "Black trades the light-squared bishop for White's active one."
+     ],
+     "12": [
+      "La rottura tipica: il Nero attacca la catena alla base.",
+      "The typical break: Black hits the base of the pawn chain."
+     ],
+     "16": [
+      "La donna preme su d4 e b2.",
+      "The queen presses d4 and b2."
+     ],
+     "25": [
+      "Secondo il motore è l'errore che perde: il Nero può prendere in d4.",
+      "According to the engine this is the losing mistake: Black can take on d4."
+     ],
+     "26": [
+      "Il Nero vince un pedone centrale sfruttando la pressione sulla catena.",
+      "Black wins a central pawn by exploiting the pressure on the chain."
+     ],
+     "34": [
+      "La torre entra nella posizione bianca.",
+      "The rook breaks into White's position."
+     ],
+     "48": [
+      "Le torri nere dominano la prima traversa: il Bianco abbandona.",
+      "The black rooks dominate the first rank: White resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Smyslov – Botvinnik 1958: la Classica",
+     "en": "Smyslov – Botvinnik 1958: the Classical"
+    },
+    "line": "e4 c6 Nc3 d5 d4 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 Bd3 Bxd3 Qxd3 Qc7 Bd2 Ngf6 O-O-O e6 Kb1 O-O-O c4 c5 Bc3 cxd4 Nxd4 a6 Qe2 Bd6 Ne4 Nxe4 Qxe4 Nf6 Qe2 Rd7 Rc1 Qc5 Nb3 Qf5+ Rc2 Bc7 c5 Rd5 c6 Bb6 Nd2 Qd3 Nc4 Bc7 Qxd3 Rxd3 Ne5 Rxc3 cxb7+ Kxb7 Rxc3 Bxe5 Rb3+ Ka7 Rc1 Rb8 Rxb8 Kxb8 Rc4 Nd5 Kc2 h5 b4 Kb7 Kb3 Bd6 a3 Bc7 Rc2 Bb6 Kc4 Nf4 g3 Nh3 f3 Ng1 f4 Nf3 a4 Nd4 Rd2 Nf5 a5 Be3 Rd8 Bf2 b5 Kc7 Rg8 axb5+ Kxb5 Bxg3 a6 Bf2 Ka5 g6 Ra8 Be1+ Kb5 Nd6+ Ka4 Nc8 Kb5 Bf2 Ka5 Ba7 Kb5 f6 Kb4 e5 fxe5 fxe5 Kc3 Bb8 Kd3 Nb6 a7 Nxa8 axb8=N Kxb8 Ke4 Nb6 Kxe5 Nd7+",
+    "side": "b",
+    "it": "Terza partita del mondiale del 1958, vinta dal Nero: sviluppo solido, arrocco lungo e un errore del Bianco punito fino in fondo.",
+    "en": "Game 3 of the 1958 world championship, won by Black: solid development, long castling and a White blunder punished to the end.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1958",
+    "notes": {
+     "8": [
+      "La Classica: l'alfiere esce prima di ...e6.",
+      "The Classical: the bishop comes out before ...e6."
+     ],
+     "16": [
+      "Il Nero cambia l'alfiere e semplifica.",
+      "Black trades bishops and simplifies."
+     ],
+     "24": [
+      "Il Nero arrocca lungo, come il Bianco.",
+      "Black castles long, like White."
+     ],
+     "26": [
+      "La rottura che libera il gioco del Nero.",
+      "The break that frees Black's game."
+     ],
+     "55": [
+      "Il grande errore di Smyslov, con pochi minuti sull'orologio: il motore passa da circa pari a nettamente favorevole al Nero.",
+      "Smyslov's big blunder, short of time: the engine swings from about level to clearly favouring Black."
+     ],
+     "56": [
+      "Il Nero guadagna due pezzi leggeri per una torre.",
+      "Black wins two minor pieces for a rook."
+     ],
+     "132": [
+      "Il Bianco abbandona.",
+      "White resigns."
+     ]
+    }
+   }
   ]
  }
 };
