@@ -385,6 +385,7 @@ export const FR = {
   'rv.exitMe': 'toi',
   'op.lsMoves': 'Coups clés',
   'op.lsTraps': 'Pièges à connaître',
+  'op.planW': "Plan des Blancs", 'op.planB': "Plan des Noirs",
   'op.deepTitle': "Approfondissement", 'op.deepTrain': "S’entraîner sur les lignes conseillées",
   'op.lsDev': 'Si l’adversaire dévie',
   'op.winW': 'Les Blancs gagnent',
