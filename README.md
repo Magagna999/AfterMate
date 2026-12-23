@@ -157,7 +157,7 @@ Nessun server, nessuna analitica. Username, preferenze, cache, statistiche ed es
 Testi della scheda e giustificazione dei permessi in [`store/LISTING.md`](store/LISTING.md) (traduzioni in `store/listing/`; pagina pubblica in `docs/index.html`), icona 1024 px in
 `store/icon-1024.png`, screenshot in `store/screenshots/`. L'informativa è già pronta come pagina web in `docs/privacy.html`
 (generata da `PRIVACY.md` con `node scripts/build-privacy.mjs`; un test controlla che sia aggiornata). Per ottenere l'URL pubblico:
-il sito è pubblicato con GitHub Pages (branch `main`, cartella `/docs`, con `docs/.nojekyll`): pagina principale `https://magagna999.github.io/ChessKing/`, informativa `https://magagna999.github.io/ChessKing/privacy.html` (inglese: `privacy-en.html`). Il pannello dell'estensione apre quelle pagine. Da fare a mano: creare l'account sviluppatore Chrome (una tantum).
+il sito è pubblicato con GitHub Pages (branch `main`, cartella `/docs`, con `docs/.nojekyll`): pagina principale `https://magagna999.github.io/AfterMate/`, informativa `https://magagna999.github.io/AfterMate/privacy.html` (inglese: `privacy-en.html`). Il pannello dell'estensione apre quelle pagine. Da fare a mano: creare l'account sviluppatore Chrome (una tantum).
 
 ## Storia del progetto
 Il racconto passo passo di come è stato costruito, con le decisioni prese e i limiti noti, è in [`docs/SVILUPPO.md`](docs/SVILUPPO.md).

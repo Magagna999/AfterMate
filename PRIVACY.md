@@ -5,7 +5,7 @@
 **In breve:** AfterMate gira interamente sul tuo dispositivo. Lo sviluppatore **non riceve, non raccoglie e non vende alcun dato personale**: niente account, niente server, niente analitica, niente pubblicità. I dati che l’estensione salva restano nel tuo browser e li controlli tu.
 
 ## Chi è responsabile di cosa
-- **Sviluppatore del progetto:** Magagna999 (progetto indipendente e open source). **Contatto:** apri una segnalazione nel [repository del progetto](https://github.com/Magagna999/ChessKing/issues/new/choose). {{contact}}{{/contact}}
+- **Sviluppatore del progetto:** Magagna999 (progetto indipendente e open source). **Contatto:** apri una segnalazione nel [repository del progetto](https://github.com/Magagna999/AfterMate/issues/new/choose). {{contact}}{{/contact}}
 - Poiché l’estensione non invia dati allo sviluppatore, lo sviluppatore non ha accesso ai dati che AfterMate salva sul tuo dispositivo: ne hai il pieno controllo.
 - I servizi che contatti su tua richiesta (chess.com, Lichess, GitHub) sono **titolari autonomi** dei dati che ricevono e hanno la loro informativa.
 
@@ -62,4 +62,4 @@ Se cambia qualcosa di importante (per esempio un nuovo servizio contattato), la 
 Nelle Impostazioni c’è un link «Offrimi un caffè» (https://buymeacoffee.com/chessking) che apre in una nuova scheda la pagina di donazione su Buy Me a Coffee. È facoltativo, nessuna funzione dipende da esso e l’estensione non invia nulla da sola: eventuali dati di pagamento li gestisce solo Buy Me a Coffee, secondo la sua informativa.
 
 ## Contatti
-Apri una segnalazione nel [repository del progetto](https://github.com/Magagna999/ChessKing/issues/new/choose) (senza dati personali). Per segnalare una vulnerabilità usa la segnalazione privata indicata in `SECURITY.md`.
+Apri una segnalazione nel [repository del progetto](https://github.com/Magagna999/AfterMate/issues/new/choose) (senza dati personali). Per segnalare una vulnerabilità usa la segnalazione privata indicata in `SECURITY.md`.

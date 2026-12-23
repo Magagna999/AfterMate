@@ -417,7 +417,7 @@ test('primo avvio: guida in 3 passi una sola volta, «Novità» a ogni versione,
   assert.equal(await page.isVisible('#whatsnew'), true);
   await page.click('#wn-close'); await reload(); assert.equal(await page.isVisible('#whatsnew'), false);
   await page.click('#btn-settings');
-  assert.match(await page.getAttribute('#link-feedback', 'href'), /github\.com\/Magagna999\/ChessKing\/issues/);
+  assert.match(await page.getAttribute('#link-feedback', 'href'), /github\.com\/Magagna999\/AfterMate\/issues/);
   assert.equal(await page.getAttribute('#link-feedback', 'target'), '_blank');
   assert.match(await page.textContent('#ver'), /AfterMate \d+\.\d+\.\d+/);
   await page.click('#btn-tour'); assert.equal(await page.isVisible('#onboard'), true);
@@ -538,9 +538,9 @@ test('dati salvati rovinati: nessun errore e le schede si aprono comunque', T, (
 
 test('privacy: informativa collegata nella lingua giusta, «Elimina tutti i dati» cancella tutto', T, () => withPanel(async ({ page, reload, errors }) => {
   await page.click('#btn-settings');
-  assert.match(await page.getAttribute('#link-privacy', 'href'), /magagna999\.github\.io\/ChessKing\/privacy\.html$/);
+  assert.match(await page.getAttribute('#link-privacy', 'href'), /magagna999\.github\.io\/AfterMate\/privacy\.html$/);
   await setStore(page, { lang: 'en' }); await reload(); await page.click('#btn-settings');
-  assert.match(await page.getAttribute('#link-privacy', 'href'), /ChessKing\/privacy-en\.html$/);
+  assert.match(await page.getAttribute('#link-privacy', 'href'), /AfterMate\/privacy-en\.html$/);
   await setStore(page, { me: 'Giulia', 'rep:lines': [{ id: 'w:e4', line: 'e4', name: 'x', eco: 'B00', white: true }], 'st:records': [], 'tr:items': [], 'cc:x': { a: 1 }, 'an:y': [1] });
   page.once('dialog', (d) => d.dismiss());                                           // annulla: non cancella
   await page.click('#btn-wipe'); assert.equal(await getStore(page, 'me'), 'Giulia');

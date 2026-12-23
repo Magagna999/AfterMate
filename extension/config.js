@@ -3,7 +3,7 @@
 export const SUPPORT_URL = 'https://buymeacoffee.com/chessking';
 
 /** Sito pubblico (GitHub Pages, cartella docs): lì vive l'informativa privacy come pagina web. */
-export const SITE = 'https://magagna999.github.io/ChessKing';
+export const SITE = 'https://magagna999.github.io/AfterMate';
 export const privacyUrl = (lang) => `${SITE}/${lang === 'it' ? 'privacy.html' : 'privacy-en.html'}`;
 
 /** Accetta solo indirizzi https semplici (niente spazi, niente caratteri che rompono l'HTML). */

@@ -5,7 +5,7 @@
 **In short:** AfterMate runs entirely on your device. The developer **does not receive, collect or sell any personal data**: no accounts, no servers, no analytics, no ads. The data the extension saves stays in your browser and you control it.
 
 ## Who is responsible for what
-- **Project developer:** Magagna999 (independent, open-source project). **Contact:** open an issue in the [project repository](https://github.com/Magagna999/ChessKing/issues/new/choose). {{contact}}{{/contact}}
+- **Project developer:** Magagna999 (independent, open-source project). **Contact:** open an issue in the [project repository](https://github.com/Magagna999/AfterMate/issues/new/choose). {{contact}}{{/contact}}
 - Because the extension sends no data to the developer, the developer has no access to what AfterMate saves on your device: you are in full control.
 - The services you contact at your request (chess.com, Lichess, GitHub) are **independent controllers** of the data they receive and have their own privacy notices.
 
@@ -62,4 +62,4 @@ If something important changes (for example a new service contacted), the date a
 The Settings contain a “Buy me a coffee” link (https://buymeacoffee.com/chessking) that opens the Buy Me a Coffee donation page in a new tab. It is optional, no feature depends on it and the extension sends nothing by itself: any payment data is handled only by Buy Me a Coffee, under its own policy.
 
 ## Contact
-Open an issue in the [project repository](https://github.com/Magagna999/ChessKing/issues/new/choose) (without personal data). To report a vulnerability use the private report described in `SECURITY.md`.
+Open an issue in the [project repository](https://github.com/Magagna999/AfterMate/issues/new/choose) (without personal data). To report a vulnerability use the private report described in `SECURITY.md`.

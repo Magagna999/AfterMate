@@ -77,7 +77,7 @@ Risposte consigliate: controllale con le domande che mostra il pannello al momen
 - Dati raccolti dall'estensione e trasmessi fuori dal dispositivo: **nessuno** di tipo personale. Gli username inseriti dall'utente vanno solo alle API pubbliche di chess.com (e a Lichess, se l'utente usa quella funzione) per ottenere i dati richiesti.
 - Contenuto del sito: l'ID partita e i nomi dei giocatori letti dalla pagina chess.com restano nel dispositivo.
 - Spuntare le tre certificazioni: non vendo dati a terzi; non li uso per scopi non legati alla funzione principale; non li uso per valutare l'affidabilità creditizia.
-- URL dell'informativa privacy: `https://magagna999.github.io/ChessKing/privacy.html` (pagina `docs/privacy.html`, pubblicata con GitHub Pages dalla cartella `/docs`: attiva e verificata).
+- URL dell'informativa privacy: `https://magagna999.github.io/AfterMate/privacy.html` (pagina `docs/privacy.html`, pubblicata con GitHub Pages dalla cartella `/docs`: attiva e verificata).
 
 ## Categoria
 Giochi (o Strumenti)
