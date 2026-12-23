@@ -10053,5 +10053,366 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Four Knights Game": {
+  "repertoire": [
+   {
+    "white": true,
+    "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7"
+   },
+   {
+    "white": true,
+    "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O O-O"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Sviluppo simmetrico",
+       "en": "Symmetrical development"
+      },
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6",
+      "side": "w",
+      "it": "Entrambi sviluppano i cavalli prima degli alfieri: si ottengono posizioni tranquille ma con linee anche taglienti.",
+      "en": "Both sides develop knights before bishops: quiet positions, but with sharp lines too.",
+      "w": {
+       "it": "Bb5, d4 oppure g3 per cercare un piccolo vantaggio.",
+       "en": "Bb5, d4 or g3 for a small edge."
+      },
+      "b": {
+       "it": "Sviluppo sicuro e controgioco al momento giusto.",
+       "en": "Safe development with timely counterplay."
+      },
+      "x": {
+       "it": "Non copiare per sempre: la simmetria può costare un pezzo.",
+       "en": "Do not copy forever: symmetry can lose a piece."
+      },
+      "h": {
+       "it": "Era molto popolare nell'Ottocento; negli anni '90 del Novecento è tornata di moda.",
+       "en": "Very popular in the 19th century; it enjoyed a revival in the 1990s."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Variante spagnola (4.Bb5)",
+     "en": "Spanish Variation (4.Bb5)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La doppia spagnola con 8...Qe7",
+       "en": "The Double Spanish with 8...Qe7"
+      },
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7",
+      "side": "b",
+      "it": "La linea simmetrica: il Nero si libera con lo «sblocco di Metger».",
+      "en": "The symmetrical line: Black unpins with the Metger manoeuvre.",
+      "w": {
+       "it": "Bg5 e pressione su f6.",
+       "en": "Bg5 and pressure on f6."
+      },
+      "b": {
+       "it": "...Bxc3, ...Qe7, poi ...Nd8-e6.",
+       "en": "...Bxc3, ...Qe7, then ...Nd8-e6."
+      },
+      "x": {
+       "it": "Il Nero non giochi 7...Bg4: perde un pezzo.",
+       "en": "Black must not play 7...Bg4: it loses a piece."
+      },
+      "h": {
+       "it": "La mossa è di Johannes Metger.",
+       "en": "The move is Johannes Metger's."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di Rubinstein (4...Nd4)",
+       "en": "The Rubinstein Variation (4...Nd4)"
+      },
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 Nxe5 O-O Nd3 Bb6 e5 Ne8",
+      "side": "b",
+      "it": "Il Nero sbilancia il gioco con ...Nd4.",
+      "en": "Black unbalances the game with ...Nd4.",
+      "w": {
+       "it": "Ba4, Nxe5 o Nxd4.",
+       "en": "Ba4, Nxe5 or Nxd4."
+      },
+      "b": {
+       "it": "...Bc5 e compenso per il pedone.",
+       "en": "...Bc5 and compensation for the pawn."
+      },
+      "x": {
+       "it": "Il Bianco calcoli bene se prende in e5.",
+       "en": "White must calculate when taking on e5."
+      },
+      "h": {
+       "it": "Prende il nome da Akiba Rubinstein.",
+       "en": "Named after Akiba Rubinstein."
+      }
+     },
+     {
+      "name": {
+       "it": "Il cambio 5.Nxd4",
+       "en": "The exchange 5.Nxd4"
+      },
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6",
+      "side": "w",
+      "it": "Una linea molto pattosa dopo i cambi.",
+      "en": "A very drawish line after the exchanges.",
+      "w": {
+       "it": "Finale equilibrato con struttura sana.",
+       "en": "A balanced ending with a sound structure."
+      },
+      "b": {
+       "it": "...exd4 e ...dxc3, poi sviluppo.",
+       "en": "...exd4, ...dxc3, then development."
+      },
+      "x": {
+       "it": "Chi cerca la vittoria dal Nero qui trova poco.",
+       "en": "Black finds little winning chance here."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Variante scozzese (4.d4)",
+     "en": "Scotch Variation (4.d4)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea principale con 5...Bb4",
+       "en": "The main line with 5...Bb4"
+      },
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O O-O",
+      "side": "b",
+      "it": "Il Nero inchioda, poi colpisce al centro con ...d5.",
+      "en": "Black pins, then hits the centre with ...d5.",
+      "w": {
+       "it": "Sviluppo e coppia degli alfieri.",
+       "en": "Development and the bishop pair."
+      },
+      "b": {
+       "it": "...bxc6, ...d5 e gioco sulle colonne aperte.",
+       "en": "...bxc6, ...d5 and open files."
+      },
+      "x": {
+       "it": "Il Nero non lasci pedoni deboli senza compenso.",
+       "en": "Black needs activity for weak pawns."
+      },
+      "h": {
+       "it": "Fu la linea del quinto game Deep Blue–Kasparov del 1996.",
+       "en": "It arose in game 5 of Deep Blue–Kasparov 1996."
+      }
+     },
+     {
+      "name": {
+       "it": "Il Gambetto di Belgrado (5.Nd5)",
+       "en": "The Belgrade Gambit (5.Nd5)"
+      },
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5 Nxe4 Qe2 f5 Ng5 d3",
+      "side": "w",
+      "it": "Il Bianco offre materiale per l'iniziativa.",
+      "en": "White offers material for the initiative.",
+      "w": {
+       "it": "Qe2 e pressione su e4.",
+       "en": "Qe2 and pressure on e4."
+      },
+      "b": {
+       "it": "...Nxe4, ...f5 e ...d3.",
+       "en": "...Nxe4, ...f5 and ...d3."
+      },
+      "x": {
+       "it": "Il Nero deve conoscere la linea: è tagliente.",
+       "en": "Black must know the line: it is sharp."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altre quarte mosse",
+     "en": "Other fourth moves"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La variante italiana (4.Bc4)",
+       "en": "The Italian Variation (4.Bc4)"
+      },
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4 Bd6",
+      "side": "b",
+      "it": "Il Nero usa il «trucco della forchetta» con ...Nxe4 e ...d5.",
+      "en": "Black uses the fork trick: ...Nxe4 then ...d5.",
+      "w": {
+       "it": "Ottenere posizione sana.",
+       "en": "Get a healthy position."
+      },
+      "b": {
+       "it": "...Nxe4, ...d5 e parità.",
+       "en": "...Nxe4, ...d5 and equality."
+      },
+      "x": {
+       "it": "Il Bianco non si aspetti molto da 4.Bc4.",
+       "en": "White should not expect much from 4.Bc4."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 4...Bc5",
+       "en": "With 4...Bc5"
+      },
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4 Bc5 d3 d6 O-O O-O",
+      "side": "w",
+      "it": "Alternativa tranquilla, simile all'Italiana.",
+      "en": "A quiet alternative, like the Italian.",
+      "w": {
+       "it": "d3, c3 e d4.",
+       "en": "d3, c3 and d4."
+      },
+      "b": {
+       "it": "...d6 e arrocco.",
+       "en": "...d6 and castling."
+      },
+      "x": {
+       "it": "Il Nero non abbia fretta: la simmetria è sana.",
+       "en": "Black need not hurry: symmetry is healthy."
+      }
+     },
+     {
+      "name": {
+       "it": "Il sistema di Glek (4.g3)",
+       "en": "The Glek System (4.g3)"
+      },
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 g3 Bc5 Bg2 d6 O-O O-O",
+      "side": "w",
+      "it": "Il Bianco sviluppa con un fianchetto moderno in g2.",
+      "en": "A modern fianchetto in the Four Knights.",
+      "w": {
+       "it": "Bg2, O-O e gioco al centro.",
+       "en": "Bg2, O-O and central play."
+      },
+      "b": {
+       "it": "...Bc5 e ...d6, o ...d5 subito.",
+       "en": "...Bc5 and ...d6, or ...d5 at once."
+      },
+      "x": {
+       "it": "Il Nero conosca il centro: ...d5 è una buona rottura.",
+       "en": "...d5 is a good break for Black."
+      }
+     },
+     {
+      "name": {
+       "it": "La mossa di attesa 4.a3",
+       "en": "The waiting move 4.a3"
+      },
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 a3 d5 exd5 Nxd5 Bb5 Nxc3 bxc3 Bd6",
+      "side": "w",
+      "it": "Una mossa neutra che aspetta il Nero.",
+      "en": "A neutral move that waits for Black.",
+      "w": {
+       "it": "Cambiare i ruoli e usare il tempo.",
+       "en": "Swap roles and use the tempo."
+      },
+      "b": {
+       "it": "...d5 subito.",
+       "en": "...d5 at once."
+      },
+      "x": {
+       "it": "Il Bianco non sprechi troppi tempi.",
+       "en": "White should not waste tempi."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 3...Bb4 e 4.Nd5",
+       "en": "3...Bb4 and 4.Nd5"
+      },
+      "line": "e4 e5 Nf3 Nc6 Nc3 Bb4 Nd5 Ba5 Bc4 Nf6 O-O d6",
+      "side": "w",
+      "it": "L'ordine alternativo in cui il Nero rimanda ...Nf6.",
+      "en": "A move order where Black delays ...Nf6.",
+      "w": {
+       "it": "Nd5 e spazio.",
+       "en": "Nd5 and space."
+      },
+      "b": {
+       "it": "...Ba5, ...Nf6 e ...d6.",
+       "en": "...Ba5, ...Nf6 and ...d6."
+      },
+      "x": {
+       "it": "Il Nero stia attento all'iniziativa bianca.",
+       "en": "Black should watch White's initiative."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Fu una scelta popolare nell'Ottocento e calò entro la Grande guerra, quando la Spagnola parve più promettente.",
+    "en": "Popular in the 19th century, it declined by World War I as the Ruy Lopez looked more promising."
+   },
+   {
+    "it": "Negli anni Novanta ebbe una rinascita ed è di nuovo frequente anche tra i grandi maestri.",
+    "en": "In the 1990s it had a renaissance and is again common among grandmasters."
+   },
+   {
+    "it": "È molto amata dai principianti che seguono la regola «cavalli prima degli alfieri».",
+    "en": "Beginners who follow \"knights before bishops\" love it."
+   },
+   {
+    "it": "Ha fama di apertura patta, ma ha anche linee taglienti.",
+    "en": "It has a drawish reputation but also sharp variations."
+   },
+   {
+    "it": "Nel 1996 comparve nella quinta partita tra Deep Blue e Kasparov.",
+    "en": "In 1996 it appeared in the fifth game of Deep Blue against Kasparov."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Four_Knights_Game",
+   "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Deep Blue – Kasparov, match 1996 (partita 5)",
+     "en": "Deep Blue – Kasparov, 1996 match (game 5)"
+    },
+    "line": "e4 e5 Nf3 Nf6 Nc3 Nc6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O O-O Bg5 c6 Qf3 Be7 Rae1 Re8 Ne2 h6 Bf4 Bd6 Nd4 Bg4 Qg3 Bxf4 Qxf4 Qb6 c4 Bd7 cxd5 cxd5 Rxe8+ Rxe8 Qd2 Ne4 Bxe4 dxe4 b3 Rd8 Qc3 f5 Rd1 Be6 Qe3 Bf7 Qc3 f4 Rd2 Qf6 g3 Rd5 a3 Kh7 Kg2 Qe5 f3 e3 Rd3 e2 gxf4 e1=Q fxe5 Qxc3 Rxc3 Rxd4 b4 Bc4 Kf2 g5 Re3 Be6 Rc3 Bc4 Re3 Rd2+ Ke1 Rd3 Kf2 Kg6 Rxd3 Bxd3 Ke3 Bc2 Kd4 Kf5 Kd5 h5",
+    "side": "b",
+    "it": "Kasparov vince con il Nero: dopo aver proposto patta, porta il pedone e fino in fondo.",
+    "en": "Kasparov wins with Black, and marches the e-pawn to victory after Deep Blue declined a draw.",
+    "source": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov",
+    "notes": {
+     "7": [
+      "4.d4: la variante scozzese.",
+      "4.d4: the Scotch Variation."
+     ],
+     "46": [
+      "23...Rd8: qui Kasparov offre patta, il Bianco rifiuta.",
+      "23...Rd8: Kasparov offers a draw, White declines."
+     ],
+     "68": [
+      "34...e1=Q: il pedone nero diventa donna.",
+      "34...e1=Q: the black pawn queens."
+     ],
+     "94": [
+      "Il Bianco abbandona.",
+      "White resigns."
+     ]
+    }
+   }
+  ]
  }
 };
