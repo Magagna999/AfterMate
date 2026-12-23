@@ -5327,5 +5327,422 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Scandinavian Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6"
+   },
+   {
+    "white": false,
+    "line": "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6 Be2 Bg7 O-O O-O c4 Nb6 Nc3 Nc6 Be3 Bg4"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La sfida immediata",
+       "en": "The immediate challenge"
+      },
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5",
+      "side": "b",
+      "it": "Con 1...d5 il Nero affronta e4 subito. Ottiene uno sviluppo chiaro e una struttura solida, al prezzo di un tempo se riprende con la donna.",
+      "en": "With 1...d5 Black meets e4 head on. Black gets easy development and a sound structure, at the cost of a tempo when the queen recaptures.",
+      "w": {
+       "it": "Sviluppare con tempo sulla donna e usare il centro.",
+       "en": "Develop with tempo against the queen and use the centre."
+      },
+      "b": {
+       "it": "...c6, ...Bf5 o ...Bg4, ...e6 e arrocco.",
+       "en": "...c6, ...Bf5 or ...Bg4, ...e6 and castling."
+      },
+      "x": {
+       "it": "Il Nero non lasci la donna senza case di fuga.",
+       "en": "Black should keep flight squares for the queen."
+      },
+      "h": {
+       "it": "È forse l'apertura più antica documentata: compare nel poema catalano Scachs d'amor, scritto verso il 1475.",
+       "en": "It may be the oldest recorded opening: it appears in the Catalan poem Scachs d'amor, written around 1475."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "2...Qxd5 3.Nc3 Qa5",
+     "en": "2...Qxd5 3.Nc3 Qa5"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea principale",
+       "en": "The main line"
+      },
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6",
+      "side": "b",
+      "it": "Il Nero sviluppa i pezzi con ...c6, ...Bf5 ed ...e6, con una struttura simile alla Caro-Kann.",
+      "en": "Black develops with ...c6, ...Bf5 and ...e6, in a structure like the Caro-Kann.",
+      "w": {
+       "it": "d4, Nf3, Bc4 e Bd2.",
+       "en": "d4, Nf3, Bc4 and Bd2."
+      },
+      "b": {
+       "it": "...c6, ...Bf5, ...e6.",
+       "en": "...c6, ...Bf5, ...e6."
+      },
+      "x": {
+       "it": "Il Nero non lasci la donna esposta a Nd5 o Ne4.",
+       "en": "Black should keep the queen safe from Nd5 or Ne4."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 8.Qe2 e arrocco lungo",
+       "en": "With 8.Qe2 and long castling"
+      },
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 Qe2 Bb4 O-O-O Nbd7 a3 Bxc3 Bxc3 Qc7",
+      "side": "w",
+      "it": "Il Bianco sceglie l'attacco: arrocca lungo e usa il centro.",
+      "en": "White chooses to attack: long castling and the centre.",
+      "w": {
+       "it": "Ne5, g4 e gioco contro il re.",
+       "en": "Ne5, g4 and play against the king."
+      },
+      "b": {
+       "it": "...Bb4 e ...Nbd7, poi arrocco.",
+       "en": "...Bb4 and ...Nbd7, then castle."
+      },
+      "x": {
+       "it": "Il Bianco non dimentichi il proprio re sul lato di donna.",
+       "en": "White should not forget the king on the queenside."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 8.O-O",
+       "en": "With 8.O-O"
+      },
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 O-O Nbd7 Re1 Qc7 Ne4 Be7",
+      "side": "w",
+      "it": "La linea tranquilla: sviluppo e piccola iniziativa al centro.",
+      "en": "The quiet line: development and a small central initiative.",
+      "w": {
+       "it": "Re1, Ne4 e spazio.",
+       "en": "Re1, Ne4 and space."
+      },
+      "b": {
+       "it": "...Nbd7, ...Qc7, ...Be7 e arrocco.",
+       "en": "...Nbd7, ...Qc7, ...Be7 and castling."
+      },
+      "x": {
+       "it": "Il Nero non affretti l'arrocco se Ne5 arriva con tempo.",
+       "en": "Black should not rush if Ne5 comes with tempo."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 4.g3",
+       "en": "With 4.g3"
+      },
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 g3 Nf6 Bg2 c6 Nf3 Bg4 h3 Bxf3 Qxf3 e6 O-O Nbd7",
+      "side": "w",
+      "it": "L'alfiere va in g2 per premere b7 e il lato di donna.",
+      "en": "The bishop goes to g2 to press b7 and the queenside.",
+      "w": {
+       "it": "Rb1 e b4-b5.",
+       "en": "Rb1 and b4-b5."
+      },
+      "b": {
+       "it": "...c6 e ...Bg4 per cambiare il cavallo.",
+       "en": "...c6 and ...Bg4 to trade the knight."
+      },
+      "x": {
+       "it": "Il Nero protegga b7 prima di tutto.",
+       "en": "Black should secure b7 first."
+      }
+     },
+     {
+      "name": {
+       "it": "Gambetto Kotrč–Mieses (4.b4)",
+       "en": "Kotrč–Mieses Gambit (4.b4)"
+      },
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 b4 Qxb4 Rb1 Qd6 Nf3 Nf6 d4 c6 Bc4 Bf5",
+      "side": "b",
+      "it": "Un gambetto speculativo: con gioco preciso il Nero tiene il pedone in più, ma la pratica richiede attenzione.",
+      "en": "A speculative gambit: with accurate play Black keeps the extra pawn, but it takes care in practice.",
+      "w": {
+       "it": "Tempi sulla donna e sviluppo.",
+       "en": "Gain time on the queen and develop."
+      },
+      "b": {
+       "it": "...Qd6, ...Nf6, ...c6 e ...Bf5.",
+       "en": "...Qd6, ...Nf6, ...c6 and ...Bf5."
+      },
+      "x": {
+       "it": "Il Bianco sappia che il compenso è discutibile.",
+       "en": "White should know the compensation is doubtful."
+      },
+      "h": {
+       "it": "È attribuito a Jan Kotrč; lo giocò anche Lasker, Capablanca e Keres.",
+       "en": "It is credited to Jan Kotrč; Lasker, Capablanca and Keres have played it."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altre ritirate della donna",
+     "en": "Other queen retreats"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La variante 3...Qd6",
+       "en": "The 3...Qd6 line"
+      },
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 a6 g3 Bg4 Bg2 Nc6 O-O O-O-O",
+      "side": "b",
+      "it": "La donna in d6 sembra esposta, ma regge bene; il Nero arrocca spesso lungo.",
+      "en": "The queen on d6 looks exposed but holds up well; Black often castles long.",
+      "w": {
+       "it": "d4, g3 e Ne5.",
+       "en": "d4, g3 and Ne5."
+      },
+      "b": {
+       "it": "...a6, ...Bg4, ...Nc6 e arrocco lungo.",
+       "en": "...a6, ...Bg4, ...Nc6 and long castling."
+      },
+      "x": {
+       "it": "Il Nero eviti Nb5 sulla donna.",
+       "en": "Black should prevent Nb5 hitting the queen."
+      },
+      "h": {
+       "it": "Conosciuta come difesa Gubinsky–Melts, popolare dagli anni '90.",
+       "en": "Known as the Gubinsky–Melts Defence, popular since the 1990s."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante 3...Qd8",
+       "en": "The 3...Qd8 line"
+      },
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Bc4 Bf5 Nf3 e6 O-O Be7",
+      "side": "b",
+      "it": "La ritirata antica: solida ma un po' passiva.",
+      "en": "The old retreat: solid but a little passive.",
+      "w": {
+       "it": "Spazio e sviluppo rapido.",
+       "en": "Space and fast development."
+      },
+      "b": {
+       "it": "...Nf6, ...Bf5 ed ...e6.",
+       "en": "...Nf6, ...Bf5 and ...e6."
+      },
+      "x": {
+       "it": "Il Nero non resti dietro nello sviluppo.",
+       "en": "Black should not fall behind in development."
+      },
+      "h": {
+       "it": "Era la linea principale prima del Novecento.",
+       "en": "It was the main line before the 20th century."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "2...Nf6 e la portoghese",
+     "en": "2...Nf6 and the Portuguese"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea moderna con ...g6",
+       "en": "The modern line with ...g6"
+      },
+      "line": "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6 Be2 Bg7 O-O O-O c4 Nb6 Nc3 Nc6 Be3 Bg4",
+      "side": "b",
+      "it": "Il Nero non mostra la donna e recupera il pedone con il cavallo.",
+      "en": "Black keeps the queen at home and regains the pawn with the knight.",
+      "w": {
+       "it": "c4 e spazio al centro.",
+       "en": "c4 and central space."
+      },
+      "b": {
+       "it": "Fianchetto e pressione su d4.",
+       "en": "Fianchetto and pressure on d4."
+      },
+      "x": {
+       "it": "Il Bianco non lasci d4 senza difese.",
+       "en": "White should not leave d4 short of defenders."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante portoghese (3...Bg4)",
+       "en": "The Portuguese (3...Bg4)"
+      },
+      "line": "e4 d5 exd5 Nf6 d4 Bg4 f3 Bf5 Bb5+ Nbd7 c4 e6",
+      "side": "b",
+      "it": "Sacrificio di pedone per sviluppo e attacco.",
+      "en": "A pawn sacrifice for development and attack.",
+      "w": {
+       "it": "f3 e c4, tenendo il pedone.",
+       "en": "f3 and c4, holding the pawn."
+      },
+      "b": {
+       "it": "...Nbd7, ...e6 e pressione sul centro.",
+       "en": "...Nbd7, ...e6 and central pressure."
+      },
+      "x": {
+       "it": "Il Bianco non si lasci sorprendere dal ritmo di sviluppo del Nero.",
+       "en": "White should not be caught out by Black's speed."
+      }
+     },
+     {
+      "name": {
+       "it": "Il gambetto con 3.c4 c6",
+       "en": "The 3.c4 c6 gambit"
+      },
+      "line": "e4 d5 exd5 Nf6 c4 c6 dxc6 Nxc6 Nf3 e5 d3 Bf5 Nc3 Bb4",
+      "side": "b",
+      "it": "Se il Bianco difende d5 con c4, il Nero offre il pedone per giocare attivo.",
+      "en": "If White props d5 with c4, Black offers a pawn for active play.",
+      "w": {
+       "it": "Tenere il pedone e completare lo sviluppo.",
+       "en": "Keep the pawn and finish developing."
+      },
+      "b": {
+       "it": "...e5, ...Bf5 e ...Bb4.",
+       "en": "...e5, ...Bf5 and ...Bb4."
+      },
+      "x": {
+       "it": "Il Bianco non resti indietro nello sviluppo.",
+       "en": "White should not lag in development."
+      }
+     },
+     {
+      "name": {
+       "it": "3.d4 con ...Nc6",
+       "en": "3.d4 with ...Nc6"
+      },
+      "line": "e4 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 O-O-O Be3 Nf6",
+      "side": "w",
+      "it": "Il Bianco non gioca Nc3 subito; il Nero usa il cavallo e arrocca lungo.",
+      "en": "White delays Nc3; Black uses the knight and castles long.",
+      "w": {
+       "it": "Sviluppo e centro.",
+       "en": "Development and the centre."
+      },
+      "b": {
+       "it": "...Nc6, ...Bg4 e ...O-O-O.",
+       "en": "...Nc6, ...Bg4 and ...O-O-O."
+      },
+      "x": {
+       "it": "Il Nero controlli la donna.",
+       "en": "Black should watch the queen."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Trappole",
+     "en": "Traps"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "L'alfiere intrappolato",
+       "en": "The trapped bishop"
+      },
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 c6 Nf3 Bg4 h3 Bh5 g4 Bg6 Ne5 e6 h4",
+      "side": "w",
+      "it": "Se il Nero insegue il cavallo con ...Bh5 e poi chiude con ...e6, l'alfiere finisce in trappola.",
+      "en": "If Black chases the knight with ...Bh5 and then closes with ...e6, the bishop gets trapped.",
+      "w": {
+       "it": "g4, Ne5 e h4-h5.",
+       "en": "g4, Ne5 and h4-h5."
+      },
+      "b": {
+       "it": "Lasciare una ritirata all'alfiere.",
+       "en": "Keep a retreat for the bishop."
+      },
+      "x": {
+       "it": "Il Nero non giochi ...e6 senza pensare alla ritirata dell'alfiere.",
+       "en": "Black should not play ...e6 without thinking about the bishop."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "La Scandinava compare nel poema catalano Scachs d'amor (circa 1475), forse la più antica partita con le mosse moderne di donna e alfiere.",
+    "en": "The Scandinavian appears in the Catalan poem Scachs d'amor (c. 1475), perhaps the earliest game with the modern queen and bishop moves."
+   },
+   {
+    "it": "Alla fine dell'Ottocento analisti scandinavi la studiarono, e Ludvig Collijn la giocò con successo; Blackburne e Mieses ne svilupparono la teoria.",
+    "en": "In the late 19th century Scandinavian analysts studied it and Ludvig Collijn played it with success; Blackburne and Mieses developed its theory."
+   },
+   {
+    "it": "A New York 1915 Capablanca vinse due volte con essa.",
+    "en": "At New York 1915 Capablanca won twice with it."
+   },
+   {
+    "it": "Bent Larsen batté il campione del mondo Karpov a Montreal 1979, aumentandone la popolarità.",
+    "en": "Bent Larsen beat world champion Karpov with it at Montreal 1979, boosting its popularity."
+   },
+   {
+    "it": "Nel 1995 comparve per la prima volta in un match mondiale, nella quattordicesima partita tra Kasparov e Anand.",
+    "en": "In 1995 it made its first world championship appearance, in game 14 between Kasparov and Anand."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Scandinavian_Defense",
+   "https://en.wikipedia.org/wiki/Scachs_d%27amor"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Castellví – Vinyoles, dal poema «Scachs d'amor» (circa 1475)",
+     "en": "Castellví – Vinyoles, from the poem Scachs d'amor (c. 1475)"
+    },
+    "line": "e4 d5 exd5 Qxd5 Nc3 Qd8 Bc4 Nf6 Nf3 Bg4 h3 Bxf3 Qxf3 e6 Qxb7 Nbd7 Nb5 Rc8 Nxa7 Nb6 Nxc8 Nxc8 d4 Nd6 Bb5+ Nxb5 Qxb5+ Nd7 d5 exd5 Be3 Bd6 Rd1 Qf6 Rxd5 Qg6 Bf4 Bxf4 Qxd7+ Kf8 Qd8#",
+    "side": "w",
+    "it": "La partita descritta in versi nel poema catalano, considerata immaginaria: il Nero paga il ritardo nello sviluppo.",
+    "en": "The game told in verse in the Catalan poem, regarded as fictional: Black pays for lagging development.",
+    "source": "https://en.wikipedia.org/wiki/Scachs_d%27amor",
+    "notes": {
+     "6": [
+      "La ritirata in d8, l'unica del poema.",
+      "The retreat to d8, as told in the poem."
+     ],
+     "10": [
+      "L'alfiere inchioda il cavallo.",
+      "The bishop pins the knight."
+     ],
+     "15": [
+      "La donna prende b7.",
+      "The queen grabs b7."
+     ],
+     "17": [
+      "Il cavallo invade in b5 minacciando c7.",
+      "The knight jumps to b5, threatening c7."
+     ],
+     "41": [
+      "Scacco matto.",
+      "Checkmate."
+     ]
+    }
+   }
+  ]
  }
 };
