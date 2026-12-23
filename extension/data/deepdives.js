@@ -3087,5 +3087,642 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Queen's Gambit": {
+  "repertoire": [
+   {
+    "white": true,
+    "line": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 Nbd7 Qc2 O-O Nge2 Re8 O-O Nf8"
+   },
+   {
+    "white": false,
+    "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La posizione base",
+       "en": "The basic position"
+      },
+      "line": "d4 d5 c4 e6 Nc3 Nf6",
+      "side": "w",
+      "it": "Il Gambetto di Donna non è un vero sacrificio: se il Nero prende in c4, il Bianco quasi sempre riprende il pedone. L'idea è allontanare il pedone d5 e costruire un centro con e4. È l'apertura delle partite di manovra: conta la struttura dei pedoni più della tattica immediata, e il punto da capire è il destino dell'alfiere c8 del Nero.",
+      "en": "The Queen's Gambit is not a true sacrifice: if Black takes on c4, White nearly always wins the pawn back. The idea is to lure away the d5 pawn and build a centre with e4. It leads to manoeuvring games where pawn structure matters more than immediate tactics, and the key question is what becomes of Black's c8 bishop.",
+      "w": {
+       "it": "Sviluppare Nc3, Nf3 e l'alfiere in g5 o f4, poi premere su d5 e sulla colonna c.",
+       "en": "Develop Nc3, Nf3 and a bishop to g5 or f4, then press on d5 and down the c-file."
+      },
+      "b": {
+       "it": "Tenere d5 finché serve, poi liberarsi con ...c5 o ...e5.",
+       "en": "Hold d5 for as long as needed, then free the game with ...c5 or ...e5."
+      },
+      "x": {
+       "it": "Il Bianco non deve cercare di riprendere c4 con fretta a scapito dello sviluppo. Il Nero non deve restare passivo senza mai spingere ...c5 o ...e5.",
+       "en": "White should not rush to regain c4 at the cost of development. Black should not sit passively without ever playing ...c5 or ...e5."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Il Gambetto Rifiutato",
+     "en": "The Queen's Gambit Declined"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Difesa Ortodossa e manovra di Capablanca",
+       "en": "Orthodox Defence and Capablanca's manoeuvre"
+      },
+      "line": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 Rxc3 e5",
+      "side": "b",
+      "it": "La difesa classica per eccellenza. Il Nero si sviluppa con solidità, poi usa la manovra ...dxc4 e ...Nd5 per cambiare pezzi e infine spinge ...e5. È un ottimo modello per imparare come liberarsi da una posizione stretta.",
+      "en": "The classical defence par excellence. Black develops soundly, then uses ...dxc4 and ...Nd5 to swap pieces and finally plays ...e5. It is a fine model of how to free a cramped position.",
+      "w": {
+       "it": "Mantenere lo spazio, evitare cambi inutili e usare la colonna c; dopo i cambi spingere e4.",
+       "en": "Keep the space, avoid needless trades and use the c-file; after the exchanges push e4."
+      },
+      "b": {
+       "it": "...dxc4, ...Nd5, due cambi e ...e5.",
+       "en": "...dxc4, ...Nd5, two trades and ...e5."
+      },
+      "x": {
+       "it": "Il Nero non deve prendere in c4 troppo presto: meglio aspettare che l'alfiere bianco si sia mosso.",
+       "en": "Black should not capture on c4 too early: better to wait until the white bishop has moved."
+      },
+      "h": {
+       "it": "La manovra liberatrice porta il nome di Capablanca. Nel mondiale del 1927 tra Alekhine e Capablanca tutte le partite tranne la prima e la terza cominciarono con il Gambetto di Donna Rifiutato.",
+       "en": "The freeing manoeuvre is associated with Capablanca. In the 1927 world championship between Alekhine and Capablanca, every game but the first and third opened with the Queen's Gambit Declined."
+      }
+     },
+     {
+      "name": {
+       "it": "Difesa Tartakower",
+       "en": "Tartakower Defence"
+      },
+      "line": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6",
+      "side": "b",
+      "it": "Il Nero risolve il problema dell'alfiere c8 con ...b6, mettendolo in b7 o e6. Dopo i cambi resta con un centro elastico e posizioni ricche di gioco per entrambi.",
+      "en": "Black solves the c8 bishop problem with ...b6, putting it on b7 or e6. After the trades Black keeps a flexible centre and there is plenty of play for both sides.",
+      "w": {
+       "it": "cxd5 e Rc1 per premere su c7 e d5; attacco di minoranza con b4-b5.",
+       "en": "cxd5 and Rc1 to press c7 and d5; a minority attack with b4-b5."
+      },
+      "b": {
+       "it": "...c5 al momento giusto, con alfiere in e6 o b7.",
+       "en": "...c5 at the right moment, with the bishop on e6 or b7."
+      },
+      "x": {
+       "it": "Il Bianco non deve cambiare senza un piano. Il Nero non deve lasciare c5 sotto attacco senza difese.",
+       "en": "White should not trade without a plan. Black should not let c5 come under attack without support."
+      },
+      "h": {
+       "it": "Porta il nome di Savielly Tartakower. Nel 1972 Fischer la affrontò col Bianco e batté Spassky.",
+       "en": "Named after Savielly Tartakower. Fischer played against it with White and beat Spassky in 1972."
+      }
+     },
+     {
+      "name": {
+       "it": "Difesa Lasker",
+       "en": "Lasker Defence"
+      },
+      "line": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1 c6",
+      "side": "b",
+      "it": "Il Nero cambia due pezzi minori subito con ...Ne4. È la via più semplice per chi vuole una posizione chiara e senza rischi.",
+      "en": "Black swaps two pairs of pieces early with ...Ne4. It is the simplest road to a clear, low-risk position.",
+      "w": {
+       "it": "Tenere il vantaggio di spazio e premere sulla colonna c.",
+       "en": "Keep the space advantage and press down the c-file."
+      },
+      "b": {
+       "it": "...c6, ...dxc4 e ...Nd7 per preparare ...e5.",
+       "en": "...c6, ...dxc4 and ...Nd7 to prepare ...e5."
+      },
+      "x": {
+       "it": "Il Nero non deve pensare che i cambi risolvano tutto: ...e5 o ...c5 vanno comunque giocate.",
+       "en": "Black should not think the trades solve everything: ...e5 or ...c5 must still be played."
+      },
+      "h": {
+       "it": "Porta il nome di Emanuel Lasker, campione del mondo dal 1894 al 1921.",
+       "en": "Named after Emanuel Lasker, world champion from 1894 to 1921."
+      }
+     },
+     {
+      "name": {
+       "it": "Cambridge Springs",
+       "en": "Cambridge Springs"
+      },
+      "line": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 Nd2 Bb4 Qc2 O-O",
+      "side": "b",
+      "it": "Una difesa con un veleno tattico: la donna in a5 e l'alfiere in b4 premono su c3, mentre l'alfiere g5 resta senza sostegno. Il Bianco deve giocare con attenzione.",
+      "en": "A defence with a tactical sting: the queen on a5 and the bishop on b4 bear down on c3, while the g5 bishop is left loose. White has to play carefully.",
+      "w": {
+       "it": "Nd2 o cxd5 per sciogliere l'inchiodatura e completare lo sviluppo.",
+       "en": "Nd2 or cxd5 to defuse the pin and finish development."
+      },
+      "b": {
+       "it": "...Bb4, ...Ne4 e pressione su c3.",
+       "en": "...Bb4, ...Ne4 and pressure on c3."
+      },
+      "x": {
+       "it": "Il Bianco non deve dimenticare l'alfiere in g5: spesso cade dopo ...dxc4 o ...Ne4.",
+       "en": "White must not forget the g5 bishop: it often falls after ...dxc4 or ...Ne4."
+      },
+      "h": {
+       "it": "Prende il nome dal torneo di Cambridge Springs del 1904, dove fu giocata più volte. La prima partita registrata è di Emanuel Lasker, nel 1892.",
+       "en": "Named after the 1904 Cambridge Springs tournament, where it was played several times. Its first recorded use was by Emanuel Lasker in 1892."
+      }
+     },
+     {
+      "name": {
+       "it": "Variante di Cambio",
+       "en": "Exchange Variation"
+      },
+      "line": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 Nbd7 Qc2 O-O Nge2 Re8 O-O Nf8",
+      "side": "w",
+      "it": "Il Bianco chiude presto la questione al centro e ottiene un piano chiaro: l'attacco di minoranza. I due pedoni bianchi a e b avanzano contro i tre neri per creare una debolezza in c6. È la linea ideale per imparare a giocare con un piano.",
+      "en": "White settles the centre early and gets a clear plan: the minority attack. The two white a- and b-pawns advance against Black's three to create a weakness on c6. It is the ideal line for learning to play with a plan.",
+      "w": {
+       "it": "Bd3, Qc2, Nge2, O-O, poi Rab1 e b4-b5; in alternativa f3 ed e4.",
+       "en": "Bd3, Qc2, Nge2, O-O, then Rab1 and b4-b5; or f3 and e4."
+      },
+      "b": {
+       "it": "...Re8, ...Nf8-g6, ...Ne4 e gioco sul lato di re.",
+       "en": "...Re8, ...Nf8-g6, ...Ne4 and play on the kingside."
+      },
+      "x": {
+       "it": "Il Nero non deve aspettare l'attacco sul lato di donna senza contro-giocare sul lato di re.",
+       "en": "Black should not wait for the queenside attack without countering on the kingside."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Il Gambetto Accettato",
+     "en": "The Queen's Gambit Accepted"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea principale",
+       "en": "The main line"
+      },
+      "line": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6",
+      "side": "b",
+      "it": "Il Nero cede il centro per un momento e lo contrattacca con ...c5 e ...a6-b5. L'alfiere c8 esce con facilità e la posizione resta aperta e chiara.",
+      "en": "Black briefly gives up the centre and strikes back with ...c5 and ...a6-b5. The c8 bishop gets out easily and the position stays open and clear.",
+      "w": {
+       "it": "e3 o e4, Bxc4 e O-O; poi Qe2 e la spinta d5 o e4.",
+       "en": "e3 or e4, Bxc4 and O-O; then Qe2 and the d5 or e4 push."
+      },
+      "b": {
+       "it": "...e6, ...c5, ...a6, ...b5 e ...Bb7.",
+       "en": "...e6, ...c5, ...a6, ...b5 and ...Bb7."
+      },
+      "x": {
+       "it": "Il Nero non deve cercare di tenere il pedone c4: è la strada per finire male.",
+       "en": "Black should not cling to the c4 pawn: that road leads to trouble."
+      },
+      "h": {
+       "it": "Era citato già nella letteratura del Quattrocento, ma le idee moderne arrivarono con il mondiale del 1886 tra Steinitz e Zukertort.",
+       "en": "It was mentioned in chess literature as early as the 15th century, but modern ideas arrived with the 1886 world championship between Steinitz and Zukertort."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 3.e4",
+       "en": "With 3.e4"
+      },
+      "line": "d4 d5 c4 dxc4 e4 e5 Nf3 exd4 Bxc4 Nc6 O-O Be6",
+      "side": "w",
+      "it": "Il Bianco prende tutto il centro e gioca per lo sviluppo. Il Nero deve reagire subito con ...e5, altrimenti resta schiacciato.",
+      "en": "White grabs the whole centre and plays for development. Black must react at once with ...e5 or be crushed.",
+      "w": {
+       "it": "Sviluppo rapido, Bxc4, O-O e pressione su f7.",
+       "en": "Quick development, Bxc4, O-O and pressure on f7."
+      },
+      "b": {
+       "it": "...e5, ...exd4, ...Nc6 e ...Be6.",
+       "en": "...e5, ...exd4, ...Nc6 and ...Be6."
+      },
+      "x": {
+       "it": "Il Nero non deve ritardare ...e5. Il Bianco non deve difendere il centro con mosse passive.",
+       "en": "Black should not delay ...e5. White should not defend the centre passively."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La Slava e la Semi-Slava",
+     "en": "The Slav and Semi-Slav"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La Slava principale",
+       "en": "The main Slav"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O",
+      "side": "b",
+      "it": "Il Nero difende d5 con ...c6 e lascia libero l'alfiere c8: risolve così il problema del Gambetto Rifiutato. È una delle difese più solide contro 1.d4.",
+      "en": "Black defends d5 with ...c6 and keeps the c8 bishop free, solving the Declined Gambit's problem. It is one of the soundest defences to 1.d4.",
+      "w": {
+       "it": "a4 per impedire ...b5, e3, Bxc4, O-O, Qe2 ed e4.",
+       "en": "a4 to stop ...b5, e3, Bxc4, O-O, Qe2 and e4."
+      },
+      "b": {
+       "it": "...dxc4, ...Bf5, ...e6, ...Bb4 e ...O-O.",
+       "en": "...dxc4, ...Bf5, ...e6, ...Bb4 and ...O-O."
+      },
+      "x": {
+       "it": "Il Nero non deve giocare ...e6 prima di aver fatto uscire l'alfiere.",
+       "en": "Black should not play ...e6 before getting the bishop out."
+      },
+      "h": {
+       "it": "Fu citata da Polerio già nel 1590, ma esplorata a fondo solo dagli anni Venti. Fu messa alla prova nei mondiali Alekhine-Euwe del 1935 e 1937.",
+       "en": "Polerio mentioned it as early as 1590, but it was only explored deeply from the 1920s. It was tested in the 1935 and 1937 Alekhine-Euwe world championship matches."
+      }
+     },
+     {
+      "name": {
+       "it": "Slava di Cambio",
+       "en": "Exchange Slav"
+      },
+      "line": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5",
+      "side": "w",
+      "it": "La struttura simmetrica rende il gioco tranquillo. Il vantaggio della prima mossa per il Bianco è piccolo ma concreto: conta lo sviluppo preciso.",
+      "en": "The symmetrical structure makes for a quiet game. White's first-move edge is small but real: accurate development counts.",
+      "w": {
+       "it": "Bf4, e3, Bd3 o Qb3 e gioco sulla colonna c.",
+       "en": "Bf4, e3, Bd3 or Qb3 and play on the c-file."
+      },
+      "b": {
+       "it": "...Bf5, ...e6 e ...Bb4 o ...Bd6.",
+       "en": "...Bf5, ...e6 and ...Bb4 or ...Bd6."
+      },
+      "x": {
+       "it": "Il Bianco non deve pensare che la posizione sia già patta. Il Nero non deve copiare le mosse senza guardare le minacce.",
+       "en": "White should not assume the position is a dead draw. Black should not copy moves without watching for threats."
+      }
+     },
+     {
+      "name": {
+       "it": "Semi-Slava: la Meran",
+       "en": "Semi-Slav: the Meran"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7",
+      "side": "b",
+      "it": "Una delle linee più ricche: il Nero prende in c4 e guadagna spazio con ...b5, poi prepara ...c5. La posizione diventa asimmetrica e dinamica.",
+      "en": "One of the richest lines: Black takes on c4 and gains space with ...b5, then prepares ...c5. The position becomes asymmetrical and dynamic.",
+      "w": {
+       "it": "e4 e, se possibile, e5 per attaccare il re.",
+       "en": "e4 and, if possible, e5 to attack the king."
+      },
+      "b": {
+       "it": "...a6, ...c5 e l'alfiere in b7.",
+       "en": "...a6, ...c5 and the bishop on b7."
+      },
+      "x": {
+       "it": "Il Nero non deve rimandare ...c5: senza quella spinta l'alfiere b7 resta chiuso.",
+       "en": "Black should not postpone ...c5: without it the b7 bishop stays shut in."
+      },
+      "h": {
+       "it": "Il nome viene dal torneo di Merano del 1924, dove fu usata con successo nella partita Grünfeld-Rubinstein.",
+       "en": "Named after the 1924 Merano tournament, where it was used successfully in Grünfeld-Rubinstein."
+      }
+     },
+     {
+      "name": {
+       "it": "Semi-Slava: variante di Mosca",
+       "en": "Semi-Slav: the Moscow Variation"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 h6 Bxf6 Qxf6 e3 Nd7 Bd3 dxc4 Bxc4 g6 O-O Bg7",
+      "side": "b",
+      "it": "Il Nero evita le linee più violente cacciando l'alfiere con ...h6. Cede un po' di spazio ma ottiene la coppia degli alfieri.",
+      "en": "Black sidesteps the wildest lines by kicking the bishop with ...h6. Black gives up some space but gets the bishop pair.",
+      "w": {
+       "it": "e3, Bd3, O-O ed e4 per usare il vantaggio di sviluppo.",
+       "en": "e3, Bd3, O-O and e4 to use the development lead."
+      },
+      "b": {
+       "it": "...Nd7, ...dxc4, ...g6 e ...Bg7.",
+       "en": "...Nd7, ...dxc4, ...g6 and ...Bg7."
+      },
+      "x": {
+       "it": "Il Nero deve aprire la posizione, o gli alfieri non servono a nulla.",
+       "en": "Black has to open the position, or the bishop pair is worth nothing."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Le risposte dinamiche",
+     "en": "Dynamic replies"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Difesa Tarrasch",
+       "en": "Tarrasch Defence"
+      },
+      "line": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O",
+      "side": "b",
+      "it": "Il Nero accetta un pedone isolato in cambio di spazio e attività. È una scuola perfetta per capire il pedone isolato, da una parte e dall'altra.",
+      "en": "Black accepts an isolated pawn for space and activity. It is a perfect school for understanding the isolated pawn from both sides.",
+      "w": {
+       "it": "g3, Bg2, O-O, poi Bg5 e Rc1 contro d5.",
+       "en": "g3, Bg2, O-O, then Bg5 and Rc1 against d5."
+      },
+      "b": {
+       "it": "...Nf6, ...Be7, ...O-O, ...Be6 e gioco sulle colonne c ed e.",
+       "en": "...Nf6, ...Be7, ...O-O, ...Be6 and play on the c- and e-files."
+      },
+      "x": {
+       "it": "Il Nero non deve andare in finale troppo presto: il pedone isolato pesa di più. Il Bianco non deve prendere d5 se perde l'iniziativa.",
+       "en": "Black should not rush into an ending, where the isolani weighs more. White should not grab d5 at the price of the initiative."
+      },
+      "h": {
+       "it": "Porta il nome di Siegbert Tarrasch.",
+       "en": "Named after Siegbert Tarrasch."
+      }
+     },
+     {
+      "name": {
+       "it": "Difesa Chigorin",
+       "en": "Chigorin Defence"
+      },
+      "line": "d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6 e4 Bg4 Be3 e6 Bxc4 Bb4",
+      "side": "b",
+      "it": "Una scelta insolita: cavalli e alfieri contro il centro bianco. Il motore preferisce il Bianco, ma a livello di club sorprende spesso.",
+      "en": "An unusual choice: knights and bishops against White's centre. The engine prefers White, but it often catches club players off guard.",
+      "w": {
+       "it": "Prendere il centro con e4 e difendere d4 con Be3.",
+       "en": "Take the centre with e4 and guard d4 with Be3."
+      },
+      "b": {
+       "it": "...Bg4, ...e6, ...Bb4 e pressione su d4 ed e4.",
+       "en": "...Bg4, ...e6, ...Bb4 and pressure on d4 and e4."
+      },
+      "x": {
+       "it": "Il Nero non deve cedere gli alfieri senza compenso. Il Bianco non deve avanzare d5 senza sviluppo.",
+       "en": "Black should not give up the bishops without compensation. White should not push d5 before developing."
+      },
+      "h": {
+       "it": "Porta il nome di Michail Čigorin.",
+       "en": "Named after Mikhail Chigorin."
+      }
+     },
+     {
+      "name": {
+       "it": "Controgambetto Albin",
+       "en": "Albin Countergambit"
+      },
+      "line": "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 g3 Be6 Nbd2 Qd7 Bg2 O-O-O",
+      "side": "b",
+      "it": "Il Nero sacrifica un pedone per spingere un pedone in d4 che divide il campo bianco. Il motore dà vantaggio al Bianco: va giocato per sorprendere, conoscendo le idee.",
+      "en": "Black gives a pawn to plant a pawn on d4 that splits White's position. The engine favours White: it is a surprise weapon that needs knowledge of the ideas.",
+      "w": {
+       "it": "g3, Bg2, Nbd2 e pressione sul pedone d4.",
+       "en": "g3, Bg2, Nbd2 and pressure on the d4 pawn."
+      },
+      "b": {
+       "it": "...Nc6, ...Be6, ...Qd7 e ...O-O-O.",
+       "en": "...Nc6, ...Be6, ...Qd7 and ...O-O-O."
+      },
+      "x": {
+       "it": "Il Bianco non deve giocare e3 senza calcolare: vedi la trappola di Lasker.",
+       "en": "White should not play e3 without calculating: see the Lasker Trap."
+      },
+      "h": {
+       "it": "Fu giocato a Milano nel 1881 da Cavallotti contro Salvioli, ma porta il nome di Adolf Albin, che lo usò contro Lasker a New York nel 1893.",
+       "en": "Cavallotti played it against Salvioli in Milan in 1881, but it takes its name from Adolf Albin, who used it against Lasker in New York in 1893."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Le trappole",
+     "en": "Traps"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La trappola dell'elefante",
+       "en": "The Elephant Trap"
+      },
+      "line": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8",
+      "side": "b",
+      "it": "La trappola più famosa del Gambetto Rifiutato: il Bianco crede di vincere un pedone sfruttando l'inchiodatura, e perde un cavallo.",
+      "en": "The most famous trap in the Declined Gambit: White thinks the pin wins a pawn and loses a knight.",
+      "w": {
+       "it": "Non prendere in d5 con il cavallo: continuare con e3 e Nf3.",
+       "en": "Do not take on d5 with the knight: carry on with e3 and Nf3."
+      },
+      "b": {
+       "it": "Se 6.Nxd5, rispondere 6...Nxd5! e dopo Bxd8 dare scacco in b4.",
+       "en": "If 6.Nxd5, answer 6...Nxd5! and after Bxd8 give the check on b4."
+      },
+      "x": {
+       "it": "Il Nero deve ricordare l'ordine: prima lo scacco in b4, poi si riprende.",
+       "en": "Black must remember the order: the check on b4 first, then recapture."
+      }
+     },
+     {
+      "name": {
+       "it": "Difendere il pedone costa caro",
+       "en": "Holding the pawn is costly"
+      },
+      "line": "d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3",
+      "side": "w",
+      "it": "Il Nero cerca di tenere c4 con ...b5 e ...c6, ma la catena è fragile: a4 la scardina e Qf3 punta alla torre in a8.",
+      "en": "Black tries to keep c4 with ...b5 and ...c6, but the chain is brittle: a4 breaks it and Qf3 targets the a8 rook.",
+      "w": {
+       "it": "a4, axb5 e Qf3.",
+       "en": "a4, axb5 and Qf3."
+      },
+      "b": {
+       "it": "Restituire il pedone e sviluppare.",
+       "en": "Give the pawn back and develop."
+      },
+      "x": {
+       "it": "Il Nero non deve giocare ...b5 solo per tenere materiale.",
+       "en": "Black should not play ...b5 just to hang on to material."
+      },
+      "h": {
+       "it": "Una trappola di questo tipo fu indicata da Alessandro Salvio già nel 1604.",
+       "en": "A trap of this kind was pointed out by Alessandro Salvio as early as 1604."
+      }
+     },
+     {
+      "name": {
+       "it": "La trappola di Lasker nell'Albin",
+       "en": "The Lasker Trap in the Albin"
+      },
+      "line": "d4 d5 c4 e5 dxe5 d4 e3 Bb4+ Bd2 dxe3 Bxb4 exf2+ Ke2 fxg1=N+",
+      "side": "b",
+      "it": "Un raro esempio di promozione a cavallo nell'apertura. Nasce da un solo errore del Bianco, 4.e3.",
+      "en": "A rare knight underpromotion in the opening. It springs from a single White mistake, 4.e3.",
+      "w": {
+       "it": "Dopo 3...d4 giocare 4.Nf3 invece di 4.e3.",
+       "en": "After 3...d4 play 4.Nf3 rather than 4.e3."
+      },
+      "b": {
+       "it": "...Bb4+, ...dxe3 e, se il Bianco prende in b4, ...exf2+ e ...fxg1=N+.",
+       "en": "...Bb4+, ...dxe3 and, if White takes on b4, ...exf2+ and ...fxg1=N+."
+      },
+      "x": {
+       "it": "Il Nero non deve promuovere a donna: solo il cavallo dà scacco e vince.",
+       "en": "Black must not promote to a queen: only the knight gives check and wins."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Il Gambetto di Donna compare nel manoscritto di Gottinga del 1490 e fu analizzato da Gioachino Greco nel Seicento. Nel Settecento lo raccomandò Philipp Stamma di Aleppo, e per questo fu chiamato anche «Gambetto di Aleppo».",
+    "en": "The Queen's Gambit appears in the Göttingen manuscript of 1490 and was analysed by Gioachino Greco in the 17th century. In the 18th century Philipp Stamma of Aleppo recommended it, and it was also called the Aleppo Gambit."
+   },
+   {
+    "it": "Le aperture di donna non andarono di moda all'inizio del gioco moderno: il Gambetto di Donna divenne comune solo con il torneo di Vienna del 1873.",
+    "en": "Queen's pawn openings were out of fashion in early modern chess: the Queen's Gambit only became common with the Vienna tournament of 1873."
+   },
+   {
+    "it": "Nel Novecento divenne protagonista: nel mondiale del 1927 Alekhine e Capablanca lo giocarono in quasi tutte le partite.",
+    "en": "In the 20th century it took centre stage: in the 1927 world championship Alekhine and Capablanca played it in almost every game."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Queen's_Gambit",
+   "https://en.wikipedia.org/wiki/Queen's_Gambit_Declined",
+   "https://en.wikipedia.org/wiki/Queen's_Gambit_Accepted",
+   "https://en.wikipedia.org/wiki/Slav_Defense",
+   "https://en.wikipedia.org/wiki/Semi-Slav_Defense",
+   "https://en.wikipedia.org/wiki/Albin_Countergambit"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Rotlewi – Rubinstein 1907: l'immortale di Rubinstein",
+     "en": "Rotlewi – Rubinstein 1907: Rubinstein's Immortal"
+    },
+    "line": "d4 d5 Nf3 e6 e3 c5 c4 Nc6 Nc3 Nf6 dxc5 Bxc5 a3 a6 b4 Bd6 Bb2 O-O Qd2 Qe7 Bd3 dxc4 Bxc4 b5 Bd3 Rd8 Qe2 Bb7 O-O Ne5 Nxe5 Bxe5 f4 Bc7 e4 Rac8 e5 Bb6+ Kh1 Ng4 Be4 Qh4 g3 Rxc3 gxh4 Rd2 Qxd2 Bxe4+ Qg2 Rh3",
+    "side": "b",
+    "it": "A Łódź il Nero sacrifica donna e torre per forzare il matto. Kasparov la definì la creazione più famosa di Rubinstein.",
+    "en": "In Łódź Black gives up queen and rook to force mate. Kasparov called it Rubinstein's most famous creation.",
+    "source": "https://en.wikipedia.org/wiki/Rotlewi_versus_Rubinstein",
+    "notes": {
+     "10": [
+      "Fin qui la posizione è simmetrica: conta chi userà meglio i tempi.",
+      "So far the position is symmetrical: it is all about who uses time better."
+     ],
+     "19": [
+      "La donna si sposta più volte senza un piano chiaro: il Nero guadagna tempi.",
+      "The queen wanders without a clear plan: Black gains time."
+     ],
+     "34": [
+      "L'alfiere si prepara a puntare il re sulla diagonale.",
+      "The bishop gets ready to bear down on the king."
+     ],
+     "42": [
+      "La donna entra nell'attacco: il re bianco è in pericolo.",
+      "The queen joins the attack: the white king is in danger."
+     ],
+     "44": [
+      "Comincia il celebre sacrificio.",
+      "The celebrated sacrifice begins."
+     ],
+     "46": [
+      "Anche la seconda torre si offre: il Bianco non può difendere tutto.",
+      "The second rook offers itself too: White cannot cover everything."
+     ],
+     "50": [
+      "Il matto è inevitabile e il Bianco abbandona.",
+      "Mate is unavoidable and White resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Fischer – Spassky 1972: la Tartakower",
+     "en": "Fischer – Spassky 1972: the Tartakower"
+    },
+    "line": "c4 e6 Nf3 d5 d4 Nf6 Nc3 Be7 Bg5 O-O e3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6 Qa4 c5 Qa3 Rc8 Bb5 a6 dxc5 bxc5 O-O Ra7 Be2 Nd7 Nd4 Qf8 Nxe6 fxe6 e4 d4 f4 Qe7 e5 Rb8 Bc4 Kh8 Qh3 Nf8 b3 a5 f5 exf5 Rxf5 Nh7 Rcf1 Qd8 Qg3 Re7 h4 Rbb7 e6 Rbc7 Qe5 Qe8 a4 Qd8 R1f2 Qe8 R2f3 Qd8 Bd3 Qe8 Qe4 Nf6 Rxf6 gxf6 Rxf6 Kg8 Bc4 Kh8 Qf4",
+    "side": "w",
+    "it": "Sesta partita del mondiale di Reykjavík. Fischer, che di solito apriva con 1.e4, partì con 1.c4 e traspose nel Gambetto Rifiutato; alla fine Spassky applaudì.",
+    "en": "Game 6 of the Reykjavik world championship. Fischer, usually a 1.e4 player, opened 1.c4 and transposed into the Declined Gambit; at the end Spassky applauded.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1972",
+    "notes": {
+     "15": [
+      "Il Bianco fissa la struttura con il pedone d5.",
+      "White fixes the structure around the d5 pawn."
+     ],
+     "27": [
+      "Il Bianco provoca ...a6 e mette pressione sul lato di donna.",
+      "White provokes ...a6 and puts pressure on the queenside."
+     ],
+     "39": [
+      "La spinta che apre il centro a favore del Bianco.",
+      "The push that opens the centre in White's favour."
+     ],
+     "51": [
+      "Il pedone avanza e il re nero perde la sua difesa.",
+      "The pawn advances and the black king loses its cover."
+     ],
+     "75": [
+      "Il sacrificio che sfonda la difesa.",
+      "The sacrifice that breaks through."
+     ],
+     "81": [
+      "Il Nero abbandona.",
+      "Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Aronian – Anand 2013: la Semi-Slava",
+     "en": "Aronian – Anand 2013: the Semi-Slav"
+    },
+    "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bd6 O-O O-O Qc2 Bb7 a3 Rc8 Ng5 c5 Nxh7 Ng4 f4 cxd4 exd4 Bc5 Be2 Nde5 Bxg4 Bxd4+ Kh1 Nxg4 Nxf8 f5 Ng6 Qf6 h3 Qxg6 Qe2 Qh5 Qd3 Be3",
+    "side": "b",
+    "it": "Uno dei capolavori di Anand, giocato a Wijk aan Zee: la Meran si trasforma in un attacco fulminante sul re bianco.",
+    "en": "One of Anand's masterpieces, played at Wijk aan Zee: the Meran turns into a lightning attack on the white king.",
+    "source": "https://en.wikipedia.org/wiki/Anand's_Immortal",
+    "notes": {
+     "15": [
+      "La posizione Meran: il Nero ha guadagnato spazio con ...b5.",
+      "The Meran position: Black has gained space with ...b5."
+     ],
+     "24": [
+      "La rottura che libera l'alfiere in b7.",
+      "The break that frees the b7 bishop."
+     ],
+     "25": [
+      "Il Bianco prende un pedone, ma perde tempo.",
+      "White grabs a pawn but loses time."
+     ],
+     "26": [
+      "Il Nero ignora il cavallo e passa all'attacco.",
+      "Black ignores the knight and goes on the attack."
+     ],
+     "46": [
+      "Il Bianco abbandona.",
+      "White resigns."
+     ]
+    }
+   }
+  ]
  }
 };
