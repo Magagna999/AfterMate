@@ -16,14 +16,14 @@ export const STORE_URL = '';
 const SITE = 'https://magagna999.github.io/AfterMate/';
 const SOURCE = 'https://github.com/Magagna999/AfterMate';   // la licenza GPL richiede che il sorgente resti raggiungibile
 const TEXT = JSON.parse(readFileSync(new URL('./site-text.json', import.meta.url), 'utf8'));
-const PAGES = { it: { home: 'index.html', openings: 'aperture.html', shots: 'schermate.html', deep: 'approfondimenti.html', privacy: 'privacy.html' }, en: { home: 'en.html', openings: 'openings.html', shots: 'screenshots.html', deep: 'deep-dives.html', privacy: 'privacy-en.html' } };
+const PAGES = { it: { home: 'index.html', openings: 'aperture.html', shots: 'schermate.html', deep: 'approfondimenti.html', caro: 'approfondimenti-caro-kann.html', privacy: 'privacy.html' }, en: { home: 'en.html', openings: 'openings.html', shots: 'screenshots.html', deep: 'deep-dives.html', caro: 'deep-dives-caro-kann.html', privacy: 'privacy-en.html' } };
 const L = {
   it: {
     other: 'English', skip: 'Vai al contenuto', allOpenings: 'Le 30 aperture', top: 'Torna su', coffee: 'Offrimi un caffè', source: 'Codice sorgente (GPL-3.0)',
     titles: { home: 'AfterMate – Analisi e scouting scacchi', openings: 'Le aperture in AfterMate', shots: 'AfterMate – Schermate' },
     desc: { home: 'Estensione per Chrome: analisi post-partita con Stockfish, scouting dell’avversario, progressi, allenamento e aperture. Solo partite terminate.', openings: 'Le 30 aperture con guida e lezione disponibili in AfterMate, con la posizione di ciascuna.', shots: 'Come si presenta AfterMate: analisi, scouting, progressi, studio.' },
     op: { h: 'Le aperture', lead: 'Trenta aperture con guida breve, lezione e puzzle. In più, nel database sono incluse 3865 aperture e varianti, consultabili anche senza connessione.', w: 'Per il Bianco', b: 'Per il Nero', famous: 'Le più famose', famousNote: 'Una nostra selezione indicativa. Sono ripetute più sotto, divise per colore e livello.', deepLink: 'Approfondimento interattivo', lv: ['Principiante', 'Intermedio', 'Avanzato'], board: 'Posizione di partenza di' },
-    dd: { nav: 'Approfondimenti', title: 'AfterMate – La Spagnola: approfondimento ed esercizi', desc: 'La Spagnola (Ruy Lopez): varianti spiegate, scacchiere interattive ed esercizi.', h: 'La Spagnola (Ruy Lopez)', lead: 'Apri una variante, guarda le mosse una alla volta, leggi sotto la scacchiera il perché di ciascuna, poi premi «Prova tu» e giocale sulla scacchiera: tocca il pezzo e poi la casa di arrivo.', idea: ['L’idea', 'Il piano', 'Da evitare'],  whys: 'Il perché di ogni mossa', plan: ['Piano del Bianco', 'Piano del Nero', 'Attenzione'], traps: 'Trappole', puz: 'Trova la mossa', puzName: 'Esercizio', nojs: 'Per giocare sulla scacchiera serve JavaScript.', js: { try: 'Prova tu', turn: 'Tocca a te.', wrong: 'Non è la mossa della lezione, riprova (▶ la mostra).', done: 'Completato. Ben fatto!', also: 'Buona anche questa. La lezione gioca', start: 'Torna all’inizio', prev: 'Mossa precedente', next: 'Mossa successiva', w: 'bianco', b: 'nero', pieces: { p: 'pedone', n: 'cavallo', b: 'alfiere', r: 'torre', q: 'donna', k: 're' } } },
+    dd: { nav: 'Approfondimenti', title: 'AfterMate – La Spagnola: approfondimento ed esercizi', desc: 'La Spagnola (Ruy Lopez): varianti spiegate, scacchiere interattive ed esercizi.', h: 'La Spagnola (Ruy Lopez)', lead: 'Apri una variante, guarda le mosse una alla volta, leggi sotto la scacchiera il perché di ciascuna, poi premi «Prova tu» e giocale sulla scacchiera: tocca il pezzo e poi la casa di arrivo.', idea: ['L’idea', 'Il piano', 'Da evitare'],  caro: { title: 'AfterMate – Caro-Kann: approfondimento ed esercizi', desc: 'La difesa Caro-Kann: varianti spiegate mossa per mossa, scacchiere interattive ed esercizi.', h: 'La difesa Caro-Kann' }, whys: 'Il perché di ogni mossa', plan: ['Piano del Bianco', 'Piano del Nero', 'Attenzione'], traps: 'Trappole', puz: 'Trova la mossa', puzName: 'Esercizio', nojs: 'Per giocare sulla scacchiera serve JavaScript.', js: { try: 'Prova tu', turn: 'Tocca a te.', wrong: 'Non è la mossa della lezione, riprova (▶ la mostra).', done: 'Completato. Ben fatto!', also: 'Buona anche questa. La lezione gioca', start: 'Torna all’inizio', prev: 'Mossa precedente', next: 'Mossa successiva', w: 'bianco', b: 'nero', pieces: { p: 'pedone', n: 'cavallo', b: 'alfiere', r: 'torre', q: 'donna', k: 're' } } },
     sh: { h: 'Schermate', lead: 'Il pannello laterale, scheda per scheda. I nomi e le partite mostrati sono dati di esempio.', items: [['app-analisi', 'Analisi', 'Frecce, valutazione e precisione dei due giocatori.'], ['app-partita-2', 'Mosse migliori', 'Le tre mosse migliori e gli errori principali.'], ['app-avversario', 'Avversario', 'Profilo, forma recente e consigli.'], ['app-progressi', 'Progressi', 'Precisione nel tempo e cosa si ripete.'], ['app-aperture', 'Aperture', 'Ogni apertura con la sua guida.'], ['app-gruppi', 'Varianti', 'Varianti raggruppate, con ricerca.'], ['app-partite', 'Partite celebri', 'Da rigiocare mossa per mossa.'], ['app-matti', 'Matti', 'Schemi ed esercizi «matto in 1».'], ['app-finali', 'Finali', 'Verdetto controllato sulle tablebase.'], ['app-studio', 'Tattica', 'Trova la mossa, poi leggi la spiegazione.'], ['app-fonti', 'Fonte delle partite', 'chess.com, Lichess o un PGN incollato.']] },
   },
   en: {
@@ -31,7 +31,7 @@ const L = {
     titles: { home: 'AfterMate – Chess analysis & scouting', openings: 'Openings in AfterMate', shots: 'AfterMate – Screenshots' },
     desc: { home: 'Chrome extension: post-game Stockfish analysis, opponent scouting, progress, training and openings. Finished games only.', openings: 'The 30 openings with a guide and a lesson in AfterMate, each with its position.', shots: 'What AfterMate looks like: analysis, scouting, progress, study.' },
     op: { h: 'Openings', lead: 'Thirty openings with a short guide, a lesson and puzzles. The included database also has 3,865 openings and variations, available offline.', w: 'For White', b: 'For Black', famous: 'Most famous', famousNote: 'Our own indicative pick. They appear again below, by colour and level.', deepLink: 'Interactive deep dive', lv: ['Beginner', 'Intermediate', 'Advanced'], board: 'Starting position of' },
-    dd: { nav: 'Deep dives', title: 'AfterMate – The Ruy Lopez: deep dive and exercises', desc: 'The Ruy Lopez: variations explained, interactive boards and exercises.', h: 'The Ruy Lopez', lead: 'Open a variation, step through the moves and read the reason for each one under the board, then press “Your turn” and play them on the board: tap the piece, then the target square.', idea: ['The idea', 'The plan', 'Watch out'], whys: 'Why each move', plan: ['White’s plan', 'Black’s plan', 'Watch out'], traps: 'Traps', puz: 'Find the move', puzName: 'Exercise', nojs: 'JavaScript is needed to play on the board.', js: { try: 'Your turn', turn: 'Your move.', wrong: 'Not the lesson move, try again (▶ shows it).', done: 'Completed. Well done!', also: 'Also good. The lesson plays', start: 'Back to the start', prev: 'Previous move', next: 'Next move', w: 'white', b: 'black', pieces: { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' } } },
+    dd: { nav: 'Deep dives', title: 'AfterMate – The Ruy Lopez: deep dive and exercises', desc: 'The Ruy Lopez: variations explained, interactive boards and exercises.', h: 'The Ruy Lopez', lead: 'Open a variation, step through the moves and read the reason for each one under the board, then press “Your turn” and play them on the board: tap the piece, then the target square.', idea: ['The idea', 'The plan', 'Watch out'], caro: { title: 'AfterMate – The Caro-Kann: deep dive and exercises', desc: 'The Caro-Kann Defence: variations explained move by move, interactive boards and exercises.', h: 'The Caro-Kann Defence' }, whys: 'Why each move', plan: ['White’s plan', 'Black’s plan', 'Watch out'], traps: 'Traps', puz: 'Find the move', puzName: 'Exercise', nojs: 'JavaScript is needed to play on the board.', js: { try: 'Your turn', turn: 'Your move.', wrong: 'Not the lesson move, try again (▶ shows it).', done: 'Completed. Well done!', also: 'Also good. The lesson plays', start: 'Back to the start', prev: 'Previous move', next: 'Next move', w: 'white', b: 'black', pieces: { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' } } },
     sh: { h: 'Screenshots', lead: 'The side panel, tab by tab. Names and games shown are sample data.', items: [['app-analisi', 'Analysis', 'Arrows, evaluation and accuracy for both players.'], ['app-partita-2', 'Best moves', 'The three best moves and the main mistakes.'], ['app-avversario', 'Opponent', 'Profile, recent form and tips.'], ['app-progressi', 'Progress', 'Accuracy over time and what keeps happening.'], ['app-aperture', 'Openings', 'Each opening with its guide.'], ['app-gruppi', 'Variations', 'Grouped variations, with search.'], ['app-partite', 'Famous games', 'Replay them move by move.'], ['app-matti', 'Mates', 'Patterns and “mate in 1” exercises.'], ['app-finali', 'Endings', 'Verdicts checked against tablebases.'], ['app-studio', 'Tactics', 'Find the move, then read why.'], ['app-fonti', 'Game source', 'chess.com, Lichess or a pasted PGN.']] },
   },
 };
@@ -39,11 +39,14 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const other = (lang) => (lang === 'it' ? 'en' : 'it');
 const href = (lang, key) => (key === 'home' && lang === 'it' ? './' : PAGES[lang][key]);
 const url = (lang, key) => SITE + (key === 'home' && lang === 'it' ? '' : PAGES[lang][key]);
+// Gli approfondimenti: una pagina per apertura, la prima è quella raggiunta dal menu.
+const DD = { deep: 'Ruy Lopez', caro: 'Caro-Kann Defense' };
+const ddText = (lang, key) => ({ ...L[lang].dd, ...(key === 'caro' ? L[lang].dd.caro : {}) });
 
 function shell(lang, key, body) {
   const t = L[lang], o = other(lang), coffee = supportUrl(), nav = TEXT[lang].nav;
-  const title = key === 'deep' ? t.dd.title : t.titles[key], desc = key === 'deep' ? t.dd.desc : t.desc[key];
-  const links = [['home', nav[0]], ['openings', nav[1]], ['deep', t.dd.nav], ['shots', nav[2]]].map(([k, label]) => `<a href="${href(lang, k)}"${k === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+  const title = DD[key] ? ddText(lang, key).title : t.titles[key], desc = DD[key] ? ddText(lang, key).desc : t.desc[key];
+  const links = [['home', nav[0]], ['openings', nav[1]], ['deep', t.dd.nav], ['shots', nav[2]]].map(([k, label]) => `<a href="${href(lang, k)}"${k === key || (k === 'deep' && DD[key]) ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url(lang, key)}"><link rel="alternate" hreflang="it" href="${url('it', key)}"><link rel="alternate" hreflang="en" href="${url('en', key)}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}img/${lang === 'en' ? 'en-' : ''}1-analisi.png">
@@ -97,7 +100,7 @@ const moves = (key) => key.split(' ').map((m, i) => (i % 2 ? m : `${i / 2 + 1}.$
 function openings(lang) {
   const t = L[lang].op;
   const group = (side) => Object.entries(GUIDES).filter(([, g]) => g.side === side).sort((a, b) => a[1].level - b[1].level || a[0].localeCompare(b[0]));
-  const card = ([name, g], small) => `<article class="card op">${board(g, `${t.board} ${name}`)}<div><h3>${esc(name)}</h3><p class="tag">${t.lv[g.level - 1]}</p>${small ? '' : `<p class="mv">${esc(moves(g.key))}</p><p>${esc(g[lang][0])}</p>`}${DEEPDIVES[name] ? `<p><a class="more" href="${PAGES[lang].deep}">${t.deepLink} →</a></p>` : ''}</div></article>`;
+  const card = ([name, g], small) => `<article class="card op">${board(g, `${t.board} ${name}`)}<div><h3>${esc(name)}</h3><p class="tag">${t.lv[g.level - 1]}</p>${small ? '' : `<p class="mv">${esc(moves(g.key))}</p><p>${esc(g[lang][0])}</p>`}${DEEPDIVES[name] ? `<p><a class="more" href="${PAGES[lang][Object.keys(DD).find((k) => DD[k] === name)]}">${t.deepLink} →</a></p>` : ''}</div></article>`;
   const up = `<p class="up"><a class="more" href="#main">↑ ${L[lang].top}</a></p>`;
   const section = (side) => `<section class="block" id="${side}"><h2>${t[side]}</h2>${[1, 2, 3].map((n) => `<h3 class="lv">${t.lv[n - 1]}</h3><div class="ops">${group(side).filter(([, g]) => g.level === n).map((x) => card(x)).join('')}</div>`).join('')}${up}</section>`;
   const top = `<section class="block" id="famous"><h2>${t.famous}</h2><p class="small">${t.famousNote}</p><div class="ops">${FAMOUS.map((n) => card([n, GUIDES[n]], true)).join('')}</div></section>`;
@@ -120,8 +123,8 @@ function puzzleEx(p) {
   return { pos: [start, c.fen().split(' ')[0]], san: [r.san], uci: [r.from + r.to], also: p.good.map((g) => g.slice(0, 4)).filter((g) => g !== r.from + r.to), side, first: side, offset: p.ply - 1, from: 0 };
 }
 
-function deep(lang) {
-  const t = L[lang].dd, name = 'Ruy Lopez', d = DEEPDIVES[name], g = GUIDES[name];
+function deep(lang, key) {
+  const t = ddText(lang, key), name = DD[key], d = DEEPDIVES[name], g = GUIDES[name];
   const exercise = (title, ex, body) => `<details class="exd"><summary>${esc(title)}</summary>${body}<div data-ex="${esc(JSON.stringify(ex))}"><p class="mv">${esc(ex.offset ? ex.san.join(' ') : moves(ex.san.join(' ')))}</p></div></details>`;
   const plans = (x) => ['w', 'b', 'x'].map((k, i) => (x[k] ? `<p><b>${t.plan[i]}.</b> ${esc(x[k][lang])}</p>` : '')).join('');
   const line = (x) => {
@@ -130,7 +133,8 @@ function deep(lang) {
     const list = `<details class="whys"><summary>${t.whys}</summary><ul>${ex.why.map((w, i) => (w ? `<li><b>${Math.floor(i / 2) + 1}${i % 2 ? '...' : '.'}${esc(ex.san[i])}</b> ${esc(w)}</li>` : '')).join('')}</ul></details>`;
     return exercise(x.name[lang], ex, `<p>${esc(x[lang])}</p>${plans(x)}${list}`);
   };
-  return shell(lang, 'deep', `<article class="dd"><section class="intro"><h1>${t.h}</h1><p class="lead">${t.lead}</p><noscript><p>${t.nojs}</p></noscript></section>
+  const pick = Object.entries(DD).map(([k, n]) => `<a class="btn${k === key ? '' : ' alt'}" href="${PAGES[lang][k]}"${k === key ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  return shell(lang, key, `<article class="dd"><section class="intro"><h1>${t.h}</h1><p class="lead">${t.lead}</p><p>${pick}</p><noscript><p>${t.nojs}</p></noscript></section>
 <ul class="facts">${g[lang].map((x, i) => `<li class="card"><b>${t.idea[i]}</b><p>${esc(x)}</p></li>`).join('')}</ul>
 ${d.sections.map((s) => `<h2>${esc(s.name[lang])}</h2>${s.items.map(line).join('')}`).join('\n')}
 <h2>${t.traps}</h2>${(LESSONS[name].traps || []).map((x) => exercise(x.name[lang], lineEx(x.line, x.side), `<p>${esc(x[lang])}</p>`)).join('')}
@@ -147,7 +151,7 @@ function shots(lang) {
 
 export function buildSite() {
   const out = {};
-  for (const lang of ['it', 'en']) { out[PAGES[lang].home] = home(lang); out[PAGES[lang].openings] = openings(lang); out[PAGES[lang].shots] = shots(lang); out[PAGES[lang].deep] = deep(lang); }
+  for (const lang of ['it', 'en']) { out[PAGES[lang].home] = home(lang); out[PAGES[lang].openings] = openings(lang); out[PAGES[lang].shots] = shots(lang); for (const k of Object.keys(DD)) out[PAGES[lang][k]] = deep(lang, k); }
   return out;
 }
 

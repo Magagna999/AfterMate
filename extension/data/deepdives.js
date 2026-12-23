@@ -880,5 +880,393 @@ export const DEEPDIVES = {
     ]
    }
   ]
+ },
+ "Caro-Kann Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6"
+   },
+   {
+    "white": true,
+    "line": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "Core ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La struttura ...c6 e ...d5",
+       "en": "The ...c6 and ...d5 structure"
+      },
+      "line": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5",
+      "side": "b",
+      "it": "Il Nero sfida subito il centro con un pedone difeso, senza chiudere l'alfiere c8. Ottiene una posizione sana, al prezzo di un po' di spazio.",
+      "en": "Black challenges the centre at once with a supported pawn, without shutting in the c8 bishop. The result is a healthy position at the cost of some space.",
+      "w": {
+       "it": "Hai più spazio: sviluppa attivo e usa il tempo prima che il Nero si liberi.",
+       "en": "You have more space: develop actively and use the time before Black frees the game."
+      },
+      "b": {
+       "it": "Alfiere fuori, poi ...e6, sviluppo solido e una rottura con ...c5 o ...e5.",
+       "en": "Bishop out, then ...e6, solid development and a break with ...c5 or ...e5."
+      },
+      "x": {
+       "it": "Giocare ...e6 prima di aver portato fuori l'alfiere c8 rinuncia al vantaggio della Caro-Kann sulla Francese.",
+       "en": "Playing ...e6 before the c8 bishop is out throws away the Caro-Kann's edge over the French."
+      }
+     },
+     {
+      "name": {
+       "it": "La rottura ...c5",
+       "en": "The ...c5 break"
+      },
+      "line": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7",
+      "side": "b",
+      "it": "Contro un centro in d4 la leva ...c5 è lo strumento principale per liberarsi.",
+      "en": "Against a centre on d4 the ...c5 lever is the main way to free the game.",
+      "w": {
+       "it": "Tieni d4 sostenuto con Be3 e c3 e controlla le case liberate.",
+       "en": "Keep d4 supported with Be3 and c3 and control the squares that open up."
+      },
+      "b": {
+       "it": "Attacca la base della catena, poi ...Nc6 e ...Nec6 o ...Nf5.",
+       "en": "Attack the base of the chain, then ...Nc6 with ...Ne7-c6 or ...Nf5."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La Classica e le altre linee con 3.Nc3 o 3.Nd2",
+     "en": "Classical and other lines with 3.Nc3 or 3.Nd2"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Classica (4...Bf5)",
+       "en": "Classical (4...Bf5)"
+      },
+      "line": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bf4 Ngf6 O-O-O Be7",
+      "side": "b",
+      "it": "La linea principale. L'alfiere esce, viene inseguito e alla fine si cambia: il Nero resta senza debolezze.",
+      "en": "The main line. The bishop comes out, is chased and finally traded: Black is left with no weaknesses.",
+      "w": {
+       "it": "Spazio sul lato di re con h4-h5, arrocco lungo e Ne5.",
+       "en": "Kingside space with h4-h5, long castling and Ne5."
+      },
+      "b": {
+       "it": "...e6, ...Ngf6, ...Be7 e arrocco; poi ...c5 per contendere il centro.",
+       "en": "...e6, ...Ngf6, ...Be7 and castle; then ...c5 to contest the centre."
+      },
+      "x": {
+       "it": "Dopo h4 serve ...h6: altrimenti h5 intrappola l'alfiere.",
+       "en": "After h4 you need ...h6: otherwise h5 traps the bishop."
+      }
+     },
+     {
+      "name": {
+       "it": "Karpov (4...Nd7)",
+       "en": "Karpov (4...Nd7)"
+      },
+      "line": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Ng5 Ngf6 Bd3 e6 N1f3 Bd6 Qe2 h6 Ne4 Nxe4 Qxe4",
+      "side": "b",
+      "it": "Il Nero prepara ...Ngf6 per poter riprendere di cavallo senza rovinare i pedoni.",
+      "en": "Black prepares ...Ngf6 so as to recapture with a knight and keep the pawns intact.",
+      "w": {
+       "it": "Ng5 e Bd3 puntano e6 e h7: la posizione è più tagliente di quanto sembri.",
+       "en": "Ng5 and Bd3 aim at e6 and h7: sharper than it looks."
+      },
+      "b": {
+       "it": "Prima ...e6 e ...Bd6, solo dopo ...h6.",
+       "en": "First ...e6 and ...Bd6, and only then ...h6."
+      },
+      "x": {
+       "it": "...h6 troppo presto permette Nxe6, e Nd6 è matto se dopo Qe2 giochi ...Ngf6.",
+       "en": "An early ...h6 allows Nxe6, and after Qe2 the move ...Ngf6 runs into Nd6 mate."
+      }
+     },
+     {
+      "name": {
+       "it": "4...Nf6 con 5...exf6",
+       "en": "4...Nf6 with 5...exf6"
+      },
+      "line": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6 c3 Bd6 Bd3 O-O Qc2 Re8+",
+      "side": "b",
+      "it": "Il Nero accetta una struttura meno buona nei finali in cambio di sviluppo facile e re sicuro.",
+      "en": "Black accepts a worse endgame structure for easy development and a safe king.",
+      "w": {
+       "it": "La maggioranza di pedoni sul lato di donna è il tuo vantaggio a lungo termine.",
+       "en": "The queenside pawn majority is your long-term asset."
+      },
+      "b": {
+       "it": "Pezzi attivi, torre sulla colonna e, arrocco corto robusto.",
+       "en": "Active pieces, a rook on the e-file and a sturdy short castle."
+      }
+     },
+     {
+      "name": {
+       "it": "4...Nf6 con 5...gxf6",
+       "en": "4...Nf6 with 5...gxf6"
+      },
+      "line": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6 c3 Bf5 Nf3 e6 g3 Qc7",
+      "side": "b",
+      "it": "Scelta ambiziosa: colonna g aperta e arrocco lungo, per giocare a vincere. Il motore preferisce un po' il Bianco.",
+      "en": "An ambitious choice: an open g-file and long castling, playing for a win. Engines slightly prefer White.",
+      "w": {
+       "it": "Fianchetto in g2 o sviluppo rapido; il re nero in h non è sicuro.",
+       "en": "Fianchetto on g2 or develop fast; the black kingside is not safe."
+      },
+      "b": {
+       "it": "...Bf5, ...e6, ...Nd7 e arrocco lungo.",
+       "en": "...Bf5, ...e6, ...Nd7 and long castling."
+      },
+      "x": {
+       "it": "Arroccare corto espone il re sulle linee aperte.",
+       "en": "Castling short leaves the king on open lines."
+      }
+     },
+     {
+      "name": {
+       "it": "Trappola: il sacrificio in e6",
+       "en": "Trap: the sacrifice on e6"
+      },
+      "line": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Ng5 Ngf6 Bd3 e6 N1f3 h6 Nxe6 Qe7 O-O fxe6 Bg6+ Kd8 Bf4",
+      "side": "w",
+      "it": "Il sacrificio con cui Deep Blue batté Kasparov nel 1997: il re nero resta al centro e i pezzi si intralciano.",
+      "en": "The sacrifice Deep Blue used to beat Kasparov in 1997: the black king is stuck in the centre and the pieces trip over each other.",
+      "w": {
+       "it": "Nxe6, poi O-O e Bg6+ con forte compenso.",
+       "en": "Nxe6, then O-O and Bg6+ with strong compensation."
+      },
+      "b": {
+       "it": "Gioca ...Bd6 prima di ...h6 ed eviti tutto.",
+       "en": "Play ...Bd6 before ...h6 and none of it happens."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La Variante di spinta (3.e5)",
+     "en": "The Advance Variation (3.e5)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Sistema Short (4.Nf3 e Be2)",
+       "en": "Short system (4.Nf3 and Be2)"
+      },
+      "line": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7 O-O Ne7 Nbd2 h6",
+      "side": "b",
+      "it": "La risposta moderna più giocata: il Bianco sviluppa con calma e conta sullo spazio.",
+      "en": "The most popular modern answer: White develops quietly and relies on space.",
+      "w": {
+       "it": "O-O, Nbd2 e c3 o c4 a seconda della disposizione nera.",
+       "en": "O-O, Nbd2 and c3 or c4 depending on Black's setup."
+      },
+      "b": {
+       "it": "...Nd7, ...Ne7 e poi ...c5; con ...h6 l'alfiere ha h7.",
+       "en": "...Nd7, ...Ne7 and then ...c5; ...h6 keeps h7 for the bishop."
+      }
+     },
+     {
+      "name": {
+       "it": "Attacco con g4 (4.Nc3 e 5.g4)",
+       "en": "g4 attack (4.Nc3 and 5.g4)"
+      },
+      "line": "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 h4 h5",
+      "side": "w",
+      "it": "Il Bianco caccia l'alfiere con guadagno di spazio. Molto tagliente, per entrambi.",
+      "en": "White chases the bishop, gaining space. Very sharp for both sides.",
+      "w": {
+       "it": "g4, Nge2 e h4: minacci di chiudere l'alfiere.",
+       "en": "g4, Nge2 and h4: you threaten to trap the bishop."
+      },
+      "b": {
+       "it": "Colpisci il centro con ...c5 e rispondi a h4 con ...h5.",
+       "en": "Hit the centre with ...c5 and meet h4 with ...h5."
+      },
+      "x": {
+       "it": "Passività: se non contrattacchi al centro, lo spazio bianco diventa un attacco.",
+       "en": "Passivity: without a central counter, White's space turns into an attack."
+      }
+     },
+     {
+      "name": {
+       "it": "Spinta con 4.h4",
+       "en": "Advance with 4.h4"
+      },
+      "line": "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7",
+      "side": "w",
+      "it": "Il Bianco guadagna spazio sul lato di re prima di decidere il resto.",
+      "en": "White grabs kingside space before deciding the rest.",
+      "w": {
+       "it": "c4 sfida d5 e l'alfiere in f5 può diventare un bersaglio.",
+       "en": "c4 challenges d5 and the f5 bishop may become a target."
+      },
+      "b": {
+       "it": "...h5 ferma il pedone; poi ...e6, ...Ne7 e sviluppo.",
+       "en": "...h5 stops the pawn; then ...e6, ...Ne7 and development."
+      }
+     },
+     {
+      "name": {
+       "it": "3...c5, la rottura immediata",
+       "en": "3...c5, the immediate break"
+      },
+      "line": "e4 c6 d4 d5 e5 c5 dxc5 e6 Be3 Nd7 Bb5 Qc7",
+      "side": "b",
+      "it": "Il Nero attacca d4 subito, rinunciando allo sviluppo di f5 per giocare attivo.",
+      "en": "Black attacks d4 at once, giving up the ...Bf5 setup for active play.",
+      "w": {
+       "it": "Difendi il pedone c5 per guadagnare tempi, o restituiscilo per sviluppare.",
+       "en": "Hold c5 to gain time, or give it back to develop."
+      },
+      "b": {
+       "it": "Recupera c5 con calma: ...Nd7, ...Qc7, ...Bxc5.",
+       "en": "Regain c5 patiently: ...Nd7, ...Qc7, ...Bxc5."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Cambio e Attacco Panov",
+     "en": "Exchange and Panov Attack"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Variante di Cambio (4.Bd3)",
+       "en": "Exchange Variation (4.Bd3)"
+      },
+      "line": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7",
+      "side": "w",
+      "it": "Struttura simmetrica su un lato ma non sull'altro: si gioca con piani chiari.",
+      "en": "A structure that is symmetrical on one side only: the plans are clear.",
+      "w": {
+       "it": "Bd3, c3 e Bf4; poi Nd2, Ngf3 e pressione sul lato di re.",
+       "en": "Bd3, c3 and Bf4; then Nd2, Ngf3 and kingside pressure."
+      },
+      "b": {
+       "it": "...Nc6, ...Nf6, ...Bg4; sul lato di donna spingi ...b5-b4 quando puoi.",
+       "en": "...Nc6, ...Nf6, ...Bg4; on the queenside push ...b5-b4 when you can."
+      },
+      "x": {
+       "it": "Lasciare l'alfiere bianco padrone della diagonale b1-h7 rende pericoloso l'attacco.",
+       "en": "Letting White's bishop rule the b1-h7 diagonal makes the attack dangerous."
+      }
+     },
+     {
+      "name": {
+       "it": "Attacco Panov (4.c4)",
+       "en": "Panov Attack (4.c4)"
+      },
+      "line": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O",
+      "side": "w",
+      "it": "Il Bianco accetta un pedone isolato in d4 in cambio di attività: è il classico mediogioco del pedone di donna isolato.",
+      "en": "White accepts an isolated d4 pawn for activity: the classic isolated queen's pawn middlegame.",
+      "w": {
+       "it": "Re1, Ne5 e attacco sul re finché i pezzi sono sulla scacchiera.",
+       "en": "Re1, Ne5 and a kingside attack while pieces remain on the board."
+      },
+      "b": {
+       "it": "Blocca d5, cambia pezzi e punta al finale contro il pedone isolato.",
+       "en": "Blockade d5, trade pieces and aim for the endgame against the isolani."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Le altre seconde mosse",
+     "en": "Other second moves"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Due Cavalli (2.Nc3 e 3.Nf3)",
+       "en": "Two Knights (2.Nc3 and 3.Nf3)"
+      },
+      "line": "e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6",
+      "side": "b",
+      "it": "Il Bianco sviluppa senza d4. Il cambio in f3 dà al Nero una struttura solidissima.",
+      "en": "White develops without d4. Trading on f3 gives Black a rock-solid structure.",
+      "w": {
+       "it": "Coppia degli alfieri: apri il gioco con d4 al momento giusto.",
+       "en": "You have the bishop pair: open the game with d4 when ready."
+      },
+      "b": {
+       "it": "...e6, ...Nf6, ...Nbd7 e posizione chiusa.",
+       "en": "...e6, ...Nf6, ...Nbd7 and a closed position."
+      },
+      "x": {
+       "it": "Non copiare la Classica: dopo 3...dxe4 4.Nxe4 Bf5 il cavallo va in g3 e l'alfiere soffre.",
+       "en": "Do not copy the Classical: after ...dxe4 Nxe4 Bf5, Ng3 leaves the bishop in trouble."
+      }
+     },
+     {
+      "name": {
+       "it": "Fantasia (3.f3)",
+       "en": "Fantasy (3.f3)"
+      },
+      "line": "e4 c6 d4 d5 f3 e6 Nc3 Bb4",
+      "side": "b",
+      "it": "Il Bianco tiene il centro con il pedone f. Indebolisce però le case attorno al re.",
+      "en": "White holds the centre with the f-pawn, but weakens the squares around the king.",
+      "w": {
+       "it": "Se il Nero prende in e4, riprendi di pedone e sviluppa veloce.",
+       "en": "If Black takes on e4, recapture with the pawn and develop fast."
+      },
+      "b": {
+       "it": "...e6 e ...Bb4 tengono il gioco sotto controllo.",
+       "en": "...e6 and ...Bb4 keep things under control."
+      }
+     },
+     {
+      "name": {
+       "it": "Est-Indiana d'attacco (2.d3)",
+       "en": "King's Indian Attack (2.d3)"
+      },
+      "line": "e4 c6 d3 d5 Nd2 e5 Ngf3 Bd6 g3 Nf6",
+      "side": "b",
+      "it": "Il Bianco evita il confronto immediato. Il Nero può occupare il centro.",
+      "en": "White avoids an immediate clash. Black may take the centre.",
+      "w": {
+       "it": "g3, Bg2, O-O e poi attacco lento sul lato di re.",
+       "en": "g3, Bg2, O-O and a slow kingside attack."
+      },
+      "b": {
+       "it": "...e5 e ...Bd6, sviluppo naturale e spazio.",
+       "en": "...e5 and ...Bd6, natural development and space."
+      }
+     },
+     {
+      "name": {
+       "it": "2.c4",
+       "en": "2.c4"
+      },
+      "line": "e4 c6 c4 d5 exd5 cxd5 cxd5 Nf6 Nc3 Nxd5",
+      "side": "b",
+      "it": "Il Bianco attacca d5 di fianco. Il Nero recupera il pedone con gioco libero.",
+      "en": "White attacks d5 from the side. Black regains the pawn with free play.",
+      "w": {
+       "it": "Sviluppo rapido con Nf3 e d4.",
+       "en": "Fast development with Nf3 and d4."
+      },
+      "b": {
+       "it": "...Nf6 e ...Nxd5 recuperano senza problemi.",
+       "en": "...Nf6 and ...Nxd5 win the pawn back with no trouble."
+      }
+     }
+    ]
+   }
+  ]
  }
 };
