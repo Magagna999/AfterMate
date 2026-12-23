@@ -9292,5 +9292,367 @@ export const DEEPDIVES = {
    "https://en.wikipedia.org/wiki/Bishop%27s_Opening"
   ],
   "models": []
+ },
+ "Petrov's Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 c4 Nb4 Be2 O-O Nc3 Bf5"
+   },
+   {
+    "white": false,
+    "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O Nf6"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Contrattaccare invece di difendere",
+       "en": "Counterattack instead of defending"
+      },
+      "line": "e4 e5 Nf3 Nf6",
+      "side": "b",
+      "it": "Il Nero non difende e5 ma attacca e4: un gioco solido che evita Spagnola, Italiana e Scozzese.",
+      "en": "Rather than defend e5, Black hits e4: a solid approach that avoids the Ruy Lopez, Italian and Scotch.",
+      "w": {
+       "it": "3.Nxe5 o 3.d4 per ottenere un piccolo vantaggio.",
+       "en": "3.Nxe5 or 3.d4 for a small edge."
+      },
+      "b": {
+       "it": "Sviluppo sicuro e parità.",
+       "en": "Safe development and equality."
+      },
+      "x": {
+       "it": "Il Nero non prenda subito e4 con 3...Nxe4: prima 3...d6.",
+       "en": "Do not take on e4 at once: play 3...d6 first."
+      },
+      "h": {
+       "it": "Prende il nome da Aleksandr Petrov; si chiama anche «Partita russa».",
+       "en": "Named after Alexander Petrov; also called the Russian Game."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La variante classica (3.Nxe5 d6)",
+     "en": "Classical Variation (3.Nxe5 d6)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Linea principale con 5.d4",
+       "en": "Main line with 5.d4"
+      },
+      "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 c4 Nb4 Be2 O-O Nc3 Bf5",
+      "side": "w",
+      "it": "Il Bianco vuole scacciare il cavallo e4, al prezzo di qualche concessione strutturale.",
+      "en": "White aims to drive the e4 knight away, at some structural cost.",
+      "w": {
+       "it": "c4, Re1 e pressione su d5.",
+       "en": "c4, Re1 and pressure on d5."
+      },
+      "b": {
+       "it": "...Nc6, ...Be7, ...Nb4 e ...Bf5.",
+       "en": "...Nc6, ...Be7, ...Nb4 and ...Bf5."
+      },
+      "x": {
+       "it": "Il Nero tenga d5 sostenuto.",
+       "en": "Black must keep d5 supported."
+      },
+      "h": {
+       "it": "La 8.c4 è di Carl Jaenisch; 9.Be2 fu resa popolare da Karpov.",
+       "en": "8.c4 is credited to Carl Jaenisch; Karpov popularised 9.Be2."
+      }
+     },
+     {
+      "name": {
+       "it": "L'attacco di Nimzowitsch (5.Nc3)",
+       "en": "The Nimzowitsch Attack (5.Nc3)"
+      },
+      "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O Nf6",
+      "side": "w",
+      "it": "Sviluppo rapido e arrocco lungo per l'attacco.",
+      "en": "Quick development and castling long to attack.",
+      "w": {
+       "it": "Attacco con h4.",
+       "en": "Attack with h4."
+      },
+      "b": {
+       "it": "...Be7, ...O-O e controgioco.",
+       "en": "...Be7, ...O-O and counterplay."
+      },
+      "x": {
+       "it": "Il Bianco non dimentichi il proprio re.",
+       "en": "White should not forget his own king."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 5.Qe2",
+       "en": "The 5.Qe2 line"
+      },
+      "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Qe2 Qe7 d3 Nf6 Bg5 Qxe2+ Bxe2 Be7",
+      "side": "b",
+      "it": "Si cambiano le donne e si va in un finale equilibrato.",
+      "en": "Queens come off and a balanced ending follows.",
+      "w": {
+       "it": "Un piccolo vantaggio di spazio.",
+       "en": "A small space edge."
+      },
+      "b": {
+       "it": "...Qe7 e cambio delle donne.",
+       "en": "...Qe7 and trading queens."
+      },
+      "x": {
+       "it": "Il Nero non perda tempo col cavallo.",
+       "en": "Black should not waste tempi with the knight."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante Karklins–Martinovsky (4.Nd3)",
+       "en": "The Karklins–Martinovsky (4.Nd3)"
+      },
+      "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nd3 Nxe4 Qe2 Qe7 Nf4 Nc6",
+      "side": "w",
+      "it": "Una deviazione originale: il cavallo va in d3.",
+      "en": "An original sideline: the knight goes to d3.",
+      "w": {
+       "it": "Nf4 e gioco su d5.",
+       "en": "Nf4 and play against d5."
+      },
+      "b": {
+       "it": "...Nc6 e sviluppo.",
+       "en": "...Nc6 and development."
+      },
+      "x": {
+       "it": "Comparve nel mondiale 2018.",
+       "en": "It appeared in the 2018 world championship."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La variante di Steinitz (3.d4)",
+     "en": "Steinitz Variation (3.d4)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Con 3...Nxe4",
+       "en": "With 3...Nxe4"
+      },
+      "line": "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5 Nxe5 Nd7 Nxd7 Bxd7 O-O Bd6",
+      "side": "w",
+      "it": "Il Bianco sfida il cavallo al centro.",
+      "en": "White challenges the knight in the centre.",
+      "w": {
+       "it": "Sviluppo e centro.",
+       "en": "Development and the centre."
+      },
+      "b": {
+       "it": "...d5, ...Nd7 e sviluppo.",
+       "en": "...d5, ...Nd7 and development."
+      },
+      "x": {
+       "it": "Il Nero non lasci il cavallo e4 senza sostegno.",
+       "en": "Black should keep the e4 knight supported."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 3...exd4",
+       "en": "With 3...exd4"
+      },
+      "line": "e4 e5 Nf3 Nf6 d4 exd4 e5 Ne4 Qxd4 d5 exd6 Nxd6 Nc3 Nc6 Qf4 g6",
+      "side": "w",
+      "it": "Il Bianco spinge e5 e riprende d4 con la donna.",
+      "en": "White pushes e5 and recaptures on d4 with the queen.",
+      "w": {
+       "it": "Spazio e attività.",
+       "en": "Space and activity."
+      },
+      "b": {
+       "it": "...d5 e fianchetto.",
+       "en": "...d5 and a fianchetto."
+      },
+      "x": {
+       "it": "Il Nero scacci la donna con tempo.",
+       "en": "Black should chase the queen with tempo."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Deviazioni e insidie",
+     "en": "Sidelines and traps"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "L'errore 3...Nxe4",
+       "en": "The 3...Nxe4 mistake"
+      },
+      "line": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Qe7 Qxe4 d6 d4 dxe5 dxe5 Nc6",
+      "side": "w",
+      "it": "Dopo 3...Nxe4 4.Qe2 il Nero resta indietro di materiale o di sviluppo.",
+      "en": "After 3...Nxe4 4.Qe2 Black is left behind in material or development.",
+      "w": {
+       "it": "Qe2 subito.",
+       "en": "Qe2 at once."
+      },
+      "b": {
+       "it": "Giocare 3...d6 prima di prendere e4.",
+       "en": "Play 3...d6 before taking e4."
+      },
+      "x": {
+       "it": "Il Nero non copi senza pensare.",
+       "en": "Black should not copy blindly."
+      }
+     },
+     {
+      "name": {
+       "it": "Il Gambetto Cochrane (4.Nxf7)",
+       "en": "The Cochrane Gambit (4.Nxf7)"
+      },
+      "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 Kxf7 d4 g6 Nc3 Kg7",
+      "side": "w",
+      "it": "Un cavallo per due pedoni e il re nero in mezzo.",
+      "en": "A knight for two pawns with the black king exposed.",
+      "w": {
+       "it": "Attacco con d4 e Nc3.",
+       "en": "Attack with d4 and Nc3."
+      },
+      "b": {
+       "it": "...g6, ...Kg7 e consolidare.",
+       "en": "...g6, ...Kg7 and consolidate."
+      },
+      "x": {
+       "it": "Con difesa precisa il Nero è meglio.",
+       "en": "With accurate defence Black is better."
+      }
+     },
+     {
+      "name": {
+       "it": "La Partita dei Tre Cavalli (3.Nc3 Bb4)",
+       "en": "The Three Knights (3.Nc3 Bb4)"
+      },
+      "line": "e4 e5 Nf3 Nf6 Nc3 Bb4 Nxe5 O-O Be2 Re8 Nd3 Bxc3 dxc3 Nxe4 O-O d6",
+      "side": "b",
+      "it": "Il Nero inchioda e riprende e4 dopo lo scambio.",
+      "en": "Black pins and wins back e4 after the exchange.",
+      "w": {
+       "it": "Sviluppo e coppia degli alfieri.",
+       "en": "Development and the bishop pair."
+      },
+      "b": {
+       "it": "...Bb4, ...O-O e ...Re8.",
+       "en": "...Bb4, ...O-O and ...Re8."
+      },
+      "x": {
+       "it": "Può trasporre nei Quattro Cavalli con 3...Nc6.",
+       "en": "It can transpose to the Four Knights with 3...Nc6."
+      }
+     },
+     {
+      "name": {
+       "it": "La via del Boden–Kieseritzky (3.Bc4)",
+       "en": "The Boden–Kieseritzky path (3.Bc4)"
+      },
+      "line": "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6",
+      "side": "w",
+      "it": "Un gambetto contro la Petrov: il Bianco offre il pedone e4.",
+      "en": "A gambit against the Petrov: White offers the e4 pawn.",
+      "w": {
+       "it": "Sviluppo per un pedone.",
+       "en": "Development for a pawn."
+      },
+      "b": {
+       "it": "...Nxc3 e ...f6 per difendere.",
+       "en": "...Nxc3 and ...f6 to defend."
+      },
+      "x": {
+       "it": "Il Nero non abbia paura: ha un pedone in più.",
+       "en": "Black is a pawn up and should stay calm."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Ha una lunga storia ma fu resa popolare a metà Ottocento dal russo Aleksandr Petrov.",
+    "en": "It has a long history but was popularised in the mid-19th century by Alexander Petrov."
+   },
+   {
+    "it": "Le ricerche di Petrov e di Carl Jaenisch spiegano il nome «Partita russa».",
+    "en": "The work of Petrov and Carl Jaenisch gave rise to the name Russian Game."
+   },
+   {
+    "it": "Ha fama di apertura patta, ma contiene linee molto taglienti.",
+    "en": "It has a drawish reputation but includes very sharp lines."
+   },
+   {
+    "it": "L'hanno adottata i campioni Smyslov, Petrosian, Karpov e Kramnik, oltre a Caruana.",
+    "en": "World champions Smyslov, Petrosian, Karpov and Kramnik adopted it, as has Caruana."
+   },
+   {
+    "it": "Caruana la usò più volte nel mondiale 2018 contro Carlsen.",
+    "en": "Caruana used it several times in the 2018 world championship against Carlsen."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Petrov%27s_Defence",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_2018"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Carlsen – Caruana, mondiale 2018 (partita 11)",
+     "en": "Carlsen – Caruana, world championship 2018 (game 11)"
+    },
+    "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O Nf6 Bd3 c5 Rhe1 Be6 Kb1 Qa5 c4 Qxd2 Bxd2 h6 Nh4 Rfe8 Ng6 Ng4 Nxe7+ Rxe7 Re2 Ne5 Bf4 Nxd3 Rxd3 Rd7 Rxd6 Rxd6 Bxd6 Rd8 Rd2 Bxc4 Kc1 b6 Bf4 Rxd2 Kxd2 a6 a3 Kf8 Bc7 b5 Bd6+ Ke8 Bxc5 h5 Ke3 Kd7 Kd4 g6 g3 Be2 Bf8 Kc6 b3 Bd1 Kd3 Bg4 c4 Be6 Kd4 bxc4 bxc4 Bg4 c5 Be6 Bh6 Bd5 Be3 Be6 Ke5 Bd5 Kf4 Be6 Kg5 Bd5 g4 hxg4 Kxg4 Ba2 Kg5 Bb3 Kf6 Ba2 h4 Bb3 f4 Ba2 Ke7 Bb3 Kf6 Ba2 f5 Bb1 Bf2 Bc2",
+    "side": "b",
+    "it": "Caruana tiene l'attacco di Nimzowitsch e pareggia.",
+    "en": "Caruana holds the Nimzowitsch Attack and draws.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2018",
+    "notes": {
+     "9": [
+      "5.Nc3: l'attacco di Nimzowitsch.",
+      "5.Nc3: the Nimzowitsch Attack."
+     ],
+     "17": [
+      "9.O-O-O: il Bianco arrocca lungo.",
+      "9.O-O-O: White castles long."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Carlsen – Caruana, mondiale 2018 (partita 6)",
+     "en": "Carlsen – Caruana, world championship 2018 (game 6)"
+    },
+    "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nd3 Nxe4 Qe2 Qe7 Nf4 Nc6 Nd5 Nd4 Nxe7 Nxe2 Nd5 Nd4 Na3 Ne6 f3 N4c5 d4 Nd7 c3 c6 Nf4 Nb6 Bd3 d5 Nc2 Bd6 Nxe6 Bxe6 Kf2 h5 h4 Nc8 Ne3 Ne7 g3 c5 Bc2 O-O Rd1 Rfd8 Ng2 cxd4 cxd4 Rac8 Bb3 Nc6 Bf4 Na5 Rdc1 Bb4 Bd1 Nc4 b3 Na3 Rxc8 Rxc8 Rc1 Nb5 Rxc8+ Bxc8 Ne3 Nc3 Bc2 Ba3 Bb8 a6 f4 Bd7 f5 Bc6 Bd1 Bb2 Bxh5 Ne4+ Kg2 Bxd4 Bf4 Bc5 Bf3 Nd2 Bxd5 Bxe3 Bxc6 Bxf4 Bxb7 Bd6 Bxa6 Ne4 g4 Ba3 Bc4 Kf8 g5 Nc3 b4 Bxb4 Kf3 Na4 Bb5 Nc5 a4 f6 Kg4 Ne4 Kh5 Be1 Bd3 Nd6 a5 Bxa5 gxf6 gxf6 Kg6 Bd8 Kh7 Nf7 Bc4 Ne5 Bd5 Ba5 h5 Bd2 Ba2 Nf3 Bd5 Nd4 Kg6 Bg5 Bc4 Nf3 Kh7 Ne5 Bb3 Ng4 Bc4 Ne3 Bd3 Ng4 Bc4 Nh6 Kg6 Ke7 Bb3 Kd6 Bc2 Ke5 Bd3 Kf4 Bc2 Ng4 Bb3 Ne3 h6 Bxh6",
+    "side": "b",
+    "it": "La Karklins–Martinovsky: una patta di 80 mosse.",
+    "en": "The Karklins–Martinovsky: an 80-move draw.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2018",
+    "notes": {
+     "7": [
+      "4.Nd3: la deviazione.",
+      "4.Nd3: the sideline."
+     ]
+    }
+   }
+  ]
  }
 };
