@@ -8,7 +8,7 @@ import { t, getLang } from '../i18n.js';
 import { addLine, byColor, clean, hasLine, removeLine } from '../repertoire.js';
 import { lineItems, puzzleItems } from '../training.js';
 
-let ltr = {}, gtr = {}, guides = {}, lessons = {}, puzzles = {}, book = null, cur = null, focus = null, rep = [], fq = '';      // famiglia aperta e variante da evidenziare
+let famous = [], deep = {}, ltr = {}, gtr = {}, guides = {}, lessons = {}, puzzles = {}, book = null, cur = null, focus = null, rep = [], fq = '';      // famiglia aperta e variante da evidenziare
 const MAX_ROWS = 60;
 
 const loadRep = async () => { rep = clean((await chrome.storage.local.get('rep:lines'))['rep:lines']); };
@@ -89,6 +89,15 @@ function lessonHtml(name, g) {
     + sec('op.lsTraps', (l.traps || []).map((x, i) => item(x.line, x.side === 'b', tx(x, i, 't', 'n'), t(x.side === 'w' ? 'op.winW' : 'op.winB'), tx(x, i, 't', 'x'))))
     + sec('op.lsDev', (l.dev || []).map((x, i) => item(x.line, flip, tx(x, i, 'd', 'n'), '', tx(x, i, 'd', 'x'))));
 }
+// Approfondimento (data/deepdives.js): sezioni di linee commentate, con il link alla lezione video di origine.
+function deepHtml(name) {
+  const d = deep[name]; if (!d) return '';
+  const lg = getLang() === 'it' ? 'it' : 'en';
+  const item = (x) => `<details class="lineprev lesson" data-line="${esc(x.line)}" data-flip="${x.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(x.name[lg])}</span></summary><div class="mini"></div><p class="lsnote">${esc(x[lg])}</p><p class="ev small"><a href="https://youtu.be/${esc(x.video)}" target="_blank" rel="noopener">${t('op.deepVideo')}</a></p></details>`;
+  return `<div class="card"><h4>${icon('book', 14)}${t('op.deepTitle')}</h4><p class="ev small">${t('op.deepBy', { author: esc(d.author), channel: esc(d.channel) })}</p>
+    ${d.sections.map((s) => `<h5 class="lsh">${esc(s.name[lg])}</h5>${s.items.map(item).join('')}`).join('')}
+    <button type="button" class="btn block" data-deep="${esc(name)}"><span>${t('op.deepTrain')}</span></button></div>`;
+}
 function guideCard(name) {
   const g = guideFor(name); if (!g) return '';
   const lg = getLang(), [idea, plan, watch] = lg === 'it' || lg === 'en' ? g[lg] : (gtr[name]?.[GI[lg]] || g.en);
@@ -116,6 +125,7 @@ function render() {
       out.innerHTML = `<button type="button" class="link" id="op-back">${icon('prev', 14)}<span>${t('op.back')}</span></button>
         <h3 class="oph">${esc(f.name)} <span class="ev">${esc(f.eco)}</span></h3>
         ${guideCard(f.name)}
+        ${deepHtml(f.name)}
         <p class="ev">${t('op.howto')}</p>
         ${f.rows.length > 12 ? `<input id="op-fq" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t('op.filter'))}" aria-label="${esc(t('op.filter'))}" value="${esc(fq)}">` : ''}
         ${groups.map((g) => groupView(g, q)).join('') || `<p class="ev">${t('op.noVar')}</p>`}`;
@@ -127,14 +137,16 @@ function render() {
   const main = book.families.filter((f) => guideFor(f.name));
   const grp = (c) => book.families.filter((f) => f.eco[0] === c && !guideFor(f.name));
   out.innerHTML = `<p class="ev">${t('op.intro', { n: book.size })}</p>${repCard()}`
-    + (main.length ? `<div class="opgroup">${t('op.main')}</div><div class="opfams">${famList(main)}</div>` : '')
+    + [['op.famous', main.filter((f) => famous.includes(f.name))], ...[1, 2, 3].map((n) => [LEVEL[n - 1], main.filter((f) => !famous.includes(f.name) && guideFor(f.name).level === n)])]
+      .map(([k, list]) => (list.length ? `<div class="opgroup">${t(k)}</div><div class="opfams">${famList(list)}</div>` : '')).join('')
     + [['A', 'op.grpA'], ['B', 'op.grpB'], ['C', 'op.grpC'], ['D', 'op.grpD'], ['E', 'op.grpE']].map(([c, k]) => `<div class="opgroup">${t(k)}</div><div class="opfams">${famList(grp(c))}</div>`).join('')
     + `<p class="ev small">${t('op.src')}</p>`;
 }
 
 const GI = { es: 0, de: 1, fr: 2 };
 async function loadData() {
-  [guides, lessons, puzzles] = await Promise.all([import('../data/guides.js').then((m) => m.GUIDES), import('../data/lessons.js').then((m) => m.LESSONS), import('../data/puzzles.js').then((m) => m.PUZZLES)]);
+  deep = (await import('../data/deepdives.js')).DEEPDIVES;
+  [guides, lessons, puzzles] = await Promise.all([import('../data/guides.js').then((m) => { famous = m.FAMOUS; return m.GUIDES; }), import('../data/lessons.js').then((m) => m.LESSONS), import('../data/puzzles.js').then((m) => m.PUZZLES)]);
   if (needsContent(getLang())) [gtr, ltr] = await Promise.all([import('../data/guides-i18n.js').then((m) => m.GUIDES_TR), import('../data/lessons-i18n.js').then((m) => m.LESSONS_TR)]);
 }
 
@@ -172,6 +184,13 @@ $('op-out').addEventListener('click', (e) => {
     const fam = pz.dataset.puz, lg = getLang();
     const items = puzzleItems(puzzles[fam] || [], me(), fam, lg, Date.now(), (p) => puzzleText(p, lessons[fam], ltr[fam], lg));
     saveItems(items).then((full) => { pz.querySelector('span').textContent = t('op.puzDone', { n: items.length }) + full; pz.disabled = true; });
+    return;
+  }
+  const dp = e.target.closest('[data-deep]');
+  if (dp) {   // le due linee consigliate diventano esercizi in Allenati
+    if (!me()) { dp.querySelector('span').textContent = t('p.needMe'); return; }
+    const items = deep[dp.dataset.deep].repertoire.flatMap((x) => lineItems(x.line, x.white, me(), dp.dataset.deep, Date.now(), true));
+    saveItems(items).then((full) => { dp.querySelector('span').textContent = t('op.puzDone', { n: items.length }) + full; dp.disabled = true; });
     return;
   }
   const del = e.target.closest('[data-rep-del]');

@@ -1,6 +1,8 @@
 // Guide brevi per le aperture: idea, piano e cosa evitare, più colore, livello, stile e linea principale.
 // Chiave = famiglia del database Lichess. Scritte per ChessKing (italiano e inglese; le altre lingue mostrano l'inglese).
 // side: w = si gioca col Bianco, b = col Nero · level: 1 principiante, 2 intermedio, 3 avanzato · style: classic|open|solid|positional|dynamic|tactical
+// Le più conosciute, da mettere in evidenza: è una scelta nostra e indicativa, non una statistica.
+export const FAMOUS = ['Italian Game', 'Ruy Lopez', 'Sicilian Defense', 'French Defense', 'Caro-Kann Defense', "Queen's Gambit", 'London System', "King's Indian Defense"];
 export const GUIDES = {
   "Italian Game": {
     side: "w", level: 1, style: "classic", key: "e4 e5 Nf3 Nc6 Bc4 Bc5",
