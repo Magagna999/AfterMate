@@ -8154,5 +8154,382 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Pirc Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6 a4 Nbd7 h3 e5 Be3 Qe7"
+   },
+   {
+    "white": false,
+    "line": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 Na6 O-O c5 d5 Rb8 h3 Nc7"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Lasciare il centro per attaccarlo",
+       "en": "Cede the centre, then undermine it"
+      },
+      "line": "e4 d6 d4 Nf6 Nc3 g6",
+      "side": "b",
+      "it": "Il Nero non contende subito il centro: completa il fianchetto e poi lo colpisce con ...c5 o ...e5.",
+      "en": "Black does not contest the centre at once: he fianchettoes and then strikes with ...c5 or ...e5.",
+      "w": {
+       "it": "Usare il centro e lo spazio.",
+       "en": "Use the centre and space."
+      },
+      "b": {
+       "it": "...Bg7, ...O-O e rottura al momento giusto.",
+       "en": "...Bg7, ...O-O and a timely break."
+      },
+      "x": {
+       "it": "Il Nero non resti passivo: senza rottura soffoca.",
+       "en": "Without a break Black gets squeezed."
+      },
+      "h": {
+       "it": "Prende il nome dal grande maestro jugoslavo (sloveno) Vasja Pirc.",
+       "en": "Named after Yugoslav (Slovenian) grandmaster Vasja Pirc."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Sistema classico (4.Nf3)",
+     "en": "Classical System (4.Nf3)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Con ...c6 ed ...e5",
+       "en": "With ...c6 and ...e5"
+      },
+      "line": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6 a4 Nbd7 h3 e5 Be3 Qe7",
+      "side": "w",
+      "it": "Il Bianco mantiene un centro compatto senza f4.",
+      "en": "White keeps a compact centre without f4.",
+      "w": {
+       "it": "h3, Be3 e gioco al centro.",
+       "en": "h3, Be3 and central play."
+      },
+      "b": {
+       "it": "...c6, ...Nbd7 ed ...e5.",
+       "en": "...c6, ...Nbd7 and ...e5."
+      },
+      "x": {
+       "it": "Il Nero non lasci d5 scoperto dopo ...e5.",
+       "en": "Black should watch d5 after ...e5."
+      },
+      "h": {
+       "it": "La usarono con successo Geller, Karpov e Vasiukov.",
+       "en": "Geller, Karpov and Vasiukov used it successfully."
+      }
+     },
+     {
+      "name": {
+       "it": "Con ...c5 e ...Na6",
+       "en": "With ...c5 and ...Na6"
+      },
+      "line": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c5 d5 Na6 Bf4 Nc7 a4 b6",
+      "side": "b",
+      "it": "Il Nero blocca e gioca sul lato di donna.",
+      "en": "Black takes play to the queenside.",
+      "w": {
+       "it": "d5 e spazio.",
+       "en": "d5 and space."
+      },
+      "b": {
+       "it": "...Na6-c7 e ...b5.",
+       "en": "...Na6-c7 and ...b5."
+      },
+      "x": {
+       "it": "Il Bianco non conceda ...b5 gratis.",
+       "en": "White should not let ...b5 come for free."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Attacco austriaco (4.f4)",
+     "en": "Austrian Attack (4.f4)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La variante di Weiss (6.Bd3)",
+       "en": "The Weiss Variation (6.Bd3)"
+      },
+      "line": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 Na6 O-O c5 d5 Rb8 h3 Nc7",
+      "side": "w",
+      "it": "La linea più ambiziosa: tre pedoni al centro.",
+      "en": "The most ambitious line: a big three-pawn centre.",
+      "w": {
+       "it": "e5 o f5.",
+       "en": "e5 or f5."
+      },
+      "b": {
+       "it": "...Na6, ...c5 e ...b5.",
+       "en": "...Na6, ...c5 and ...b5."
+      },
+      "x": {
+       "it": "Il Nero non sottovaluti e5.",
+       "en": "Black must not underrate e5."
+      },
+      "h": {
+       "it": "Tarrasch la usò con successo nel 1896; Spassky la giocò contro Fischer nel 1972.",
+       "en": "Tarrasch used it with success in 1896; Spassky played it against Fischer in 1972."
+      }
+     },
+     {
+      "name": {
+       "it": "Il contrattacco 5...c5",
+       "en": "The 5...c5 counterattack"
+      },
+      "line": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 c5 Bb5+ Bd7 e5 Ng4 e6 Bxb5",
+      "side": "b",
+      "it": "Una mischia tattica con scacco in b5.",
+      "en": "A tactical melee with a check on b5.",
+      "w": {
+       "it": "e5 ed e6.",
+       "en": "e5 and e6."
+      },
+      "b": {
+       "it": "...Ng4 e attività.",
+       "en": "...Ng4 and activity."
+      },
+      "x": {
+       "it": "Entrambi devono calcolare con precisione.",
+       "en": "Both sides must calculate precisely."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Sistemi con Be3, f3 e Bg5",
+     "en": "Systems with Be3, f3 and Bg5"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il «150 Attack»",
+       "en": "The 150 Attack"
+      },
+      "line": "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2 b5 Bd3 Nbd7 Nf3 e5",
+      "side": "w",
+      "it": "Disposizione facile da giocare: Be3, Qd2 e Bh6.",
+      "en": "An easy set-up to play: Be3, Qd2 and Bh6.",
+      "w": {
+       "it": "Bh6 e arrocco lungo.",
+       "en": "Bh6 and castling long."
+      },
+      "b": {
+       "it": "...c6, ...b5 ed ...e5.",
+       "en": "...c6, ...b5 and ...e5."
+      },
+      "x": {
+       "it": "Il Nero non lasci che Bh6 passi senza controgioco.",
+       "en": "Black needs counterplay against Bh6."
+      },
+      "h": {
+       "it": "Il nome indica che è giocabile bene anche da giocatori di circa 150 ECF.",
+       "en": "The name means even players of about 150 ECF can handle it."
+      }
+     },
+     {
+      "name": {
+       "it": "Il sistema con f3",
+       "en": "The f3 system"
+      },
+      "line": "e4 d6 d4 Nf6 Nc3 g6 f3 Bg7 Be3 c6 Qd2 b5 O-O-O Qa5",
+      "side": "w",
+      "it": "Il Bianco blinda e4 e attacca come nella Sämisch.",
+      "en": "White secures e4 and attacks as in the Sämisch.",
+      "w": {
+       "it": "Be3, Qd2 e O-O-O.",
+       "en": "Be3, Qd2 and O-O-O."
+      },
+      "b": {
+       "it": "...c6, ...b5 e ...Qa5.",
+       "en": "...c6, ...b5 and ...Qa5."
+      },
+      "x": {
+       "it": "Il Bianco non trascuri il proprio re.",
+       "en": "White should watch his own king."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 4.Bg5",
+       "en": "The 4.Bg5 line"
+      },
+      "line": "e4 d6 d4 Nf6 Nc3 g6 Bg5 Bg7 Qd2 h6 Bf4 g5 Be3 Ng4",
+      "side": "w",
+      "it": "L'inchiodatura del cavallo cambia il piano del Nero.",
+      "en": "The pin on the knight changes Black's plan.",
+      "w": {
+       "it": "Qd2 e arrocco lungo.",
+       "en": "Qd2 and castling long."
+      },
+      "b": {
+       "it": "...h6, ...g5 e ...Ng4.",
+       "en": "...h6, ...g5 and ...Ng4."
+      },
+      "x": {
+       "it": "Il Nero non indebolisca troppo il re.",
+       "en": "Black should not over-weaken his king."
+      }
+     },
+     {
+      "name": {
+       "it": "Il fianchetto con g3",
+       "en": "The g3 fianchetto"
+      },
+      "line": "e4 d6 d4 Nf6 Nc3 g6 g3 Bg7 Bg2 O-O Nge2 e5 h3 c6 a4 a5",
+      "side": "w",
+      "it": "Uno schema tranquillo con il re sicuro.",
+      "en": "A quiet scheme with a safe king.",
+      "w": {
+       "it": "Gioco posizionale.",
+       "en": "Positional play."
+      },
+      "b": {
+       "it": "...e5 e ...c6.",
+       "en": "...e5 and ...c6."
+      },
+      "x": {
+       "it": "Il Nero non cerchi complicazioni inutili.",
+       "en": "Black need not force complications."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La difesa ceca (3...c6)",
+     "en": "The Czech Defence (3...c6)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Con ...Qa5",
+       "en": "With ...Qa5"
+      },
+      "line": "e4 d6 d4 Nf6 Nc3 c6 f4 Qa5 Bd3 e5 Nf3 Bg4 Be3 Nbd7",
+      "side": "b",
+      "it": "Il Nero rimanda ...g6 e gioca ...Qa5.",
+      "en": "Black delays ...g6 and plays ...Qa5.",
+      "w": {
+       "it": "Sviluppo e centro.",
+       "en": "Development and centre."
+      },
+      "b": {
+       "it": "...e5 e ...Bg4.",
+       "en": "...e5 and ...Bg4."
+      },
+      "x": {
+       "it": "Il Nero non lasci il re al centro troppo a lungo.",
+       "en": "Black should not leave the king in the centre too long."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Prende il nome da Vasja Pirc, che la giocò spesso dalla fine degli anni '40; in Russia è chiamata anche Pirc–Ufimtsev.",
+    "en": "Named after Vasja Pirc, who played it often from the late 1940s; in Russia it is also called Pirc–Ufimtsev."
+   },
+   {
+    "it": "Nell'Ottocento era considerata irregolare; prese piede dopo la seconda guerra mondiale, anche grazie a Duncan Suttles.",
+    "en": "In the 19th century it was considered irregular; it took off after the Second World War, helped by Duncan Suttles."
+   },
+   {
+    "it": "Comparve per la prima volta in un mondiale nel 1972, con Fischer contro Spassky (partita 17, patta).",
+    "en": "Its first world championship appearance was in 1972, Fischer against Spassky (game 17, a draw)."
+   },
+   {
+    "it": "Kasparov la criticò come poco adatta ai tornei di alto livello.",
+    "en": "Kasparov criticised it as hardly suited to the top level."
+   },
+   {
+    "it": "La partita «immortale di Kasparov» contro Topalov (1999) nacque proprio da una Pirc.",
+    "en": "\"Kasparov's Immortal\" against Topalov (1999) started as a Pirc."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pirc_Defence",
+   "https://en.wikipedia.org/wiki/Kasparov%27s_Immortal",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1978"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Kasparov – Topalov, «l'immortale di Kasparov» (Wijk aan Zee 1999)",
+     "en": "Kasparov – Topalov, Kasparov's Immortal (Wijk aan Zee 1999)"
+    },
+    "line": "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6 f3 b5 Nge2 Nbd7 Bh6 Bxh6 Qxh6 Bb7 a3 e5 O-O-O Qe7 Kb1 a6 Nc1 O-O-O Nb3 exd4 Rxd4 c5 Rd1 Nb6 g3 Kb8 Na5 Ba8 Bh3 d5 Qf4+ Ka7 Rhe1 d4 Nd5 Nbxd5 exd5 Qd6 Rxd4 cxd4 Re7+ Kb6 Qxd4+ Kxa5 b4+ Ka4 Qc3 Qxd5 Ra7 Bb7 Rxb7 Qc4 Qxf6 Kxa3 Qxa6+ Kxb4 c3+ Kxc3 Qa1+ Kd2 Qb2+ Kd1 Bf1 Rd2 Rd7 Rxd7 Bxc4 bxc4 Qxh8 Rd3 Qa8 c3 Qa4+ Ke1 f4 f5 Kc1 Rd2 Qa7",
+    "side": "w",
+    "it": "Il celebre sacrificio di torri e l'inseguimento del re nero fino alla prima traversa.",
+    "en": "The famous rook sacrifices and the king hunt that drags the black king down to the first rank.",
+    "source": "https://en.wikipedia.org/wiki/Kasparov%27s_Immortal",
+    "notes": {
+     "7": [
+      "4.Be3: Kasparov sceglie Be3 e Qd2.",
+      "4.Be3: Kasparov chooses Be3 and Qd2."
+     ],
+     "47": [
+      "24.Rxd4: il primo sacrificio.",
+      "24.Rxd4: the first sacrifice."
+     ],
+     "49": [
+      "25.Re7+: la torre entra in e7.",
+      "25.Re7+: the rook crashes in."
+     ],
+     "87": [
+      "44.Qa7: il Nero abbandona.",
+      "44.Qa7 and Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Karpov – Korchnoi, mondiale 1978 (partita 32)",
+     "en": "Karpov – Korchnoi, world championship 1978 (game 32)"
+    },
+    "line": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c5 d5 Na6 Bf4 Nc7 a4 b6 Re1 Bb7 Bc4 Nh5 Bg5 Nf6 Qd3 a6 Rad1 Rb8 h3 Nd7 Qe3 Ba8 Bh6 b5 Bxg7 Kxg7 Bf1 Nf6 axb5 axb5 Ne2 Bb7 Ng3 Ra8 c3 Ra4 Bd3 Qa8 e5 dxe5 Qxe5 Nxd5 Bxb5 Ra7 Nh4 Bc8 Be2 Be6 c4 Nb4 Qxc5 Qb8 Bf1 Rc8 Qg5 Kh8 Rd2 Nc6 Qh6 Rg8 Nf3 Qf8 Qe3 Kg7 Ng5 Bd7 b4 Qa8 b5 Na5 b6 Rb7",
+    "side": "w",
+    "it": "L'ultima partita del match: Karpov vince il mondiale 6–5 contro la Pirc di Korchnoi.",
+    "en": "The last game of the match: Karpov clinches the title 6–5 against Korchnoi's Pirc.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1978",
+    "notes": {
+     "7": [
+      "4.Nf3: il sistema classico.",
+      "4.Nf3: the Classical System."
+     ],
+     "13": [
+      "Il Bianco spinge d5.",
+      "White pushes d5."
+     ],
+     "49": [
+      "25.e5: la rottura decisiva.",
+      "25.e5: the decisive break."
+     ],
+     "82": [
+      "Korchnoi abbandona.",
+      "Korchnoi resigns."
+     ]
+    }
+   }
+  ]
  }
 };
