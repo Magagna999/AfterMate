@@ -9,6 +9,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Approfondimenti: notizie storiche sulle due aperture e sulle varianti, da Wikipedia con fonti indicate.
 - Sito: tolto il riquadro grande per le donazioni; resta il piccolo link in fondo alle pagine.
 - Corretti alcuni errori nei testi degli approfondimenti e aggiunti gli approfondimenti a README, guide PDF e scheda dello store.
 - Nuovo approfondimento sulla difesa Caro-Kann: 17 varianti commentate mossa per mossa, nell’app e in una pagina del sito.

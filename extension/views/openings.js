@@ -93,11 +93,12 @@ function lessonHtml(name, g) {
 function deepHtml(name) {
   const d = deep[name]; if (!d) return '';
   const lg = getLang() === 'it' ? 'it' : 'en';
-  const plans = (x) => [['w', 'op.planW'], ['b', 'op.planB'], ['x', 'op.gWatch']].map(([k, label]) => (x[k] ? `<p class="lsnote"><b>${t(label)}.</b> ${esc(x[k][lg])}</p>` : '')).join('');
+  const plans = (x) => [['h', 'op.history'], ['w', 'op.planW'], ['b', 'op.planB'], ['x', 'op.gWatch']].map(([k, label]) => (x[k] ? `<p class="lsnote"><b>${t(label)}.</b> ${esc(x[k][lg])}</p>` : '')).join('');
   // Il perché di ogni mossa (data/deepnotes.js), richiudibile.
   const why = (x) => { const m = x.line.split(' '); return `<details class="whys"><summary>${t('op.whys')}</summary><ul>${m.map((san, i) => { const n = whys[name]?.[m.slice(0, i + 1).join(' ')]; return n ? `<li><b>${Math.floor(i / 2) + 1}${i % 2 ? '...' : '.'}${esc(san)}</b> ${esc(n[lg === 'it' ? 0 : 1])}</li>` : ''; }).join('')}</ul></details>`; };
   const item = (x) => `<details class="lineprev lesson" data-line="${esc(x.line)}" data-flip="${x.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(x.name[lg])}</span></summary><div class="mini"></div><p class="lsnote">${esc(x[lg])}</p>${plans(x)}${why(x)}</details>`;
   return `<div class="card"><h4>${icon('book', 14)}${t('op.deepTitle')}</h4>
+    <details class="whys story"><summary>${t('op.story')}</summary>${d.history.map((h) => `<p class="lsnote">${esc(h[lg])}</p>`).join('')}<p class="ev small">${t('op.storySrc')} ${d.sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Wikipedia</a>`).join(', ')} (CC BY-SA 4.0).</p></details>
     ${d.sections.map((s) => `<h5 class="lsh">${esc(s.name[lg])}</h5>${s.items.map(item).join('')}`).join('')}
     <button type="button" class="btn block" data-deep="${esc(name)}"><span>${t('op.deepTrain')}</span></button></div>`;
 }

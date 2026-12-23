@@ -64,3 +64,4 @@ details.exd{background:var(--card);border:1px solid var(--line);border-radius:14
 h3.lv{margin:28px 0 12px;color:var(--muted);font-size:16px;text-transform:uppercase;letter-spacing:.1em}
 #famous .small{margin:0 0 16px;text-align:center}
 details.exd .why{max-width:520px;margin:0 auto;text-align:center;min-height:3.2em;color:var(--fg)}details.exd .whys summary{padding:8px 0}details.exd .whys ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.55;color:var(--muted)}details.exd .whys li{margin:6px 0}details.exd .whys b{margin-right:6px;color:var(--fg)}
+.dd>.card{padding:8px 20px}.dd>.card p{margin:12px 0}

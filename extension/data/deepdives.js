@@ -123,6 +123,10 @@ export const DEEPDIVES = {
       "x": {
        "it": "Non lasciare il cavallo a5 senza futuro se il centro si chiude.",
        "en": "Do not leave the a5 knight without a future if the centre closes."
+      },
+      "h": {
+       "it": "Perfezionata da Michail Cigorin attorno all'inizio del Novecento, fu la difesa principale del Nero alla Spagnola per più di cinquant'anni.",
+       "en": "Refined by Mikhail Chigorin around the turn of the 20th century, it was Black's main defence to the Spanish for more than fifty years."
       }
      },
      {
@@ -145,6 +149,10 @@ export const DEEPDIVES = {
       "x": {
        "it": "d5 del Bianco prima di ...c5 è di solito un errore: ...c6 colpisce il centro.",
        "en": "d5 by White before ...c5 is usually a mistake: ...c6 hits the centre."
+      },
+      "h": {
+       "it": "Gyula Breyer la consigliò già nel 1911, ma non si conoscono sue partite con questa linea. Diventò popolare negli anni Sessanta grazie a Boris Spassky, che nel 1965 a Tbilisi vinse con essa due volte di fila contro Michail Tal.",
+       "en": "Gyula Breyer recommended it as early as 1911, but no game of his with it is known. It became popular in the 1960s thanks to Boris Spassky, who won two games in a row with it against Mikhail Tal in Tbilisi in 1965."
       }
      },
      {
@@ -167,6 +175,10 @@ export const DEEPDIVES = {
       "x": {
        "it": "Ng5 Rf8 Nf3 Re8 porta alla patta per ripetizione: se vuoi vincere col Nero, sappilo prima di scegliere la Zaitsev.",
        "en": "Ng5 Rf8 Nf3 Re8 leads to a repetition draw: if you must win as Black, know this before choosing the Zaitsev."
+      },
+      "h": {
+       "it": "È legata a Igor Zaitsev, per molti anni allenatore di Anatoly Karpov, che ne fece una delle sue armi preferite.",
+       "en": "It is linked to Igor Zaitsev, for many years a trainer of Anatoly Karpov, who made it one of his favourite weapons."
       }
      },
      {
@@ -189,6 +201,10 @@ export const DEEPDIVES = {
       "x": {
        "it": "Giocare ...Nb6 invece di ...Bf6 toglie la pressione su d4 e lascia al Bianco il suo giro di cavallo.",
        "en": "Playing ...Nb6 instead of ...Bf6 removes the pressure on d4 and lets White make the knight manoeuvre."
+      },
+      "h": {
+       "it": "Karpov la giocò più volte nel mondiale del 1990 contro Kasparov, che nella diciottesima partita ottenne un netto vantaggio.",
+       "en": "Karpov played it several times in the 1990 world championship against Kasparov, who obtained a clear advantage against it in game 18."
       }
      },
      {
@@ -225,6 +241,10 @@ export const DEEPDIVES = {
       "b": {
        "it": "...Bd7 sostiene b5 ed evita complicazioni sulla diagonale dell'alfiere in b7.",
        "en": "...Bd7 supports b5 and avoids trouble linked to a bishop on b7."
+      },
+      "h": {
+       "it": "Kasparov la usò nel 1997 nella seconda partita contro il computer Deep Blue, e perse.",
+       "en": "Kasparov used it in game 2 of his 1997 match against the computer Deep Blue, and lost."
       }
      },
      {
@@ -243,6 +263,10 @@ export const DEEPDIVES = {
       "b": {
        "it": "Oggi è soprattutto una sorpresa: se la usi, studia prima le risposte a d4.",
        "en": "Today it is mainly a surprise weapon: if you use it, study the replies to d4 first."
+      },
+      "h": {
+       "it": "Porta il nome di Paul Keres.",
+       "en": "It is named after Paul Keres."
       }
      }
     ]
@@ -321,6 +345,10 @@ export const DEEPDIVES = {
       "x": {
        "it": "Un Bianco che prende altro materiale senza sviluppare il lato di donna viene travolto.",
        "en": "A White who grabs more material without developing the queenside gets overrun."
+      },
+      "h": {
+       "it": "Diventò celebre nel 1918, quando Frank Marshall lo giocò a New York contro José Raúl Capablanca, che riuscì a difendersi e vinse. Fu poi adottato da giocatori come Spassky, Nunn, Adams e Aronian.",
+       "en": "It became famous in 1918, when Frank Marshall played it in New York against José Raúl Capablanca, who found a way through and won. Players such as Spassky, Nunn, Adams and Aronian later adopted it."
       }
      },
      {
@@ -339,6 +367,10 @@ export const DEEPDIVES = {
       "b": {
        "it": "...Bb7 sostiene b5. Se spingi ...b4 con il pedone bianco ancora in c2, la struttura ti è favorevole.",
        "en": "...Bb7 supports b5. If you push ...b4 while White's pawn is still on c2, the structure suits you."
+      },
+      "h": {
+       "it": "Fu per molti anni l'Anti-Marshall più giocata, dopo la vittoria di Kasparov su Nigel Short nel mondiale del 1993.",
+       "en": "It was the most popular Anti-Marshall for many years after Kasparov's win over Nigel Short in the 1993 world championship."
       }
      },
      {
@@ -687,6 +719,10 @@ export const DEEPDIVES = {
       "x": {
        "it": "Il re al centro sembra un problema ma di rado lo è: non avere fretta di \"metterlo al sicuro\".",
        "en": "The king in the centre looks bad but rarely is: there is no rush to tuck it away."
+      },
+      "h": {
+       "it": "Il nome viene dai giocatori di Berlino che la studiarono nell'Ottocento. Zukertort la giocò nel 1886 contro Steinitz, nel primo mondiale ufficiale; dopo decenni di oblio è tornata con Kramnik nel 2000.",
+       "en": "The name comes from the Berlin players who studied it in the 19th century. Zukertort used it in 1886 against Steinitz in the first official world championship; after decades of neglect it returned with Kramnik in 2000."
       }
      },
      {
@@ -879,6 +915,30 @@ export const DEEPDIVES = {
      }
     ]
    }
+  ],
+  "history": [
+   {
+    "it": "Prende il nome da Ruy López de Segura, sacerdote spagnolo del Cinquecento, che studiò questa e altre aperture in un libro di scacchi pubblicato nel 1561, uno dei primi sugli scacchi moderni in Europa.",
+    "en": "It is named after Ruy López de Segura, a 16th-century Spanish priest who studied this and other openings in a chess book published in 1561, one of the first on modern chess in Europe."
+   },
+   {
+    "it": "Divenne davvero popolare solo a metà Ottocento, quando il teorico Carl Jaenisch le dedicò un ampio studio sul periodico Le Palamède (dicembre 1847).",
+    "en": "It only became really popular in the mid-19th century, when the theoretician Carl Jaenisch published a detailed study in Le Palamède (December 1847)."
+   },
+   {
+    "it": "La mossa 3...a6 porta il nome di Paul Morphy, che la usò nel match del 1858 contro Adolf Anderssen, anche se non fu lui a inventarla: se ne parlava già nel 1750. Wilhelm Steinitz invece non la approvava.",
+    "en": "The move 3...a6 is named after Paul Morphy, who used it in his 1858 match against Adolf Anderssen, although he did not invent it: it was mentioned as early as 1750. Wilhelm Steinitz, by contrast, disapproved of it."
+   },
+   {
+    "it": "Nel 2000 Vladimir Kramnik usò la difesa Berlinese nel match mondiale contro Garry Kasparov: da allora è una delle risposte più stimate ai massimi livelli.",
+    "en": "In 2000 Vladimir Kramnik used the Berlin Defence in his world championship match against Garry Kasparov: since then it has been one of the most respected answers at top level."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ruy_Lopez",
+   "https://en.wikipedia.org/wiki/Ruy_L%C3%B3pez_de_Segura",
+   "https://en.wikipedia.org/wiki/Marshall_Attack",
+   "https://en.wikipedia.org/wiki/Berlin_Defence_(chess)"
   ]
  },
  "Caro-Kann Defense": {
@@ -967,6 +1027,10 @@ export const DEEPDIVES = {
       "x": {
        "it": "Dopo h4 serve ...h6: altrimenti h5 intrappola l'alfiere.",
        "en": "After h4 you need ...h6: otherwise h5 traps the bishop."
+      },
+      "h": {
+       "it": "È detta anche variante Capablanca, dal campione del mondo cubano.",
+       "en": "It is also called the Capablanca Variation, after the Cuban world champion."
       }
      },
      {
@@ -989,6 +1053,10 @@ export const DEEPDIVES = {
       "x": {
        "it": "...h6 troppo presto permette il sacrificio Nxe6. Attento anche a 5.Qe2: rispondere ...Ngf6?? prende matto con Nd6.",
        "en": "An early ...h6 allows the Nxe6 sacrifice. Watch 5.Qe2 too: replying ...Ngf6?? is mated by Nd6."
+      },
+      "h": {
+       "it": "La giocò il primo campione del mondo, Wilhelm Steinitz; oggi è nota anche coi nomi di Smyslov e Karpov.",
+       "en": "The first world champion, Wilhelm Steinitz, played it; it is now also known by the names of Smyslov and Karpov."
       }
      },
      {
@@ -1007,6 +1075,10 @@ export const DEEPDIVES = {
       "b": {
        "it": "Pezzi attivi, torre sulla colonna e, arrocco corto robusto.",
        "en": "Active pieces, a rook on the e-file and a sturdy short castle."
+      },
+      "h": {
+       "it": "Nota come variante Tartakower o Korchnoi: Viktor Korchnoi la usò spesso, anche nel suo primo match mondiale con Karpov.",
+       "en": "Known as the Tartakower or Korchnoi Variation: Viktor Korchnoi played it often, including in his first world championship match with Karpov."
       }
      },
      {
@@ -1047,6 +1119,10 @@ export const DEEPDIVES = {
       "b": {
        "it": "Gioca ...Bd6 prima di ...h6 ed eviti tutto.",
        "en": "Play ...Bd6 before ...h6 and none of it happens."
+      },
+      "h": {
+       "it": "È la sesta e ultima partita della rivincita del 1997: il match era sul 2½–2½ e Kasparov si arrese in meno di venti mosse.",
+       "en": "This is the sixth and last game of the 1997 rematch: the score was 2½–2½ and Kasparov resigned in under twenty moves."
       }
      }
     ]
@@ -1073,6 +1149,10 @@ export const DEEPDIVES = {
       "b": {
        "it": "...Nd7, ...Ne7 e poi ...c5; con ...h6 l'alfiere ha h7.",
        "en": "...Nd7, ...Ne7 and then ...c5; ...h6 keeps h7 for the bishop."
+      },
+      "h": {
+       "it": "Resa popolare dal grande maestro inglese Nigel Short, molto vista negli anni Novanta. La spinta 3.e5 fu a lungo considerata inferiore, dopo la sconfitta di Nimzowitsch contro Capablanca a New York nel 1927.",
+       "en": "Popularised by the English grandmaster Nigel Short and often seen in the 1990s. 3.e5 had long been considered inferior after Nimzowitsch's defeat by Capablanca in New York in 1927."
       }
      },
      {
@@ -1095,6 +1175,10 @@ export const DEEPDIVES = {
       "x": {
        "it": "Passività: se non contrattacchi al centro, lo spazio bianco diventa un attacco.",
        "en": "Passivity: without a central counter, White's space turns into an attack."
+      },
+      "h": {
+       "it": "È l'attacco Van der Wiel, di moda negli anni Ottanta e poi caro ad Alexei Shirov.",
+       "en": "This is the Van der Wiel Attack, popular in the 1980s and later favoured by Alexei Shirov."
       }
      },
      {
@@ -1113,6 +1197,10 @@ export const DEEPDIVES = {
       "b": {
        "it": "...h5 ferma il pedone; poi ...e6, ...Ne7 e sviluppo.",
        "en": "...h5 stops the pawn; then ...e6, ...Ne7 and development."
+      },
+      "h": {
+       "it": "Detta variante Tal, perché resa popolare da Michail Tal.",
+       "en": "Called the Tal Variation, as Mikhail Tal popularised it."
       }
      },
      {
@@ -1131,6 +1219,10 @@ export const DEEPDIVES = {
       "b": {
        "it": "Recupera c5 con calma: ...Nd7, ...Qc7, ...Bxc5.",
        "en": "Regain c5 patiently: ...Nd7, ...Qc7, ...Bxc5."
+      },
+      "h": {
+       "it": "Botvinnik la usò nel match del 1961 contro Tal, con esito sfortunato: due patte e una sconfitta.",
+       "en": "Botvinnik used it in his 1961 match against Tal, with poor results: two draws and a loss."
       }
      }
     ]
@@ -1179,6 +1271,10 @@ export const DEEPDIVES = {
       "b": {
        "it": "Blocca d5, cambia pezzi e punta al finale contro il pedone isolato.",
        "en": "Blockade d5, trade pieces and aim for the endgame against the isolani."
+      },
+      "h": {
+       "it": "Porta i nomi di Vasily Panov e del campione del mondo Michail Botvinnik.",
+       "en": "It bears the names of Vasily Panov and world champion Mikhail Botvinnik."
       }
      }
     ]
@@ -1209,6 +1305,10 @@ export const DEEPDIVES = {
       "x": {
        "it": "Non copiare la Classica: dopo 3...dxe4 4.Nxe4 Bf5 il cavallo va in g3 e l'alfiere soffre.",
        "en": "Do not copy the Classical: after ...dxe4 Nxe4 Bf5, Ng3 leaves the bishop in trouble."
+      },
+      "h": {
+       "it": "Il giovane Bobby Fischer la giocava; poi è passata di moda.",
+       "en": "The young Bobby Fischer played it; it has since fallen out of fashion."
       }
      },
      {
@@ -1227,6 +1327,10 @@ export const DEEPDIVES = {
       "b": {
        "it": "...e6 e ...Bb4 tengono il gioco sotto controllo.",
        "en": "...e6 and ...Bb4 keep things under control."
+      },
+      "h": {
+       "it": "È chiamata anche variante Maróczy o Tartakower.",
+       "en": "It is also known as the Maróczy or Tartakower Variation."
       }
      },
      {
@@ -1267,6 +1371,25 @@ export const DEEPDIVES = {
      }
     ]
    }
+  ],
+  "history": [
+   {
+    "it": "Prende il nome dall'inglese Horatio Caro e dall'austriaco Marcus Kann, che la analizzarono nel 1886.",
+    "en": "It is named after the English player Horatio Caro and the Austrian Marcus Kann, who both analysed it in 1886."
+   },
+   {
+    "it": "Kann l'aveva già usata con successo ad Amburgo nel 1885, vincendo in 24 mosse contro Jacques Mieses.",
+    "en": "Kann had already used it with success in Hamburg in 1885, beating Jacques Mieses in 24 moves."
+   },
+   {
+    "it": "Nel Novecento, con l'uso frequente dei maestri, è diventata un grande sistema di difesa.",
+    "en": "During the 20th century, through frequent master play, it grew into a major defensive system."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence",
+   "https://en.wikipedia.org/wiki/Horatio_Caro",
+   "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"
   ]
  }
 };
