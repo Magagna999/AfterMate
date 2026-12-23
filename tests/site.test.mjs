@@ -11,7 +11,10 @@ test('le pagine del sito sono aggiornate (node scripts/build-site.mjs)', () => {
 for (const f of [...Object.keys(buildSite()).map((n) => 'docs/' + n), 'docs/404.html']) {
   test(`${f}: nessuna risorsa esterna, immagini e link locali esistenti`, () => {
     const html = readFileSync(f, 'utf8');
-    assert.doesNotMatch(html, /<(script|iframe)\b/i);
+    assert.doesNotMatch(html, /<iframe\b/i);
+    // solo gli approfondimenti hanno uno script, il nostro (deepdive.js), più il blocco di testi in JSON
+    const scripts = [...html.matchAll(/<script\b[^>]*>/gi)].map((m) => m[0]);
+    assert.deepEqual(scripts, /(approfondimenti|deep-dives)\.html$/.test(f) ? ['<script type="application/json" id="dd-text">', '<script src="deepdive.js">'] : []);
     for (const m of html.matchAll(/(?:src|href)="([^"#]+)(?:#[^"]*)?"/g)) {
       // solo i nostri link e la pagina di donazione
       if (/^https?:/.test(m[1])) { assert.match(m[1], /^https:\/\/(github\.com\/Magagna999\/ChessKing|magagna999\.github\.io\/ChessKing\/|(www\.)?buymeacoffee\.com\/)/, m[1]); continue; }
@@ -19,3 +22,7 @@ for (const f of [...Object.keys(buildSite()).map((n) => 'docs/' + n), 'docs/404.
     }
   });
 }
+
+test('lo script degli approfondimenti non usa rete né memoria del browser', () => {
+  assert.doesNotMatch(readFileSync('docs/deepdive.js', 'utf8'), /fetch\(|XMLHttpRequest|localStorage|sessionStorage|cookie|https?:\/\/|innerHTML|eval\(/);
+});

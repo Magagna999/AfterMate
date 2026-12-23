@@ -2,7 +2,10 @@
 // Testi in scripts/site-text.json; le aperture vengono dalle guide dell'app (extension/data/guides.js).
 //   node scripts/build-site.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
-import { GUIDES } from '../extension/data/guides.js';
+import { GUIDES, FAMOUS } from '../extension/data/guides.js';
+import { LESSONS } from '../extension/data/lessons.js';
+import { PUZZLES } from '../extension/data/puzzles.js';
+import { DEEPDIVES } from '../extension/data/deepdives.js';
 import { Chess } from '../extension/lib/chess.js';
 import { supportUrl } from '../extension/config.js';
 
@@ -12,20 +15,22 @@ export const STORE_URL = '';
 const SITE = 'https://magagna999.github.io/ChessKing/';
 const SOURCE = 'https://github.com/Magagna999/ChessKing';   // la licenza GPL richiede che il sorgente resti raggiungibile
 const TEXT = JSON.parse(readFileSync(new URL('./site-text.json', import.meta.url), 'utf8'));
-const PAGES = { it: { home: 'index.html', openings: 'aperture.html', shots: 'schermate.html', privacy: 'privacy.html' }, en: { home: 'en.html', openings: 'openings.html', shots: 'screenshots.html', privacy: 'privacy-en.html' } };
+const PAGES = { it: { home: 'index.html', openings: 'aperture.html', shots: 'schermate.html', deep: 'approfondimenti.html', privacy: 'privacy.html' }, en: { home: 'en.html', openings: 'openings.html', shots: 'screenshots.html', deep: 'deep-dives.html', privacy: 'privacy-en.html' } };
 const L = {
   it: {
     other: 'English', skip: 'Vai al contenuto', allOpenings: 'Le 30 aperture', top: 'Torna su', coffee: 'Offrimi un caffè', source: 'Codice sorgente (GPL-3.0)',
     titles: { home: 'ChessKing – Analisi e scouting scacchi', openings: 'Le aperture in ChessKing', shots: 'ChessKing – Schermate' },
     desc: { home: 'Estensione per Chrome: analisi post-partita con Stockfish, scouting dell’avversario, progressi, allenamento e aperture. Solo partite terminate.', openings: 'Le 30 aperture con guida e lezione disponibili in ChessKing, con la posizione di ciascuna.', shots: 'Come si presenta ChessKing: analisi, scouting, progressi, studio.' },
-    op: { h: 'Le aperture', lead: 'Trenta aperture con guida breve, lezione e puzzle. In più, nel database sono incluse 3865 aperture e varianti, consultabili anche senza connessione.', w: 'Per il Bianco', b: 'Per il Nero', lv: ['Principiante', 'Intermedio', 'Avanzato'], board: 'Posizione di partenza di' },
+    op: { h: 'Le aperture', lead: 'Trenta aperture con guida breve, lezione e puzzle. In più, nel database sono incluse 3865 aperture e varianti, consultabili anche senza connessione.', w: 'Per il Bianco', b: 'Per il Nero', famous: 'Le più famose', famousNote: 'Una nostra selezione indicativa. Sono ripetute più sotto, divise per colore e livello.', deepLink: 'Approfondimento interattivo', lv: ['Principiante', 'Intermedio', 'Avanzato'], board: 'Posizione di partenza di' },
+    dd: { nav: 'Approfondimenti', title: 'ChessKing – La Spagnola: approfondimento ed esercizi', desc: 'La Spagnola (Ruy Lopez): varianti spiegate, scacchiere interattive ed esercizi.', h: 'La Spagnola (Ruy Lopez)', lead: 'Apri una variante, guarda le mosse una alla volta, poi premi «Prova tu» e giocale sulla scacchiera: tocca il pezzo e poi la casa di arrivo.', idea: ['L’idea', 'Il piano', 'Da evitare'], traps: 'Trappole', puz: 'Trova la mossa', puzName: 'Esercizio', nojs: 'Per giocare sulla scacchiera serve JavaScript.', js: { try: 'Prova tu', turn: 'Tocca a te.', wrong: 'Non è la mossa della lezione, riprova (▶ la mostra).', done: 'Completato. Ben fatto!', also: 'Buona anche questa. La lezione gioca', start: 'Torna all’inizio', prev: 'Mossa precedente', next: 'Mossa successiva', w: 'bianco', b: 'nero', pieces: { p: 'pedone', n: 'cavallo', b: 'alfiere', r: 'torre', q: 'donna', k: 're' } } },
     sh: { h: 'Schermate', lead: 'Il pannello laterale, scheda per scheda. I nomi e le partite mostrati sono dati di esempio.', items: [['app-analisi', 'Analisi', 'Frecce, valutazione e precisione dei due giocatori.'], ['app-partita-2', 'Mosse migliori', 'Le tre mosse migliori e gli errori principali.'], ['app-avversario', 'Avversario', 'Profilo, forma recente e consigli.'], ['app-progressi', 'Progressi', 'Precisione nel tempo e cosa si ripete.'], ['app-aperture', 'Aperture', 'Ogni apertura con la sua guida.'], ['app-gruppi', 'Varianti', 'Varianti raggruppate, con ricerca.'], ['app-partite', 'Partite celebri', 'Da rigiocare mossa per mossa.'], ['app-matti', 'Matti', 'Schemi ed esercizi «matto in 1».'], ['app-finali', 'Finali', 'Verdetto controllato sulle tablebase.'], ['app-studio', 'Tattica', 'Trova la mossa, poi leggi la spiegazione.'], ['app-fonti', 'Fonte delle partite', 'chess.com, Lichess o un PGN incollato.']] },
   },
   en: {
     other: 'Italiano', skip: 'Skip to content', allOpenings: 'The 30 openings', top: 'Back to top', coffee: 'Buy me a coffee', source: 'Source code (GPL-3.0)',
     titles: { home: 'ChessKing – Chess analysis & scouting', openings: 'Openings in ChessKing', shots: 'ChessKing – Screenshots' },
     desc: { home: 'Chrome extension: post-game Stockfish analysis, opponent scouting, progress, training and openings. Finished games only.', openings: 'The 30 openings with a guide and a lesson in ChessKing, each with its position.', shots: 'What ChessKing looks like: analysis, scouting, progress, study.' },
-    op: { h: 'Openings', lead: 'Thirty openings with a short guide, a lesson and puzzles. The included database also has 3,865 openings and variations, available offline.', w: 'For White', b: 'For Black', lv: ['Beginner', 'Intermediate', 'Advanced'], board: 'Starting position of' },
+    op: { h: 'Openings', lead: 'Thirty openings with a short guide, a lesson and puzzles. The included database also has 3,865 openings and variations, available offline.', w: 'For White', b: 'For Black', famous: 'Most famous', famousNote: 'Our own indicative pick. They appear again below, by colour and level.', deepLink: 'Interactive deep dive', lv: ['Beginner', 'Intermediate', 'Advanced'], board: 'Starting position of' },
+    dd: { nav: 'Deep dives', title: 'ChessKing – The Ruy Lopez: deep dive and exercises', desc: 'The Ruy Lopez: variations explained, interactive boards and exercises.', h: 'The Ruy Lopez', lead: 'Open a variation, step through the moves, then press “Your turn” and play them on the board: tap the piece, then the target square.', idea: ['The idea', 'The plan', 'Watch out'], traps: 'Traps', puz: 'Find the move', puzName: 'Exercise', nojs: 'JavaScript is needed to play on the board.', js: { try: 'Your turn', turn: 'Your move.', wrong: 'Not the lesson move, try again (▶ shows it).', done: 'Completed. Well done!', also: 'Also good. The lesson plays', start: 'Back to the start', prev: 'Previous move', next: 'Next move', w: 'white', b: 'black', pieces: { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' } } },
     sh: { h: 'Screenshots', lead: 'The side panel, tab by tab. Names and games shown are sample data.', items: [['app-analisi', 'Analysis', 'Arrows, evaluation and accuracy for both players.'], ['app-partita-2', 'Best moves', 'The three best moves and the main mistakes.'], ['app-avversario', 'Opponent', 'Profile, recent form and tips.'], ['app-progressi', 'Progress', 'Accuracy over time and what keeps happening.'], ['app-aperture', 'Openings', 'Each opening with its guide.'], ['app-gruppi', 'Variations', 'Grouped variations, with search.'], ['app-partite', 'Famous games', 'Replay them move by move.'], ['app-matti', 'Mates', 'Patterns and “mate in 1” exercises.'], ['app-finali', 'Endings', 'Verdicts checked against tablebases.'], ['app-studio', 'Tactics', 'Find the move, then read why.'], ['app-fonti', 'Game source', 'chess.com, Lichess or a pasted PGN.']] },
   },
 };
@@ -36,10 +41,11 @@ const url = (lang, key) => SITE + (key === 'home' && lang === 'it' ? '' : PAGES[
 
 function shell(lang, key, body) {
   const t = L[lang], o = other(lang), coffee = supportUrl(), nav = TEXT[lang].nav;
-  const links = ['home', 'openings', 'shots'].map((k, i) => `<a href="${href(lang, k)}"${k === key ? ' aria-current="page"' : ''}>${nav[i]}</a>`).join('');
+  const title = key === 'deep' ? t.dd.title : t.titles[key], desc = key === 'deep' ? t.dd.desc : t.desc[key];
+  const links = [['home', nav[0]], ['openings', nav[1]], ['deep', t.dd.nav], ['shots', nav[2]]].map(([k, label]) => `<a href="${href(lang, k)}"${k === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(t.titles[key])}</title><meta name="description" content="${esc(t.desc[key])}"><link rel="canonical" href="${url(lang, key)}"><link rel="alternate" hreflang="it" href="${url('it', key)}"><link rel="alternate" hreflang="en" href="${url('en', key)}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(t.titles[key])}"><meta property="og:description" content="${esc(t.desc[key])}"><meta property="og:image" content="${SITE}img/${lang === 'en' ? 'en-' : ''}1-analisi.png">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url(lang, key)}"><link rel="alternate" hreflang="it" href="${url('it', key)}"><link rel="alternate" hreflang="en" href="${url('en', key)}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}img/${lang === 'en' ? 'en-' : ''}1-analisi.png">
 <link rel="icon" href="img/logo.png"><link rel="stylesheet" href="site.css"></head><body>
 <div class="wrap">
 <a class="skip" href="#main">${t.skip}</a>
@@ -90,10 +96,40 @@ const moves = (key) => key.split(' ').map((m, i) => (i % 2 ? m : `${i / 2 + 1}.$
 function openings(lang) {
   const t = L[lang].op;
   const group = (side) => Object.entries(GUIDES).filter(([, g]) => g.side === side).sort((a, b) => a[1].level - b[1].level || a[0].localeCompare(b[0]));
-  const section = (side) => `<section class="block" id="${side}"><h2>${t[side]}</h2><div class="ops">${group(side).map(([name, g]) => `<article class="card op">${board(g, `${t.board} ${name}`)}<div><h3>${esc(name)}</h3><p class="tag">${t.lv[g.level - 1]}</p><p class="mv">${esc(moves(g.key))}</p><p>${esc(g[lang][0])}</p></div></article>`).join('')}</div><p class="up"><a class="more" href="#main">↑ ${L[lang].top}</a></p></section>`;
+  const card = ([name, g], small) => `<article class="card op">${board(g, `${t.board} ${name}`)}<div><h3>${esc(name)}</h3><p class="tag">${t.lv[g.level - 1]}</p>${small ? '' : `<p class="mv">${esc(moves(g.key))}</p><p>${esc(g[lang][0])}</p>`}${DEEPDIVES[name] ? `<p><a class="more" href="${PAGES[lang].deep}">${t.deepLink} →</a></p>` : ''}</div></article>`;
+  const up = `<p class="up"><a class="more" href="#main">↑ ${L[lang].top}</a></p>`;
+  const section = (side) => `<section class="block" id="${side}"><h2>${t[side]}</h2>${[1, 2, 3].map((n) => `<h3 class="lv">${t.lv[n - 1]}</h3><div class="ops">${group(side).filter(([, g]) => g.level === n).map((x) => card(x)).join('')}</div>`).join('')}${up}</section>`;
+  const top = `<section class="block" id="famous"><h2>${t.famous}</h2><p class="small">${t.famousNote}</p><div class="ops">${FAMOUS.map((n) => card([n, GUIDES[n]], true)).join('')}</div></section>`;
   return shell(lang, 'openings', `<section class="intro"><h1>${t.h}</h1><p class="lead">${t.lead}</p><p><a class="btn alt" href="#w">${t.w} (${group('w').length})</a><a class="btn alt" href="#b">${t.b} (${group('b').length})</a></p></section>
+${top}
 ${section('w')}
 ${section('b')}`);
+}
+
+// Un esercizio: tutte le posizioni di una linea, già calcolate (la pagina non deve conoscere le regole).
+// `from` è la semi-mossa da cui si comincia a provare; `side` il colore di chi si esercita.
+function lineEx(line, side) {
+  const c = new Chess(), pos = [c.fen().split(' ')[0]], san = [], uci = [];
+  for (const m of line.split(' ')) { const r = c.move(m); san.push(r.san); uci.push(r.from + r.to); pos.push(c.fen().split(' ')[0]); }
+  return { pos, san, uci, side, first: 'w', offset: 0, from: Math.min(side === 'w' ? 4 : 5, san.length - 1) };
+}
+function puzzleEx(p) {
+  const c = new Chess(p.fen), start = p.fen.split(' ')[0], side = c.turn();
+  const r = c.move(p.san);
+  return { pos: [start, c.fen().split(' ')[0]], san: [r.san], uci: [r.from + r.to], also: p.good.map((g) => g.slice(0, 4)).filter((g) => g !== r.from + r.to), side, first: side, offset: p.ply - 1, from: 0 };
+}
+
+function deep(lang) {
+  const t = L[lang].dd, name = 'Ruy Lopez', d = DEEPDIVES[name], g = GUIDES[name];
+  const exercise = (title, ex, body) => `<details class="exd"><summary>${esc(title)}</summary>${body}<div data-ex="${esc(JSON.stringify(ex))}"><p class="mv">${esc(ex.offset ? ex.san.join(' ') : moves(ex.san.join(' ')))}</p></div></details>`;
+  const line = (x) => exercise(x.name[lang], lineEx(x.line, x.side), `<p>${esc(x[lang])}</p>`);
+  return shell(lang, 'deep', `<article class="dd"><section class="intro"><h1>${t.h}</h1><p class="lead">${t.lead}</p><noscript><p>${t.nojs}</p></noscript></section>
+<ul class="facts">${g[lang].map((x, i) => `<li class="card"><b>${t.idea[i]}</b><p>${esc(x)}</p></li>`).join('')}</ul>
+${d.sections.map((s) => `<h2>${esc(s.name[lang])}</h2>${s.items.map(line).join('')}`).join('\n')}
+<h2>${t.traps}</h2>${(LESSONS[name].traps || []).map((x) => exercise(x.name[lang], lineEx(x.line, x.side), `<p>${esc(x[lang])}</p>`)).join('')}
+<h2>${t.puz}</h2>${PUZZLES[name].map((p, i) => exercise(`${t.puzName} ${i + 1}`, puzzleEx(p), '')).join('')}
+<p class="up"><a class="more" href="#main">↑ ${L[lang].top}</a></p></article>
+<script type="application/json" id="dd-text">${JSON.stringify(t.js).replace(/</g, '\\u003c')}</script><script src="deepdive.js"></script>`);
 }
 
 function shots(lang) {
@@ -104,7 +140,7 @@ function shots(lang) {
 
 export function buildSite() {
   const out = {};
-  for (const lang of ['it', 'en']) { out[PAGES[lang].home] = home(lang); out[PAGES[lang].openings] = openings(lang); out[PAGES[lang].shots] = shots(lang); }
+  for (const lang of ['it', 'en']) { out[PAGES[lang].home] = home(lang); out[PAGES[lang].openings] = openings(lang); out[PAGES[lang].shots] = shots(lang); out[PAGES[lang].deep] = deep(lang); }
   return out;
 }
 
