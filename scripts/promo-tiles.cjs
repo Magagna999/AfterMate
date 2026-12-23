@@ -19,14 +19,13 @@ const page = (w, h, l, big) => `<!doctype html><meta charset="utf-8"><style>
 *{box-sizing:border-box}body{margin:0;width:${w}px;height:${h}px;overflow:hidden;font-family:SG,system-ui,sans-serif;color:#fff;
 background:radial-gradient(${w * .6}px ${h * .9}px at 95% -10%,rgba(255,120,60,.55),transparent 70%),radial-gradient(${w * .6}px ${h}px at -10% 30%,rgba(140,100,255,.6),transparent 70%),#0e1030;position:relative}
 .col{position:absolute;left:${big ? 70 : 28}px;top:${big ? 60 : 24}px;bottom:${big ? 60 : 24}px;width:${big ? 720 : 260}px;display:flex;flex-direction:column;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:${big ? 16 : 10}px;font-size:${big ? 38 : 22}px;font-weight:700}
-.logo img{width:${big ? 64 : 38}px;height:${big ? 64 : 38}px;border-radius:${big ? 16 : 10}px}
+.logo img{display:block;width:${big ? 380 : 190}px;height:auto}
 h1{margin:0;font-size:${big ? 72 : 31}px;line-height:1.08;letter-spacing:-.02em;background:linear-gradient(135deg,#ffd35a,#ff9a3c 55%,#ff5f6d);-webkit-background-clip:text;color:transparent}
 p{margin:0;font:600 ${big ? 24 : 13}px/1.35 system-ui,sans-serif;color:#cfd2ff}
 p b{display:block;color:#fff;font-weight:700;margin-bottom:${big ? 6 : 3}px}
 .shot{position:absolute;border-radius:${big ? 24 : 14}px;box-shadow:0 ${big ? 24 : 12}px ${big ? 60 : 30}px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.18)}
 </style><body>
-<div class="col"><div class="logo"><img src="${img('mascot.png')}"><span>AfterMate</span></div>
+<div class="col"><div class="logo"><img src="${img('wordmark.png')}" alt=""></div>
 <h1>${T[l][0]}</h1><p><b>${T[l][1]}</b>${T[l][2]}</p></div>
 ${big ? `<img class="shot" style="left:850px;top:60px;width:240px" src="${shotImg(l, 'partita-1')}"><img class="shot" style="left:1120px;top:130px;width:240px" src="${shotImg(l, 'avversario')}">`
       : `<img class="shot" style="left:312px;top:24px;width:110px" src="${shotImg(l, 'partita-1')}">`}`;

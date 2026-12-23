@@ -783,3 +783,7 @@ details.opgrp>details.lineprev{margin:6px 8px}
 .lineprev .whys b{margin-right:4px}
 .card>.story{margin-top:10px}.card>.story summary{cursor:pointer}
 .lineprev .moments{margin:8px 0;padding-left:18px}.lineprev .moments li{margin:4px 0}.lineprev .moments .link{display:inline;font-weight:700;padding:2px 0}.lineprev .moments [aria-pressed="true"]{text-decoration:underline}
+
+/* Logo con la scritta nell'intestazione */
+.brand h1{line-height:0;margin-bottom:2px}
+.wordmark{display:block;width:166px;height:auto}
