@@ -6150,5 +6150,413 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Slav Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Qe2 Nbd7 e4 Bg6"
+   },
+   {
+    "white": false,
+    "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 a6 c5 Bf5 Bf4 Nbd7 h3 e6 e3 Be7"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La struttura slava",
+       "en": "The Slav structure"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4",
+      "side": "b",
+      "it": "Il Nero sostiene d5 con il pedone c anziché con e6, così l'alfiere c8 resta libero. Più tardi può prendere in c4 e difendere con ...b5.",
+      "en": "Black supports d5 with the c-pawn rather than ...e6, so the c8 bishop stays free. Later he may take on c4 and defend with ...b5.",
+      "w": {
+       "it": "Sviluppare, recuperare c4 e spingere e4.",
+       "en": "Develop, regain c4 and push e4."
+      },
+      "b": {
+       "it": "...dxc4 al momento giusto e ...Bf5.",
+       "en": "...dxc4 at the right time and ...Bf5."
+      },
+      "x": {
+       "it": "Il Nero non giochi ...Bf5 troppo presto contro Qb3.",
+       "en": "Black should not play ...Bf5 too early, or Qb3 hits."
+      },
+      "h": {
+       "it": "La menzionò Polerio nel 1590; la studiarono a fondo dagli anni '20.",
+       "en": "Mentioned by Polerio in 1590, it was studied in depth from the 1920s."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La Slava Aperta (4...dxc4)",
+     "en": "The Open Slav (4...dxc4)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La variante ceca con 5...Bf5",
+       "en": "The Czech Variation with 5...Bf5"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Qe2 Nbd7 e4 Bg6",
+      "side": "b",
+      "it": "La linea classica: il Nero prende in c4, sviluppa l'alfiere in f5 e poi ...e6.",
+      "en": "The classical line: Black takes on c4, develops the bishop to f5 and then ...e6.",
+      "w": {
+       "it": "e4 e centro forte.",
+       "en": "e4 and a strong centre."
+      },
+      "b": {
+       "it": "...Bb4, ...Nbd7 e ...Bg6.",
+       "en": "...Bb4, ...Nbd7 and ...Bg6."
+      },
+      "x": {
+       "it": "Il Nero non perda di vista e4-e5.",
+       "en": "Black should watch for e4-e5."
+      },
+      "h": {
+       "it": "È la variante centrale dei mondiali Alekhine–Euwe del 1935.",
+       "en": "It was central to the 1935 Alekhine–Euwe world championship."
+      }
+     },
+     {
+      "name": {
+       "it": "L'attacco di Krause (6.Ne5)",
+       "en": "The Krause Attack (6.Ne5)"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 Ne5 Nbd7 Nxc4 Qc7 g3 e5 dxe5 Nxe5 Bf4 Nfd7 Bg2 Be6",
+      "side": "w",
+      "it": "Il Bianco riprende c4 con il cavallo e costruisce con g3 e Bg2.",
+      "en": "White regains c4 with the knight and builds with g3 and Bg2.",
+      "w": {
+       "it": "Alfieri attivi e pressione al centro.",
+       "en": "Active bishops and central pressure."
+      },
+      "b": {
+       "it": "...Nbd7, ...Qc7 e ...e5.",
+       "en": "...Nbd7, ...Qc7 and ...e5."
+      },
+      "x": {
+       "it": "Il Nero non lasci il cavallo e5 in inchiodatura senza sostegno.",
+       "en": "Black should not leave the e5 knight pinned and unsupported."
+      }
+     },
+     {
+      "name": {
+       "it": "Il gambetto con 5.e4",
+       "en": "The 5.e4 gambit"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e4 b5 e5 Nd5 a4 e6 axb5 Nxc3 bxc3 cxb5",
+      "side": "b",
+      "it": "Il Bianco offre tempo per il pedone; il Nero deve difendere con ...b5.",
+      "en": "White trades time for the pawn; Black must defend with ...b5.",
+      "w": {
+       "it": "Iniziativa al centro e sul lato di donna.",
+       "en": "Initiative in the centre and on the queenside."
+      },
+      "b": {
+       "it": "Tenere il pedone senza perdere lo sviluppo.",
+       "en": "Hold the pawn without falling behind."
+      },
+      "x": {
+       "it": "Il Nero non apra troppo il lato di donna.",
+       "en": "Black should not over-loosen the queenside."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altri sistemi",
+     "en": "Other systems"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La Slava Chebanenko (4...a6)",
+       "en": "The Chebanenko Slav (4...a6)"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 a6 c5 Bf5 Bf4 Nbd7 h3 e6 e3 Be7",
+      "side": "b",
+      "it": "Il Nero gioca ...a6 per preparare ...b5 senza cedere il centro.",
+      "en": "Black plays ...a6 to prepare ...b5 without releasing the centre.",
+      "w": {
+       "it": "c5 per bloccare e spazio.",
+       "en": "c5 to clamp and take space."
+      },
+      "b": {
+       "it": "...Bf5, ...Nbd7 ed ...e6.",
+       "en": "...Bf5, ...Nbd7 and ...e6."
+      },
+      "x": {
+       "it": "Il Nero non resti senza rottura dopo c5.",
+       "en": "Black needs a break after c5."
+      }
+     },
+     {
+      "name": {
+       "it": "La Slava tranquilla (4.e3)",
+       "en": "The Quiet Slav (4.e3)"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6 Nxg6 hxg6 Bd3 Nbd7",
+      "side": "w",
+      "it": "Il Bianco sviluppa senza teoria, e spesso caccia l'alfiere con Nh4.",
+      "en": "White develops without theory and often chases the bishop with Nh4.",
+      "w": {
+       "it": "Coppia degli alfieri e spazio.",
+       "en": "The bishop pair and space."
+      },
+      "b": {
+       "it": "...Bf5, ...e6 e struttura solida.",
+       "en": "...Bf5, ...e6 and a solid structure."
+      },
+      "x": {
+       "it": "Il Bianco non dimentichi il centro inseguendo l'alfiere.",
+       "en": "White should not neglect the centre chasing the bishop."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di Cambio",
+       "en": "The Exchange Variation"
+      },
+      "line": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5 e3 e6 Bb5 Nd7 O-O Be7",
+      "side": "w",
+      "it": "Struttura simmetrica: conta lo sviluppo preciso.",
+      "en": "A symmetrical structure where precise development matters.",
+      "w": {
+       "it": "Bf4, Bb5 e pressione sulla colonna c.",
+       "en": "Bf4, Bb5 and pressure on the c-file."
+      },
+      "b": {
+       "it": "...Bf5, ...e6 e arrocco.",
+       "en": "...Bf5, ...e6 and castling."
+      },
+      "x": {
+       "it": "Il Nero non giochi mosse automatiche: c'è Bb5 con inchiodatura.",
+       "en": "Black should not play on autopilot: Bb5 pins."
+      }
+     },
+     {
+      "name": {
+       "it": "L'errore 3...Bf5",
+       "en": "The 3...Bf5 mistake"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Bf5 cxd5 cxd5 Qb3 Bc8 Nc3 e6",
+      "side": "w",
+      "it": "Dopo 3.Nf3 l'alfiere in f5 è prematuro: 4.cxd5 e 5.Qb3.",
+      "en": "After 3.Nf3 the bishop on f5 is premature: 4.cxd5 and 5.Qb3.",
+      "w": {
+       "it": "cxd5 e Qb3 subito.",
+       "en": "cxd5 and Qb3 at once."
+      },
+      "b": {
+       "it": "Aspettare ...Nf6 prima di ...Bf5.",
+       "en": "Play ...Nf6 before ...Bf5."
+      },
+      "x": {
+       "it": "Il Nero non sviluppi l'alfiere prima di coprire b7.",
+       "en": "Black should not develop the bishop before b7 is covered."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Semi-Slava",
+     "en": "Semi-Slav"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea di Meran",
+       "en": "The Meran line"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7",
+      "side": "b",
+      "it": "Con ...e6 il Nero passa alla Semi-Slava e poi prende in c4 con ...b5.",
+      "en": "With ...e6 Black enters the Semi-Slav, then takes on c4 and pushes ...b5.",
+      "w": {
+       "it": "Centro e spinta e4.",
+       "en": "Centre and e4."
+      },
+      "b": {
+       "it": "...b5, ...Bb7 e ...c5.",
+       "en": "...b5, ...Bb7 and ...c5."
+      },
+      "x": {
+       "it": "Il Nero non rimandi ...c5.",
+       "en": "Black should not delay ...c5."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di Mosca (5.Bg5 h6)",
+       "en": "The Moscow Variation (5.Bg5 h6)"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 h6 Bxf6 Qxf6 e3 Nd7 Bd3 dxc4 Bxc4 g6",
+      "side": "b",
+      "it": "Il Nero cede la struttura tranquilla per la coppia degli alfieri.",
+      "en": "Black takes a slightly static position for the bishop pair.",
+      "w": {
+       "it": "Sviluppo e spazio.",
+       "en": "Development and space."
+      },
+      "b": {
+       "it": "...g6, ...Bg7 e coppia degli alfieri.",
+       "en": "...g6, ...Bg7 and the bishop pair."
+      },
+      "x": {
+       "it": "Il Nero non lasci d5 scoperto.",
+       "en": "Black should keep d5 covered."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Gambetti e deviazioni",
+     "en": "Gambits and sidelines"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Controgambetto di Winawer (3...e5)",
+       "en": "Winawer Countergambit (3...e5)"
+      },
+      "line": "d4 d5 c4 c6 Nc3 e5 cxd5 cxd5 Nf3 e4 Ne5 f6 Qa4+ Nd7 Ng4 Kf7",
+      "side": "b",
+      "it": "Un gambetto aggressivo contro 3.Nc3.",
+      "en": "An aggressive gambit against 3.Nc3.",
+      "w": {
+       "it": "Sviluppo e attenzione al re nero.",
+       "en": "Develop and target the black king."
+      },
+      "b": {
+       "it": "...e4 e attività.",
+       "en": "...e4 and activity."
+      },
+      "x": {
+       "it": "Il Nero non lasci il re in mezzo senza motivo.",
+       "en": "Black should not leave the king in the centre needlessly."
+      }
+     },
+     {
+      "name": {
+       "it": "Il gambetto di Geller (4...dxc4 5.e3 b5)",
+       "en": "The Geller Gambit (4...dxc4 5.e3 b5)"
+      },
+      "line": "d4 d5 c4 c6 Nc3 Nf6 Nf3 dxc4 e3 b5 a4 b4 Na2 e6 Bxc4 Be7",
+      "side": "b",
+      "it": "Il Nero tiene il pedone con ...b5 contro e3.",
+      "en": "Black holds the pawn with ...b5 against e3.",
+      "w": {
+       "it": "a4 e Na2 per riprendere il pedone.",
+       "en": "a4 and Na2 to win it back."
+      },
+      "b": {
+       "it": "...b4 e ...e6, con sviluppo ordinato.",
+       "en": "...b4 and ...e6, with tidy development."
+      },
+      "x": {
+       "it": "Il Nero non trascuri lo sviluppo.",
+       "en": "Black should not neglect development."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "La Slava fu menzionata da Polerio nel 1590 ma studiata a fondo solo dagli anni '20; Steinitz la giocò nel mondiale del 1886.",
+    "en": "Polerio mentioned the Slav in 1590 but it was only explored in depth from the 1920s; Steinitz played it in the 1886 world championship."
+   },
+   {
+    "it": "Molti maestri di origine slava ne svilupparono la teoria: Alapin, Alekhine, Bogoljubov, Vidmar.",
+    "en": "Many masters of Slavic descent developed its theory: Alapin, Alekhine, Bogoljubov, Vidmar."
+   },
+   {
+    "it": "Fu messa alla prova nei mondiali Alekhine–Euwe del 1935 e 1937.",
+    "en": "It was tested to the limit in the Alekhine–Euwe world championships of 1935 and 1937."
+   },
+   {
+    "it": "L'hanno giocata 11 dei primi 13 campioni del mondo.",
+    "en": "Eleven of the first thirteen world champions played it."
+   },
+   {
+    "it": "Nel mondiale 2006 Kramnik la usò in sei delle otto partite con il Nero.",
+    "en": "In the 2006 world championship Kramnik used it in six of his eight games with Black."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Slav_Defense",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1935"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Alekhine – Euwe, mondiale 1935 (partita 1)",
+     "en": "Alekhine – Euwe, world championship 1935 (game 1)"
+    },
+    "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 Ne5 Nbd7 Nxc4 Qc7 g3 e5 dxe5 Nxe5 Bf4 Nfd7 Bg2 Be6 Nxe5 Nxe5 O-O Be7 Qc2 Rd8 Rfd1 O-O Nb5 Rxd1+ Rxd1 Qa5 Nd4 Bc8 b4 Qc7 b5 c5 Nf5 f6 Ne3 Be6 Bd5 Bxd5 Rxd5 Qa5 Nf5 Qe1+ Kg2 Bd8 Bxe5 fxe5 Rd7 Bf6 Nh6+ Kh8 Qxc5",
+    "side": "w",
+    "it": "Alekhine apre il match con la Slava Aperta: 6.Ne5 e un attacco sul re.",
+    "en": "Alekhine opens the match with an Open Slav: 6.Ne5 and a kingside attack.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1935",
+    "notes": {
+     "11": [
+      "6.Ne5: il cavallo va a riprendere c4.",
+      "6.Ne5: the knight heads to regain c4."
+     ],
+     "16": [
+      "Il Nero spinge ...e5.",
+      "Black breaks with ...e5."
+     ],
+     "41": [
+      "Il cavallo si installa in f5.",
+      "The knight settles on f5."
+     ],
+     "59": [
+      "30.Qxc5: il Nero abbandona.",
+      "30.Qxc5 and Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Euwe – Alekhine, mondiale 1935 (partita 10)",
+     "en": "Euwe – Alekhine, world championship 1935 (game 10)"
+    },
+    "line": "d4 d5 c4 c6 Nf3 Nf6 e3 e6 Nc3 a6 c5 Nbd7 b4 a5 b5 Ne4 Nxe4 dxe4 Nd2 f5 f3 Qh4+ g3 Qh6 Qe2 Be7 Bg2 O-O O-O Nf6 Nc4 Bd8 fxe4 fxe4 Nd6 Qg6 b6 Be7 Nc4 Qg5 Bd2 e5 Nxe5 Be6 Rf4 Qh6 a3 g5 Rf2 Qg7 Raf1 h5 Kh1 Qh7 Bc3 h4 gxh4 Qxh4 Ng6 Qh7 Nxf8 Rxf8 d5 Nxd5 Rxf8+ Bxf8 Bd4 Be7 Qf2 Qh4 Qxh4 gxh4 Bxe4 Bd8 Bf5 Bxf5 Rxf5 Ne7 Rf6 Nc8 Rxc6",
+    "side": "w",
+    "it": "Euwe, sfidante, vince con la Slava tranquilla 4.e3 e una lunga pressione.",
+    "en": "Challenger Euwe wins with the quiet 4.e3 Slav and long pressure.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1935",
+    "notes": {
+     "7": [
+      "4.e3: la Slava tranquilla.",
+      "4.e3: the Quiet Slav."
+     ],
+     "11": [
+      "Il Bianco spinge c5 e blocca il lato di donna.",
+      "White plays c5, clamping the queenside."
+     ],
+     "81": [
+      "41.Rxc6: il Nero abbandona.",
+      "41.Rxc6 and Black resigns."
+     ]
+    }
+   }
+  ]
  }
 };
