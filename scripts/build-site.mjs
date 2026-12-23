@@ -53,7 +53,7 @@ function shell(lang, key, body) {
 <link rel="icon" href="img/logo.png"><link rel="stylesheet" href="site.css"></head><body>
 <div class="wrap">
 <a class="skip" href="#main">${t.skip}</a>
-<header class="top"><img src="img/logo.png" alt=""><b>AfterMate</b><nav>${links}<a href="${href(o, key)}" hreflang="${o}">${t.other}</a></nav></header>
+<header class="top"><img class="wm" src="img/wordmark.png" alt="AfterMate" width="180" height="52"><nav>${links}<a href="${href(o, key)}" hreflang="${o}">${t.other}</a></nav></header>
 <main id="main">
 ${body}
 </main>

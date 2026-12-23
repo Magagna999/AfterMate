@@ -32,7 +32,7 @@ export const page = (md, lang = 'it') => `<!doctype html>
 <link rel="icon" href="img/logo.png"><link rel="stylesheet" href="site.css">
 </head><body>
 <div class="wrap">
-<header class="top"><a class="brand" href="${lang === 'en' ? 'en.html' : './'}"><img src="img/logo.png" alt=""><b>AfterMate</b></a><nav><a href="${lang === 'en' ? 'en.html' : './'}">Home</a><a href="${lang === 'en' ? 'privacy.html' : 'privacy-en.html'}">${lang === 'en' ? 'Italiano' : 'English'}</a></nav></header>
+<header class="top"><a class="brand" href="${lang === 'en' ? 'en.html' : './'}"><img class="wm" src="img/wordmark.png" alt="AfterMate" width="180" height="52"></a><nav><a href="${lang === 'en' ? 'en.html' : './'}">Home</a><a href="${lang === 'en' ? 'privacy.html' : 'privacy-en.html'}">${lang === 'en' ? 'Italiano' : 'English'}</a></nav></header>
 <main class="doc">
 ${mdToHtml(md)}
 </main>

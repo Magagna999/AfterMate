@@ -1,4 +1,4 @@
-<p align="center"><img src="store/icon-1024.png" width="140" alt="AfterMate"></p>
+<p align="center"><img src="docs/img/wordmark.png" width="420" alt="AfterMate"></p>
 
 # AfterMate – analisi e scouting per chess.com
 
