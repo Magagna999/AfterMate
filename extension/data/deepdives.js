@@ -7351,5 +7351,461 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "English Opening": {
+  "repertoire": [
+   {
+    "white": true,
+    "line": "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7"
+   },
+   {
+    "white": true,
+    "line": "c4 e5 Nc3 Nf6 Nf3 Nc6 e3 Bb4 Qc2 O-O Nd5 Re8"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La casa d5",
+       "en": "The d5 square"
+      },
+      "line": "c4",
+      "side": "w",
+      "it": "Il Bianco non occupa subito il centro con un pedone di re o di donna: controlla d5 dal fianco e decide dopo come continuare.",
+      "en": "White does not rush a central pawn: he controls d5 from the flank and decides later.",
+      "w": {
+       "it": "Pressione su d5 e fianchetto in g2.",
+       "en": "Pressure on d5 and a g2 fianchetto."
+      },
+      "b": {
+       "it": "Rispondere al centro o copiare la struttura.",
+       "en": "Meet it in the centre or mirror the structure."
+      },
+      "x": {
+       "it": "Attenzione alle trasposizioni: spesso si entra in altre aperture.",
+       "en": "Watch for transpositions into other openings."
+      },
+      "h": {
+       "it": "Prende il nome da Howard Staunton, che la giocò nel 1843 contro Saint-Amant.",
+       "en": "Named after Howard Staunton, who played it against Saint-Amant in 1843."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Siciliana invertita (1...e5)",
+     "en": "Reversed Sicilian (1...e5)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Con g3 e ...d5",
+       "en": "With g3 and ...d5"
+      },
+      "line": "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7",
+      "side": "b",
+      "it": "Il Nero usa la struttura siciliana con un tempo in meno.",
+      "en": "Black plays a Sicilian structure with a tempo less.",
+      "w": {
+       "it": "Fianchetto e pressione su d5 e sulla colonna c.",
+       "en": "Fianchetto and pressure on d5 and the c-file."
+      },
+      "b": {
+       "it": "...d5 al centro e sviluppo sereno.",
+       "en": "...d5 in the centre and calm development."
+      },
+      "x": {
+       "it": "Il Bianco non sottovaluti il centro nero.",
+       "en": "White should not underrate Black's centre."
+      }
+     },
+     {
+      "name": {
+       "it": "Il sistema dei Quattro Cavalli con e3",
+       "en": "Four Knights with e3"
+      },
+      "line": "c4 e5 Nc3 Nf6 Nf3 Nc6 e3 Bb4 Qc2 O-O Nd5 Re8",
+      "side": "b",
+      "it": "Il Nero inchioda con ...Bb4 e il Bianco evita di doppiare.",
+      "en": "Black pins with ...Bb4 and White avoids doubled pawns.",
+      "w": {
+       "it": "Nd5 e gioco sul lato di donna.",
+       "en": "Nd5 and queenside play."
+      },
+      "b": {
+       "it": "...Bb4, ...O-O e ...Re8.",
+       "en": "...Bb4, ...O-O and ...Re8."
+      },
+      "x": {
+       "it": "Il Nero non lasci l'alfiere in presa a Nd5.",
+       "en": "Black should not overlook Nd5."
+      }
+     },
+     {
+      "name": {
+       "it": "La spinta 4.e4",
+       "en": "The 4.e4 push"
+      },
+      "line": "c4 e5 Nc3 Nf6 Nf3 Nc6 e4 Bc5 Nxe5 Nxe5 d4 Bb4 dxe5 Nxe4",
+      "side": "w",
+      "it": "Il Bianco occupa il centro e sfrutta una piccola combinazione.",
+      "en": "White grabs the centre using a small tactic.",
+      "w": {
+       "it": "Centro e sviluppo rapido.",
+       "en": "Centre and quick development."
+      },
+      "b": {
+       "it": "...Bc5 e controgioco con ...Nxe4.",
+       "en": "...Bc5 and ...Nxe4 counterplay."
+      },
+      "x": {
+       "it": "Il Bianco calcoli bene la forchetta.",
+       "en": "White should calculate the fork carefully."
+      },
+      "h": {
+       "it": "Ding Liren e Nepomniachtchi la giocarono nel mondiale 2023.",
+       "en": "Ding Liren and Nepomniachtchi contested it in the 2023 world championship."
+      }
+     },
+     {
+      "name": {
+       "it": "La disposizione chiusa con ...g6",
+       "en": "The closed set-up with ...g6"
+      },
+      "line": "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 e3 f5 Nge2 Nf6 O-O O-O",
+      "side": "b",
+      "it": "Il Nero costruisce una Siciliana chiusa rovesciata con ...f5.",
+      "en": "Black builds a reversed Closed Sicilian with ...f5.",
+      "w": {
+       "it": "d4 al momento giusto.",
+       "en": "d4 at the right moment."
+      },
+      "b": {
+       "it": "...g6, ...Bg7 e ...f5.",
+       "en": "...g6, ...Bg7 and ...f5."
+      },
+      "x": {
+       "it": "Il Nero non avanzi i pedoni senza sviluppo.",
+       "en": "Black should not push pawns before developing."
+      }
+     },
+     {
+      "name": {
+       "it": "Il controgambetto di Kramnik–Shirov (2...Bb4)",
+       "en": "Kramnik–Shirov Counterattack (2...Bb4)"
+      },
+      "line": "c4 e5 Nc3 Bb4 Nd5 Be7 Nf3 Nc6 e3 Nf6",
+      "side": "b",
+      "it": "Un'idea moderna: l'alfiere in b4 prima di sviluppare i cavalli.",
+      "en": "A modern idea: ...Bb4 before developing the knights.",
+      "w": {
+       "it": "Nd5 e coppia degli alfieri.",
+       "en": "Nd5 and the bishop pair."
+      },
+      "b": {
+       "it": "...Be7, ...d6 e ...c6.",
+       "en": "...Be7, ...d6 and ...c6."
+      },
+      "x": {
+       "it": "Il Nero non perda tempo se il cavallo va in d5.",
+       "en": "Black should not lose time when the knight hits d5."
+      },
+      "h": {
+       "it": "Comparve nel mondiale 2024.",
+       "en": "It appeared in the 2024 world championship."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Difesa simmetrica (1...c5)",
+     "en": "Symmetrical Defence (1...c5)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Con due fianchetti",
+       "en": "With two fianchettoes"
+      },
+      "line": "c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 e6 O-O Nge7 d3 O-O",
+      "side": "w",
+      "it": "Struttura speculare: conta il momento della rottura.",
+      "en": "A mirrored structure where timing the break matters.",
+      "w": {
+       "it": "d3, Rb1 e b4, oppure d4.",
+       "en": "d3, Rb1 and b4, or d4."
+      },
+      "b": {
+       "it": "...e6, ...Nge7 e ...d5.",
+       "en": "...e6, ...Nge7 and ...d5."
+      },
+      "x": {
+       "it": "Chi rompe per primo senza preparazione rischia.",
+       "en": "Breaking first without preparation is risky."
+      }
+     },
+     {
+      "name": {
+       "it": "La rottura con d4",
+       "en": "The d4 break"
+      },
+      "line": "c4 c5 Nf3 Nf6 d4 cxd4 Nxd4 e6 Nc3 Bb4",
+      "side": "w",
+      "it": "Con 3.d4 il gioco somiglia alla Siciliana Aperta.",
+      "en": "With 3.d4 the play resembles an Open Sicilian.",
+      "w": {
+       "it": "Centro e e4 (legame di Maróczy).",
+       "en": "Centre and e4 (the Maróczy Bind)."
+      },
+      "b": {
+       "it": "...e6 e ...Bb4 con pressione.",
+       "en": "...e6 and ...Bb4 with pressure."
+      },
+      "x": {
+       "it": "Il Nero stia attento al legame di Maróczy.",
+       "en": "Black should watch out for the Maróczy Bind."
+      }
+     },
+     {
+      "name": {
+       "it": "Il riccio (Hedgehog)",
+       "en": "The Hedgehog"
+      },
+      "line": "c4 c5 Nf3 Nf6 Nc3 e6 g3 b6 Bg2 Bb7 O-O Be7 d4 cxd4 Qxd4 d6",
+      "side": "b",
+      "it": "Il Nero si chiude con pedoni in a6, b6, d6, e6 e aspetta.",
+      "en": "Black sits behind pawns on a6, b6, d6 and e6 and waits.",
+      "w": {
+       "it": "Spazio e controllo di d5 e b5.",
+       "en": "Space and control of d5 and b5."
+      },
+      "b": {
+       "it": "...b5 o ...d5 al momento giusto.",
+       "en": "...b5 or ...d5 at the right moment."
+      },
+      "x": {
+       "it": "Il Bianco non si illuda: il riccio morde.",
+       "en": "White should not relax: the hedgehog bites."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altre risposte",
+     "en": "Other replies"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La Mikėnas–Carls (3.e4)",
+       "en": "The Mikėnas–Carls (3.e4)"
+      },
+      "line": "c4 Nf6 Nc3 e6 e4 d5 e5 d4 exf6 dxc3 bxc3 Qxf6",
+      "side": "w",
+      "it": "Il Bianco occupa subito il centro; il Nero risponde al centro.",
+      "en": "White takes the centre at once; Black strikes back.",
+      "w": {
+       "it": "e5 e spazio.",
+       "en": "e5 and space."
+      },
+      "b": {
+       "it": "...d5 e ...d4 con controgioco.",
+       "en": "...d5 and ...d4 with counterplay."
+      },
+      "x": {
+       "it": "Il Nero calcoli bene: il centro è carico.",
+       "en": "Black must calculate: the centre is loaded."
+      }
+     },
+     {
+      "name": {
+       "it": "Il sistema di Botvinnik",
+       "en": "The Botvinnik System"
+      },
+      "line": "c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4 d6 Nge2 e5 O-O Nge7",
+      "side": "w",
+      "it": "c4, Nc3, g3, Bg2, e4 e Nge2: una disposizione contro quasi tutto.",
+      "en": "c4, Nc3, g3, Bg2, e4 and Nge2: a set-up against almost anything.",
+      "w": {
+       "it": "f4 e attacco sul re.",
+       "en": "f4 and a kingside attack."
+      },
+      "b": {
+       "it": "...e5 per contendere f4 e d4.",
+       "en": "...e5 to contest f4 and d4."
+      },
+      "x": {
+       "it": "Il Bianco non lasci d4 senza controllo.",
+       "en": "White should keep an eye on d4."
+      }
+     },
+     {
+      "name": {
+       "it": "La Neo-Catalana (1...e6)",
+       "en": "The Neo-Catalan (1...e6)"
+      },
+      "line": "c4 e6 Nf3 d5 g3 Nf6 Bg2 Be7 O-O O-O b3 c5",
+      "side": "w",
+      "it": "Simile alla Catalana, senza d4 subito.",
+      "en": "Similar to the Catalan, without an early d4.",
+      "w": {
+       "it": "Fianchetto, b3 e Bb2.",
+       "en": "Fianchetto, b3 and Bb2."
+      },
+      "b": {
+       "it": "...d5 e ...c5.",
+       "en": "...d5 and ...c5."
+      },
+      "x": {
+       "it": "Il Nero non ceda la grande diagonale.",
+       "en": "Black should not give up the long diagonal."
+      },
+      "h": {
+       "it": "Ding Liren la usò nel mondiale 2024.",
+       "en": "Ding Liren used it in the 2024 world championship."
+      }
+     },
+     {
+      "name": {
+       "it": "Contro l'Indiana di Re (1...Nf6)",
+       "en": "Against a King's Indian set-up (1...Nf6)"
+      },
+      "line": "c4 Nf6 Nc3 g6 g3 Bg7 Bg2 O-O e4 d6 Nge2 c5",
+      "side": "w",
+      "it": "La risposta più comune: il Nero mantiene l'Indiana di Re.",
+      "en": "The most common reply: Black keeps a King's Indian set-up.",
+      "w": {
+       "it": "e4, Nge2 e spazio.",
+       "en": "e4, Nge2 and space."
+      },
+      "b": {
+       "it": "...c5 contro d4.",
+       "en": "...c5 against d4."
+      },
+      "x": {
+       "it": "Il Nero non lasci d5 al Bianco senza controllo.",
+       "en": "Black should not leave d5 unchallenged."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Prende il nome dal maestro inglese Howard Staunton, che la giocò nel 1843 contro Saint-Amant e a Londra 1851, il primo torneo internazionale.",
+    "en": "It takes its name from Howard Staunton, who played it in 1843 against Saint-Amant and at London 1851, the first international tournament."
+   },
+   {
+    "it": "I contemporanei non la seguirono: si affermò solo nel Novecento.",
+    "en": "His contemporaries did not follow: it only caught on in the twentieth century."
+   },
+   {
+    "it": "L'hanno giocata nei mondiali Botvinnik, Petrosian, Karpov, Kasparov, Carlsen e Ding Liren.",
+    "en": "Botvinnik, Petrosian, Karpov, Kasparov, Carlsen and Ding Liren used it in world championships."
+   },
+   {
+    "it": "Fischer, poco prima di ritirarsi, passò a 1.c4 e la usò anche contro Spassky.",
+    "en": "Fischer switched to 1.c4 shortly before retiring and used it against Spassky."
+   },
+   {
+    "it": "Ding Liren vinse con essa la dodicesima partita del mondiale 2024.",
+    "en": "Ding Liren won game 12 of the 2024 world championship with it."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/English_Opening",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_2023",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_2024"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Ding – Gukesh, mondiale 2024 (partita 12)",
+     "en": "Ding – Gukesh, world championship 2024 (game 12)"
+    },
+    "line": "c4 e6 g3 d5 Bg2 Nf6 Nf3 d4 O-O Nc6 e3 Be7 d3 dxe3 Bxe3 e5 Nc3 O-O Re1 h6 a3 a5 h3 Be6 Kh2 Rb8 Qc2 Re8 Nb5 Bf5 Rad1 Nd7 Qd2 Bg6 d4 e4 Ng1 Nb6 Qc3 Bf6 Qc2 a4 Ne2 Bg5 Nf4 Bxf4 Bxf4 Rc8 Qc3 Nb8 d5 Qd7 d6 c5 Nc7 Rf8 Bxe4 Nc6 Bg2 Rcd8 Nd5 Nxd5 cxd5 Nb8 Qxc5 Rc8 Qd4 Na6 Re7 Qb5 d7 Rc4 Qe3 Rc2 Bd6 f6 Rxg7+",
+    "side": "w",
+    "it": "Ding schiaccia Gukesh con la struttura Neo-Catalana: un capolavoro di pressione.",
+    "en": "Ding squeezes Gukesh in a Neo-Catalan structure, a masterpiece of pressure.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2024",
+    "notes": {
+     "1": [
+      "1.c4: l'Inglese.",
+      "1.c4: the English."
+     ],
+     "8": [
+      "Il Nero spinge ...d4.",
+      "Black pushes ...d4."
+     ],
+     "53": [
+      "Il Bianco spinge d5 e poi d6.",
+      "White pushes d5 and then d6."
+     ],
+     "77": [
+      "39.Rxg7+: il Nero abbandona.",
+      "39.Rxg7+ and Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Ding – Nepomniachtchi, mondiale 2023 (partita 4)",
+     "en": "Ding – Nepomniachtchi, world championship 2023 (game 4)"
+    },
+    "line": "c4 Nf6 Nc3 e5 Nf3 Nc6 e3 Bb4 Qc2 Bxc3 bxc3 d6 e4 O-O Be2 Nh5 d4 Nf4 Bxf4 exf4 O-O Qf6 Rfe1 Re8 Bd3 Bg4 Nd2 Na5 c5 dxc5 e5 Qh6 d5 Rad8 c4 b6 h3 Bh5 Be4 Re7 Qc3 Rde8 Bf3 Nb7 Re2 f6 e6 Nd6 Rae1 Nf5 Bxh5 Qxh5 Re4 Qh6 Qf3 Nd4 Rxd4 cxd4 Nb3 g5 Nxd4 Qg6 g4 fxg3 fxg3 h5 Nf5 Rh7 Qe4 Kh8 e7 Qf7 d6 cxd6 Nxd6 Qg8 Nxe8 Qxe8 Qe6 Kg7 Rf1 Rh6 Rd1 f5 Qe5+ Kf7 Qxf5+ Rf6 Qh7+ Ke6 Qg7 Rg6 Qf8",
+    "side": "w",
+    "it": "La Siciliana invertita con e3: Ding costruisce un centro enorme e sacrifica per l'iniziativa.",
+    "en": "A Reversed Sicilian with e3: Ding builds a huge centre and sacrifices for the initiative.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2023",
+    "notes": {
+     "7": [
+      "4.e3: il sistema dei Quattro Cavalli.",
+      "4.e3: the Four Knights."
+     ],
+     "10": [
+      "Il Nero doppia i pedoni del Bianco.",
+      "Black doubles White's pawns."
+     ],
+     "31": [
+      "Il Bianco spinge e5.",
+      "White breaks with e5."
+     ],
+     "93": [
+      "47.Qf8: il Nero abbandona.",
+      "47.Qf8 and Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Ding – Gukesh, mondiale 2024 (partita 8)",
+     "en": "Ding – Gukesh, world championship 2024 (game 8)"
+    },
+    "line": "c4 e5 Nc3 Bb4 Nd5 Be7 Nf3 d6 g3 c6 Nxe7 Nxe7 Bg2 f6 O-O Be6 b3 d5 Ba3 O-O Rc1 a5 Ne1 Re8 f4 exf4 Rxf4 dxc4 bxc4 Ng6 Re4 Na6 Nc2 Qc7 Nd4 Bf7 d3 Ne5 Nf3 Nd7 Rxe8+ Rxe8 Rb1 b5 cxb5 Qb6+ Kf1 cxb5 Bb2 Bxa2 Bd4 Nac5 Rc1 Bb3 Qe1 Be6 Qf2 Rc8 Be3 Rc7 Nd4 Bf7 Nc6 Rxc6 Bxc6 Qxc6 Bxc5 h6 Ke1 b4 Qd4 Ne5 Kd2 Qg2 Qf2 Qd5 Qd4 Qg2 Qf2 Qd5 Qd4 Qa2+ Rc2 Qe6 Qd8+ Kh7 Qxa5 b3 Rc1 Qd5 Qb4 Qg2 Qe4+ Qxe4 dxe4 b2 Rb1 Ba2 Rxb2 Nc4+ Kc3 Nxb2",
+    "side": "b",
+    "it": "Il controgambetto di Kramnik–Shirov: una lunga lotta chiusa in patta.",
+    "en": "The Kramnik–Shirov line: a long fight that ended drawn.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2024",
+    "notes": {
+     "4": [
+      "2...Bb4: l'alfiere subito in b4.",
+      "2...Bb4: the bishop comes out at once."
+     ],
+     "102": [
+      "Patta.",
+      "Draw."
+     ]
+    }
+   }
+  ]
  }
 };
