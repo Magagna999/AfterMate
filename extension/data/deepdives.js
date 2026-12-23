@@ -2205,17 +2205,81 @@ export const DEEPDIVES = {
     },
     "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d3 Qb3 Qf6 e5 Qg6 Re1 Nge7 Ba3 b5 Qxb5 Rb8 Qa4 Bb6 Nbd2 Bb7 Ne4 Qf5 Bxd3 Qh5 Nf6+ gxf6 exf6 Rg8 Rad1 Qxf3 Rxe7+ Nxe7 Qxd7+ Kxd7 Bf5+ Ke8 Bd7+ Kf8 Bxe7#",
     "side": "w",
-    "it": "Un gambetto Evans diventato celebre: il Bianco cede materiale per arrivare al re.",
-    "en": "An Evans Gambit that became famous: White gives up material to reach the king.",
+    "it": "Un gambetto Evans diventato celebre: il Bianco cede materiale, porta tutti i pezzi contro il re rimasto al centro e chiude con un matto spettacolare.",
+    "en": "An Evans Gambit that became famous: White gives up material, brings every piece against the king stuck in the centre and ends with a spectacular mate.",
     "source": "https://en.wikipedia.org/wiki/Evergreen_Game",
     "notes": {
      "7": [
-      "Il gambetto Evans.",
-      "The Evans Gambit."
+      "Il gambetto Evans: un pedone per guadagnare tempo al centro.",
+      "The Evans Gambit: a pawn to gain time in the centre."
      ],
      "13": [
       "Sviluppo prima del materiale.",
       "Development before material."
+     ],
+     "14": [
+      "Il Nero restituisce il pedone per intralciare lo sviluppo bianco.",
+      "Black gives the pawn back to get in the way of White's development."
+     ],
+     "15": [
+      "La donna e l'alfiere puntano insieme f7.",
+      "Queen and bishop aim at f7 together."
+     ],
+     "17": [
+      "Il pedone avanza con tempo sulla donna.",
+      "The pawn advances, gaining time on the queen."
+     ],
+     "21": [
+      "L'alfiere prende la diagonale a3-f8 e rende difficile al Nero arroccare.",
+      "The bishop takes the a3-f8 diagonal and makes it hard for Black to castle."
+     ],
+     "22": [
+      "Il Nero offre un pedone per aprire la colonna b alla torre.",
+      "Black offers a pawn to open the b-file for the rook."
+     ],
+     "28": [
+      "Il Nero non mette il re al sicuro; secondo il motore il Bianco prende un netto vantaggio.",
+      "Black does not get the king to safety; according to the engine White gets a clear edge."
+     ],
+     "30": [
+      "Errore grave per il motore: il re resta al centro e la donna perde tempo.",
+      "A serious mistake according to the engine: the king stays in the centre and the queen wastes time."
+     ],
+     "33": [
+      "Il sacrificio di cavallo che apre le linee. Spettacolare, anche se il motore trova mosse tranquille ancora più forti.",
+      "The knight sacrifice that opens the lines. Spectacular, although the engine finds even stronger quiet moves."
+     ],
+     "35": [
+      "Il pedone in f6 blocca il cavallo e7 vicino al re.",
+      "The pawn on f6 ties down the e7 knight next to the king."
+     ],
+     "37": [
+      "La mossa celebre: l'ultima torre entra in gioco senza fretta, lasciando il cavallo f3 attaccabile.",
+      "The famous move: the last rook joins calmly, leaving the f3 knight open to capture."
+     ],
+     "38": [
+      "Il Nero minaccia matto in g2, ma è l'errore fatale: il Bianco muove per primo e dà matto.",
+      "Black threatens mate on g2, but this is the fatal mistake: White moves first and mates."
+     ],
+     "39": [
+      "Sacrificio di torre per togliere il difensore.",
+      "A rook sacrifice to remove the defender."
+     ],
+     "41": [
+      "Sacrificio di donna che trascina il re in d7.",
+      "A queen sacrifice that drags the king to d7."
+     ],
+     "43": [
+      "Scacco doppio di alfiere e torre: il re deve muoversi.",
+      "A double check from bishop and rook: the king has to move."
+     ],
+     "45": [
+      "Il secondo alfiere continua la caccia.",
+      "The other bishop keeps up the chase."
+     ],
+     "47": [
+      "Matto con i due alfieri.",
+      "Mate with the two bishops."
      ]
     }
    },
