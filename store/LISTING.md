@@ -38,7 +38,7 @@ AfterMate aggiunge un pannello laterale a Chrome per migliorare agli scacchi: an
 • Database aperto di Lichess incluso (3865 aperture e varianti), anche senza connessione
 • Ricerca per nome o codice ECO, anteprima della posizione, guide brevi per 30 aperture principali, con livello e linea principale (nelle 5 lingue)
 • Lezioni per 30 aperture: mosse chiave con scacchiera, trappole, cosa fare se l'avversario devia; nella revisione, dove la partita esce dalla teoria
-• Approfondimenti su Italiana, Spagnola, Siciliana, Caro-Kann, Gambetto di Donna, Francese, Sistema di Londra, Est-Indiana, Scandinava e Scozzese: piani dei due colori, errori da evitare e il perché di ogni mossa (in italiano e inglese)
+• Approfondimenti su Italiana, Spagnola, Siciliana, Caro-Kann, Gambetto di Donna, Francese, Sistema di Londra, Est-Indiana, Scandinava e Scozzese, Slava: piani dei due colori, errori da evitare e il perché di ogni mossa (in italiano e inglese)
 • Puzzle per ogni apertura (mosse chiave e colpi tattici), da allenare con ripasso a intervalli crescenti
 • «Impara questa linea»: la linea diventa esercizi di ripasso
 • Partite celebri (18), schemi di matto (27), finali classici, tattica e mediogioco, divisi per livello, con esercizi; mosse e posizioni da Wikipedia (CC BY-SA 4.0) e dai puzzle di Lichess (CC0)
