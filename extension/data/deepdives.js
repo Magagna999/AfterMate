@@ -6558,5 +6558,442 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Nimzo-Indian Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7 Bd3 e5 Qc2 Re8"
+   },
+   {
+    "white": false,
+    "line": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O dxc4 Bxc4 cxd4 exd4 b6 Bg5 Bb7 Re1 Nbd7 Rc1 Rc8"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "L'inchiodatura che ferma e4",
+       "en": "The pin that stops e4"
+      },
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4",
+      "side": "b",
+      "it": "Il Nero usa l'alfiere per inchiodare c3 e controllare il centro, spesso cambiando in c3 per doppiare i pedoni. Il Bianco ha la coppia degli alfieri; il Nero ha la struttura.",
+      "en": "Black uses the bishop to pin c3 and control the centre, often trading on c3 to double White's pawns. White gets the bishop pair; Black gets the structure.",
+      "w": {
+       "it": "Spinta e4 e uso degli alfieri.",
+       "en": "Push e4 and use the bishops."
+      },
+      "b": {
+       "it": "Cambiare in c3, chiudere la posizione e giocare contro i pedoni.",
+       "en": "Trade on c3, keep things closed and play against the pawns."
+      },
+      "x": {
+       "it": "Il Nero non apra il gioco senza motivo, altrimenti gli alfieri dominano.",
+       "en": "Black should not open the game needlessly or the bishops take over."
+      },
+      "h": {
+       "it": "La sviluppò Aron Nimzowitsch; l'hanno giocata tutti i campioni del mondo da Capablanca in poi.",
+       "en": "Aron Nimzowitsch developed it; every world champion since Capablanca has played it."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Il sistema di Rubinstein (4.e3)",
+     "en": "The Rubinstein System (4.e3)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Linea principale con ...Nc6",
+       "en": "Main line with ...Nc6"
+      },
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7 Bd3 e5 Qc2 Re8",
+      "side": "b",
+      "it": "La disposizione più giocata: ...d5, ...c5, ...Nc6 e poi cambio in c3.",
+      "en": "The most played set-up: ...d5, ...c5, ...Nc6 and then ...Bxc3.",
+      "w": {
+       "it": "Centro e gioco sul re.",
+       "en": "Centre and kingside play."
+      },
+      "b": {
+       "it": "...e5 per liberarsi, o ...Qc7 con ...Rd8.",
+       "en": "...e5 to free the game, or ...Qc7 and ...Rd8."
+      },
+      "x": {
+       "it": "Il Nero non lasci e5 senza preparazione.",
+       "en": "Black should prepare ...e5 carefully."
+      },
+      "h": {
+       "it": "Prende il nome da Akiba Rubinstein; Gligorić e Portisch ne arricchirono la teoria.",
+       "en": "Named after Akiba Rubinstein; Gligorić and Portisch added much to it."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di Karpov",
+       "en": "The Karpov Variation"
+      },
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O dxc4 Bxc4 cxd4 exd4 b6 Bg5 Bb7 Re1 Nbd7 Rc1 Rc8",
+      "side": "b",
+      "it": "Il Nero crea un pedone isolato in d4 e lo blocca.",
+      "en": "Black gives White an isolated d4 pawn and blockades it.",
+      "w": {
+       "it": "Attacco sul re con l'attività del pedone isolato.",
+       "en": "Attack on the kingside using the isolated pawn's activity."
+      },
+      "b": {
+       "it": "...Bb7, ...Nbd7, ...Rc8 e blocco in d5.",
+       "en": "...Bb7, ...Nbd7, ...Rc8 and a d5 blockade."
+      },
+      "x": {
+       "it": "Il Bianco non lasci che i pezzi si cambino troppo: in finale il pedone pesa.",
+       "en": "White should avoid too many trades: the pawn is weak in endings."
+      },
+      "h": {
+       "it": "Porta il nome di Anatoly Karpov.",
+       "en": "Named after Anatoly Karpov."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di Parma",
+       "en": "The Parma Variation"
+      },
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O dxc4 Bxc4 Nbd7 Qe2 b6 d5 Bxc3",
+      "side": "b",
+      "it": "Il cavallo va in d7 e il Nero resta flessibile.",
+      "en": "The knight goes to d7 and Black stays flexible.",
+      "w": {
+       "it": "d5 per aprire il gioco.",
+       "en": "d5 to open the game."
+      },
+      "b": {
+       "it": "...b6 e ...Bb7, poi ...cxd4.",
+       "en": "...b6 and ...Bb7, then ...cxd4."
+      },
+      "x": {
+       "it": "Il Nero stia attento alla spinta d5.",
+       "en": "Black should watch for d5."
+      },
+      "h": {
+       "it": "Porta il nome del grande maestro sloveno Bruno Parma.",
+       "en": "Named after Slovenian grandmaster Bruno Parma."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 4...b6 e ...Ba6",
+       "en": "With 4...b6 and ...Ba6"
+      },
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 e3 b6 Ne2 Ba6 a3 Bxc3+ Nxc3 d5 b3 O-O cxd5 Bxf1 Kxf1 exd5",
+      "side": "b",
+      "it": "L'alfiere in a6 punta c4 e il Nero cambia in c3 quando conviene.",
+      "en": "The a6 bishop targets c4; Black trades on c3 when it suits.",
+      "w": {
+       "it": "Ne2 per riprendere con il cavallo.",
+       "en": "Ne2 to recapture with the knight."
+      },
+      "b": {
+       "it": "...d5 e gioco centrale.",
+       "en": "...d5 and central play."
+      },
+      "x": {
+       "it": "Il Bianco non perda l'arrocco senza compenso.",
+       "en": "White should not lose castling for nothing."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La variante classica (4.Qc2)",
+     "en": "The Classical Variation (4.Qc2)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Con ...O-O e ...b6",
+       "en": "With ...O-O and ...b6"
+      },
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6 Bg5 Bb7 e3 d6 f3 Nbd7 Bd3 c5",
+      "side": "w",
+      "it": "Il Bianco prende la coppia degli alfieri senza pedoni doppiati, ma perde tempo.",
+      "en": "White gets the bishop pair with intact pawns but loses time.",
+      "w": {
+       "it": "e3, Bg5 e centro.",
+       "en": "e3, Bg5 and centre."
+      },
+      "b": {
+       "it": "...b6, ...Bb7, ...d6 e ...c5.",
+       "en": "...b6, ...Bb7, ...d6 and ...c5."
+      },
+      "x": {
+       "it": "Il Bianco non resti indietro nello sviluppo.",
+       "en": "White should not lag in development."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 4...d5",
+       "en": "With 4...d5"
+      },
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 cxd5 Qxd5 Nf3 Qf5 Qxf5 exf5 a3 Be7 Bg5 Be6 e3 c6",
+      "side": "b",
+      "it": "Il Nero apre subito: la donna va al centro e propone il cambio.",
+      "en": "Black opens at once: the queen centralises and offers a trade.",
+      "w": {
+       "it": "Coppia degli alfieri nel finale.",
+       "en": "The bishop pair in the ending."
+      },
+      "b": {
+       "it": "...Qf5 e cambio delle donne.",
+       "en": "...Qf5 and a queen trade."
+      },
+      "x": {
+       "it": "Il Nero non lasci e4 senza controllo.",
+       "en": "Black should keep e4 covered."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altre quarte mosse",
+     "en": "Other fourth moves"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La Sämisch (4.a3)",
+       "en": "The Sämisch (4.a3)"
+      },
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 f3 d5 cxd5 Nxd5 dxc5 Qa5 e4 Ne7",
+      "side": "w",
+      "it": "Il Bianco accetta i pedoni doppiati e conta su e4.",
+      "en": "White accepts doubled pawns and plans e4.",
+      "w": {
+       "it": "f3, e4 e attacco.",
+       "en": "f3, e4 and attack."
+      },
+      "b": {
+       "it": "...c5 e ...d5 contro c4 e d4.",
+       "en": "...c5 and ...d5 against c4 and d4."
+      },
+      "x": {
+       "it": "Il Bianco non resti senza difesa a c3.",
+       "en": "White should not leave c3 loose."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di Leningrado (4.Bg5)",
+       "en": "The Leningrad Variation (4.Bg5)"
+      },
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 Bg5 h6 Bh4 c5 d5 b5 dxe6 fxe6 cxb5 d5",
+      "side": "b",
+      "it": "Il Bianco inchioda; il Nero offre un pedone con ...b5.",
+      "en": "White pins; Black offers a pawn with ...b5.",
+      "w": {
+       "it": "d5 e spazio.",
+       "en": "d5 and space."
+      },
+      "b": {
+       "it": "...h6, ...c5 e ...b5.",
+       "en": "...h6, ...c5 and ...b5."
+      },
+      "x": {
+       "it": "Il Bianco non tenga il pedone a tutti i costi.",
+       "en": "White should not cling to the pawn at all costs."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 4.f3",
+       "en": "The 4.f3 line"
+      },
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 f3 d5 a3 Bxc3+ bxc3 c5 cxd5 Nxd5",
+      "side": "w",
+      "it": "Il Bianco prepara e4; il Nero risponde al centro.",
+      "en": "White prepares e4; Black answers in the centre.",
+      "w": {
+       "it": "e4 con centro forte.",
+       "en": "e4 with a big centre."
+      },
+      "b": {
+       "it": "...d5 e ...c5 subito.",
+       "en": "...d5 and ...c5 at once."
+      },
+      "x": {
+       "it": "Il Nero non aspetti che e4 arrivi.",
+       "en": "Black should not wait for e4 to arrive."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 4.Nf3 e g3",
+       "en": "The 4.Nf3 and g3 line"
+      },
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 Nf3 c5 g3 cxd4 Nxd4 O-O Bg2 d5 cxd5 Nxd5 Qb3 Qb6 Bxd5 exd5",
+      "side": "w",
+      "it": "Il Bianco sviluppa con il fianchetto, e il Nero apre al centro.",
+      "en": "White develops with a fianchetto and Black opens the centre.",
+      "w": {
+       "it": "Alfiere in g2 contro d5.",
+       "en": "Bishop on g2 against d5."
+      },
+      "b": {
+       "it": "...c5, ...d5 e pezzi attivi.",
+       "en": "...c5, ...d5 and active pieces."
+      },
+      "x": {
+       "it": "Il Nero non lasci i pedoni deboli senza compenso.",
+       "en": "Black needs activity for weak pawns."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di Hübner",
+       "en": "The Hübner Variation"
+      },
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Nf3 Bxc3+ bxc3 d6 e4 e5 d5 Ne7 Nh4 h6 f4 Ng6",
+      "side": "b",
+      "it": "Il Nero cambia in c3 e blocca il centro con ...d6 ed ...e5.",
+      "en": "Black trades on c3 and locks the centre with ...d6 and ...e5.",
+      "w": {
+       "it": "f4 e gioco sul re.",
+       "en": "f4 and kingside play."
+      },
+      "b": {
+       "it": "Blocco e gioco contro c4.",
+       "en": "Block and target c4."
+      },
+      "x": {
+       "it": "Il Bianco non apra la posizione senza il vantaggio degli alfieri.",
+       "en": "White should open lines only when the bishops benefit."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "La sviluppò Aron Nimzowitsch, che la introdusse nel gioco magistrale all'inizio del Novecento.",
+    "en": "Aron Nimzowitsch developed it and introduced it to master play in the early 20th century."
+   },
+   {
+    "it": "È una difesa ipermoderna molto rispettata, giocata da ogni campione del mondo da Capablanca in poi.",
+    "en": "It is a highly respected hypermodern defence, played by every world champion since Capablanca."
+   },
+   {
+    "it": "Un esempio classico del piano del Nero è Botvinnik–Reshevsky dal mondiale del 1948.",
+    "en": "A classic example of Black's strategy is Botvinnik–Reshevsky from the 1948 world championship."
+   },
+   {
+    "it": "Il sistema di Rubinstein, 4.e3, è la risposta più comune del Bianco.",
+    "en": "The Rubinstein System, 4.e3, is White's most common reply."
+   },
+   {
+    "it": "Nel mondiale del 2008 tra Anand e Kramnik comparve in diverse partite.",
+    "en": "It featured in several games of the 2008 world championship between Anand and Kramnik."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Nimzo-Indian_Defence",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_2008"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Anand – Kramnik, mondiale 2008 (partita 6)",
+     "en": "Anand – Kramnik, world championship 2008 (game 6)"
+    },
+    "line": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 cxd5 Qxd5 Nf3 Qf5 Qb3 Nc6 Bd2 O-O h3 b6 g4 Qa5 Rc1 Bb7 a3 Bxc3 Bxc3 Qd5 Qxd5 Nxd5 Bd2 Nf6 Rg1 Rac8 Bg2 Ne7 Bb4 c5 dxc5 Rfd8 Ne5 Bxg2 Rxg2 bxc5 Rxc5 Ne4 Rxc8 Rxc8 Nd3 Nd5 Bd2 Rc2 Bc1 f5 Kd1 Rc8 f3 Nd6 Ke1 a5 e3 e5 gxf5 e4 fxe4 Nxe4 Bd2 a4 Nf2 Nd6 Rg4 Nc4 e4 Nf6 Rg3 Nxb2 e5 Nd5 f6 Kf7 Ne4 Nc4 fxg7 Kg8 Rd3 Ndb6 Bh6 Nxe5 Nf6+ Kf7 Rc3 Rxc3 g8=Q+ Kxf6 Bg7+",
+    "side": "w",
+    "it": "Anand sceglie la classica 4.Qc2 e vince un finale tagliente con un pedone che corre fino in g8.",
+    "en": "Anand picks the classical 4.Qc2 and wins a sharp fight with a pawn running to g8.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2008",
+    "notes": {
+     "7": [
+      "4.Qc2: la variante classica.",
+      "4.Qc2: the Classical Variation."
+     ],
+     "10": [
+      "La donna nera va in f5.",
+      "The black queen goes to f5."
+     ],
+     "25": [
+      "Il Bianco spinge g4 e apre il gioco sul re.",
+      "White pushes g4 and opens the kingside."
+     ],
+     "93": [
+      "Il Nero abbandona.",
+      "Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Kramnik – Anand, mondiale 2008 (partita 10)",
+     "en": "Kramnik – Anand, world championship 2008 (game 10)"
+    },
+    "line": "d4 Nf6 c4 e6 Nc3 Bb4 Nf3 c5 g3 cxd4 Nxd4 O-O Bg2 d5 cxd5 Nxd5 Qb3 Qa5 Bd2 Nc6 Nxc6 bxc6 O-O Bxc3 bxc3 Ba6 Rfd1 Qc5 e4 Bc4 Qa4 Nb6 Qb4 Qh5 Re1 c5 Qa5 Rfc8 Be3 Be2 Bf4 e5 Be3 Bg4 Qa6 f6 a4 Qf7 Bf1 Be6 Rab1 c4 a5 Na4 Rb7 Qe8 Qd6",
+    "side": "w",
+    "it": "Kramnik ottiene l'unica vittoria nel match con un centro forte e una torre in settima.",
+    "en": "Kramnik scores his only win of the match with a strong centre and a rook on the seventh.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2008",
+    "notes": {
+     "9": [
+      "5.g3: il Bianco fa il fianchetto.",
+      "5.g3: White fianchettoes."
+     ],
+     "29": [
+      "Il Bianco spinge e4.",
+      "White plays e4."
+     ],
+     "55": [
+      "Il Bianco entra in b7 con la torre.",
+      "The rook invades b7."
+     ],
+     "57": [
+      "29.Qd6: il Nero abbandona.",
+      "29.Qd6 and Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Anand – Kramnik, mondiale 2008 (partita 2)",
+     "en": "Anand – Kramnik, world championship 2008 (game 2)"
+    },
+    "line": "d4 Nf6 c4 e6 Nc3 Bb4 f3 d5 a3 Bxc3+ bxc3 c5 cxd5 Nxd5 dxc5 f5 Qc2 Nd7 e4 fxe4 fxe4 N5f6 c6 bxc6 Nf3 Qa5 Bd2 Ba6 c4 Qc5 Bd3 Ng4 Bb4 Qe3+ Qe2 O-O-O Qxe3 Nxe3 Kf2 Ng4+ Kg3 Ndf6 Bb1 h5 h3 h4+ Nxh4 Ne5 Nf3 Nh5+ Kf2 Nxf3 Kxf3 e5 Rc1 Nf4 Ra2 Nd3 Rc3 Nf4 Bc2 Ne6 Kg3 Rd4",
+    "side": "b",
+    "it": "La linea 4.f3, con un finale combattuto e patto.",
+    "en": "The 4.f3 line, a hard fight ending in a draw.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2008",
+    "notes": {
+     "7": [
+      "4.f3: il Bianco prepara e4.",
+      "4.f3: White prepares e4."
+     ],
+     "16": [
+      "Il Nero attacca e4 con ...f5.",
+      "Black hits e4 with ...f5."
+     ],
+     "64": [
+      "Patta.",
+      "Draw."
+     ]
+    }
+   }
+  ]
  }
 };
