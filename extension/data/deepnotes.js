@@ -3703,8 +3703,8 @@ export const DEEPNOTES = {
    "The Queen's Gambit: White offers the c-pawn to lure the d5 pawn away from the centre."
   ],
   "d4 d5 c4 e6": [
-   "Il Gambetto Rifiutato: il Nero sostiene d5 con il pedone e, al prezzo di chiudere l'alfiere c8.",
-   "The Declined Gambit: Black supports d5 with the e-pawn, at the cost of shutting in the c8 bishop."
+   "Il Gambetto Rifiutato: il Nero sostiene d5 con ...e6, al prezzo di chiudere l'alfiere c8.",
+   "The Declined Gambit: Black supports d5 with ...e6, at the cost of shutting in the c8 bishop."
   ],
   "d4 d5 c4 e6 Nc3": [
    "Sviluppa e aggiunge pressione su d5.",
@@ -3871,8 +3871,8 @@ export const DEEPNOTES = {
    "The Cambridge Springs: the queen comes out and pins the c3 knight in turn."
   ],
   "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 Nd2": [
-   "Il cavallo si sposta per sostenere c3 e chiudere la diagonale verso g5.",
-   "The knight moves to back up c3."
+   "Il cavallo lascia f3 per sostenere c3, inchiodato dalla donna.",
+   "The knight leaves f3 to back up c3, which the queen is pinning."
   ],
   "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 Nd2 Bb4": [
    "L'alfiere aumenta la pressione su c3.",
