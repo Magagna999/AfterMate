@@ -31,7 +31,7 @@ AfterMate fügt Chrome eine Seitenleiste hinzu, damit du dich im Schach verbesse
 • Offene Lichess-Datenbank enthalten (3865 Eröffnungen und Varianten), auch offline
 • Suche nach Name oder ECO-Code, Stellungsvorschau, Kurzleitfäden für 30 Haupteröffnungen mit Niveau und Hauptvariante (in 5 Sprachen)
 • Lektionen zu 30 Eröffnungen: Schlüsselzüge mit Brett, Fallen, was tun, wenn der Gegner abweicht; in der Auswertung, wo die Partie die Theorie verlässt
-• Vertiefungen zur Italienischen und Spanischen Partie, zu Sizilianisch, zu Caro-Kann, zum Damengambit, zu Französisch, zum Londoner System, zu Königsindisch, zu Skandinavisch, zur Schottischen Partie, zur Slawischen Verteidigung, zur Nimzowitsch-Indischen Verteidigung, zur Grünfeld-Verteidigung, zur Englischen Eröffnung, zum Königsgambit und zur Pirc-Verteidigung: Pläne beider Seiten, zu vermeidende Fehler und der Grund für jeden Zug (auf Englisch und Italienisch)
+• Vertiefungen zur Italienischen und Spanischen Partie, zu Sizilianisch, zu Caro-Kann, zum Damengambit, zu Französisch, zum Londoner System, zu Königsindisch, zu Skandinavisch, zur Schottischen Partie, zur Slawischen Verteidigung, zur Nimzowitsch-Indischen Verteidigung, zur Grünfeld-Verteidigung, zur Englischen Eröffnung, zum Königsgambit, zur Pirc-Verteidigung und zur Wiener Partie: Pläne beider Seiten, zu vermeidende Fehler und der Grund für jeden Zug (auf Englisch und Italienisch)
 • Rätsel zu jeder Eröffnung (Schlüsselzüge und taktische Schläge), mit gestaffelter Wiederholung
 • „Diese Variante lernen“: Die Variante wird zu Wiederholungsaufgaben
 • Berühmte Partien (18), Mattbilder (27), klassische Endspiele, Taktik und Mittelspiel nach Stufe, mit Übungen; Züge und Stellungen von Wikipedia (CC BY-SA 4.0) und Lichess-Aufgaben (CC0)

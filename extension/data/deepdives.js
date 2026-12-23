@@ -8531,5 +8531,418 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Vienna Game": {
+  "repertoire": [
+   {
+    "white": true,
+    "line": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 Qe2 Nxc3 dxc3 c5 Bf4 Nc6 O-O-O Be6"
+   },
+   {
+    "white": true,
+    "line": "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Be7 Nf3 Nc6 Nxe5 g6"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Un Gambetto di Re ritardato",
+       "en": "A delayed King's Gambit"
+      },
+      "line": "e4 e5 Nc3",
+      "side": "w",
+      "it": "Il cavallo in c3 difende e4 e lascia libero il pedone f per f4 quando serve.",
+      "en": "The c3 knight guards e4 and leaves the f-pawn free for f4 when useful.",
+      "w": {
+       "it": "f4 oppure sviluppo tranquillo con g3 o Bc4.",
+       "en": "f4, or quiet development with g3 or Bc4."
+      },
+      "b": {
+       "it": "...Nf6 o ...Nc6, poi ...d5.",
+       "en": "...Nf6 or ...Nc6, then ...d5."
+      },
+      "x": {
+       "it": "Il Nero non prenda in f4 senza pensare, se il cavallo è in f6.",
+       "en": "Black should not take on f4 thoughtlessly with the knight on f6."
+      },
+      "h": {
+       "it": "Diventò popolare nell'Ottocento; nel 1888 il New York Times la definiva l'unica nuova apertura dai tempi di Morphy.",
+       "en": "It became popular in the 19th century; in 1888 the New York Times called it the only new opening since Morphy."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "2...Nf6 3.f4 d5",
+     "en": "2...Nf6 3.f4 d5"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea principale (5.Nf3)",
+       "en": "The main line (5.Nf3)"
+      },
+      "line": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 Qe2 Nxc3 dxc3 c5 Bf4 Nc6 O-O-O Be6",
+      "side": "w",
+      "it": "Il Bianco ottiene colonne aperte, ma il Nero mantiene l'equilibrio con gioco corretto.",
+      "en": "White gets open lines, but Black holds the balance with accurate play.",
+      "w": {
+       "it": "O-O-O e attacco con h4.",
+       "en": "O-O-O and an h4 attack."
+      },
+      "b": {
+       "it": "...Be7, ...c5 e controgioco sul lato di donna.",
+       "en": "...Be7, ...c5 and queenside counterplay."
+      },
+      "x": {
+       "it": "Il Nero non lasci il re al centro.",
+       "en": "Black should not leave the king in the centre."
+      },
+      "h": {
+       "it": "La giocava spesso Rudolf Spielmann.",
+       "en": "Rudolf Spielmann played it often."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di Spielmann (5.Qf3)",
+       "en": "Spielmann's line (5.Qf3)"
+      },
+      "line": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Nc6 Bb5 Nxc3 dxc3 Qh4+ g3 Qe4+ Qxe4 dxe4",
+      "side": "w",
+      "it": "La donna va subito in f3; spesso si arriva a un finale.",
+      "en": "The queen comes to f3; an ending often follows.",
+      "w": {
+       "it": "Finale con struttura migliore.",
+       "en": "An ending with the better structure."
+      },
+      "b": {
+       "it": "...Nc6 e ...Qh4+ per semplificare.",
+       "en": "...Nc6 and ...Qh4+ to simplify."
+      },
+      "x": {
+       "it": "Il Bianco non cerchi l'attacco a ogni costo.",
+       "en": "White need not attack at all costs."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di Oxford (5.d3)",
+       "en": "The Oxford Variation (5.d3)"
+      },
+      "line": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 d3 Nxc3 bxc3 d4 Nf3 Nc6",
+      "side": "w",
+      "it": "Il Bianco scaccia il cavallo e tiene un centro flessibile.",
+      "en": "White chases the knight and keeps a flexible centre.",
+      "w": {
+       "it": "Centro e colonna b.",
+       "en": "Centre and the b-file."
+      },
+      "b": {
+       "it": "...d4 e ...Nc6.",
+       "en": "...d4 and ...Nc6."
+      },
+      "x": {
+       "it": "Attenzione alla trappola di Würzburg dopo ...Qh4+.",
+       "en": "Watch for the Würzburger trap after ...Qh4+."
+      }
+     },
+     {
+      "name": {
+       "it": "L'errore 3...exf4",
+       "en": "The 3...exf4 mistake"
+      },
+      "line": "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 d6 d4 dxe5",
+      "side": "w",
+      "it": "Prendendo in f4 il Nero lascia e5 con tempo: il cavallo torna a g8.",
+      "en": "Taking on f4 allows e5 with tempo: the knight goes back to g8.",
+      "w": {
+       "it": "e5 subito e vantaggio di sviluppo.",
+       "en": "e5 at once with a lead in development."
+      },
+      "b": {
+       "it": "Il Nero deve invece giocare 3...d5.",
+       "en": "Black should play 3...d5 instead."
+      },
+      "x": {
+       "it": "A differenza del Gambetto di Re, qui il Nero non deve prendere in f4.",
+       "en": "Unlike in the King's Gambit, Black should not take on f4 here."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "3.Bc4 e la Frankenstein–Dracula",
+     "en": "3.Bc4 and the Frankenstein–Dracula"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Con 4.Qh5",
+       "en": "With 4.Qh5"
+      },
+      "line": "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Be7 Nf3 Nc6 Nxe5 g6",
+      "side": "w",
+      "it": "Il Bianco minaccia matto in f7; il Nero para con ...Nd6.",
+      "en": "White threatens mate on f7; Black parries with ...Nd6.",
+      "w": {
+       "it": "Riprendere il pedone e restare attivo.",
+       "en": "Regain the pawn and stay active."
+      },
+      "b": {
+       "it": "...Nd6, ...Be7 e ...Nc6.",
+       "en": "...Nd6, ...Be7 and ...Nc6."
+      },
+      "x": {
+       "it": "Il Nero deve giocare 4...Nd6, non altro.",
+       "en": "Black must play 4...Nd6."
+      },
+      "h": {
+       "it": "La linea tranquilla è chiamata variante Alekhine.",
+       "en": "The quiet line is called the Alekhine Variation."
+      }
+     },
+     {
+      "name": {
+       "it": "La Frankenstein–Dracula",
+       "en": "The Frankenstein–Dracula Variation"
+      },
+      "line": "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 g6 Qf3 f5 Qd5 Qe7 Nxc7+ Kd8 Nxa8 b6",
+      "side": "w",
+      "it": "Il Bianco prende la torre, il Nero ottiene iniziativa e un cavallo forse intrappolato.",
+      "en": "White wins the rook; Black gets the initiative and may trap the knight.",
+      "w": {
+       "it": "Riportare indietro il cavallo e sopravvivere.",
+       "en": "Rescue the knight and survive."
+      },
+      "b": {
+       "it": "...b6 e ...Bb7, con attacco.",
+       "en": "...b6 and ...Bb7, attacking."
+      },
+      "x": {
+       "it": "Entrambi devono conoscere la teoria: un errore costa la partita.",
+       "en": "Both sides need theory: one slip loses."
+      },
+      "h": {
+       "it": "Il nome curioso lo diede il teorico irlandese Tim Harding.",
+       "en": "The colourful name was coined by Irish theorist Tim Harding."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Con 3.g3 e con 2...Nc6",
+     "en": "With 3.g3 and with 2...Nc6"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La variante di Mieses (3.g3)",
+       "en": "The Mieses Variation (3.g3)"
+      },
+      "line": "e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Nxc3 bxc3 Bc5 Ne2 Nc6",
+      "side": "w",
+      "it": "Fianchetto tranquillo, che anticipa l'ipermodernismo.",
+      "en": "A quiet fianchetto that anticipates hypermodern play.",
+      "w": {
+       "it": "Alfiere in g2 e colonna b.",
+       "en": "Bishop on g2 and the b-file."
+      },
+      "b": {
+       "it": "...d5 con pezzi attivi.",
+       "en": "...d5 with active pieces."
+      },
+      "x": {
+       "it": "Il Bianco non trascuri il punto f2.",
+       "en": "White should watch f2."
+      },
+      "h": {
+       "it": "Smyslov la usò per battere Polugaevsky nel 1961.",
+       "en": "Smyslov used it to beat Polugaevsky in 1961."
+      }
+     },
+     {
+      "name": {
+       "it": "Il Gambetto di Steinitz (4.d4)",
+       "en": "The Steinitz Gambit (4.d4)"
+      },
+      "line": "e4 e5 Nc3 Nc6 f4 exf4 d4 Qh4+ Ke2 d6 Nf3 Bg4",
+      "side": "w",
+      "it": "Il re va in e2: il Bianco scommette sul centro di pedoni.",
+      "en": "The king goes to e2: White trusts the pawn centre.",
+      "w": {
+       "it": "Centro forte e attacco sulla donna nera.",
+       "en": "A big centre, harassing the black queen."
+      },
+      "b": {
+       "it": "...d6, ...Bg4 e attacco sul re.",
+       "en": "...d6, ...Bg4 and an attack on the king."
+      },
+      "x": {
+       "it": "Il re bianco al centro è un rischio serio.",
+       "en": "White's central king is a serious risk."
+      },
+      "h": {
+       "it": "Era una favorita di Steinitz, per il quale «il re è un pezzo da combattimento».",
+       "en": "A favourite of Steinitz, who held that \"the King is a fighting piece\"."
+      }
+     },
+     {
+      "name": {
+       "it": "Il Gambetto Hamppe–Allgaier",
+       "en": "The Hamppe–Allgaier Gambit"
+      },
+      "line": "e4 e5 Nc3 Nc6 f4 exf4 Nf3 g5 h4 g4 Ng5 h6 Nxf7 Kxf7 Bc4+ d5",
+      "side": "w",
+      "it": "Il Bianco sacrifica un cavallo in f7: con difesa corretta il Nero è meglio.",
+      "en": "White sacrifices a knight on f7: with accurate defence Black is better.",
+      "w": {
+       "it": "Attacco diretto sul re.",
+       "en": "A direct attack on the king."
+      },
+      "b": {
+       "it": "Restituire materiale e tenere il re al sicuro.",
+       "en": "Return material and keep the king safe."
+      },
+      "x": {
+       "it": "È un gambetto rischioso, da usare come sorpresa.",
+       "en": "A risky gambit, best as a surprise."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di Paulsen (3.g3)",
+       "en": "The Paulsen Variation (3.g3)"
+      },
+      "line": "e4 e5 Nc3 Nc6 g3 Bc5 Bg2 d6 Nge2 Nf6 O-O O-O",
+      "side": "w",
+      "it": "Fianchetto contro ...Nc6, con gioco solido.",
+      "en": "A fianchetto against ...Nc6 with solid play.",
+      "w": {
+       "it": "d3, f4 e gioco sul re.",
+       "en": "d3, f4 and kingside play."
+      },
+      "b": {
+       "it": "...Bc5, ...d6 e sviluppo naturale.",
+       "en": "...Bc5, ...d6 and natural development."
+      },
+      "x": {
+       "it": "Il Nero non ceda d4.",
+       "en": "Black should not concede d4."
+      },
+      "h": {
+       "it": "Louis Paulsen la usò con successo a Vienna 1873.",
+       "en": "Louis Paulsen used it successfully at Vienna 1873."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante simmetrica con 4.Qg4",
+       "en": "The Symmetrical line with 4.Qg4"
+      },
+      "line": "e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 g6 Qf3 Nf6 Nge2 d6 d3 Bg4",
+      "side": "w",
+      "it": "La donna va in g4 e il Nero deve difendere g7.",
+      "en": "The queen goes to g4 and Black must guard g7.",
+      "w": {
+       "it": "Qf3 e pressione su f7.",
+       "en": "Qf3 and pressure on f7."
+      },
+      "b": {
+       "it": "...g6 e sviluppo.",
+       "en": "...g6 and development."
+      },
+      "x": {
+       "it": "Il Nero non giochi 4...Qf6, che perde per 5.Nd5.",
+       "en": "Black must not play 4...Qf6, which loses to 5.Nd5."
+      }
+     },
+     {
+      "name": {
+       "it": "La difesa Anderssen (2...Bc5)",
+       "en": "The Anderssen Defence (2...Bc5)"
+      },
+      "line": "e4 e5 Nc3 Bc5 Nf3 d6 d4 exd4 Nxd4 Nf6",
+      "side": "b",
+      "it": "Un'alternativa insolita: l'alfiere subito attivo.",
+      "en": "An offbeat alternative with an active bishop.",
+      "w": {
+       "it": "Nf3 e d4 al centro.",
+       "en": "Nf3 and d4."
+      },
+      "b": {
+       "it": "...d6 e ...Nf6.",
+       "en": "...d6 and ...Nf6."
+      },
+      "x": {
+       "it": "Il Nero non lasci e5 senza sostegno.",
+       "en": "Black should keep e5 supported."
+      },
+      "h": {
+       "it": "La giocò l'ex campione del mondo Capablanca.",
+       "en": "Former world champion Capablanca played it."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Diventò popolare nell'Ottocento; l'idea originale era un Gambetto di Re ritardato con f4.",
+    "en": "It grew popular in the 19th century; the original idea was a delayed King's Gambit with f4."
+   },
+   {
+    "it": "Nel 1888 il New York Times scriveva che dai tempi di Morphy era nata solo una nuova apertura: la Viennese.",
+    "en": "In 1888 the New York Times wrote that since Morphy only one new opening had appeared: the Vienna."
+   },
+   {
+    "it": "Weaver Adams sosteneva che vincesse per il Bianco; de Firmian conclude che porta all'equilibrio.",
+    "en": "Weaver Adams claimed it won for White; de Firmian concludes it leads to equality."
+   },
+   {
+    "it": "Steinitz, il primo campione del mondo, amava il gambetto che porta il suo nome.",
+    "en": "Steinitz, the first world champion, loved the gambit that bears his name."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vienna_Game",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1935"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Alekhine – Euwe, mondiale 1935 (partita 27)",
+     "en": "Alekhine – Euwe, world championship 1935 (game 27)"
+    },
+    "line": "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Be7 Nf3 Nc6 Nxe5 Nxe5 Qxe5 O-O Nd5 Re8 O-O Bf8 Qf4 c6 Ne3 Qa5 d4 Qh5 c3 Ne4 f3 Ng5 d5 cxd5 Nxd5 Ne6 Qg4 Qg6 Be3 b6 Rad1 Bb7 Qxg6 hxg6 Rfe1 Rac8 Kf2 Bc5 Bxc5 Bxd5 Bxd5 Nxc5 Rxe8+ Rxe8 b4 Ne6 Bxe6 dxe6 Rd7 Rc8 Rxa7 Rxc3 Ra8+ Kh7 a4 Rb3 b5 g5 Ke2 e5 Kd2 f6 Kc2 Rb4 Kc3 Rd4 Ra6 Kg6 Rxb6 Rxa4 Ra6 Rd4 b6",
+    "side": "w",
+    "it": "Alekhine usa 3.Bc4 e la variante con 4.Qh5 e vince.",
+    "en": "Alekhine uses 3.Bc4 with 4.Qh5 and wins.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1935",
+    "notes": {
+     "5": [
+      "3.Bc4: l'alfiere punta f7.",
+      "3.Bc4: the bishop eyes f7."
+     ],
+     "7": [
+      "4.Qh5: minaccia di matto.",
+      "4.Qh5: a mate threat."
+     ],
+     "81": [
+      "41.b6: il Nero abbandona.",
+      "41.b6 and Black resigns."
+     ]
+    }
+   }
+  ]
  }
 };
