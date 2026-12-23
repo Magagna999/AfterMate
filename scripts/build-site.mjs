@@ -12,8 +12,8 @@ import { supportUrl } from '../extension/config.js';
 /** Indirizzo della scheda sul Chrome Web Store: vuoto finché non è pubblicata (il pulsante dice «In arrivo»). */
 export const STORE_URL = '';
 
-const SITE = 'https://magagna999.github.io/ChessKing/';
-const SOURCE = 'https://github.com/Magagna999/ChessKing';   // la licenza GPL richiede che il sorgente resti raggiungibile
+const SITE = 'https://magagna999.github.io/AfterMate/';
+const SOURCE = 'https://github.com/Magagna999/AfterMate';   // la licenza GPL richiede che il sorgente resti raggiungibile
 const TEXT = JSON.parse(readFileSync(new URL('./site-text.json', import.meta.url), 'utf8'));
 const PAGES = { it: { home: 'index.html', openings: 'aperture.html', shots: 'schermate.html', deep: 'approfondimenti.html', privacy: 'privacy.html' }, en: { home: 'en.html', openings: 'openings.html', shots: 'screenshots.html', deep: 'deep-dives.html', privacy: 'privacy-en.html' } };
 const L = {

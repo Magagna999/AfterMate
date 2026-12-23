@@ -4,7 +4,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 
 ## [1.1.0] – dicembre 2026
 ### Corretto
-- Il progetto si chiama **AfterMate** (prima ChessKing): nome, icone, schermate, sito e documentazione. Indirizzi e formato dei backup invariati.
+- Il progetto si chiama **AfterMate** (prima ChessKing): nome, icone, schermate, sito e documentazione. Repository e sito ora si chiamano `AfterMate`; formato dei backup invariato.
 - Aperture: approfondimento interattivo sulla Spagnola (nell’app e sul sito, con scacchiere da giocare, trappole e puzzle), «Le più famose» e suddivisione per livello.
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
