@@ -31,7 +31,7 @@ AfterMate adds a side panel to Chrome to help you improve at chess: review your 
 • Open Lichess database included (3,865 openings and variations), works offline
 • Search by name or ECO code, position preview, short guides for 30 main openings with level and main line (in 5 languages)
 • Lessons for 30 openings: key moves with a board, traps, what to do when your opponent deviates; in the review, where the game leaves theory
-• Deep dives on the Italian Game, the Ruy Lopez, the Sicilian, the Caro-Kann, the Queen's Gambit, the French, the London System, the King's Indian, the Scandinavian, the Scotch, the Slav, the Nimzo-Indian, the Grünfeld, the English and the King's Gambit: plans for both sides, mistakes to avoid and the reason for every move (in English and Italian)
+• Deep dives on the Italian Game, the Ruy Lopez, the Sicilian, the Caro-Kann, the Queen's Gambit, the French, the London System, the King's Indian, the Scandinavian, the Scotch, the Slav, the Nimzo-Indian, the Grünfeld, the English, the King's Gambit and the Pirc: plans for both sides, mistakes to avoid and the reason for every move (in English and Italian)
 • Puzzles for every opening (key moves and tactical shots), trained with spaced review
 • “Learn this line”: the line becomes review exercises
 • Famous games (18), checkmate patterns (27), classic endings, tactics and middlegame ideas, grouped by level, with exercises; moves and positions from Wikipedia (CC BY-SA 4.0) and Lichess puzzles (CC0)
