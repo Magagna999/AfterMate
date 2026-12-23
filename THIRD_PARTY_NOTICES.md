@@ -54,3 +54,5 @@ Motore *completo* (opzionale, non nel repository; `npm run fetch-engine` ne veri
 
 ## Approfondimenti sulle aperture (`extension/data/deepdives.js`, `extension/data/deepnotes.js`)
 I testi dell'approfondimento non sono coperti dalla licenza GPL-3.0 del codice e non possono essere riutilizzati senza consenso.
+
+Le notizie storiche riportano fatti tratti da pagine di [Wikipedia](https://en.wikipedia.org) (CC BY-SA 4.0), riscritti con parole nostre; le pagine sono elencate accanto al testo.

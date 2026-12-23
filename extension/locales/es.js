@@ -385,7 +385,7 @@ export const ES = {
   'rv.exitMe': 'tú',
   'op.lsMoves': 'Jugadas clave',
   'op.lsTraps': 'Trampas que conviene conocer',
-  'op.whys': "El porqué de cada jugada", 'op.planW': "Plan de las blancas", 'op.planB': "Plan de las negras",
+  'op.history': "Historia", 'op.story': "Un poco de historia", 'op.storySrc': "Datos históricos reescritos a partir de:", 'op.whys': "El porqué de cada jugada", 'op.planW': "Plan de las blancas", 'op.planB': "Plan de las negras",
   'op.deepTitle': "Profundización", 'op.deepTrain': "Entrenar las líneas recomendadas",
   'op.lsDev': 'Si el rival se desvía',
   'op.winW': 'Ganan las Blancas',

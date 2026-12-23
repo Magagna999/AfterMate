@@ -17,7 +17,7 @@ for (const f of [...Object.keys(buildSite()).map((n) => 'docs/' + n), 'docs/404.
     assert.deepEqual(scripts, /(approfondimenti|deep-dives)(-caro-kann)?\.html$/.test(f) ? ['<script type="application/json" id="dd-text">', '<script src="deepdive.js">'] : []);
     for (const m of html.matchAll(/(?:src|href)="([^"#]+)(?:#[^"]*)?"/g)) {
       // solo i nostri link e la pagina di donazione
-      if (/^https?:/.test(m[1])) { assert.match(m[1], /^https:\/\/(github\.com\/Magagna999\/AfterMate|magagna999\.github\.io\/AfterMate\/|(www\.)?buymeacoffee\.com\/)/, m[1]); continue; }
+      if (/^https?:/.test(m[1])) { assert.match(m[1], /^https:\/\/(github\.com\/Magagna999\/AfterMate|magagna999\.github\.io\/AfterMate\/|(www\.)?buymeacoffee\.com\/|en\.wikipedia\.org\/wiki\/)/, m[1]); continue; }
       assert.ok(existsSync('docs/' + m[1]), `manca docs/${m[1]}`);
     }
   });
