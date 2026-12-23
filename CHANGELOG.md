@@ -9,6 +9,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Approfondimenti: aggiunta la Difesa Siciliana (Najdorf, Dragone, altre Aperte, anti-Siciliane, gambetto Smith-Morra, tre partite modello).
 - Approfondimenti: aggiunta la Partita Italiana (Giuoco Piano, gambetto Evans, Due Cavalli, trappole, partite modello).
 - Approfondimenti: partite modello commentate (tre per la Spagnola, due per la Caro-Kann).
 - Approfondimenti: notizie storiche sulle due aperture e sulle varianti, da Wikipedia con fonti indicate.
