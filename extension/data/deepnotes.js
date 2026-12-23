@@ -2678,5 +2678,1015 @@ export const DEEPNOTES = {
    "Il cavallo riprende, ma il pedone d4 è debole: il Bianco sta meglio.",
    "The knight recaptures, but the d4 pawn is weak: White is better."
   ]
+ },
+ "Sicilian Defense": {
+  "e4": [
+   "Occupa il centro e apre linee per donna e alfiere.",
+   "Takes the centre and opens lines for queen and bishop."
+  ],
+  "e4 c5": [
+   "La Siciliana: il Nero combatte per d4 di lato, senza simmetria.",
+   "The Sicilian: Black fights for d4 from the side, avoiding symmetry."
+  ],
+  "e4 c5 Nf3": [
+   "Sviluppa e prepara d4.",
+   "Develops and prepares d4."
+  ],
+  "e4 c5 Nf3 d6": [
+   "Sostiene e5 e libera la diagonale dell'alfiere campochiaro.",
+   "Supports e5 and opens the light-squared bishop's diagonal."
+  ],
+  "e4 c5 Nf3 d6 d4": [
+   "Il Bianco apre il centro.",
+   "White opens the centre."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4": [
+   "Il Nero cambia il pedone laterale con un pedone centrale.",
+   "Black trades a wing pawn for a central one."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4": [
+   "Il cavallo domina il centro.",
+   "The knight dominates the centre."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6": [
+   "Sviluppa e attacca e4.",
+   "Develops and attacks e4."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3": [
+   "Difende e4: è la posizione base della Siciliana Aperta.",
+   "Defends e4: this is the basic position of the Open Sicilian."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6": [
+   "La mossa Najdorf: toglie b5 ai pezzi bianchi e prepara ...e5 o ...b5.",
+   "The Najdorf move: it keeps White's pieces off b5 and prepares ...e5 or ...b5."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5": [
+   "La linea più tagliente: inchioda il cavallo f6.",
+   "The sharpest line: it pins the f6 knight."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6": [
+   "Contiene l'alfiere e apre la strada a ...Be7.",
+   "Blunts the bishop and clears the way for ...Be7."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4": [
+   "Il Bianco attacca: minaccia e5.",
+   "White attacks and threatens e5."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7": [
+   "Rompe l'inchiodatura.",
+   "Breaks the pin."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3": [
+   "La donna va in f3 per arroccare lungo.",
+   "The queen comes to f3 ready to castle long."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7": [
+   "La donna controlla c4 e e5.",
+   "The queen controls c4 and e5."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O": [
+   "Arrocco lungo: ci si attacca sui due lati.",
+   "Long castling: both sides will attack on opposite wings."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7": [
+   "Il cavallo sostiene e5 e prepara ...b5.",
+   "The knight supports e5 and prepares ...b5."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3": [
+   "L'attacco Inglese: Be3, f3, Qd2 e arrocco lungo.",
+   "The English Attack: Be3, f3, Qd2 and long castling."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5": [
+   "Il Nero caccia il cavallo e prende spazio, concedendo la casa d5.",
+   "Black chases the knight and takes space, giving up the d5 square."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3": [
+   "Il cavallo arretra.",
+   "The knight retreats."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6": [
+   "Controlla d5.",
+   "Controls d5."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3": [
+   "Sostiene e4 e prepara g4.",
+   "Supports e4 and prepares g4."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2": [
+   "La donna sostiene Bh6 e l'arrocco lungo.",
+   "The queen backs Bh6 and long castling."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O": [
+   "Il re nero arrocca corto.",
+   "Black castles short."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O": [
+   "I due re stanno su lati opposti: conta chi attacca per primo.",
+   "The kings are on opposite sides: speed matters."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7": [
+   "Il cavallo va verso b6 o c5.",
+   "The knight heads for b6 or c5."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2": [
+   "Gioco tranquillo: il Bianco sviluppa senza forzare.",
+   "A quiet setup: White develops without forcing matters."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5": [
+   "Il Nero prende spazio al centro.",
+   "Black takes central space."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3": [
+   "Il cavallo si ritira.",
+   "The knight retreats."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7": [
+   "L'alfiere si sviluppa e prepara l'arrocco.",
+   "The bishop develops and prepares castling."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O": [
+   "Il Bianco arrocca corto.",
+   "White castles short."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O": [
+   "Il Nero arrocca: battaglia posizionale su d5.",
+   "Black castles: a positional fight over d5."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6": [
+   "La variante del Dragone: l'alfiere andrà in g7 sulla grande diagonale.",
+   "The Dragon: the bishop will go to g7 on the long diagonal."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3": [
+   "L'attacco Jugoslavo comincia: Be3 prepara Qd2.",
+   "The Yugoslav Attack starts: Be3 prepares Qd2."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7": [
+   "L'alfiere del Dragone punta al centro e al lato di donna.",
+   "The Dragon bishop eyes the centre and queenside."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3": [
+   "Sostiene e4 e ferma ...Ng4.",
+   "Supports e4 and stops ...Ng4."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O": [
+   "Il re nero arrocca.",
+   "Black castles."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2": [
+   "La donna prepara Bh6 per cambiare l'alfiere g7.",
+   "The queen prepares Bh6 to swap the g7 bishop."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6": [
+   "Sviluppa e controlla d4.",
+   "Develops and controls d4."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4": [
+   "L'alfiere mira a f7.",
+   "The bishop targets f7."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7": [
+   "Libera la casa c8 per la torre.",
+   "Frees c8 for the rook."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O": [
+   "Il Bianco arrocca lungo e prepara h4-h5.",
+   "White castles long and gets ready for h4-h5."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8": [
+   "La torre occupa la colonna c.",
+   "The rook takes the c-file."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3": [
+   "L'alfiere si ritira fuori dal tiro di ...Ne5 e ...Rxc3.",
+   "The bishop steps back, out of range of ...Ne5 and ...Rxc3 ideas."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5": [
+   "Il cavallo va verso c4.",
+   "The knight heads for c4."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4": [
+   "Il Bianco avanza il pedone h: parte l'attacco.",
+   "White advances the h-pawn: the attack is on."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4 h5": [
+   "Il Nero blocca il pedone h.",
+   "Black stops the h-pawn."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2": [
+   "Sistema classico: sviluppo calmo invece dell'attacco.",
+   "The classical system: calm development instead of an attack."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7": [
+   "L'alfiere prende la diagonale.",
+   "The bishop takes the long diagonal."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O": [
+   "Il Bianco arrocca corto.",
+   "White castles short."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O": [
+   "Il Nero arrocca.",
+   "Black castles."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Be3": [
+   "Sviluppa e protegge d4.",
+   "Develops and guards d4."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Be3 Nc6": [
+   "Il cavallo preme su d4.",
+   "The knight presses d4."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Be3 Nc6 Nb3": [
+   "Il cavallo si toglie dai cambi.",
+   "The knight avoids the exchange."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Be3 Nc6 Nb3 Be6": [
+   "L'alfiere va su e6 e controlla c4 e d5.",
+   "The bishop goes to e6, controlling c4 and d5."
+  ],
+  "e4 c5 Nf3 Nc6": [
+   "Il Nero sviluppa il cavallo prima di ...d6.",
+   "Black develops the knight before ...d6."
+  ],
+  "e4 c5 Nf3 Nc6 d4": [
+   "Il Bianco apre il centro.",
+   "White opens the centre."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4": [
+   "Il Nero cambia.",
+   "Black trades."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4": [
+   "Il cavallo riprende.",
+   "The knight recaptures."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6": [
+   "Il Dragone accelerato: ...g6 senza ...d6, così ...d5 può arrivare in un colpo.",
+   "The Accelerated Dragon: ...g6 without ...d6, so ...d5 can come in one go."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3": [
+   "Difende e4.",
+   "Defends e4."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7": [
+   "L'alfiere va subito sulla diagonale.",
+   "The bishop goes to the long diagonal at once."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3": [
+   "Protegge il cavallo d4.",
+   "Protects the d4 knight."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6": [
+   "Sviluppa e attacca e4.",
+   "Develops and attacks e4."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4": [
+   "L'alfiere controlla d5 per impedire ...d5.",
+   "The bishop controls d5 to stop ...d5."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O": [
+   "Il Nero arrocca.",
+   "Black castles."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3": [
+   "L'alfiere si ritira prima di ...Qa5.",
+   "The bishop retreats before ...Qa5."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3 d6": [
+   "Il Nero torna alle strutture del Dragone.",
+   "Black returns to Dragon structures."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3 d6 f3": [
+   "Sostiene e4.",
+   "Supports e4."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3 d6 f3 Bd7": [
+   "L'alfiere completa lo sviluppo.",
+   "The bishop completes development."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4": [
+   "La morsa Maroczy: pedoni c4 ed e4 tengono d5.",
+   "The Maroczy Bind: the c4 and e4 pawns hold d5."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7": [
+   "L'alfiere va in g7.",
+   "The bishop goes to g7."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3": [
+   "Difende d4.",
+   "Defends d4."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3": [
+   "Aggiunge un difensore a e4.",
+   "Adds a defender to e4."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 O-O": [
+   "Il Nero arrocca.",
+   "Black castles."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 O-O Be2": [
+   "L'alfiere si sviluppa con calma.",
+   "The bishop develops quietly."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 O-O Be2 d6": [
+   "Il Nero prepara i cambi: con poco spazio è la strategia giusta.",
+   "Black prepares exchanges: with less space that is the right approach."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6": [
+   "La Siciliana Classica: il Nero sviluppa i cavalli prima di scegliere.",
+   "The Classical Sicilian: Black develops knights before deciding."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5": [
+   "L'attacco Richter-Rauzer: inchioda e minaccia di rovinare la struttura.",
+   "The Richter-Rauzer: pins and threatens to damage the structure."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6": [
+   "Sostiene il cavallo f6.",
+   "Supports the f6 knight."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2": [
+   "La donna prepara l'arrocco lungo.",
+   "The queen prepares long castling."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 a6": [
+   "Il Nero prepara ...b5.",
+   "Black prepares ...b5."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 a6 O-O-O": [
+   "Arrocco lungo, piano di Rauzer.",
+   "Long castling, Rauzer's plan."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 a6 O-O-O Bd7": [
+   "Il Nero sviluppa l'alfiere e prepara l'attacco sul lato di donna.",
+   "Black develops the bishop and gets ready to attack on the queenside."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6": [
+   "La Scheveningen: piccolo centro d6-e6, solido e flessibile.",
+   "The Scheveningen: a small d6-e6 centre, solid and flexible."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2": [
+   "Sviluppo tranquillo.",
+   "Quiet development."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 a6": [
+   "Controlla b5.",
+   "Controls b5."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 a6 O-O": [
+   "Il Bianco arrocca.",
+   "White castles."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 a6 O-O Be7": [
+   "Il Nero sviluppa.",
+   "Black develops."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 a6 O-O Be7 f4": [
+   "Il Bianco guadagna spazio.",
+   "White gains space."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 a6 O-O Be7 f4 O-O": [
+   "Il Nero arrocca.",
+   "Black castles."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 a6 O-O Be7 f4 O-O Be3": [
+   "Sviluppa l'alfiere.",
+   "Develops the bishop."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 a6 O-O Be7 f4 O-O Be3 Qc7": [
+   "La donna va sulla colonna c.",
+   "The queen takes the c-file."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4": [
+   "L'attacco Keres: g4 scaccia il cavallo e toglie spazio.",
+   "The Keres Attack: g4 chases the knight and grabs space."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6": [
+   "Ferma g5.",
+   "Stops g5."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6 h4": [
+   "Il Bianco insiste.",
+   "White keeps pushing."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6 h4 Nc6": [
+   "Sviluppa e controlla d4.",
+   "Develops and controls d4."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6 h4 Nc6 Rg1": [
+   "La torre sostiene g4.",
+   "The rook supports g4."
+  ],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6 h4 Nc6 Rg1 d5": [
+   "La risposta classica al fianco: contrattacco al centro.",
+   "The classic answer to a wing attack: strike in the centre."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6": [
+   "Sviluppa e attacca e4.",
+   "Develops and attacks e4."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3": [
+   "Difende e4.",
+   "Defends e4."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5": [
+   "La Sveshnikov: ...e5 scaccia il cavallo, accettando un buco in d5.",
+   "The Sveshnikov: ...e5 chases the knight, accepting a hole on d5."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5": [
+   "Il cavallo salta in b5 puntando d6.",
+   "The knight jumps to b5, aiming at d6."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6": [
+   "Difende d6.",
+   "Guards d6."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5": [
+   "L'alfiere inchioda il cavallo che controlla d5.",
+   "The bishop pins the knight that guards d5."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6": [
+   "Scaccia il cavallo b5.",
+   "Kicks the b5 knight."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3": [
+   "Il cavallo si ritira ai margini.",
+   "The knight retreats to the rim."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5": [
+   "Il Nero guadagna spazio e chiude l'uscita al cavallo.",
+   "Black gains space and limits the knight."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5": [
+   "Il cavallo occupa la casa d5.",
+   "The knight occupies d5."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6": [
+   "Il Bianco cambia per mantenere il cavallo in d5.",
+   "White trades to keep the knight on d5."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6": [
+   "Il Nero ha la coppia degli alfieri.",
+   "Black keeps the bishop pair."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3": [
+   "Prepara il ritorno del cavallo a3.",
+   "Prepares the a3 knight's return."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 O-O": [
+   "Il Nero arrocca: ha attività in cambio della casa d5.",
+   "Black castles: activity in return for d5."
+  ],
+  "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 O-O Nc2": [
+   "Il cavallo a3 torna in gioco.",
+   "The a3 knight rejoins the game."
+  ],
+  "e4 c5 Nf3 e6": [
+   "Il Nero lascia flessibile l'alfiere campochiaro.",
+   "Black keeps options for the light-squared bishop."
+  ],
+  "e4 c5 Nf3 e6 d4": [
+   "Il Bianco apre.",
+   "White opens up."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4": [
+   "Il Nero cambia.",
+   "Black trades."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4": [
+   "Il cavallo riprende.",
+   "The knight recaptures."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6": [
+   "Sviluppa attaccando d4.",
+   "Develops, hitting d4."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3": [
+   "Difende d4 e controlla e4.",
+   "Defends d4 and supports e4."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7": [
+   "La Taimanov: la donna va in c7.",
+   "The Taimanov: the queen goes to c7."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3": [
+   "Sviluppa l'alfiere.",
+   "Develops the bishop."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6": [
+   "Impedisce Nb5.",
+   "Stops Nb5."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2": [
+   "La donna prepara l'arrocco lungo.",
+   "The queen prepares long castling."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6": [
+   "Sviluppa e preme su e4.",
+   "Develops and presses e4."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O": [
+   "Arrocco lungo.",
+   "Long castling."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O Bb4": [
+   "L'alfiere inchioda il cavallo c3.",
+   "The bishop pins the c3 knight."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O Bb4 f3": [
+   "Rinforza e4.",
+   "Reinforces e4."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6": [
+   "La Kan: ...a6 presto, con molta flessibilità.",
+   "The Kan: an early ...a6 with great flexibility."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3": [
+   "L'alfiere si sviluppa dietro e4.",
+   "The bishop develops behind e4."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O": [
+   "Arrocco.",
+   "Castling."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7": [
+   "La donna controlla la colonna c.",
+   "The queen eyes the c-file."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Qe2": [
+   "La donna sostiene e4.",
+   "The queen supports e4."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Qe2 d6": [
+   "Sostiene e5.",
+   "Supports e5."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Qe2 d6 c4": [
+   "Il Bianco costruisce la morsa c4-e4.",
+   "White builds the c4-e4 bind."
+  ],
+  "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Qe2 d6 c4 g6": [
+   "Il Nero prepara ...Bg7.",
+   "Black prepares ...Bg7."
+  ],
+  "e4 c5 c3": [
+   "L'Alapin: il Bianco vuole d4 con un pedone, non con il cavallo.",
+   "The Alapin: White wants d4 backed by a pawn, not met by a knight."
+  ],
+  "e4 c5 c3 Nf6": [
+   "Attacca e4 prima che si formi il centro.",
+   "Attacks e4 before the centre is built."
+  ],
+  "e4 c5 c3 Nf6 e5": [
+   "Il pedone avanza.",
+   "The pawn advances."
+  ],
+  "e4 c5 c3 Nf6 e5 Nd5": [
+   "Il cavallo si piazza al centro.",
+   "The knight settles in the centre."
+  ],
+  "e4 c5 c3 Nf6 e5 Nd5 d4": [
+   "Il Bianco forma il centro.",
+   "White builds the centre."
+  ],
+  "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4": [
+   "Il Nero cambia.",
+   "Black trades."
+  ],
+  "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6": [
+   "Preme su d4.",
+   "Presses d4."
+  ],
+  "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4": [
+   "Riprende con il pedone.",
+   "Recaptures with the pawn."
+  ],
+  "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6": [
+   "Attacca la catena di pedoni.",
+   "Hits the pawn chain."
+  ],
+  "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4": [
+   "L'alfiere va su c4.",
+   "The bishop goes to c4."
+  ],
+  "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6": [
+   "Il cavallo scaccia l'alfiere.",
+   "The knight chases the bishop."
+  ],
+  "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5": [
+   "L'alfiere inchioda.",
+   "The bishop pins."
+  ],
+  "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5": [
+   "Il Nero apre il centro.",
+   "Black opens the centre."
+  ],
+  "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5": [
+   "Il cavallo riprende.",
+   "The knight recaptures."
+  ],
+  "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7": [
+   "Si libera dall'inchiodatura: posizione equilibrata.",
+   "Breaks the pin: a balanced position."
+  ],
+  "e4 c5 c3 d5": [
+   "La risposta più diretta: aprire subito il centro.",
+   "The most direct answer: open the centre at once."
+  ],
+  "e4 c5 c3 d5 exd5": [
+   "Il Bianco prende.",
+   "White takes."
+  ],
+  "e4 c5 c3 d5 exd5 Qxd5": [
+   "La donna riprende senza essere cacciata da Nc3.",
+   "The queen recaptures without fearing Nc3."
+  ],
+  "e4 c5 c3 d5 exd5 Qxd5 d4": [
+   "Il Bianco occupa il centro.",
+   "White occupies the centre."
+  ],
+  "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4": [
+   "L'alfiere inchioda il cavallo f3.",
+   "The bishop pins the f3 knight."
+  ],
+  "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2": [
+   "Rompe l'inchiodatura.",
+   "Breaks the pin."
+  ],
+  "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6": [
+   "Chiude la diagonale per completare lo sviluppo.",
+   "Keeps the structure and completes development."
+  ],
+  "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O": [
+   "Il Bianco arrocca.",
+   "White castles."
+  ],
+  "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O Nc6": [
+   "Preme su d4.",
+   "Presses d4."
+  ],
+  "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O Nc6 h3": [
+   "Chiede al Nero cosa fare dell'alfiere.",
+   "Asks the bishop what it wants."
+  ],
+  "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O Nc6 h3 Bh5": [
+   "L'alfiere mantiene l'inchiodatura.",
+   "The bishop keeps the pin."
+  ],
+  "e4 c5 Nc3": [
+   "La Siciliana Chiusa: niente d4 immediato.",
+   "The Closed Sicilian: no immediate d4."
+  ],
+  "e4 c5 Nc3 Nc6": [
+   "Sviluppa e controlla d4.",
+   "Develops and controls d4."
+  ],
+  "e4 c5 Nc3 Nc6 g3": [
+   "Il Bianco mette l'alfiere in g2.",
+   "White fianchettoes the bishop."
+  ],
+  "e4 c5 Nc3 Nc6 g3 g6": [
+   "Il Nero fa lo stesso.",
+   "Black does likewise."
+  ],
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2": [
+   "L'alfiere sulla grande diagonale.",
+   "The bishop on the long diagonal."
+  ],
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7": [
+   "Anche il Nero.",
+   "Black too."
+  ],
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3": [
+   "Sostiene e4.",
+   "Supports e4."
+  ],
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6": [
+   "Controlla e5.",
+   "Controls e5."
+  ],
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4": [
+   "Il Bianco prepara l'attacco sul lato di re.",
+   "White prepares a kingside attack."
+  ],
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e5": [
+   "Il Nero blocca f4-f5.",
+   "Black fights against f4-f5."
+  ],
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e5 Nf3": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e5 Nf3 Nge7": [
+   "Il cavallo va verso e7 per non ostruire il pedone f.",
+   "The knight goes to e7 to keep the f-pawn free."
+  ],
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e5 Nf3 Nge7 O-O": [
+   "Arrocco.",
+   "Castling."
+  ],
+  "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e5 Nf3 Nge7 O-O O-O": [
+   "Il Nero arrocca: manovra lenta su entrambi i lati.",
+   "Black castles: a slow battle on both wings."
+  ],
+  "e4 c5 Nc3 Nc6 f4": [
+   "L'attacco Grand Prix: il Bianco punta subito sul lato di re.",
+   "The Grand Prix Attack: White aims at the kingside at once."
+  ],
+  "e4 c5 Nc3 Nc6 f4 g6": [
+   "Il Nero prepara ...Bg7.",
+   "Black prepares ...Bg7."
+  ],
+  "e4 c5 Nc3 Nc6 f4 g6 Nf3": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7": [
+   "L'alfiere sulla grande diagonale.",
+   "The bishop on the long diagonal."
+  ],
+  "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5": [
+   "L'alfiere va su b5 per cambiare il cavallo.",
+   "The bishop goes to b5 to trade the knight."
+  ],
+  "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4": [
+   "Il cavallo salta in d4.",
+   "The knight jumps into d4."
+  ],
+  "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4 O-O": [
+   "Il Bianco arrocca.",
+   "White castles."
+  ],
+  "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4 O-O Nxb5": [
+   "Il Nero elimina l'alfiere.",
+   "Black removes the bishop."
+  ],
+  "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4 O-O Nxb5 Nxb5": [
+   "Riprende.",
+   "Recaptures."
+  ],
+  "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4 O-O Nxb5 Nxb5 d5": [
+   "Il Nero apre il centro: gioco comodo.",
+   "Black opens the centre with comfortable play."
+  ],
+  "e4 c5 Nf3 Nc6 Bb5": [
+   "La Rossolimo: il Bianco evita la Sveshnikov.",
+   "The Rossolimo: White avoids the Sveshnikov."
+  ],
+  "e4 c5 Nf3 Nc6 Bb5 g6": [
+   "Il Nero prepara ...Bg7 senza temere le tattiche.",
+   "Black prepares ...Bg7."
+  ],
+  "e4 c5 Nf3 Nc6 Bb5 g6 O-O": [
+   "Arrocco rapido.",
+   "Fast castling."
+  ],
+  "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7": [
+   "L'alfiere si sviluppa.",
+   "The bishop develops."
+  ],
+  "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 c3": [
+   "Prepara d4.",
+   "Prepares d4."
+  ],
+  "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 c3 Nf6": [
+   "Sviluppa e attacca e4.",
+   "Develops and hits e4."
+  ],
+  "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 c3 Nf6 Re1": [
+   "La torre sostiene e4.",
+   "The rook supports e4."
+  ],
+  "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 c3 Nf6 Re1 O-O": [
+   "Il Nero arrocca.",
+   "Black castles."
+  ],
+  "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 c3 Nf6 Re1 O-O d4": [
+   "Il Bianco spinge al centro.",
+   "White pushes in the centre."
+  ],
+  "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 c3 Nf6 Re1 O-O d4 d5": [
+   "Il Nero colpisce subito il centro.",
+   "Black strikes back at once."
+  ],
+  "e4 c5 Nf3 d6 Bb5+": [
+   "La variante di Mosca: scacco prima di decidere il centro.",
+   "The Moscow Variation: a check before deciding the centre."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7": [
+   "Il Nero copre.",
+   "Black blocks."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+": [
+   "Il Bianco cambia.",
+   "White trades."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7": [
+   "La donna riprende.",
+   "The queen recaptures."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O": [
+   "Arrocco.",
+   "Castling."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3": [
+   "Prepara d4.",
+   "Prepares d4."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6": [
+   "Attacca e4.",
+   "Attacks e4."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1": [
+   "La torre difende.",
+   "The rook defends."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6": [
+   "Sostiene d5.",
+   "Supports d5."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4": [
+   "Il Bianco forma il centro.",
+   "White builds the centre."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4": [
+   "Il Nero cambia.",
+   "Black trades."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4": [
+   "Riprende con il pedone.",
+   "Recaptures with the pawn."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4 d5": [
+   "Il Nero contrattacca subito.",
+   "Black counterattacks at once."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4 d5 e5": [
+   "Il pedone spinge e scaccia il cavallo.",
+   "The pawn advances and hits the knight."
+  ],
+  "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4 d5 e5 Ne4": [
+   "Il cavallo trova una casa forte in e4: partita equilibrata.",
+   "The knight finds a strong square on e4: balanced play."
+  ],
+  "e4 c5 d4": [
+   "Il gambetto Smith-Morra: il Bianco offre un pedone per sviluppo.",
+   "The Smith-Morra Gambit: White offers a pawn for development."
+  ],
+  "e4 c5 d4 cxd4": [
+   "Il Nero prende.",
+   "Black takes."
+  ],
+  "e4 c5 d4 cxd4 c3": [
+   "Il Bianco sacrifica.",
+   "White sacrifices."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3": [
+   "Il Nero accetta.",
+   "Black accepts."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3": [
+   "Il cavallo recupera il pedone laterale: il Bianco ha linee aperte.",
+   "The knight takes back: White gets open lines."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6": [
+   "Toglie le case ai pezzi bianchi.",
+   "Controls key squares."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4": [
+   "L'alfiere punta f7.",
+   "The bishop aims at f7."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6": [
+   "Blocca la diagonale.",
+   "Blocks the diagonal."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O": [
+   "Arrocco.",
+   "Castling."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6": [
+   "Il Nero sviluppa.",
+   "Black develops."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2": [
+   "La donna prepara Rd1.",
+   "The queen prepares Rd1."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7": [
+   "L'alfiere protegge il re.",
+   "The bishop shields the king."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1": [
+   "La torre mette pressione sulla colonna d.",
+   "The rook presses down the d-file."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 e5": [
+   "Il Nero chiude le linee: ha un pedone in più.",
+   "Black shuts the lines and keeps the extra pawn."
+  ],
+  "e4 c5 d4 cxd4 c3 Nf6": [
+   "Il Nero rifiuta il gambetto e attacca e4.",
+   "Black declines the gambit and hits e4."
+  ],
+  "e4 c5 d4 cxd4 c3 Nf6 e5": [
+   "Il pedone avanza.",
+   "The pawn advances."
+  ],
+  "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5": [
+   "Il cavallo va al centro.",
+   "The knight goes to the centre."
+  ],
+  "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6": [
+   "Preme su e5 e d4.",
+   "Presses e5 and d4."
+  ],
+  "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4": [
+   "Il Bianco riprende e ha il centro.",
+   "White recaptures and has a centre."
+  ],
+  "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6": [
+   "Il Nero lo attacca subito.",
+   "Black challenges it at once."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6": [
+   "Il Nero costruisce un centro solido.",
+   "Black builds a solid centre."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4": [
+   "L'alfiere punta f7.",
+   "The bishop aims at f7."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7": [
+   "La donna va in c7, puntando la casa h2 lungo la diagonale.",
+   "The queen goes to c7, eyeing h2 along the diagonal."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O": [
+   "Arrocco.",
+   "Castling."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6": [
+   "Sviluppa.",
+   "Develops."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Qe2": [
+   "La donna sembra al sicuro.",
+   "The queen looks safe."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Qe2 Ng4": [
+   "Il cavallo salta verso il re.",
+   "The knight jumps towards the king."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Qe2 Ng4 h3": [
+   "La mossa che sembra naturale, ma è un grave errore.",
+   "A natural-looking move, but a serious mistake."
+  ],
+  "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Qe2 Ng4 h3 Nd4": [
+   "La trappola siberiana: minaccia matto in h2 e vince la donna.",
+   "The Siberian Trap: it threatens mate on h2 and wins the queen."
+  ]
  }
 };

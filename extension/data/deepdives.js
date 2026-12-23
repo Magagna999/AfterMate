@@ -2321,5 +2321,647 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Sicilian Defense": {
+  "repertoire": [
+   {
+    "white": true,
+    "line": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7"
+   },
+   {
+    "white": false,
+    "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La posizione base della Siciliana Aperta",
+       "en": "The basic Open Sicilian position"
+      },
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3",
+      "side": "w",
+      "it": "Il Bianco ha spazio e sviluppo, il Nero ha la colonna c semiaperta e la maggioranza al centro.",
+      "en": "White has space and development, Black has the half-open c-file and a central majority.",
+      "w": {
+       "it": "Sviluppo rapido e, spesso, attacco al re.",
+       "en": "Quick development and often a king attack."
+      },
+      "b": {
+       "it": "Controgioco sulla colonna c e al centro.",
+       "en": "Counterplay on the c-file and in the centre."
+      },
+      "x": {
+       "it": "Non aspettare: in Siciliana chi è lento subisce.",
+       "en": "Do not wait: in the Sicilian, the slow side suffers."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La Najdorf (5...a6)",
+     "en": "The Najdorf (5...a6)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "6.Bg5, la linea classica",
+       "en": "6.Bg5, the classical line"
+      },
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7",
+      "side": "w",
+      "it": "La risposta più aggressiva: arrocco lungo e attacco.",
+      "en": "The most aggressive reply: long castling and attack.",
+      "w": {
+       "it": "f4, Qf3, O-O-O e g4.",
+       "en": "f4, Qf3, O-O-O and g4."
+      },
+      "b": {
+       "it": "...Qc7, ...Nbd7 e ...b5.",
+       "en": "...Qc7, ...Nbd7 and ...b5."
+      },
+      "h": {
+       "it": "Il nome viene dal grande maestro polacco-argentino Miguel Najdorf, anche se non fu il primo a giocarla.",
+       "en": "Named after the Polish-Argentine grandmaster Miguel Najdorf, although he was not the first to play it."
+      }
+     },
+     {
+      "name": {
+       "it": "6.Be3, l'attacco Inglese",
+       "en": "6.Be3, the English Attack"
+      },
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7",
+      "side": "w",
+      "it": "Arrocchi opposti e corsa agli attacchi.",
+      "en": "Opposite castling and a race of attacks.",
+      "w": {
+       "it": "f3, Qd2, O-O-O e g4.",
+       "en": "f3, Qd2, O-O-O and g4."
+      },
+      "b": {
+       "it": "...Nbd7, ...b5 e controgioco sul lato di donna.",
+       "en": "...Nbd7, ...b5 and queenside counterplay."
+      }
+     },
+     {
+      "name": {
+       "it": "6.Be2, la linea tranquilla",
+       "en": "6.Be2, the quiet line"
+      },
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O",
+      "side": "w",
+      "it": "Sviluppo posizionale: si lotta sulla casa d5.",
+      "en": "Positional development: the battle is over d5.",
+      "w": {
+       "it": "O-O, Be3 e controllo di d5.",
+       "en": "O-O, Be3 and control of d5."
+      },
+      "b": {
+       "it": "...Be6, ...Nbd7 e la rottura ...d5.",
+       "en": "...Be6, ...Nbd7 and the ...d5 break."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Il Dragone",
+     "en": "The Dragon"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "L'attacco Jugoslavo",
+       "en": "The Yugoslav Attack"
+      },
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4 h5",
+      "side": "w",
+      "it": "La linea più famosa: arrocco lungo e attacco con h4-h5.",
+      "en": "The most famous line: long castling and an h4-h5 attack.",
+      "w": {
+       "it": "Bh6, h4-h5 e matto.",
+       "en": "Bh6, h4-h5 and mate."
+      },
+      "b": {
+       "it": "...Rc8, ...Ne5-c4 e sacrificio in c3.",
+       "en": "...Rc8, ...Ne5-c4 and a sacrifice on c3."
+      },
+      "h": {
+       "it": "La forma moderna del Dragone si deve a Louis Paulsen, attorno al 1880; il nome, secondo il maestro russo Dus-Chotimirsky, viene dalla somiglianza dei pedoni con la costellazione del Drago.",
+       "en": "The modern Dragon goes back to Louis Paulsen, around 1880; the Russian master Dus-Chotimirsky claimed he named it after the pawn shape's likeness to the constellation Draco."
+      }
+     },
+     {
+      "name": {
+       "it": "Il sistema classico (6.Be2)",
+       "en": "The classical system (6.Be2)"
+      },
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Be3 Nc6 Nb3 Be6",
+      "side": "b",
+      "it": "Gioco calmo: il Nero si sviluppa senza attacchi subito.",
+      "en": "Calm play: Black develops without facing an immediate attack.",
+      "w": {
+       "it": "O-O, Be3 e f4.",
+       "en": "O-O, Be3 and f4."
+      },
+      "b": {
+       "it": "...Nc6, ...Be6 e gioco sulla colonna c.",
+       "en": "...Nc6, ...Be6 and c-file play."
+      }
+     },
+     {
+      "name": {
+       "it": "Il Dragone accelerato",
+       "en": "The Accelerated Dragon"
+      },
+      "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3 d6 f3 Bd7",
+      "side": "b",
+      "it": "Il Nero gioca ...g6 senza ...d6 per avere ...d5 in un solo colpo.",
+      "en": "Black plays ...g6 without ...d6 to get ...d5 in one move.",
+      "w": {
+       "it": "Bc4 e f3, attenti a ...d5.",
+       "en": "Bc4 and f3, watching for ...d5."
+      },
+      "b": {
+       "it": "...Qa5, ...d5 o ...d6 con ...Bd7.",
+       "en": "...Qa5, ...d5, or ...d6 with ...Bd7."
+      }
+     },
+     {
+      "name": {
+       "it": "La morsa Maroczy",
+       "en": "The Maroczy Bind"
+      },
+      "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 O-O Be2 d6",
+      "side": "w",
+      "it": "Il Bianco gioca c4 e stringe la posizione.",
+      "en": "White plays c4 and squeezes Black for space.",
+      "w": {
+       "it": "Mantenere il controllo di d5.",
+       "en": "Keep control of d5."
+      },
+      "b": {
+       "it": "Cambiare pezzi e cercare ...b5 o ...f5.",
+       "en": "Trade pieces and look for ...b5 or ...f5."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Le altre Siciliane Aperte",
+     "en": "Other Open Sicilians"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Classica: attacco Richter-Rauzer",
+       "en": "Classical: Richter-Rauzer Attack"
+      },
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 a6 O-O-O Bd7",
+      "side": "w",
+      "it": "Il Bianco inchioda il cavallo e arrocca lungo.",
+      "en": "White pins the knight and castles long.",
+      "w": {
+       "it": "Qd2, O-O-O e f4.",
+       "en": "Qd2, O-O-O and f4."
+      },
+      "b": {
+       "it": "...a6, ...Bd7 e ...b5.",
+       "en": "...a6, ...Bd7 and ...b5."
+      },
+      "h": {
+       "it": "Kurt Richter introdusse 6.Bg5; Vsevolod Rauzer il piano con Qd2 e O-O-O negli anni Trenta.",
+       "en": "Kurt Richter introduced 6.Bg5; Vsevolod Rauzer added the Qd2 and O-O-O plan in the 1930s."
+      }
+     },
+     {
+      "name": {
+       "it": "Scheveningen",
+       "en": "Scheveningen"
+      },
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 a6 O-O Be7 f4 O-O Be3 Qc7",
+      "side": "b",
+      "it": "Un centro piccolo ma solido, pieno di risorse.",
+      "en": "A small but solid centre full of resources.",
+      "w": {
+       "it": "O-O, f4 e pressione sul re.",
+       "en": "O-O, f4 and pressure on the king."
+      },
+      "b": {
+       "it": "...a6, ...Qc7 e ...b5.",
+       "en": "...a6, ...Qc7 and ...b5."
+      }
+     },
+     {
+      "name": {
+       "it": "L'attacco Keres (6.g4)",
+       "en": "The Keres Attack (6.g4)"
+      },
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6 h4 Nc6 Rg1 d5",
+      "side": "w",
+      "it": "Il Bianco attacca subito il cavallo f6.",
+      "en": "White goes straight for the f6 knight.",
+      "w": {
+       "it": "g4, h4 e arrocco lungo.",
+       "en": "g4, h4 and long castling."
+      },
+      "b": {
+       "it": "Reagire al centro con ...d5.",
+       "en": "Answer in the centre with ...d5."
+      },
+      "h": {
+       "it": "Paul Keres lo introdusse nel 1943.",
+       "en": "Paul Keres introduced it in 1943."
+      }
+     },
+     {
+      "name": {
+       "it": "Sveshnikov",
+       "en": "Sveshnikov"
+      },
+      "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 O-O Nc2",
+      "side": "b",
+      "it": "Il Nero accetta un buco in d5 in cambio di attività e coppia degli alfieri.",
+      "en": "Black accepts a hole on d5 for activity and the bishop pair.",
+      "w": {
+       "it": "Nd5 e controllo della casa.",
+       "en": "Nd5 and control of the square."
+      },
+      "b": {
+       "it": "...f5 e alfieri attivi.",
+       "en": "...f5 and active bishops."
+      },
+      "h": {
+       "it": "Fu sviluppata da Evgeny Sveshnikov e Gennadi Timoshchenko negli anni Settanta; prima si chiamava variante Lasker-Pelikan.",
+       "en": "Evgeny Sveshnikov and Gennadi Timoshchenko pioneered it in the 1970s; before that it was called the Lasker-Pelikan."
+      }
+     },
+     {
+      "name": {
+       "it": "Taimanov",
+       "en": "Taimanov"
+      },
+      "line": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O Bb4 f3",
+      "side": "b",
+      "it": "Sviluppo flessibile con ...Qc7 e ...a6.",
+      "en": "Flexible development with ...Qc7 and ...a6.",
+      "w": {
+       "it": "Be3, Qd2, O-O-O.",
+       "en": "Be3, Qd2, O-O-O."
+      },
+      "b": {
+       "it": "...Nf6, ...Bb4 e ...b5.",
+       "en": "...Nf6, ...Bb4 and ...b5."
+      },
+      "h": {
+       "it": "Porta il nome di Mark Taimanov.",
+       "en": "Named after Mark Taimanov."
+      }
+     },
+     {
+      "name": {
+       "it": "Kan",
+       "en": "Kan"
+      },
+      "line": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Qe2 d6 c4 g6",
+      "side": "b",
+      "it": "La più elastica: il Nero decide tardi dove mettere i pezzi.",
+      "en": "The most elastic: Black decides late where the pieces go.",
+      "w": {
+       "it": "Bd3, c4 e spazio.",
+       "en": "Bd3, c4 and space."
+      },
+      "b": {
+       "it": "...Qc7, ...d6 e ...g6 o ...Be7.",
+       "en": "...Qc7, ...d6 and ...g6 or ...Be7."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Le anti-Siciliane",
+     "en": "Anti-Sicilians"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Alapin (2.c3) con ...Nf6",
+       "en": "Alapin (2.c3) with ...Nf6"
+      },
+      "line": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7",
+      "side": "w",
+      "it": "Il Bianco vuole un centro di pedoni senza entrare nelle linee principali.",
+      "en": "White wants a pawn centre without entering the main lines.",
+      "w": {
+       "it": "d4 e sviluppo attivo.",
+       "en": "d4 and active development."
+      },
+      "b": {
+       "it": "Attaccare il centro con ...d6 e ...Nc6.",
+       "en": "Attack the centre with ...d6 and ...Nc6."
+      },
+      "h": {
+       "it": "Porta il nome del maestro russo Semyon Alapin (1856-1923).",
+       "en": "Named after the Russian master Semyon Alapin (1856-1923)."
+      }
+     },
+     {
+      "name": {
+       "it": "Alapin con 2...d5",
+       "en": "Alapin with 2...d5"
+      },
+      "line": "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O Nc6 h3 Bh5",
+      "side": "b",
+      "it": "Il Nero apre subito il centro e sviluppa la donna.",
+      "en": "Black opens the centre and brings the queen out.",
+      "w": {
+       "it": "d4, Nf3 e O-O.",
+       "en": "d4, Nf3 and O-O."
+      },
+      "b": {
+       "it": "...Bg4, ...e6 e ...Nc6.",
+       "en": "...Bg4, ...e6 and ...Nc6."
+      }
+     },
+     {
+      "name": {
+       "it": "Siciliana Chiusa",
+       "en": "Closed Sicilian"
+      },
+      "line": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e5 Nf3 Nge7 O-O O-O",
+      "side": "w",
+      "it": "Gioco lento con g3 e f4, per chi non vuole studiare teoria.",
+      "en": "A slow game with g3 and f4, for players who avoid heavy theory.",
+      "w": {
+       "it": "f4, Nf3 e attacco con f5.",
+       "en": "f4, Nf3 and an f5 attack."
+      },
+      "b": {
+       "it": "...g6, ...e5 e controgioco sul lato di donna.",
+       "en": "...g6, ...e5 and queenside play."
+      }
+     },
+     {
+      "name": {
+       "it": "Attacco Grand Prix",
+       "en": "Grand Prix Attack"
+      },
+      "line": "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4 O-O Nxb5 Nxb5 d5",
+      "side": "b",
+      "it": "Il Bianco gioca f4 presto e punta al re.",
+      "en": "White plays f4 early and aims at the king.",
+      "w": {
+       "it": "Nf3, Bb5 e f5.",
+       "en": "Nf3, Bb5 and f5."
+      },
+      "b": {
+       "it": "...Nd4 e ...d5 per contrattaccare.",
+       "en": "...Nd4 and ...d5 to counterattack."
+      }
+     },
+     {
+      "name": {
+       "it": "Rossolimo (3.Bb5)",
+       "en": "Rossolimo (3.Bb5)"
+      },
+      "line": "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 c3 Nf6 Re1 O-O d4 d5",
+      "side": "w",
+      "it": "Sviluppo rapido e niente Sveshnikov.",
+      "en": "Quick development and no Sveshnikov.",
+      "w": {
+       "it": "O-O, c3 e d4.",
+       "en": "O-O, c3 and d4."
+      },
+      "b": {
+       "it": "...g6 e ...d5.",
+       "en": "...g6 and ...d5."
+      }
+     },
+     {
+      "name": {
+       "it": "Variante di Mosca (3.Bb5+)",
+       "en": "Moscow Variation (3.Bb5+)"
+      },
+      "line": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4 d5 e5 Ne4",
+      "side": "w",
+      "it": "Un modo semplice di arrivare a un centro d4.",
+      "en": "A simple way to reach a d4 centre.",
+      "w": {
+       "it": "c3, Re1 e d4.",
+       "en": "c3, Re1 and d4."
+      },
+      "b": {
+       "it": "...d5 e ...Ne4.",
+       "en": "...d5 and ...Ne4."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Il gambetto Smith-Morra e le trappole",
+     "en": "The Smith-Morra Gambit and traps"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Accettato",
+       "en": "Accepted"
+      },
+      "line": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 e5",
+      "side": "w",
+      "it": "Il Bianco dà un pedone per linee aperte e iniziativa.",
+      "en": "White gives a pawn for open lines and initiative.",
+      "w": {
+       "it": "Bc4, O-O, Qe2 e Rd1.",
+       "en": "Bc4, O-O, Qe2 and Rd1."
+      },
+      "b": {
+       "it": "...d6, ...e6 e ...a6, senza fretta.",
+       "en": "...d6, ...e6 and ...a6, without rushing."
+      },
+      "h": {
+       "it": "Prende il nome dal francese Pierre Morra (1900-1969), che ne scrisse intorno al 1950, e dall'americano Ken Smith.",
+       "en": "Named after the Frenchman Pierre Morra (1900-1969), who wrote about it around 1950, and the American Ken Smith."
+      }
+     },
+     {
+      "name": {
+       "it": "Rifiutato con 3...Nf6",
+       "en": "Declined with 3...Nf6"
+      },
+      "line": "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6",
+      "side": "b",
+      "it": "Il Nero evita le complicazioni del gambetto.",
+      "en": "Black avoids the gambit complications.",
+      "w": {
+       "it": "e5 e centro.",
+       "en": "e5 and a centre."
+      },
+      "b": {
+       "it": "Attaccare il centro con ...d6.",
+       "en": "Challenge the centre with ...d6."
+      }
+     },
+     {
+      "name": {
+       "it": "La trappola siberiana",
+       "en": "The Siberian Trap"
+      },
+      "line": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Qe2 Ng4 h3 Nd4",
+      "side": "b",
+      "it": "Se il Bianco caccia il cavallo con h3, perde la donna.",
+      "en": "If White chases the knight with h3, the queen is lost.",
+      "w": {
+       "it": "Non giocare h3: meglio g3.",
+       "en": "Do not play h3: g3 is better."
+      },
+      "b": {
+       "it": "...Nd4!",
+       "en": "...Nd4!"
+      },
+      "x": {
+       "it": "Dopo 9...Nd4, se 10.Nxd4 il Nero dà matto con ...Qh2.",
+       "en": "After 9...Nd4, if 10.Nxd4 Black mates with ...Qh2."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "La Siciliana fu studiata già alla fine del Cinquecento: Giulio Polerio la analizzò in un manoscritto del 1594, e Gioachino Greco nel 1623.",
+    "en": "The Sicilian was studied as early as the late 16th century: Giulio Polerio analysed it in a 1594 manuscript, and Gioachino Greco in 1623."
+   },
+   {
+    "it": "Nel 1813 il maestro inglese Jacob Sarratt fissò il nome «Difesa Siciliana». Fu popolare nell'Ottocento, poi fu snobbata: Capablanca diceva che il gioco del Nero è «pieno di buchi».",
+    "en": "In 1813 the English master Jacob Sarratt fixed the name \"Sicilian Defence\". It was popular in the 19th century, then shunned: Capablanca said Black's game is \"full of holes\"."
+   },
+   {
+    "it": "Nella seconda metà del Novecento è diventata popolarissima, giocata e analizzata da Fischer, Kasparov e Tal.",
+    "en": "In the second half of the 20th century it became hugely popular, played and analysed by Fischer, Kasparov and Tal."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sicilian_Defence",
+   "https://en.wikipedia.org/wiki/Sicilian_Defence,_Najdorf_Variation",
+   "https://en.wikipedia.org/wiki/Sicilian_Defence,_Dragon_Variation",
+   "https://en.wikipedia.org/wiki/Sicilian_Defence,_Alapin_Variation",
+   "https://en.wikipedia.org/wiki/Morra_Gambit"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Spassky – Fischer 1972: il pedone avvelenato",
+     "en": "Spassky – Fischer 1972: the Poisoned Pawn"
+    },
+    "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6 Qd2 Qxb2 Nb3 Qa3 Bxf6 gxf6 Be2 h5 O-O Nc6 Kh1 Bd7 Nb1 Qb4 Qe3 d5 exd5 Ne7 c4 Nf5 Qd3 h4 Bg4 Nd6 N1d2 f5 a3 Qb6 c5 Qb5 Qc3 fxg4 a4 h3 axb5 hxg2+ Kxg2 Rh3 Qf6 Nf5 c6 Bc8 dxe6 fxe6 Rfe1 Be7 Rxe6",
+    "side": "w",
+    "it": "Undicesima partita del mondiale di Reykjavík: la Najdorf con 7...Qb6, vinta dal Bianco.",
+    "en": "Game 11 of the Reykjavik world championship: the Najdorf with 7...Qb6, won by White.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1972",
+    "notes": {
+     "14": [
+      "La donna va a cercare il pedone b2.",
+      "The queen goes after the b2 pawn."
+     ],
+     "16": [
+      "Il «pedone avvelenato»: materiale in cambio di tempi persi.",
+      "The \"poisoned pawn\": material in exchange for lost time."
+     ],
+     "27": [
+      "Mossa insolita: il cavallo torna indietro per intrappolare la donna.",
+      "A surprising retreat: the knight goes back to hunt the queen."
+     ],
+     "36": [
+      "Secondo il motore il Nero comincia a sbagliare: il Bianco prende il sopravvento.",
+      "According to the engine Black starts to go wrong here: White gets the upper hand."
+     ],
+     "40": [
+      "Il Nero indebolisce la posizione: la donna resta in pericolo.",
+      "Black weakens the position: the queen stays in danger."
+     ],
+     "61": [
+      "Il Nero abbandona.",
+      "Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Karpov – Kasparov 1985: il cavallo in d3",
+     "en": "Karpov – Kasparov 1985: the knight on d3"
+    },
+    "line": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nb5 d6 c4 Nf6 N1c3 a6 Na3 d5 cxd5 exd5 exd5 Nb4 Be2 Bc5 O-O O-O Bf3 Bf5 Bg5 Re8 Qd2 b5 Rad1 Nd3 Nab1 h6 Bh4 b4 Na4 Bd6 Bg3 Rc8 b3 g5 Bxd6 Qxd6 g3 Nd7 Bg2 Qf6 a3 a5 axb4 axb4 Qa2 Bg6 d6 g4 Qd2 Kg7 f3 Qxd6 fxg4 Qd4+ Kh1 Nf6 Rf4 Ne4 Qxd3 Nf2+ Rxf2 Bxd3 Rfd2 Qe3 Rxd3 Rc1 Nb2 Qf2 Nd2 Rxd1+ Nxd1 Re1+",
+    "side": "b",
+    "it": "Sedicesima partita del mondiale del 1985, vinta dal Nero. I lettori di Chess Informant la votarono la miglior partita dei primi 64 numeri.",
+    "en": "Game 16 of the 1985 world championship, won by Black. Chess Informant readers voted it the best game of the first 64 issues.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1985",
+    "notes": {
+     "9": [
+      "Il Bianco punta d6 e cerca di stringere.",
+      "White aims at d6 and looks to squeeze."
+     ],
+     "16": [
+      "Il Nero offre un pedone per liberare i pezzi.",
+      "Black offers a pawn to free the pieces."
+     ],
+     "32": [
+      "La mossa celebre: il cavallo entra in d3 e paralizza il Bianco.",
+      "The famous move: the knight lands on d3 and paralyses White."
+     ],
+     "67": [
+      "Il Bianco dà la donna pur di eliminare il cavallo.",
+      "White gives up the queen to remove the knight."
+     ],
+     "80": [
+      "Il Bianco abbandona: il matto è inevitabile.",
+      "White resigns: mate is unavoidable."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Deep Blue – Kasparov 1996: l'Alapin",
+     "en": "Deep Blue – Kasparov 1996: the Alapin"
+    },
+    "line": "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 h3 Bh5 O-O Nc6 Be3 cxd4 cxd4 Bb4 a3 Ba5 Nc3 Qd6 Nb5 Qe7 Ne5 Bxe2 Qxe2 O-O Rac1 Rac8 Bg5 Bb6 Bxf6 gxf6 Nc4 Rfd8 Nxb6 axb6 Rfd1 f5 Qe3 Qf6 d5 Rxd5 Rxd5 exd5 b3 Kh8 Qxb6 Rg8 Qc5 d4 Nd6 f4 Nxb7 Ne5 Qd5 f3 g3 Nd3 Rc7 Re8 Nd6 Re1+ Kh2 Nxf2 Nxf7+ Kg7 Ng5+ Kh6 Rxh7+",
+    "side": "w",
+    "it": "La prima volta che un computer batté un campione del mondo in carica con il tempo di riflessione da torneo.",
+    "en": "The first time a computer beat a reigning world champion with tournament time controls.",
+    "source": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Kasparov,_1996,_Game_1",
+    "notes": {
+     "3": [
+      "L'Alapin: d4 con l'appoggio di un pedone.",
+      "The Alapin: d4 backed by a pawn."
+     ],
+     "4": [
+      "La risposta diretta al centro.",
+      "The direct central reply."
+     ],
+     "54": [
+      "Il Nero avanza il pedone centrale; da qui il motore vede il Bianco meglio.",
+      "Black pushes the central pawn; from here the engine prefers White."
+     ],
+     "64": [
+      "Secondo il motore è l'errore che decide.",
+      "According to the engine this is the decisive mistake."
+     ],
+     "73": [
+      "Il Nero abbandona.",
+      "Black resigns."
+     ]
+    }
+   }
+  ]
  }
 };
