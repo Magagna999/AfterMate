@@ -9,6 +9,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Approfondimenti: aggiunta la Partita Viennese (3.f4, Frankenstein–Dracula, g3, gambetti di Steinitz e Allgaier, con Alekhine–Euwe 1935).
 - Approfondimenti: aggiunta la Difesa Pirc (classico, attacco austriaco, 150 Attack, f3, Bg5, ceca; con l’immortale di Kasparov e la partita decisiva del 1978).
 - Approfondimenti: aggiunto il Gambetto di Re (Kieseritzky, Muzio, Fischer, moderna, Falkbeer e rifiutato, con la partita immortale).
 - Approfondimenti: aggiunta l’Apertura Inglese (Siciliana invertita, simmetrica, riccio, Mikėnas, Botvinnik e altre linee, tre partite dei mondiali 2023 e 2024).
