@@ -3724,5 +3724,616 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "French Defense": {
+  "repertoire": [
+   {
+    "white": true,
+    "line": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5"
+   },
+   {
+    "white": false,
+    "line": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 O-O Nf3 c5"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La catena di pedoni",
+       "en": "The pawn chain"
+      },
+      "line": "e4 e6 d4 d5",
+      "side": "b",
+      "it": "Con ...e6 e ...d5 il Nero crea un centro che il Bianco deve risolvere: spingere e5, cambiare in d5 o difendere e4. Quando il Bianco spinge, nasce la catena di pedoni tipica: il Nero la attacca alla base con ...c5 e alla testa con ...f6. Il problema da risolvere è l'alfiere c8, chiuso dietro i propri pedoni.",
+      "en": "With ...e6 and ...d5 Black creates a centre White must resolve: push e5, exchange on d5 or defend e4. When White pushes, the typical pawn chain appears: Black attacks its base with ...c5 and its head with ...f6. The problem to solve is the c8 bishop, shut in behind its own pawns.",
+      "w": {
+       "it": "Usare lo spazio sull'ala di re quando la catena è formata.",
+       "en": "Use the kingside space once the chain is formed."
+      },
+      "b": {
+       "it": "...c5 quasi sempre, ...f6 quando è pronto, e dare un ruolo all'alfiere c8.",
+       "en": "...c5 almost always, ...f6 when ready, and find a job for the c8 bishop."
+      },
+      "x": {
+       "it": "Il Nero non deve rimandare troppo ...c5. Il Bianco non deve dimenticare di difendere d4.",
+       "en": "Black should not delay ...c5 for too long. White should not forget to defend d4."
+      },
+      "h": {
+       "it": "La difesa compare già negli scritti di Lucena (1497) e Greco (1620); il nome viene da una partita per corrispondenza tra Londra e Parigi del 1834.",
+       "en": "The defence appears already in the writings of Lucena (1497) and Greco (1620); its name comes from a correspondence match between London and Paris in 1834."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La Winawer (3.Nc3 Bb4)",
+     "en": "The Winawer (3.Nc3 Bb4)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il pedone avvelenato",
+       "en": "The Poisoned Pawn"
+      },
+      "line": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 Bd7 Qd3 dxc3",
+      "side": "b",
+      "it": "La linea più tagliente della Francese. Il Nero rinuncia ai pedoni g7 e h7 per demolire il centro bianco. Il re bianco non può arroccare facilmente e il gioco è molto concreto: chi conosce meglio le mosse ha un grande vantaggio.",
+      "en": "The sharpest line in the French. Black gives up g7 and h7 to wreck White's centre. White's king cannot castle easily and play is very concrete: whoever knows the moves better has a big edge.",
+      "w": {
+       "it": "Usare la coppia degli alfieri e il pedone h passato.",
+       "en": "Use the bishop pair and the passed h-pawn."
+      },
+      "b": {
+       "it": "...cxd4, ...Nbc6, ...Bd7 e arrocco lungo, premendo su e5 e c3.",
+       "en": "...cxd4, ...Nbc6, ...Bd7 and queenside castling, pressing e5 and c3."
+      },
+      "x": {
+       "it": "Il Nero non entri in questa linea senza conoscerla: un solo errore può costare la partita.",
+       "en": "Do not enter this line with Black unprepared: a single slip can lose the game."
+      },
+      "h": {
+       "it": "La Winawer porta il nome di Szymon Winawer; Nimzowitsch e Botvinnik ne fecero uno dei sistemi principali.",
+       "en": "The Winawer is named after Szymon Winawer; Nimzowitsch and Botvinnik made it a main system."
+      }
+     },
+     {
+      "name": {
+       "it": "Winawer posizionale",
+       "en": "Positional Winawer"
+      },
+      "line": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 Qa5 Bd2 Nbc6",
+      "side": "w",
+      "it": "Se non si ama il caos, 7.Nf3 porta a una partita di manovra. Il Bianco ha pedoni doppiati ma anche la coppia degli alfieri e spazio; il Nero gioca contro c3 e c2.",
+      "en": "If chaos is not to your taste, 7.Nf3 leads to a manoeuvring game. White has doubled pawns but also the bishop pair and space; Black plays against c3 and c2.",
+      "w": {
+       "it": "a4, Bd3 o Be2, arrocco e gioco sull'ala di re.",
+       "en": "a4, Bd3 or Be2, castle and play on the kingside."
+      },
+      "b": {
+       "it": "Premere su c3 e sulla colonna c, poi ...c4 per bloccare il lato di donna.",
+       "en": "Press c3 and the c-file, then ...c4 to lock the queenside."
+      },
+      "x": {
+       "it": "Il Bianco non lasci c3 senza difesa. Il Nero non chiuda la posizione troppo presto.",
+       "en": "White should not leave c3 undefended. Black should not close things too early."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La Classica e la McCutcheon (3.Nc3 Nf6)",
+     "en": "Classical and McCutcheon (3.Nc3 Nf6)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Variante Classica",
+       "en": "Classical Variation"
+      },
+      "line": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 O-O Nf3 c5",
+      "side": "b",
+      "it": "Il Nero sviluppa il cavallo e l'alfiere in modo naturale e, dopo il cambio delle donne minori, colpisce con ...c5. È la via più sana per imparare la Francese.",
+      "en": "Black develops knight and bishop naturally and, after the bishop trade, strikes with ...c5. It is the soundest way to learn the French.",
+      "w": {
+       "it": "f4, Nf3, poi Qd2 e arrocco lungo, con attacco sull'ala di re.",
+       "en": "f4, Nf3, then Qd2 and long castling, attacking on the kingside."
+      },
+      "b": {
+       "it": "...c5, ...Nc6 e pressione su d4; ...f6 al momento giusto.",
+       "en": "...c5, ...Nc6 and pressure on d4; ...f6 at the right moment."
+      },
+      "x": {
+       "it": "Il Nero non aspetti troppo a giocare ...c5. Il Bianco non lasci d4 sguarnito.",
+       "en": "Black should not delay ...c5. White should not strip d4 of defenders."
+      }
+     },
+     {
+      "name": {
+       "it": "Variante di Steinitz",
+       "en": "Steinitz Variation"
+      },
+      "line": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O",
+      "side": "w",
+      "it": "Il Bianco spinge 4.e5 subito e sostiene la catena con f4. Il centro è ben difeso, e il Nero deve attaccarlo pezzo dopo pezzo.",
+      "en": "White pushes 4.e5 at once and props the chain with f4. The centre is well defended, so Black must attack it piece by piece.",
+      "w": {
+       "it": "Sostenere d4 con Be3 e Nf3, poi Qd2 e arrocco lungo.",
+       "en": "Prop d4 with Be3 and Nf3, then Qd2 and long castling."
+      },
+      "b": {
+       "it": "...c5, ...Nc6, ...cxd4 e ...Bc5 o ...a6 con ...b5.",
+       "en": "...c5, ...Nc6, ...cxd4 and ...Bc5, or ...a6 with ...b5."
+      },
+      "x": {
+       "it": "Il Bianco non arrocchi corto senza guardare d4. Il Nero non resti senza controgioco sul lato di donna.",
+       "en": "White should not castle short without minding d4. Black should not be left without queenside play."
+      },
+      "h": {
+       "it": "Porta il nome di Wilhelm Steinitz, primo campione del mondo.",
+       "en": "Named after Wilhelm Steinitz, the first world champion."
+      }
+     },
+     {
+      "name": {
+       "it": "Attacco Albin-Chatard",
+       "en": "Albin-Chatard Attack"
+      },
+      "line": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 h4 Bxg5 hxg5 Qxg5 Nh3 Qe7 Nf4",
+      "side": "w",
+      "it": "Un gambetto per chi ama attaccare: con 6.h4 il Bianco offre un pedone e apre la colonna h per la torre.",
+      "en": "A gambit for attackers: with 6.h4 White offers a pawn and opens the h-file for the rook.",
+      "w": {
+       "it": "Nh3-f4, Qg4 o Qd2, torre in h e arrocco lungo.",
+       "en": "Nh3-f4, Qg4 or Qd2, rook on the h-file and long castling."
+      },
+      "b": {
+       "it": "Restare calmi, riportare la donna in e7 e giocare ...c5. Si può anche rifiutare con 6...c5 o 6...a6.",
+       "en": "Stay calm, bring the queen back to e7 and play ...c5. It can also be declined with 6...c5 or 6...a6."
+      },
+      "x": {
+       "it": "Il Nero non lasci la donna a caccia di altri pedoni.",
+       "en": "Black should not send the queen after more pawns."
+      },
+      "h": {
+       "it": "Ideato da Adolf Albin e giocato da Chatard, fu preso sul serio dopo la partita Alekhine–Fahrni (Mannheim 1914).",
+       "en": "Devised by Adolf Albin and played by Chatard, it was taken seriously after Alekhine–Fahrni, Mannheim 1914."
+      }
+     },
+     {
+      "name": {
+       "it": "Variante McCutcheon",
+       "en": "McCutcheon Variation"
+      },
+      "line": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Bb4 e5 h6 Bd2 Bxc3 bxc3 Ne4 Qg4",
+      "side": "b",
+      "it": "Invece di parare la minaccia e5, il Nero contrattacca con ...Bb4. Ne nascono posizioni sbilanciate, con il Nero che punta c3 e il Bianco g7.",
+      "en": "Instead of meeting the threat of e5, Black counterattacks with ...Bb4. The play is unbalanced: Black targets c3 and White targets g7.",
+      "w": {
+       "it": "Qg4 per premere su g7 e usare gli alfieri.",
+       "en": "Qg4 to press g7 and use the bishops."
+      },
+      "b": {
+       "it": "...Ne4, poi ...g6 o ...Kf8 e gioco sul lato di donna con ...c5.",
+       "en": "...Ne4, then ...g6 or ...Kf8 and queenside play with ...c5."
+      },
+      "x": {
+       "it": "Il Nero non lasci g7 indifeso. Il Bianco non trascuri il cavallo in e4.",
+       "en": "Black should not leave g7 undefended. White should not ignore the knight on e4."
+      },
+      "h": {
+       "it": "John Lindsay McCutcheon di Filadelfia la rese nota battendo Steinitz in una simultanea a Manhattan nel 1885.",
+       "en": "John Lindsay McCutcheon of Philadelphia made it known by beating Steinitz in a simultaneous exhibition in Manhattan in 1885."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La Rubinstein e la Tarrasch",
+     "en": "Rubinstein and Tarrasch"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Variante Rubinstein",
+       "en": "Rubinstein Variation"
+      },
+      "line": "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3 c5",
+      "side": "b",
+      "it": "Il Nero cambia in e4 e sviluppa con calma. Il Bianco ha un po' di spazio in più, ma il Nero è solido e con ...c5 può liberare il gioco.",
+      "en": "Black exchanges on e4 and develops calmly. White has a little more space, but Black is solid and ...c5 frees the game.",
+      "w": {
+       "it": "Bd3, O-O, Qe2 e gioco sul re nero.",
+       "en": "Bd3, O-O, Qe2 and play against the black king."
+      },
+      "b": {
+       "it": "...c5, ...Be7 e, con calma, lo sviluppo dell'alfiere c8.",
+       "en": "...c5, ...Be7 and patient development of the c8 bishop."
+      },
+      "x": {
+       "it": "Il Nero non rinunci a ...c5: senza, resta stretto.",
+       "en": "Black should not give up on ...c5: without it the position stays cramped."
+      },
+      "h": {
+       "it": "Porta il nome di Akiba Rubinstein.",
+       "en": "Named after Akiba Rubinstein."
+      }
+     },
+     {
+      "name": {
+       "it": "Tarrasch con 3...c5",
+       "en": "Tarrasch with 3...c5"
+      },
+      "line": "e4 e6 d4 d5 Nd2 c5 exd5 exd5 Ngf3 Nc6 Bb5 Bd6 dxc5 Bxc5 O-O Nge7",
+      "side": "b",
+      "it": "Il Nero colpisce il centro subito e accetta spesso un pedone isolato in d5 in cambio di pezzi attivi.",
+      "en": "Black hits the centre at once and often accepts an isolated d5 pawn in return for active pieces.",
+      "w": {
+       "it": "Bloccare d5 con un cavallo in d4 e premere sul pedone nei finali.",
+       "en": "Blockade d5 with a knight on d4 and press the pawn in the endgame."
+      },
+      "b": {
+       "it": "Sviluppare rapidamente e usare le colonne aperte.",
+       "en": "Develop quickly and use the open files."
+      },
+      "x": {
+       "it": "Il Nero non cambi tutti i pezzi: nel finale il pedone isolato è più debole.",
+       "en": "Black should not trade everything off: the isolated pawn is weaker in the endgame."
+      },
+      "h": {
+       "it": "Porta il nome di Siegbert Tarrasch. La linea con 4...exd5 fu un classico delle sfide tra Karpov e Korchnoi.",
+       "en": "Named after Siegbert Tarrasch. The line with 4...exd5 was a staple of the Karpov–Korchnoi battles."
+      }
+     },
+     {
+      "name": {
+       "it": "Tarrasch con 3...Nf6",
+       "en": "Tarrasch with 3...Nf6"
+      },
+      "line": "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6",
+      "side": "b",
+      "it": "Il Nero invita e5 per poi demolire la catena con ...c5 e ...f6. È un'ottima scuola per capire le rotture della Francese.",
+      "en": "Black invites e5 and then breaks up the chain with ...c5 and ...f6. A fine school for French pawn breaks.",
+      "w": {
+       "it": "Sostenere d4 con c3 ed Ne2, poi attaccare sul lato di re.",
+       "en": "Support d4 with c3 and Ne2, then attack on the kingside."
+      },
+      "b": {
+       "it": "...c5, ...Nc6, ...cxd4 e ...f6.",
+       "en": "...c5, ...Nc6, ...cxd4 and ...f6."
+      },
+      "x": {
+       "it": "Il Nero non lasci il re al centro dopo ...f6 senza controllare gli scacchi in h5.",
+       "en": "After ...f6, Black must watch for checks on h5 before the king is safe."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La variante di Spinta (3.e5)",
+     "en": "The Advance Variation (3.e5)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Con 5...Qb6",
+       "en": "With 5...Qb6"
+      },
+      "line": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5",
+      "side": "b",
+      "it": "Il Nero attacca subito d4 e b2. Dopo a3 la spinta ...c4 blocca il lato di donna e mira alla casa b3.",
+      "en": "Black attacks d4 and b2 straight away. After a3, ...c4 locks the queenside and eyes the b3 square.",
+      "w": {
+       "it": "a3 e b4, oppure gioco sul lato di re.",
+       "en": "a3 and b4, or play on the kingside."
+      },
+      "b": {
+       "it": "...c4, ...Na5 e ...Bd7, poi la manovra verso b3.",
+       "en": "...c4, ...Na5 and ...Bd7, then towards b3."
+      },
+      "x": {
+       "it": "Il Nero non dimentichi di arroccare mentre manovra.",
+       "en": "Black should not forget to castle while manoeuvring."
+      },
+      "h": {
+       "it": "La Spinta tornò di moda negli anni '80 grazie a Evgeny Sveshnikov.",
+       "en": "The Advance was revived in the 1980s thanks to Evgeny Sveshnikov."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 5...Bd7 e ...Nf5",
+       "en": "With 5...Bd7 and ...Nf5"
+      },
+      "line": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7 Be2 Nge7 Na3 cxd4 cxd4 Nf5 Nc2 Qb6",
+      "side": "b",
+      "it": "Una disposizione armoniosa: il cavallo va in f5 e la donna in b6, con tre pezzi su d4.",
+      "en": "A harmonious set-up: knight to f5 and queen to b6, with three pieces bearing on d4.",
+      "w": {
+       "it": "Difendere d4 con Na3-c2 e cercare gioco sull'ala di re.",
+       "en": "Defend d4 with Na3-c2 and look for kingside play."
+      },
+      "b": {
+       "it": "...Nf5, ...Qb6 e torre in c8.",
+       "en": "...Nf5, ...Qb6 and a rook to c8."
+      },
+      "x": {
+       "it": "Il Nero non porti tutti i pezzi su d4 senza un piano per il re.",
+       "en": "Black should not pile everything on d4 and forget the king."
+      },
+      "h": {
+       "it": "La mossa 5...Bd7 era già citata da Greco nel 1620.",
+       "en": "The move 5...Bd7 was mentioned by Greco as early as 1620."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Il Cambio e l'attacco est-indiano",
+     "en": "Exchange and King's Indian Attack"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Variante di Cambio",
+       "en": "Exchange Variation"
+      },
+      "line": "e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6 O-O O-O",
+      "side": "w",
+      "it": "Il centro si scioglie e la posizione è quasi simmetrica. Non è innocua: chi sviluppa meglio e occupa la colonna e prende l'iniziativa.",
+      "en": "The centre is released and the position is nearly symmetrical. It is not harmless: whoever develops better and takes the e-file seizes the initiative.",
+      "w": {
+       "it": "Bd3, O-O, Re1 e Bg5.",
+       "en": "Bd3, O-O, Re1 and Bg5."
+      },
+      "b": {
+       "it": "Sviluppare in modo simile ma cercare un'asimmetria, per esempio con ...c5.",
+       "en": "Develop similarly but look for an imbalance, for instance with ...c5."
+      },
+      "x": {
+       "it": "Il Nero non copi tutte le mosse fino in fondo.",
+       "en": "Black should not copy every move to the end."
+      },
+      "h": {
+       "it": "Fu raccomandata da Howard Staunton nell'Ottocento.",
+       "en": "It was recommended by Howard Staunton in the 19th century."
+      }
+     },
+     {
+      "name": {
+       "it": "Attacco est-indiano",
+       "en": "King's Indian Attack"
+      },
+      "line": "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O",
+      "side": "w",
+      "it": "Il Bianco sceglie uno schema e non una sequenza forzata: d3, Nd2, g3, Bg2. Si impara il piano più che le mosse.",
+      "en": "White chooses a set-up rather than a forced line: d3, Nd2, g3, Bg2. You learn the plan more than the moves.",
+      "w": {
+       "it": "Re1, e5, Nf1-h2-g4 e attacco sul re.",
+       "en": "Re1, e5, Nf1-h2-g4 and attack the king."
+      },
+      "b": {
+       "it": "...b5-b4 e gioco veloce sul lato di donna.",
+       "en": "...b5-b4 and quick queenside play."
+      },
+      "x": {
+       "it": "Il Nero non sia lento sul lato di donna: la corsa conta.",
+       "en": "Black should not be slow on the queenside: it is a race."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Trappole e gambetti",
+     "en": "Traps and gambits"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Gambetto Milner-Barry",
+       "en": "Milner-Barry Gambit"
+      },
+      "line": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Bd7 O-O Nxd4 Nxd4 Qxd4 Nc3",
+      "side": "w",
+      "it": "Nella Spinta il Bianco lascia il pedone d4 in cambio di sviluppo. Il Nero deve prenderlo solo dopo ...Bd7.",
+      "en": "In the Advance, White gives up the d4 pawn for development. Black must take it only after ...Bd7.",
+      "w": {
+       "it": "Sviluppare con tempo sulla donna nera: Nc3, Re1, Nb5.",
+       "en": "Develop with gains of time on the queen: Nc3, Re1, Nb5."
+      },
+      "b": {
+       "it": "Prendere il pedone e poi completare lo sviluppo senza ingordigia.",
+       "en": "Take the pawn, then develop without getting greedy."
+      },
+      "x": {
+       "it": "Il Nero non prenda anche e5 alla cieca: la torre bianca arriva in e1.",
+       "en": "Black should not blindly grab e5 too: a white rook comes to e1."
+      }
+     },
+     {
+      "name": {
+       "it": "La trappola della donna",
+       "en": "The queen trap"
+      },
+      "line": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4 Qxd4 Bb5+",
+      "side": "w",
+      "it": "La trappola più nota della Spinta: se il Nero prende in d4 prima di giocare ...Bd7, l'alfiere dà scacco in b5 e la donna nera è persa.",
+      "en": "The best-known trap in the Advance: if Black takes on d4 before playing ...Bd7, the bishop checks on b5 and the black queen is lost.",
+      "w": {
+       "it": "Attirare la donna in d4 e dare scacco con Bb5.",
+       "en": "Lure the queen to d4 and check with Bb5."
+      },
+      "b": {
+       "it": "Giocare prima 7...Bd7.",
+       "en": "Play 7...Bd7 first."
+      },
+      "x": {
+       "it": "Il Nero non prenda in d4 con l'alfiere c8 ancora a casa.",
+       "en": "Black must not take on d4 with the c8 bishop still at home."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "La Francese è antica quanto gli scacchi moderni: compare in Lucena (1497), in Polerio (fine del Cinquecento) e in Greco (1620).",
+    "en": "The French is as old as modern chess: it appears in Lucena (1497), Polerio (late 16th century) and Greco (1620)."
+   },
+   {
+    "it": "Il nome viene da una sfida per corrispondenza tra le città di Londra e Parigi, nel 1834.",
+    "en": "The name comes from a correspondence match between the cities of London and Paris in 1834."
+   },
+   {
+    "it": "All'inizio del Novecento Géza Maróczy fu tra i primi grandi giocatori a usarla come arma principale contro 1.e4.",
+    "en": "In the early 20th century Géza Maróczy was among the first top players to use it as his main weapon against 1.e4."
+   },
+   {
+    "it": "Alla sua teoria hanno contribuito, tra gli altri, Botvinnik, Korchnoi, Rubinstein, Nimzowitsch, Petrosian e Uhlmann.",
+    "en": "Botvinnik, Korchnoi, Rubinstein, Nimzowitsch, Petrosian and Uhlmann are among those who shaped its theory."
+   },
+   {
+    "it": "Nel mondiale del 1960 a Mosca la Winawer comparve fin dalla prima partita, vinta da Tal contro Botvinnik.",
+    "en": "In the 1960 world championship in Moscow the Winawer appeared in the very first game, won by Tal against Botvinnik."
+   },
+   {
+    "it": "A Baguio nel 1978 Korchnoi scelse la Francese per la prima volta nel match alla sedicesima partita: Karpov rispose con la Tarrasch.",
+    "en": "At Baguio in 1978 Korchnoi first used the French in the match in game 16: Karpov answered with the Tarrasch."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/French_Defence",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1960",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1978",
+   "https://en.wikipedia.org/wiki/Levitsky_versus_Marshall"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Tal – Botvinnik, Mosca 1960 (partita 1)",
+     "en": "Tal – Botvinnik, Moscow 1960 (game 1)"
+    },
+    "line": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Qc7 Qg4 f5 Qg3 Ne7 Qxg7 Rg8 Qxh7 cxd4 Kd1 Bd7 Qh5+ Ng6 Ne2 d3 cxd3 Ba4+ Ke1 Qxe5 Bg5 Nc6 d4 Qc7 h4 e5 Rh3 Qf7 dxe5 Ncxe5 Re3 Kd7 Rb1 b6 Nf4 Rae8 Rb4 Bc6 Qd1 Nxf4 Rxf4 Ng6 Rd4 Rxe3+ fxe3 Kc7 c4 dxc4 Bxc4 Qg7 Bxg8 Qxg8 h5",
+    "side": "w",
+    "it": "La prima partita del mondiale: lo sfidante Tal affronta la Winawer del campione con la mossa più aggressiva, 7.Qg4, e vince. Tal conquisterà il titolo.",
+    "en": "The first game of the world championship: the challenger Tal meets the champion's Winawer with the most aggressive move, 7.Qg4, and wins. Tal went on to take the title.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1960",
+    "notes": {
+     "6": [
+      "Botvinnik sceglie la Winawer, la sua difesa di fiducia.",
+      "Botvinnik chooses the Winawer, his trusted defence."
+     ],
+     "13": [
+      "Tal va subito all'attacco di g7.",
+      "Tal goes straight for g7."
+     ],
+     "14": [
+      "Il Nero attacca la donna e libera la settima traversa: per un momento la sua donna difende g7.",
+      "Black hits the queen and clears the seventh rank, so for a moment the black queen guards g7."
+     ],
+     "21": [
+      "Il re rinuncia all'arrocco ma resta al riparo dietro i pedoni centrali.",
+      "The king gives up castling but stays behind the central pawns."
+     ],
+     "30": [
+      "La donna prende e5; per il motore il Bianco ne esce con un vantaggio più netto.",
+      "The queen takes e5; the engine sees White come out clearly better."
+     ],
+     "36": [
+      "Il Nero sfida subito il centro bianco.",
+      "Black challenges the white centre at once."
+     ],
+     "57": [
+      "La mossa commentata da Tal: apre le linee e porta un vantaggio di materiale forzato.",
+      "The move Tal commented on: it opens lines and forces a material gain."
+     ],
+     "63": [
+      "Il pedone h corre: il Nero abbandona.",
+      "The h-pawn runs and Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Levitsky – Marshall, Breslavia 1912",
+     "en": "Levitsky – Marshall, Breslau 1912"
+    },
+    "line": "d4 e6 e4 d5 Nc3 c5 Nf3 Nc6 exd5 exd5 Be2 Nf6 O-O Be7 Bg5 O-O dxc5 Be6 Nd4 Bxc5 Nxe6 fxe6 Bg4 Qd6 Bh3 Rae8 Qd2 Bb4 Bxf6 Rxf6 Rad1 Qc5 Qe2 Bxc3 bxc3 Qxc3 Rxd5 Nd4 Qh5 Ref8 Re5 Rh6 Qg5 Rxh3 Rc5 Qg3",
+    "side": "b",
+    "it": "Una Francese con un finale leggendario: la «partita delle monete d'oro», chiusa da 23...Qg3, con la donna offerta in tre modi.",
+    "en": "A French with a legendary finish: the Gold Coins Game, ended by 23...Qg3, offering the queen in three ways.",
+    "source": "https://en.wikipedia.org/wiki/Levitsky_versus_Marshall",
+    "notes": {
+     "6": [
+      "Marshall attacca il centro già alla terza mossa.",
+      "Marshall hits the centre on move three."
+     ],
+     "23": [
+      "Il Bianco cerca il pedone e6.",
+      "White goes after the e6 pawn."
+     ],
+     "36": [
+      "Il Nero recupera il materiale e tiene i pezzi attivi.",
+      "Black wins the material back and keeps the pieces active."
+     ],
+     "38": [
+      "Il cavallo entra in d4: secondo il motore da qui il Nero è nettamente meglio.",
+      "The knight jumps into d4: the engine already sees Black clearly on top."
+     ],
+     "46": [
+      "La donna si offre in g3: si può prendere in tre modi, e tutti perdono. Il Bianco abbandona.",
+      "The queen offers itself on g3: it can be taken three ways and all of them lose. White resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Karpov – Korchnoi, Baguio 1978 (partita 16)",
+     "en": "Karpov – Korchnoi, Baguio 1978 (game 16)"
+    },
+    "line": "e4 e6 d4 d5 Nd2 c5 exd5 exd5 Bb5+ Bd7 Qe2+ Qe7 Bxd7+ Nxd7 dxc5 Nxc5 Nb3 Qxe2+ Nxe2 Nxb3 axb3 Bc5 Bd2 Ne7 Nf4 O-O O-O Rfd8 Nd3 Bb6 c3 f6 Rfd1 Kf7 Kf1 Nf5 Be1 Ne7 Nb4 Rd7 Rd3 Rad8 Rad1 Ke6 Bd2 Nc6 Nxc6 bxc6 b4 Kf7 Be3 Bxe3 Rxe3 Rb8 Re2 Rb5 Ra1 Rdb7 Rd2 Ke6 Ra6 R5b6 Ra2 Kd6 Ke2 Re7+ Kd3 a6 Rd1 Kc7 Raa1 Kd8 f3 Re5 Kd4 Kc7 Re1 Kd6 f4 Rxe1 Rxe1 a5 bxa5 Rxb2",
+    "side": "b",
+    "it": "Korchnoi usa la Francese per la prima volta nel match. Karpov ottiene un piccolo vantaggio, ma il finale di torri è patto: una lezione di difesa paziente.",
+    "en": "Korchnoi uses the French for the first time in the match. Karpov gets a small edge, but the rook ending is drawn: a lesson in patient defence.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1978",
+    "notes": {
+     "5": [
+      "La Tarrasch, scelta abituale di Karpov contro la Francese.",
+      "The Tarrasch, Karpov's usual choice against the French."
+     ],
+     "10": [
+      "Il Nero semplifica con 5...Bd7.",
+      "Black simplifies with 5...Bd7."
+     ],
+     "18": [
+      "Le donne escono dalla scacchiera: si va verso il finale.",
+      "The queens come off and the endgame is near."
+     ],
+     "48": [
+      "Il Nero riprende con il pedone b e chiude la colonna al cavallo.",
+      "Black recaptures with the b-pawn."
+     ],
+     "53": [
+      "Il cambio lascia un finale di sole torri.",
+      "The exchange leaves a pure rook ending."
+     ],
+     "84": [
+      "Con questa mossa in busta la partita fu data patta.",
+      "This was the sealed move, and a draw was agreed."
+     ]
+    }
+   }
+  ]
  }
 };
