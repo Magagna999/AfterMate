@@ -8,7 +8,7 @@ import { t, getLang } from '../i18n.js';
 import { addLine, byColor, clean, hasLine, removeLine } from '../repertoire.js';
 import { lineItems, puzzleItems } from '../training.js';
 
-let famous = [], deep = {}, ltr = {}, gtr = {}, guides = {}, lessons = {}, puzzles = {}, book = null, cur = null, focus = null, rep = [], fq = '';      // famiglia aperta e variante da evidenziare
+let famous = [], deep = {}, whys = {}, ltr = {}, gtr = {}, guides = {}, lessons = {}, puzzles = {}, book = null, cur = null, focus = null, rep = [], fq = '';      // famiglia aperta e variante da evidenziare
 const MAX_ROWS = 60;
 
 const loadRep = async () => { rep = clean((await chrome.storage.local.get('rep:lines'))['rep:lines']); };
@@ -94,7 +94,9 @@ function deepHtml(name) {
   const d = deep[name]; if (!d) return '';
   const lg = getLang() === 'it' ? 'it' : 'en';
   const plans = (x) => [['w', 'op.planW'], ['b', 'op.planB'], ['x', 'op.gWatch']].map(([k, label]) => (x[k] ? `<p class="lsnote"><b>${t(label)}.</b> ${esc(x[k][lg])}</p>` : '')).join('');
-  const item = (x) => `<details class="lineprev lesson" data-line="${esc(x.line)}" data-flip="${x.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(x.name[lg])}</span></summary><div class="mini"></div><p class="lsnote">${esc(x[lg])}</p>${plans(x)}</details>`;
+  // Il perché di ogni mossa (data/deepnotes.js), richiudibile.
+  const why = (x) => { const m = x.line.split(' '); return `<details class="whys"><summary>${t('op.whys')}</summary><ul>${m.map((san, i) => { const n = whys[name]?.[m.slice(0, i + 1).join(' ')]; return n ? `<li><b>${Math.floor(i / 2) + 1}${i % 2 ? '...' : '.'}${esc(san)}</b> ${esc(n[lg === 'it' ? 0 : 1])}</li>` : ''; }).join('')}</ul></details>`; };
+  const item = (x) => `<details class="lineprev lesson" data-line="${esc(x.line)}" data-flip="${x.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(x.name[lg])}</span></summary><div class="mini"></div><p class="lsnote">${esc(x[lg])}</p>${plans(x)}${why(x)}</details>`;
   return `<div class="card"><h4>${icon('book', 14)}${t('op.deepTitle')}</h4>
     ${d.sections.map((s) => `<h5 class="lsh">${esc(s.name[lg])}</h5>${s.items.map(item).join('')}`).join('')}
     <button type="button" class="btn block" data-deep="${esc(name)}"><span>${t('op.deepTrain')}</span></button></div>`;
@@ -147,6 +149,7 @@ function render() {
 const GI = { es: 0, de: 1, fr: 2 };
 async function loadData() {
   deep = (await import('../data/deepdives.js')).DEEPDIVES;
+  whys = (await import('../data/deepnotes.js')).DEEPNOTES;
   [guides, lessons, puzzles] = await Promise.all([import('../data/guides.js').then((m) => { famous = m.FAMOUS; return m.GUIDES; }), import('../data/lessons.js').then((m) => m.LESSONS), import('../data/puzzles.js').then((m) => m.PUZZLES)]);
   if (needsContent(getLang())) [gtr, ltr] = await Promise.all([import('../data/guides-i18n.js').then((m) => m.GUIDES_TR), import('../data/lessons-i18n.js').then((m) => m.LESSONS_TR)]);
 }
