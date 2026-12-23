@@ -93,7 +93,8 @@ function lessonHtml(name, g) {
 function deepHtml(name) {
   const d = deep[name]; if (!d) return '';
   const lg = getLang() === 'it' ? 'it' : 'en';
-  const item = (x) => `<details class="lineprev lesson" data-line="${esc(x.line)}" data-flip="${x.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(x.name[lg])}</span></summary><div class="mini"></div><p class="lsnote">${esc(x[lg])}</p></details>`;
+  const plans = (x) => [['w', 'op.planW'], ['b', 'op.planB'], ['x', 'op.gWatch']].map(([k, label]) => (x[k] ? `<p class="lsnote"><b>${t(label)}.</b> ${esc(x[k][lg])}</p>` : '')).join('');
+  const item = (x) => `<details class="lineprev lesson" data-line="${esc(x.line)}" data-flip="${x.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(x.name[lg])}</span></summary><div class="mini"></div><p class="lsnote">${esc(x[lg])}</p>${plans(x)}</details>`;
   return `<div class="card"><h4>${icon('book', 14)}${t('op.deepTitle')}</h4>
     ${d.sections.map((s) => `<h5 class="lsh">${esc(s.name[lg])}</h5>${s.items.map(item).join('')}`).join('')}
     <button type="button" class="btn block" data-deep="${esc(name)}"><span>${t('op.deepTrain')}</span></button></div>`;

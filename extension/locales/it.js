@@ -389,6 +389,7 @@ export const IT = {
   'rv.exitMe': 'tu',
   'op.lsMoves': 'Mosse chiave',
   'op.lsTraps': 'Trappole da conoscere',
+  'op.planW': "Piano del Bianco", 'op.planB': "Piano del Nero",
   'op.deepTitle': "Approfondimento", 'op.deepTrain': "Allena le linee consigliate",
   'op.lsDev': 'Se l’avversario devia',
   'op.winW': 'Vince il Bianco',

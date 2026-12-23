@@ -385,6 +385,7 @@ export const DE = {
   'rv.exitMe': 'du',
   'op.lsMoves': 'Schlüsselzüge',
   'op.lsTraps': 'Fallen, die man kennen sollte',
+  'op.planW': "Plan für Weiß", 'op.planB': "Plan für Schwarz",
   'op.deepTitle': "Vertiefung", 'op.deepTrain': "Empfohlene Varianten trainieren",
   'op.lsDev': 'Wenn der Gegner abweicht',
   'op.winW': 'Weiß gewinnt',
