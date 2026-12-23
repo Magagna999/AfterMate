@@ -8944,5 +8944,353 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Bishop's Opening": {
+  "repertoire": [
+   {
+    "white": true,
+    "line": "e4 e5 Bc4 Nf6 d3 Nc6 Nf3 Bc5 c3 d6 O-O O-O"
+   },
+   {
+    "white": true,
+    "line": "e4 e5 Bc4 Nf6 d4 exd4 Nf3 Nxe4 Qxd4 Nf6 Bg5 Be7 Nc3 Nc6 Qh4 d6 O-O-O Be6"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "L'alfiere prima del cavallo",
+       "en": "The bishop before the knight"
+      },
+      "line": "e4 e5 Bc4",
+      "side": "w",
+      "it": "Il Bianco punta f7 e tiene il pedone f libero per f4; spesso si traspone in Italiana o Viennese.",
+      "en": "White aims at f7 and keeps the f-pawn free for f4; play often transposes to the Italian or Vienna.",
+      "w": {
+       "it": "Sviluppo flessibile e f4 quando conviene.",
+       "en": "Flexible development and a timely f4."
+      },
+      "b": {
+       "it": "...Nf6, ...c6 o ...Nc6.",
+       "en": "...Nf6, ...c6 or ...Nc6."
+      },
+      "x": {
+       "it": "Il Nero non lasci f7 senza difesa.",
+       "en": "Black should watch f7."
+      },
+      "h": {
+       "it": "È una delle aperture più antiche: la studiarono Lucena e Ruy López, e Philidor la rese popolare.",
+       "en": "One of the oldest openings: studied by Lucena and Ruy López, made popular by Philidor."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Difesa berlinese (2...Nf6)",
+     "en": "Berlin Defence (2...Nf6)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La difesa Paulsen (3...c6)",
+       "en": "The Paulsen Defence (3...c6)"
+      },
+      "line": "e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 Bd6 Nc3 dxe4 Ng5 O-O",
+      "side": "b",
+      "it": "La risposta più stimata: il Nero costruisce il centro e guadagna tempo.",
+      "en": "The most respected reply: Black builds a centre and gains time.",
+      "w": {
+       "it": "Minare il centro nero.",
+       "en": "Undermine Black's centre."
+      },
+      "b": {
+       "it": "...d5, ...Bd6 e arrocco.",
+       "en": "...d5, ...Bd6 and castling."
+      },
+      "x": {
+       "it": "Il Bianco non lasci il Nero tranquillo al centro.",
+       "en": "White should not let the centre stand."
+      }
+     },
+     {
+      "name": {
+       "it": "L'ibrido viennese (4.Nc3)",
+       "en": "The Vienna hybrid (4.Nc3)"
+      },
+      "line": "e4 e5 Bc4 Nf6 d3 Nc6 Nc3 Na5 Qf3 Nxc4 dxc4 Bc5",
+      "side": "b",
+      "it": "Il Nero va a caccia dell'alfiere con ...Na5.",
+      "en": "Black hunts the bishop with ...Na5.",
+      "w": {
+       "it": "Nc3 e gioco al centro.",
+       "en": "Nc3 and central play."
+      },
+      "b": {
+       "it": "...Na5 e la coppia degli alfieri.",
+       "en": "...Na5 and the bishop pair."
+      },
+      "x": {
+       "it": "Il Nero stia attento ai tempi persi col cavallo.",
+       "en": "Black should count the tempi spent by the knight."
+      }
+     },
+     {
+      "name": {
+       "it": "L'Apertura d'Alfiere moderna (4.Nf3)",
+       "en": "The Modern Bishop's Opening (4.Nf3)"
+      },
+      "line": "e4 e5 Bc4 Nf6 d3 Nc6 Nf3 Bc5 c3 d6 O-O O-O",
+      "side": "w",
+      "it": "Un piano lento, come nel Giuoco Pianissimo.",
+      "en": "A slow plan, like the Giuoco Pianissimo.",
+      "w": {
+       "it": "c3, d4 e arrocco.",
+       "en": "c3, d4 and castling."
+      },
+      "b": {
+       "it": "...Bc5, ...d6 e sviluppo sano.",
+       "en": "...Bc5, ...d6 and healthy development."
+      },
+      "x": {
+       "it": "Si può arrivare in trasposizione all'Italiana.",
+       "en": "It often transposes to the Italian."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Gambetti dal centro",
+     "en": "Central gambits"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il Gambetto Urusov (3.d4)",
+       "en": "The Urusov Gambit (3.d4)"
+      },
+      "line": "e4 e5 Bc4 Nf6 d4 exd4 Nf3 Nxe4 Qxd4 Nf6 Bg5 Be7 Nc3 Nc6 Qh4 d6 O-O-O Be6",
+      "side": "w",
+      "it": "Un pedone in cambio di attività e attacco sul re.",
+      "en": "A pawn for activity and an attack on the king.",
+      "w": {
+       "it": "Nc3, Bg5, Qh4 e arrocco lungo.",
+       "en": "Nc3, Bg5, Qh4 and castling long."
+      },
+      "b": {
+       "it": "...Be7, ...Nc6 e ...Be6.",
+       "en": "...Be7, ...Nc6 and ...Be6."
+      },
+      "x": {
+       "it": "Il Nero stia attento al sacrificio in h6.",
+       "en": "Black should watch for Bxh6 sacrifices."
+      },
+      "h": {
+       "it": "Prende il nome dal principe russo Sergej Urusov (1827–1897).",
+       "en": "Named after the Russian Prince Sergey Urusov (1827–1897)."
+      }
+     },
+     {
+      "name": {
+       "it": "L'Urusov rifiutato (4...d5)",
+       "en": "Urusov declined (4...d5)"
+      },
+      "line": "e4 e5 Bc4 Nf6 d4 exd4 Nf3 d5 exd5 Bb4+ c3 Qe7+ Be2 dxc3 bxc3 Bc5",
+      "side": "b",
+      "it": "Il Nero restituisce il pedone e si libera.",
+      "en": "Black returns the pawn and frees his game.",
+      "w": {
+       "it": "Sviluppare e riprendere.",
+       "en": "Develop and recapture."
+      },
+      "b": {
+       "it": "...Bb4+ e ...Qe7+.",
+       "en": "...Bb4+ and ...Qe7+."
+      },
+      "x": {
+       "it": "Il Nero non resti col re al centro.",
+       "en": "Black should not leave the king central."
+      }
+     },
+     {
+      "name": {
+       "it": "Il gambetto Boden–Kieseritzky",
+       "en": "The Boden–Kieseritzky Gambit"
+      },
+      "line": "e4 e5 Bc4 Nf6 Nf3 Nxe4 Nc3 Nxc3 dxc3 f6 O-O Nc6 Nh4 g6 f4 f5",
+      "side": "w",
+      "it": "Un pedone per lo sviluppo: con gioco corretto il Nero sta meglio.",
+      "en": "A pawn for development: with correct play Black is better.",
+      "w": {
+       "it": "Nh4, f4 e gioco sul re.",
+       "en": "Nh4, f4 and kingside play."
+      },
+      "b": {
+       "it": "...f6, ...Nc6 e restituire con calma.",
+       "en": "...f6, ...Nc6 and calm defence."
+      },
+      "x": {
+       "it": "Il Nero deve arroccare con attenzione: sviluppo e re sono delicati.",
+       "en": "Black must watch development and king safety."
+      },
+      "h": {
+       "it": "Boden ne pubblicò la prima analisi nel 1851.",
+       "en": "Boden published the first analysis in 1851."
+      }
+     },
+     {
+      "name": {
+       "it": "La difesa di Morphy (5...c6)",
+       "en": "Morphy's defence (5...c6)"
+      },
+      "line": "e4 e5 Bc4 Nf6 Nf3 Nxe4 Nc3 Nxc3 dxc3 c6 Nxe5 d5",
+      "side": "b",
+      "it": "Il Nero restituisce il pedone per la parità.",
+      "en": "Black returns the pawn to equalise.",
+      "w": {
+       "it": "Riprendere e restare attivo.",
+       "en": "Regain and stay active."
+      },
+      "b": {
+       "it": "...c6 e ...d5.",
+       "en": "...c6 and ...d5."
+      },
+      "x": {
+       "it": "È la via più sicura contro il gambetto.",
+       "en": "The safest route against the gambit."
+      }
+     },
+     {
+      "name": {
+       "it": "Il Gambetto Greco (3.f4)",
+       "en": "The Greco Gambit (3.f4)"
+      },
+      "line": "e4 e5 Bc4 Nf6 f4 d5 exd5 e4 d3 exd3 Qxd3 Bc5",
+      "side": "w",
+      "it": "Un gambetto raro, simile al Falkbeer a colori invertiti.",
+      "en": "A rare gambit akin to the Falkbeer.",
+      "w": {
+       "it": "Attacco su f7.",
+       "en": "Attack f7."
+      },
+      "b": {
+       "it": "...d5 e ...e4.",
+       "en": "...d5 and ...e4."
+      },
+      "x": {
+       "it": "Il Nero risponde bene con ...d5.",
+       "en": "...d5 is Black's strong reply."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Difesa classica (2...Bc5)",
+     "en": "Classical Defence (2...Bc5)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea tranquilla",
+       "en": "The quiet line"
+      },
+      "line": "e4 e5 Bc4 Bc5 Nf3 Nc6 c3 Nf6 d3 d6",
+      "side": "w",
+      "it": "Si entra spesso nel Giuoco Piano.",
+      "en": "It often transposes to the Giuoco Piano.",
+      "w": {
+       "it": "c3, d3 e sviluppo.",
+       "en": "c3, d3 and development."
+      },
+      "b": {
+       "it": "...Nc6, ...Nf6 e ...d6.",
+       "en": "...Nc6, ...Nf6 and ...d6."
+      },
+      "x": {
+       "it": "Il Nero non trascuri e5.",
+       "en": "Black should not neglect e5."
+      }
+     },
+     {
+      "name": {
+       "it": "La trappola 3.Qh5",
+       "en": "The 3.Qh5 trap"
+      },
+      "line": "e4 e5 Bc4 Bc5 Qh5 Qe7 Nf3 d6 Ng5 g6",
+      "side": "b",
+      "it": "La minaccia del matto del barbiere: il Nero si difende con ...Qe7.",
+      "en": "The Scholar's Mate threat: Black parries with ...Qe7.",
+      "w": {
+       "it": "Matto in f7 se il Nero è distratto.",
+       "en": "Mate on f7 if Black is careless."
+      },
+      "b": {
+       "it": "Difendere e5 e f7, poi scacciare la donna.",
+       "en": "Guard e5 and f7, then chase the queen."
+      },
+      "x": {
+       "it": "Non muovere il cavallo in f6 prima di aver difeso f7.",
+       "en": "Do not forget f7 while developing."
+      }
+     },
+     {
+      "name": {
+       "it": "Il Gambetto McDonnell (3.b4)",
+       "en": "The McDonnell Gambit (3.b4)"
+      },
+      "line": "e4 e5 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 Nf3 d6 O-O Bb6",
+      "side": "w",
+      "it": "Un pedone laterale per spostare l'alfiere.",
+      "en": "A wing pawn to deflect the bishop.",
+      "w": {
+       "it": "c3, d4 e centro forte.",
+       "en": "c3, d4 and a strong centre."
+      },
+      "b": {
+       "it": "...Ba5 e ...d6.",
+       "en": "...Ba5 and ...d6."
+      },
+      "x": {
+       "it": "Il Nero non sia avido: la posizione può farsi tagliente.",
+       "en": "Black should not be greedy: it gets sharp."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "È una delle aperture analizzate per prime: la studiarono Lucena e Ruy López.",
+    "en": "One of the earliest openings analysed: Lucena and Ruy López studied it."
+   },
+   {
+    "it": "Philidor la giocò e le diede popolarità duratura; a metà Ottocento passò di moda.",
+    "en": "Philidor played it and gave it lasting popularity; it fell out of favour in the mid-19th century."
+   },
+   {
+    "it": "Bent Larsen fu tra i pochi grandi maestri a usarla spesso, dall'Interzonale del 1964.",
+    "en": "Bent Larsen was one of the few grandmasters to use it often, from the 1964 Interzonal."
+   },
+   {
+    "it": "Kasparov la usò come sorpresa; Lékó la giocò nel mondiale 2007 contro Kramnik.",
+    "en": "Kasparov used it as a surprise; Lékó played it in the 2007 world championship against Kramnik."
+   },
+   {
+    "it": "Weaver Adams sosteneva che vincesse per il Bianco, poi abbandonò l'idea; secondo de Firmian porta all'equilibrio.",
+    "en": "Weaver Adams claimed it won for White, then gave up; de Firmian concludes it leads to equality."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bishop%27s_Opening"
+  ],
+  "models": []
  }
 };
