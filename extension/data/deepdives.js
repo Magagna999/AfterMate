@@ -6995,5 +6995,361 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Grünfeld Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O Bg4 f3 Na5 Bd3 cxd4 cxd4 Be6"
+   },
+   {
+    "white": false,
+    "line": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 a6 Qb3 c5 dxc5 Qc7 Be3 Nbd7"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Lasciare il centro e attaccarlo",
+       "en": "Give up the centre, then hit it"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 d5",
+      "side": "b",
+      "it": "Il Nero spinge ...d5 sapendo che il Bianco otterrà un grande centro, e lo attacca con ...c5, ...Bg7 e la pressione dei pezzi.",
+      "en": "Black plays ...d5 knowing White will get a big centre, then attacks it with ...c5, ...Bg7 and piece pressure.",
+      "w": {
+       "it": "Far valere il centro: d5 o attacco sul re.",
+       "en": "Use the centre: d5 or a kingside attack."
+      },
+      "b": {
+       "it": "...c5, ...cxd4 e colonna c.",
+       "en": "...c5, ...cxd4 and the c-file."
+      },
+      "x": {
+       "it": "Il Nero non resti passivo: il centro senza pressione domina.",
+       "en": "Black must not stay passive or the centre takes over."
+      },
+      "h": {
+       "it": "È un'apertura ipermoderna: il centro di pedoni può essere una forza o un bersaglio.",
+       "en": "A hypermodern opening: a big pawn centre can be a weapon or a target."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La variante di Cambio",
+     "en": "The Exchange Variation"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La disposizione classica con Bc4",
+       "en": "The classical Bc4 set-up"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O Bg4 f3 Na5 Bd3 cxd4 cxd4 Be6",
+      "side": "w",
+      "it": "La linea con Bc4 e Ne2, con l'attacco su d4 con ...Nc6 e ...Bg4.",
+      "en": "The Bc4 and Ne2 line, with ...Nc6 and ...Bg4 pressure on d4.",
+      "w": {
+       "it": "Centro forte e f4–f5.",
+       "en": "Strong centre and f4–f5."
+      },
+      "b": {
+       "it": "...c5, ...Nc6, ...Bg4 e ...Na5.",
+       "en": "...c5, ...Nc6, ...Bg4 and ...Na5."
+      },
+      "x": {
+       "it": "Il Nero stia attento all'alfiere in c4 e al pedone f7.",
+       "en": "Black should watch the c4 bishop and f7."
+      },
+      "h": {
+       "it": "La «variante di Siviglia» con 12.Bxf7+ fu usata da Karpov contro Kasparov nel 1987.",
+       "en": "The Seville Variation with 12.Bxf7+ was used by Karpov against Kasparov in 1987."
+      }
+     },
+     {
+      "name": {
+       "it": "Con Nf3 e Rb1",
+       "en": "With Nf3 and Rb1"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2 cxd4 cxd4 Qa5+ Bd2 Qxa2 O-O Bg4",
+      "side": "w",
+      "it": "La torre lascia la diagonale lunga e preme su b7.",
+      "en": "The rook leaves the long diagonal and presses b7.",
+      "w": {
+       "it": "Sviluppo e centro.",
+       "en": "Development and the centre."
+      },
+      "b": {
+       "it": "...Qa5+ e ...Qxa2.",
+       "en": "...Qa5+ and ...Qxa2."
+      },
+      "x": {
+       "it": "Il Nero non resti indietro dopo aver preso in a2.",
+       "en": "Black must not fall behind after grabbing a2."
+      },
+      "h": {
+       "it": "Karpov e Kasparov la resero popolare dalla fine degli anni '70.",
+       "en": "Karpov, Kasparov and others popularised it from the late 1970s."
+      }
+     },
+     {
+      "name": {
+       "it": "Con Be3, Qd2 e Rc1",
+       "en": "With Be3, Qd2 and Rc1"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Be3 c5 Qd2 O-O Rc1 Qa5 Nf3 e6 Bh6 Nd7",
+      "side": "w",
+      "it": "Il Bianco rinforza il centro e prepara d5 o Bh6.",
+      "en": "White fortifies the centre and prepares d5 or Bh6.",
+      "w": {
+       "it": "d5 o Bh6 per cambiare l'alfiere nero.",
+       "en": "d5, or Bh6 to trade the dark bishop."
+      },
+      "b": {
+       "it": "...c5, ...Qa5 e gioco sulla colonna c.",
+       "en": "...c5, ...Qa5 and c-file play."
+      },
+      "x": {
+       "it": "Il Nero non conceda Bh6 senza risposta.",
+       "en": "Black should be ready for Bh6."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altri sistemi del Bianco",
+     "en": "Other White systems"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il sistema russo (5.Qb3)",
+       "en": "The Russian System (5.Qb3)"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 a6 Qb3 c5 dxc5 Qc7 Be3 Nbd7",
+      "side": "w",
+      "it": "La donna preme su d5 e il Bianco ottiene il centro.",
+      "en": "The queen pressures d5 and White obtains the centre.",
+      "w": {
+       "it": "e4 e spazio.",
+       "en": "e4 and space."
+      },
+      "b": {
+       "it": "...a6, ...b5 e ...c5.",
+       "en": "...a6, ...b5 and ...c5."
+      },
+      "x": {
+       "it": "La donna bianca può essere attaccata.",
+       "en": "White's queen can become a target."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante con 4.Bf4",
+       "en": "The 4.Bf4 variation"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 c5 dxc5 Qa5 Rc1 Ne4 cxd5 Nxc3 Qd2 Qxa2",
+      "side": "w",
+      "it": "Il Bianco sviluppa l'alfiere e sfrutta la colonna c.",
+      "en": "White develops the bishop and uses the c-file.",
+      "w": {
+       "it": "e3, Rc1 e c5.",
+       "en": "e3, Rc1 and c5."
+      },
+      "b": {
+       "it": "...c5, ...Qa5 e ...Ne4.",
+       "en": "...c5, ...Qa5 and ...Ne4."
+      },
+      "x": {
+       "it": "La cattura in a2 va calcolata con cura.",
+       "en": "The a2 grab must be calculated carefully."
+      },
+      "h": {
+       "it": "Karpov la giocò nei match mondiali contro Kasparov.",
+       "en": "Karpov used it in his world championship matches against Kasparov."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di Nadanian (5.Na4)",
+       "en": "The Nadanian Variation (5.Na4)"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 Na4 Bg7 e4 Nb6 Be3 O-O Nf3 Bg4 Be2 Nc6 d5 Ne5",
+      "side": "w",
+      "it": "Il cavallo controlla c5 e frena la rottura del Nero.",
+      "en": "The knight controls c5 and holds back Black's break.",
+      "w": {
+       "it": "e4 e spazio.",
+       "en": "e4 and space."
+      },
+      "b": {
+       "it": "...Nb6, ...Bg4 e ...Nc6.",
+       "en": "...Nb6, ...Bg4 and ...Nc6."
+      },
+      "x": {
+       "it": "Il cavallo sul bordo va difeso.",
+       "en": "The knight on the rim needs care."
+      },
+      "h": {
+       "it": "La usò per primo Ashot Nadanian nel 1996.",
+       "en": "Ashot Nadanian first used it in 1996."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 5.Bd2",
+       "en": "The 5.Bd2 line"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 Bd2 Bg7 e4 Nb6 Be3 O-O Nf3 Bg4",
+      "side": "w",
+      "it": "Evita i pedoni doppiati: il Bianco riprende in c3 con l'alfiere.",
+      "en": "Avoids doubled pawns: White recaptures on c3 with the bishop.",
+      "w": {
+       "it": "e4 con struttura sana.",
+       "en": "e4 with a healthy structure."
+      },
+      "b": {
+       "it": "...Nb6 e ...Bg4.",
+       "en": "...Nb6 and ...Bg4."
+      },
+      "x": {
+       "it": "Il Nero non cambi senza motivo.",
+       "en": "Black should not trade on c3 too readily."
+      }
+     },
+     {
+      "name": {
+       "it": "La Grünfeld chiusa (4.e3)",
+       "en": "The closed Grünfeld (4.e3)"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 d5 e3 Bg7 Nf3 O-O cxd5 Nxd5 Be2 Nxc3 bxc3 c5 O-O cxd4 cxd4 Nc6",
+      "side": "w",
+      "it": "Il Bianco sviluppa con calma e sostiene d4 con e3.",
+      "en": "White develops calmly, supporting d4 with e3.",
+      "w": {
+       "it": "Sviluppo e piccolo vantaggio.",
+       "en": "Development and a small edge."
+      },
+      "b": {
+       "it": "...c5 e ...cxd4.",
+       "en": "...c5 and ...cxd4."
+      },
+      "x": {
+       "it": "Il Nero non aspetti a rompere con ...c5.",
+       "en": "Black should not delay ...c5."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 4.Nf3 e cxd5",
+       "en": "4.Nf3 and cxd5"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 cxd5 Nxd5 e4 Nxc3 bxc3 c5 Rb1 O-O",
+      "side": "w",
+      "it": "Il Bianco sviluppa prima e poi cambia in d5.",
+      "en": "White develops first, then trades on d5.",
+      "w": {
+       "it": "e4 senza permettere ...Bg4 subito.",
+       "en": "e4 with development in hand."
+      },
+      "b": {
+       "it": "...c5 contro d4.",
+       "en": "...c5 against d4."
+      },
+      "x": {
+       "it": "Il Nero eviti di lasciare il centro indisturbato.",
+       "en": "Black should not leave the centre alone."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "La prima partita nota è del 1855: l'indiano Moheschunder Bannerjee contro John Cochrane a Calcutta.",
+    "en": "The first known game is from 1855: Indian player Moheschunder Bannerjee against John Cochrane in Calcutta."
+   },
+   {
+    "it": "Divenne popolare dopo che Ernst Grünfeld la introdusse nei tornei internazionali nel 1922, battendo anche Alekhine.",
+    "en": "It became popular after Ernst Grünfeld brought it to international play in 1922, even beating Alekhine."
+   },
+   {
+    "it": "L'hanno adottata Smyslov, Korchnoi, Stein e Fischer.",
+    "en": "Smyslov, Korchnoi, Stein and Fischer took it up."
+   },
+   {
+    "it": "Kasparov la usò contro Karpov nei mondiali del 1986, 1987 e 1990.",
+    "en": "Kasparov used it against Karpov in the 1986, 1987 and 1990 world championships."
+   },
+   {
+    "it": "La «partita del secolo» Byrne–Fischer (1956) arrivò a una Grünfeld per trasposizione.",
+    "en": "The \"Game of the Century\", Byrne–Fischer (1956), transposed into a Grünfeld."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1986"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Karpov – Kasparov, mondiale 1986 (partita 5)",
+     "en": "Karpov – Kasparov, world championship 1986 (game 5)"
+    },
+    "line": "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 c5 dxc5 Qa5 Rc1 Ne4 cxd5 Nxc3 Qd2 Qxa2 bxc3 Qxd2+ Kxd2 Nd7 Bb5 O-O Bxd7 Bxd7 e4 f5 e5 e6 c4 Rfc8 c6 bxc6 d6 c5 h4 h6 Nh3 a5 f3 a4 Rhe1 a3 Nf2 a2 Nd3 Ra3 Ra1 g5 hxg5 hxg5 Bxg5 Kf7 Bf4 Rb8 Rec1 Bc6 Rc3 Ra5 Rc2 Rba8 Nc1",
+    "side": "w",
+    "it": "Karpov vince con 4.Bf4: cattura in a2, cambio di donne e un finale con un forte centro.",
+    "en": "Karpov wins with 4.Bf4: the a2 capture, a queen trade and a strong centre in the ending.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1986",
+    "notes": {
+     "7": [
+      "4.Bf4: l'alfiere fuori dalla catena.",
+      "4.Bf4: the bishop outside the chain."
+     ],
+     "18": [
+      "La donna nera prende in a2.",
+      "The black queen takes on a2."
+     ],
+     "35": [
+      "Il Bianco spinge d6.",
+      "White pushes d6."
+     ],
+     "63": [
+      "32.Nc1: il Nero abbandona.",
+      "32.Nc1 and Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Karpov – Kasparov, mondiale 1986 (partita 17)",
+     "en": "Karpov – Kasparov, world championship 1986 (game 17)"
+    },
+    "line": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 Bg4 Be3 Nfd7 Rd1 Nc6 Be2 Nb6 Qc5 Qd6 e5 Qxc5 dxc5 Nc8 h3 Bxf3 Bxf3 Bxe5 Bxc6 bxc6 Bd4 Bf4 O-O a5 Rfe1 a4 Re4 Bh6 Be5 a3 b3 Na7 Rd7 Bc1 Rxc7 Bb2 Na4 Nb5 Rxc6 Rfd8 Rb6 Rd5 Bg3 Nc3 Nxc3 Bxc3 c6 Bd4 Rb7",
+    "side": "w",
+    "it": "Il sistema russo: il Bianco cambia le donne e vince il finale.",
+    "en": "The Russian System: White trades queens and wins the ending.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1986",
+    "notes": {
+     "9": [
+      "5.Qb3: il sistema russo.",
+      "5.Qb3: the Russian System."
+     ],
+     "61": [
+      "31.Rb7: il Nero abbandona.",
+      "31.Rb7 and Black resigns."
+     ]
+    }
+   }
+  ]
  }
 };
