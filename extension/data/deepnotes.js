@@ -383,8 +383,8 @@ export const DEEPNOTES = {
    "The rook drops back to defend on the e-file."
   ],
   "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4": [
-   "La donna si affaccia sul re: minaccia ...Bxh2+ e matto in h2.",
-   "The queen reaches the king: it eyes h2 with the bishop."
+   "La donna si affaccia sul re: punta h2 insieme all'alfiere.",
+   "The queen reaches the king: together with the bishop it aims at h2."
   ],
   "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3": [
    "Obbligata in pratica, ma indebolisce le case chiare.",
@@ -599,8 +599,8 @@ export const DEEPNOTES = {
    "The Open Spanish: takes e4 and goes for piece play."
   ],
   "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4": [
-   "Apre il centro contro il re non ancora arroccato.",
-   "Opens the centre against the uncastled king."
+   "Apre il centro contro il re nero ancora al centro.",
+   "Opens the centre while the black king is still in the centre."
   ],
   "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5": [
    "Non prende d4: prima scaccia l'alfiere.",

@@ -113,7 +113,7 @@ export const DEEPDIVES = {
       "it": "La più classica: il cavallo caccia l'alfiere e libera il pedone c. È ambiziosa, ma la strategia è difficile e il Nero può soffrire a lungo.",
       "en": "The most classical: the knight chases the bishop and frees the c-pawn. Ambitious, but the strategy is hard and Black can suffer for a long time.",
       "w": {
-       "it": "Nbd2-f1-g3. Se chiudi con d5, il cavallo a5 resta lontano: un esempio famoso è Karpov-Unzicker (Nizza 1974), dove 24.Ba7! guadagnò il tempo per dominare la colonna a.",
+       "it": "Nbd2-f1-g3. Se chiudi con d5, il cavallo a5 resta lontano: un esempio famoso è Karpov-Unzicker (Nizza 1974), dove Ba7! guadagnò il tempo per dominare la colonna a.",
        "en": "Nbd2-f1-g3. If you close with d5, the a5 knight stays offside: a famous example is Karpov-Unzicker (Nice 1974), where Ba7! won the time to dominate the a-file."
       },
       "b": {
@@ -311,7 +311,7 @@ export const DEEPDIVES = {
       "it": "Il Nero arrocca senza giocare ...d6 e offre un pedone per un'iniziativa duratura contro il re. È analizzatissimo: ad alto livello finisce spesso patta.",
       "en": "Black castles without playing ...d6 and gives a pawn for lasting pressure on the king. It is deeply analysed: at top level it often ends in a draw.",
       "w": {
-       "it": "Restituire materiale va bene: conta finire lo sviluppo. d4 è la strada principale, d3 tiene le case chiare con la donna.",
+       "it": "Restituire materiale va bene: conta finire lo sviluppo. d4 è la strada principale, d3 permette alla donna di difendere le case chiare.",
        "en": "Returning material is fine: finishing development is what counts. d4 is the main road, d3 guards the light squares with the queen."
       },
       "b": {
@@ -338,7 +338,7 @@ export const DEEPDIVES = {
       },
       "b": {
        "it": "...Bb7 sostiene b5. Se spingi ...b4 con il pedone bianco ancora in c2, la struttura ti è favorevole.",
-       "en": "...Bb7 supports b5. If you push ...b4 while White has no pawn on c3, the structure suits you."
+       "en": "...Bb7 supports b5. If you push ...b4 while White's pawn is still on c2, the structure suits you."
       }
      },
      {
@@ -348,8 +348,8 @@ export const DEEPDIVES = {
       },
       "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3 d6",
       "side": "w",
-      "it": "Mossa d'attesa utile: evita il Marshall classico, perché dopo ...d5 il Bianco non ha indebolito d3.",
-      "en": "A useful waiting move that sidesteps the classic Marshall, since after ...d5 White has not weakened d3.",
+      "it": "Mossa d'attesa utile: evita il Marshall classico, perché senza c3 lo sviluppo del Bianco resta più libero.",
+      "en": "A useful waiting move that sidesteps the classic Marshall, since without c3 White's development stays freer.",
       "w": {
        "it": "d3, a3 o c3 secondo il caso: si gioca una Spagnola tranquilla.",
        "en": "d3, a3 or c3 as needed: a quiet Spanish follows."
@@ -443,8 +443,8 @@ export const DEEPDIVES = {
        "en": "...Nd7 and ...f6 consolidate; the bishop pair is your compensation."
       },
       "x": {
-       "it": "6.Nxe5 non guadagna nulla: il Nero riprende in e4.",
-       "en": "Nxe5 gains nothing here: Black takes back on e4."
+       "it": "Dopo ...dxc6, Nxe5 non guadagna nulla: il Nero si riprende il pedone in e4.",
+       "en": "After ...dxc6, Nxe5 gains nothing: Black wins the pawn back on e4."
       }
      },
      {
@@ -772,7 +772,7 @@ export const DEEPDIVES = {
       },
       "line": "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Ba4 d6 d3",
       "side": "b",
-      "it": "Il Nero si impedonisce in d4 ma ottiene spazio e una struttura insolita.",
+      "it": "Il Nero si ritrova con un pedone in d4, ma ottiene spazio e una struttura insolita.",
       "en": "Black accepts a pawn on d4 in return for space and an unusual structure.",
       "w": {
        "it": "O-O, d3 e poi f4; il pedone c2 può diventare il punto debole.",
@@ -987,8 +987,8 @@ export const DEEPDIVES = {
        "en": "First ...e6 and ...Bd6, and only then ...h6."
       },
       "x": {
-       "it": "...h6 troppo presto permette Nxe6, e Nd6 è matto se dopo Qe2 giochi ...Ngf6.",
-       "en": "An early ...h6 allows Nxe6, and after Qe2 the move ...Ngf6 runs into Nd6 mate."
+       "it": "...h6 troppo presto permette il sacrificio Nxe6. Attento anche a 5.Qe2: rispondere ...Ngf6?? prende matto con Nd6.",
+       "en": "An early ...h6 allows the Nxe6 sacrifice. Watch 5.Qe2 too: replying ...Ngf6?? is mated by Nd6."
       }
      },
      {
@@ -1019,7 +1019,7 @@ export const DEEPDIVES = {
       "it": "Scelta ambiziosa: colonna g aperta e arrocco lungo, per giocare a vincere. Il motore preferisce un po' il Bianco.",
       "en": "An ambitious choice: an open g-file and long castling, playing for a win. Engines slightly prefer White.",
       "w": {
-       "it": "Fianchetto in g2 o sviluppo rapido; il re nero in h non è sicuro.",
+       "it": "Fianchetto in g2 o sviluppo rapido; il lato di re nero è indebolito.",
        "en": "Fianchetto on g2 or develop fast; the black kingside is not safe."
       },
       "b": {

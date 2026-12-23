@@ -9,6 +9,8 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Sito: tolto il riquadro grande per le donazioni; resta il piccolo link in fondo alle pagine.
+- Corretti alcuni errori nei testi degli approfondimenti e aggiunti gli approfondimenti a README, guide PDF e scheda dello store.
 - Nuovo approfondimento sulla difesa Caro-Kann: 17 varianti commentate mossa per mossa, nell’app e in una pagina del sito.
 - Approfondimento sulla Spagnola molto più ricco: 41 voci con piani dei due colori, errori da evitare, linee più lunghe, sezione sulla Variante di Cambio, molte varianti nuove e il perché di ogni mossa.
 - Sito a più pagine (home, aperture con scacchiera, schermate), generato da `scripts/build-site.mjs`; i download da GitHub sono sostituiti da «In arrivo sul Chrome Web Store» (resta il link al codice sorgente, richiesto dalla licenza GPL).

@@ -67,7 +67,7 @@ const phone = (lang, name, alt, lazy = true) => `<div class="phone">${img(lang, 
 const cta = (lang) => (STORE_URL ? `<a class="btn" href="${STORE_URL}">${TEXT[lang].add}</a><a class="btn alt" href="${PAGES[lang].shots}">${TEXT[lang].see}</a>` : `<a class="btn" href="${PAGES[lang].shots}">${TEXT[lang].see}</a><a class="btn alt" href="${PAGES[lang].openings}">${L[lang].allOpenings}</a>`);
 
 function home(lang) {
-  const t = TEXT[lang], a = t.alt, coffee = supportUrl();
+  const t = TEXT[lang], a = t.alt;
   const feature = (f, name, alt, flip, more = '') => `<section class="feature${flip ? ' flip' : ''}"><div><p class="kick">${f[0]}</p><h2>${f[1]}</h2><p class="lead">${f[2]}</p><ul>${f[3].map(([x, y]) => `<li><b>${x}</b>: ${y}</li>`).join('')}</ul>${more}</div>${phone(lang, name, alt)}</section>`;
   const link = (key, text) => `<p><a class="more" href="${PAGES[lang][key]}">${text} →</a></p>`;
   return shell(lang, 'home', `<section class="hero"><div><p class="pill">${t.pill}</p><h1>${t.h1}</h1><p class="lead">${t.lead}</p>
@@ -80,8 +80,7 @@ ${feature(t.feats[0], 'app-avversario', a[1], true)}
 ${feature(t.feats[1], 'app-progressi', a[2], false, link('shots', t.see))}
 ${feature(t.feats[2], 'app-studio', a[3], true, link('openings', L[lang].allOpenings))}
 <section class="block"><h2>${t.more}</h2><div class="grid">${t.cards.map(([i, h, d]) => `<div class="card"><span class="ico" aria-hidden="true">${i}</span><h3>${h}</h3><p>${d}</p></div>`).join('')}</div></section>
-<section class="block" id="install"><h2>${t.inst}</h2><ol class="steps">${t.steps.map((s) => `<li>${s}</li>`).join('')}</ol></section>
-<section class="support"${coffee ? '' : ' hidden'}><h2>${t.supt}</h2><p>${t.sup}</p><a class="btn" href="${coffee}">☕ ${L[lang].coffee}</a></section>`);
+<section class="block" id="install"><h2>${t.inst}</h2><ol class="steps">${t.steps.map((s) => `<li>${s}</li>`).join('')}</ol></section>`);
 }
 
 // Scacchiera dopo le mosse della linea principale (vista dal lato di chi gioca quell'apertura).
