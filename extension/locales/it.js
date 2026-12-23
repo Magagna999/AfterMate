@@ -389,7 +389,7 @@ export const IT = {
   'rv.exitMe': 'tu',
   'op.lsMoves': 'Mosse chiave',
   'op.lsTraps': 'Trappole da conoscere',
-  'op.deepTitle': "Approfondimento", 'op.deepBy': "Dalle lezioni di {author} («{channel}»), riassunte e usate con permesso.", 'op.deepVideo': "Guarda la lezione", 'op.deepTrain': "Allena le linee consigliate",
+  'op.deepTitle': "Approfondimento", 'op.deepTrain': "Allena le linee consigliate",
   'op.lsDev': 'Se l’avversario devia',
   'op.winW': 'Vince il Bianco',
   'op.winB': 'Vince il Nero',

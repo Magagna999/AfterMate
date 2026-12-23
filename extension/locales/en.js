@@ -385,7 +385,7 @@ export const EN = {
   'rv.exitMe': 'you',
   'op.lsMoves': 'Key moves',
   'op.lsTraps': 'Traps to know',
-  'op.deepTitle': "Deep dive", 'op.deepBy': "From the lessons by {author} (“{channel}”), summarised and used with permission.", 'op.deepVideo': "Watch the lesson", 'op.deepTrain': "Train the recommended lines",
+  'op.deepTitle': "Deep dive", 'op.deepTrain': "Train the recommended lines",
   'op.lsDev': 'If your opponent deviates',
   'op.winW': 'White wins',
   'op.winB': 'Black wins',

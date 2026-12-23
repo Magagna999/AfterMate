@@ -53,4 +53,4 @@ Motore *completo* (opzionale, non nel repository; `npm run fetch-engine` ne veri
 | `stockfish-19-single.wasm` | `991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740` |
 
 ## Approfondimento sulla Spagnola (`extension/data/deepdives.js`)
-Riassunto delle lezioni video di Stepan, canale YouTube «Complete Chess Openings», usato con il permesso dell'autore (dichiarato da chi mantiene il progetto). Questi testi non sono coperti dalla licenza GPL-3.0 del codice: per riusarli serve il consenso dell'autore.
+I testi dell'approfondimento non sono coperti dalla licenza GPL-3.0 del codice e non possono essere riutilizzati senza consenso.

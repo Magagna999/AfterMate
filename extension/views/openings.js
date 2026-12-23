@@ -89,12 +89,12 @@ function lessonHtml(name, g) {
     + sec('op.lsTraps', (l.traps || []).map((x, i) => item(x.line, x.side === 'b', tx(x, i, 't', 'n'), t(x.side === 'w' ? 'op.winW' : 'op.winB'), tx(x, i, 't', 'x'))))
     + sec('op.lsDev', (l.dev || []).map((x, i) => item(x.line, flip, tx(x, i, 'd', 'n'), '', tx(x, i, 'd', 'x'))));
 }
-// Approfondimento (data/deepdives.js): sezioni di linee commentate, con il link alla lezione video di origine.
+// Approfondimento (data/deepdives.js): sezioni di linee commentate, ognuna con la sua scacchiera.
 function deepHtml(name) {
   const d = deep[name]; if (!d) return '';
   const lg = getLang() === 'it' ? 'it' : 'en';
-  const item = (x) => `<details class="lineprev lesson" data-line="${esc(x.line)}" data-flip="${x.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(x.name[lg])}</span></summary><div class="mini"></div><p class="lsnote">${esc(x[lg])}</p><p class="ev small"><a href="https://youtu.be/${esc(x.video)}" target="_blank" rel="noopener">${t('op.deepVideo')}</a></p></details>`;
-  return `<div class="card"><h4>${icon('book', 14)}${t('op.deepTitle')}</h4><p class="ev small">${t('op.deepBy', { author: esc(d.author), channel: esc(d.channel) })}</p>
+  const item = (x) => `<details class="lineprev lesson" data-line="${esc(x.line)}" data-flip="${x.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(x.name[lg])}</span></summary><div class="mini"></div><p class="lsnote">${esc(x[lg])}</p></details>`;
+  return `<div class="card"><h4>${icon('book', 14)}${t('op.deepTitle')}</h4>
     ${d.sections.map((s) => `<h5 class="lsh">${esc(s.name[lg])}</h5>${s.items.map(item).join('')}`).join('')}
     <button type="button" class="btn block" data-deep="${esc(name)}"><span>${t('op.deepTrain')}</span></button></div>`;
 }

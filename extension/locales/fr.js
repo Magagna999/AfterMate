@@ -385,7 +385,7 @@ export const FR = {
   'rv.exitMe': 'toi',
   'op.lsMoves': 'Coups clés',
   'op.lsTraps': 'Pièges à connaître',
-  'op.deepTitle': "Approfondissement", 'op.deepBy': "D’après les leçons de {author} (« {channel} »), résumées et utilisées avec autorisation. Texte en anglais.", 'op.deepVideo': "Voir la leçon", 'op.deepTrain': "S’entraîner sur les lignes conseillées",
+  'op.deepTitle': "Approfondissement", 'op.deepTrain': "S’entraîner sur les lignes conseillées",
   'op.lsDev': 'Si l’adversaire dévie',
   'op.winW': 'Les Blancs gagnent',
   'op.winB': 'Les Noirs gagnent',
