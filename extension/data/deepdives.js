@@ -1608,5 +1608,654 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Italian Game": {
+  "repertoire": [
+   {
+    "white": true,
+    "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3"
+   },
+   {
+    "white": false,
+    "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Bd6 d4 exd3 Nxd3 Qc7"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La posizione di partenza",
+       "en": "The starting position"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4",
+      "side": "w",
+      "it": "Tre mosse naturali: centro, cavallo, alfiere verso f7. Da qui nascono tutte le linee.",
+      "en": "Three natural moves: centre, knight, bishop towards f7. Every line starts here.",
+      "w": {
+       "it": "Arrocco, c3 e d4 (o d3 per un gioco lento).",
+       "en": "Castle, then c3 and d4 (or d3 for a slow game)."
+      },
+      "b": {
+       "it": "...Bc5 oppure ...Nf6: sviluppo e controllo del centro.",
+       "en": "...Bc5 or ...Nf6: develop and control the centre."
+      },
+      "x": {
+       "it": "Non muovere due volte lo stesso pezzo per attaccare f7 senza sostegno.",
+       "en": "Do not move a piece twice to attack f7 without support."
+      },
+      "h": {
+       "it": "È una delle aperture più antiche: già nel Cinquecento la studiavano Damiano e Polerio, e compare nelle partite di Gioachino Greco intorno al 1620.",
+       "en": "It is one of the oldest openings: Damiano and Polerio studied it in the 16th century, and it appears in Gioachino Greco's games around 1620."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Il gioco lento moderno (c3 e d3)",
+     "en": "The modern slow game (c3 and d3)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Giuoco Pianissimo, la linea principale",
+       "en": "Giuoco Pianissimo, main line"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3",
+      "side": "w",
+      "it": "Il Bianco costruisce senza fretta: c3, d3, arrocco, Re1 e più avanti d4.",
+      "en": "White builds up without hurry: c3, d3, castling, Re1 and d4 later.",
+      "w": {
+       "it": "Nbd2-f1-g3 e, al momento giusto, d4.",
+       "en": "Nbd2-f1-g3 and, at the right moment, d4."
+      },
+      "b": {
+       "it": "...d6, ...a6, ...Ba7 e gioco al centro con ...d5 quando possibile.",
+       "en": "...d6, ...a6, ...Ba7 and central play with ...d5 when possible."
+      },
+      "x": {
+       "it": "Prima di d4 controlla che e4 sia difeso.",
+       "en": "Before d4 check that e4 is defended."
+      },
+      "h": {
+       "it": "Il nome «Pianissimo» viene attribuito ad Adolf Anderssen. Queste linee sono tornate di moda nel tardo Novecento, anche grazie ad Anatoly Karpov, che le usò nel mondiale del 1981.",
+       "en": "The name \"Pianissimo\" is credited to Adolf Anderssen. These lines returned to fashion late in the 20th century, helped by Anatoly Karpov, who used them in the 1981 world championship."
+      }
+     },
+     {
+      "name": {
+       "it": "Con a4",
+       "en": "With a4"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 a4 Ba7 Nbd2 h6 h3 Re8",
+      "side": "w",
+      "it": "Lo stesso schema con a4, per guadagnare spazio sull'ala di donna.",
+      "en": "The same setup with a4, gaining queenside space.",
+      "w": {
+       "it": "a4 ferma ...b5; poi Nbd2 e Nf1.",
+       "en": "a4 stops ...b5; then Nbd2 and Nf1."
+      },
+      "b": {
+       "it": "...Ba7, ...h6 e ...Re8, con ...Be6 in vista.",
+       "en": "...Ba7, ...h6 and ...Re8, with ...Be6 in mind."
+      }
+     },
+     {
+      "name": {
+       "it": "Il Nero gioca ...a5",
+       "en": "Black plays ...a5"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O a5 Re1 O-O h3 h6 Nbd2 Be6",
+      "side": "b",
+      "it": "Il Nero blocca b4 e si prepara a cambiare l'alfiere campochiaro.",
+      "en": "Black stops b4 and gets ready to trade light-squared bishops.",
+      "w": {
+       "it": "Nbd2-f1 e gioco al centro.",
+       "en": "Nbd2-f1 and central play."
+      },
+      "b": {
+       "it": "...h6 e ...Be6 per cambiare il pezzo più attivo del Bianco.",
+       "en": "...h6 and ...Be6 to trade White's most active piece."
+      }
+     },
+     {
+      "name": {
+       "it": "Con arrocco anticipato",
+       "en": "Early castling"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 h6 c3 d6 Re1 O-O",
+      "side": "w",
+      "it": "L'arrocco prima di c3: un ordine di mosse diverso, idee simili.",
+      "en": "Castling before c3: a different move order, similar ideas.",
+      "w": {
+       "it": "d3, c3 e Re1.",
+       "en": "d3, c3 and Re1."
+      },
+      "b": {
+       "it": "...h6, ...d6 e arrocco.",
+       "en": "...h6, ...d6 and castle."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Il centro classico (c3 e d4)",
+     "en": "The classical centre (c3 and d4)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea di Greco, con 7.Bd2",
+       "en": "Greco's line with 7.Bd2"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5 exd5 Nxd5 Qb3 Nce7 O-O O-O Rfe1 c6",
+      "side": "w",
+      "it": "Il Bianco gioca d4 subito e accetta un pedone isolato in cambio di attività.",
+      "en": "White plays d4 at once and accepts an isolated pawn in exchange for activity.",
+      "w": {
+       "it": "Pezzi attivi, Qb3 e la colonna e.",
+       "en": "Active pieces, Qb3 and the e-file."
+      },
+      "b": {
+       "it": "...d5 e blocco in d5 con i cavalli.",
+       "en": "...d5 and a knight blockade on d5."
+      },
+      "x": {
+       "it": "Senza ...d5 il Nero resta schiacciato.",
+       "en": "Without ...d5 Black gets squeezed."
+      },
+      "h": {
+       "it": "Il 5.d4 di Greco (Seicento) è rimasto per secoli la linea principale.",
+       "en": "Greco's 5.d4 (17th century) remained the main line for centuries."
+      }
+     },
+     {
+      "name": {
+       "it": "L'attacco Møller",
+       "en": "The Møller Attack"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5 Bf6 Re1 Ne7 Rxe4 d6 Bg5 Bxg5 Nxg5 O-O",
+      "side": "w",
+      "it": "Il Bianco sacrifica un pedone per attaccare: la linea più tagliente del centro classico.",
+      "en": "White sacrifices a pawn to attack: the sharpest line of the classical centre.",
+      "w": {
+       "it": "d5, Re1 e Bg5.",
+       "en": "d5, Re1 and Bg5."
+      },
+      "b": {
+       "it": "Restituire materiale al momento giusto e arroccare.",
+       "en": "Give material back at the right moment and castle."
+      },
+      "x": {
+       "it": "Il motore dà il Nero leggermente avanti se difende bene.",
+       "en": "The engine slightly prefers Black with accurate defence."
+      },
+      "h": {
+       "it": "Greco giocava già il sacrificio 7.Nc3 Nxe4 8.O-O all'inizio del Seicento.",
+       "en": "Greco already played the 7.Nc3 Nxe4 8.O-O sacrifice in the early 17th century."
+      }
+     },
+     {
+      "name": {
+       "it": "La spinta 6.e5",
+       "en": "The 6.e5 push"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 Bb5 Ne4 cxd4 Bb6",
+      "side": "w",
+      "it": "Il Bianco avanza invece di riprendere: più spazio, gioco vivace.",
+      "en": "White advances instead of recapturing: more space, lively play.",
+      "w": {
+       "it": "Bb5, cxd4 e centro forte.",
+       "en": "Bb5, cxd4 and a strong centre."
+      },
+      "b": {
+       "it": "...d5 e cavallo in e4.",
+       "en": "...d5 and a knight on e4."
+      },
+      "h": {
+       "it": "Sostenuta da Evgeny Sveshnikov, è tornata popolare all'inizio di questo secolo.",
+       "en": "Championed by Evgeny Sveshnikov, it became popular again early this century."
+      }
+     },
+     {
+      "name": {
+       "it": "Il Nero tiene e5 con ...Qe7",
+       "en": "Black holds e5 with ...Qe7"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 d4 Bb6 O-O d6 a4 a6",
+      "side": "b",
+      "it": "Il Nero rinuncia a ...Nf6 per non cedere il centro.",
+      "en": "Black gives up ...Nf6 for now to keep the centre.",
+      "w": {
+       "it": "Spazio con a4 e sviluppo del cavallo.",
+       "en": "Space with a4 and knight development."
+      },
+      "b": {
+       "it": "...Bb6, ...d6, ...a6 e poi ...Nf6.",
+       "en": "...Bb6, ...d6, ...a6, then ...Nf6."
+      }
+     },
+     {
+      "name": {
+       "it": "Il Nero gioca ...d6",
+       "en": "Black plays ...d6"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb6 Nc3 Nf6 O-O O-O h3",
+      "side": "b",
+      "it": "Una scelta solida: il Nero lascia aprire il centro senza tattiche.",
+      "en": "A solid choice: Black lets the centre open without tactics.",
+      "w": {
+       "it": "Centro d4+e4 e spazio.",
+       "en": "The d4+e4 centre and space."
+      },
+      "b": {
+       "it": "Premere su d4 con ...Bb6 e ...Bg4.",
+       "en": "Press d4 with ...Bb6 and ...Bg4."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Il gambetto Evans (4.b4)",
+     "en": "The Evans Gambit (4.b4)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Accettato: 5...Ba5",
+       "en": "Accepted: 5...Ba5"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O Nge7 cxd4 d5 exd5 Nxd5",
+      "side": "w",
+      "it": "Il Bianco dà un pedone per prendere il centro in fretta.",
+      "en": "White gives a pawn to seize the centre quickly.",
+      "w": {
+       "it": "d4, arrocco e attacco.",
+       "en": "d4, castling and attack."
+      },
+      "b": {
+       "it": "...d5 al momento giusto per restituire il materiale in cambio di sviluppo.",
+       "en": "...d5 at the right moment, returning material for development."
+      },
+      "h": {
+       "it": "Porta il nome del capitano gallese William Davies Evans, il primo giocatore noto ad averlo usato. Fu di gran moda nell'Ottocento; Kasparov lo rispolverò negli anni Novanta, vincendo in 25 mosse contro Anand a Riga nel 1995.",
+       "en": "Named after the Welsh sea captain William Davies Evans, the first known to play it. It was very popular in the 19th century; Kasparov revived it in the 1990s, beating Anand in 25 moves in Riga in 1995."
+      }
+     },
+     {
+      "name": {
+       "it": "Accettato: 5...Be7",
+       "en": "Accepted: 5...Be7"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Be2 exd4 Qxd4 d6",
+      "side": "b",
+      "it": "La risposta prudente: il Nero restituisce tempo per restare solido.",
+      "en": "The careful reply: Black gives back time to stay solid.",
+      "w": {
+       "it": "Be2 e gioco al centro.",
+       "en": "Be2 and central play."
+      },
+      "b": {
+       "it": "...Na5, ...exd4 e ...d6.",
+       "en": "...Na5, ...exd4 and ...d6."
+      },
+      "h": {
+       "it": "Il piano 7.Be2 e Qxd4 è legato a Kasparov, che lo ha rilanciato.",
+       "en": "The 7.Be2 and Qxd4 plan is linked to Kasparov, who revived it."
+      }
+     },
+     {
+      "name": {
+       "it": "Rifiutato: 4...Bb6",
+       "en": "Declined: 4...Bb6"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6 a4 a6 Nc3 Nf6 Nd5 Nxd5 exd5 Nd4",
+      "side": "b",
+      "it": "Il Nero non prende: l'alfiere resta attivo e la partita è più calma.",
+      "en": "Black does not take: the bishop stays active and the game is calmer.",
+      "w": {
+       "it": "a4 e Nc3 per prendere d5.",
+       "en": "a4 and Nc3 to seize d5."
+      },
+      "b": {
+       "it": "...a6 per salvare l'alfiere.",
+       "en": "...a6 to save the bishop."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La Difesa dei Due Cavalli (3...Nf6)",
+     "en": "The Two Knights Defence (3...Nf6)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "4.Ng5 d5: la linea con ...Na5",
+       "en": "4.Ng5 d5: the ...Na5 line"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Bd6 d4 exd3 Nxd3 Qc7",
+      "side": "b",
+      "it": "Il Bianco vince un pedone; il Nero riceve in cambio sviluppo e iniziativa.",
+      "en": "White wins a pawn; Black gets development and initiative.",
+      "w": {
+       "it": "Tenere il pedone e completare lo sviluppo.",
+       "en": "Keep the pawn and finish developing."
+      },
+      "b": {
+       "it": "...h6, ...e4, ...Bd6: attività.",
+       "en": "...h6, ...e4, ...Bd6: activity."
+      },
+      "x": {
+       "it": "Con il Nero non riprendere subito in d5 senza conoscere le linee.",
+       "en": "As Black, do not recapture on d5 at once without knowing the lines."
+      },
+      "h": {
+       "it": "Questa idea di dare un pedone fu sviluppata da Mikhail Chigorin. Il maestro Siegbert Tarrasch definì 4.Ng5 una «mossa da guastamestieri».",
+       "en": "Mikhail Chigorin developed this pawn sacrifice. The master Siegbert Tarrasch famously called 4.Ng5 a \"duffer's move\"."
+      }
+     },
+     {
+      "name": {
+       "it": "Il Fegatello (6.Nxf7)",
+       "en": "The Fried Liver (6.Nxf7)"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Ncb4 O-O c6 d4",
+      "side": "w",
+      "it": "Il celebre sacrificio di cavallo che porta il re nero in mezzo alla scacchiera.",
+      "en": "The famous knight sacrifice that drags the black king into the open.",
+      "w": {
+       "it": "Attaccare con Qf3, Nc3 e d4.",
+       "en": "Attack with Qf3, Nc3 and d4."
+      },
+      "b": {
+       "it": "Difendere d5 e tornare al sicuro: in pratica è molto difficile.",
+       "en": "Hold d5 and get back to safety: hard in practice."
+      },
+      "x": {
+       "it": "Con il Nero evita 5...Nxd5 se non sei preparato.",
+       "en": "As Black, avoid 5...Nxd5 unless prepared."
+      },
+      "h": {
+       "it": "È nota da secoli: il primo esempio conosciuto è una partita di Giulio Cesare Polerio, prima del 1606.",
+       "en": "It has been known for centuries: the earliest example is a game by Giulio Cesare Polerio, before 1606."
+      }
+     },
+     {
+      "name": {
+       "it": "L'attacco Lolli (6.d4)",
+       "en": "The Lolli Attack (6.d4)"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d4",
+      "side": "w",
+      "it": "Alternativa al Fegatello: aprire il centro senza sacrificare subito.",
+      "en": "An alternative to the Fried Liver: open the centre without sacrificing yet.",
+      "w": {
+       "it": "d4 e poi Nxf7 se conviene.",
+       "en": "d4, then Nxf7 if it pays."
+      },
+      "b": {
+       "it": "...Be7 o ...Bb4+ per non restare al centro.",
+       "en": "...Be7 or ...Bb4+ to leave the centre."
+      }
+     },
+     {
+      "name": {
+       "it": "La Traxler (4...Bc5)",
+       "en": "The Traxler (4...Bc5)"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Bxf7+ Ke7 Bb3 Rf8 O-O d6",
+      "side": "w",
+      "it": "Il Nero ignora la minaccia in f7 per contrattaccare. Molto rischiosa e molto affascinante.",
+      "en": "Black ignores the threat on f7 to counterattack. Very risky and very fascinating.",
+      "w": {
+       "it": "Bxf7+ e Bb3, poi arrocco.",
+       "en": "Bxf7+ and Bb3, then castle."
+      },
+      "b": {
+       "it": "Attività sulla colonna f e contro f2.",
+       "en": "Activity on the f-file and against f2."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea tranquilla (4.d3)",
+       "en": "The quiet line (4.d3)"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3 Na5 Bb5 a6 Ba4 b5 Bc2 c5",
+      "side": "w",
+      "it": "Oggi la scelta più comune: il Bianco rinuncia all'attacco immediato.",
+      "en": "Today the most common choice: White gives up an immediate attack.",
+      "w": {
+       "it": "c3, Re1, Nbd2 e d4.",
+       "en": "c3, Re1, Nbd2 and d4."
+      },
+      "b": {
+       "it": "...Na5 per cambiare l'alfiere, poi ...c5.",
+       "en": "...Na5 to trade the bishop, then ...c5."
+      }
+     },
+     {
+      "name": {
+       "it": "L'attacco Max Lange (5.O-O Bc5)",
+       "en": "The Max Lange Attack (5.O-O Bc5)"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Bc5 e5 d5 exf6 dxc4 Re1+ Be6 Ng5 Qd5 Nc3 Qf5",
+      "side": "w",
+      "it": "Linea molto tattica, piena di inchiodature lungo la colonna e.",
+      "en": "A highly tactical line full of pins along the e-file.",
+      "w": {
+       "it": "Re1+, Ng5 e Nc3.",
+       "en": "Re1+, Ng5 and Nc3."
+      },
+      "b": {
+       "it": "...Qd5-f5 per difendere e6.",
+       "en": "...Qd5-f5 to defend e6."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 5.O-O Nxe4",
+       "en": "With 5.O-O Nxe4"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Nxe4 Re1 d5 Bxd5 Qxd5 Nc3 Qa5 Nxe4 Be6",
+      "side": "w",
+      "it": "Il Bianco offre un pedone e sfrutta le inchiodature per recuperare.",
+      "en": "White offers a pawn and uses pins to win it back.",
+      "w": {
+       "it": "Re1, Bxd5 e Nc3.",
+       "en": "Re1, Bxd5 and Nc3."
+      },
+      "b": {
+       "it": "...Qa5 e sviluppo con ...Be6.",
+       "en": "...Qa5 and develop with ...Be6."
+      }
+     },
+     {
+      "name": {
+       "it": "La spinta 5.e5",
+       "en": "The 5.e5 push"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 d5 Bb5 Ne4 Nxd4 Bc5",
+      "side": "b",
+      "it": "Il Nero risponde al centro con ...d5 e ottiene gioco facile.",
+      "en": "Black meets it with ...d5 and gets comfortable play.",
+      "w": {
+       "it": "Bb5 e Nxd4.",
+       "en": "Bb5 and Nxd4."
+      },
+      "b": {
+       "it": "...Ne4 e ...Bc5.",
+       "en": "...Ne4 and ...Bc5."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altre terze mosse e trappole",
+     "en": "Other third moves and traps"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Difesa Ungherese (3...Be7)",
+       "en": "Hungarian Defence (3...Be7)"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Be7 d4 d6 d5 Nb8 Bd3 Nf6 c4 O-O",
+      "side": "w",
+      "it": "Il Nero sceglie la solidità e cede spazio.",
+      "en": "Black chooses solidity and concedes space.",
+      "w": {
+       "it": "d4 e d5 per chiudere il centro.",
+       "en": "d4 and d5 to close the centre."
+      },
+      "b": {
+       "it": "...d6, ...Nf6 e gioco paziente.",
+       "en": "...d6, ...Nf6 and patient play."
+      },
+      "h": {
+       "it": "Il nome viene da una partita per corrispondenza tra Parigi e Pest, giocata tra il 1842 e il 1845.",
+       "en": "The name comes from a correspondence game between Paris and Pest, played from 1842 to 1845."
+      }
+     },
+     {
+      "name": {
+       "it": "La trappola del gambetto Blackburne Shilling",
+       "en": "The Blackburne Shilling trap"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#",
+      "side": "b",
+      "it": "Cosa succede se il Bianco prende il pedone in e5 senza pensare.",
+      "en": "What happens if White grabs the e5 pawn without thinking.",
+      "w": {
+       "it": "Non prendere in e5.",
+       "en": "Do not take on e5."
+      },
+      "b": {
+       "it": "...Qg5 e il matto affogato.",
+       "en": "...Qg5 and the smothered mate."
+      },
+      "x": {
+       "it": "Con il Bianco controlla sempre gli scacchi della donna prima di prendere un pedone.",
+       "en": "As White, check the queen's threats before grabbing a pawn."
+      },
+      "h": {
+       "it": "Steinitz fu il primo a citare questa linea, nel 1895; è anche detta gambetto Kostić, dal grande maestro serbo Borislav Kostić.",
+       "en": "Steinitz was the first to mention the line, in 1895; it is also called the Kostić Gambit, after the Serbian grandmaster Borislav Kostić."
+      }
+     },
+     {
+      "name": {
+       "it": "Come rispondere alla trappola",
+       "en": "How to answer the trap"
+      },
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O Nf6 d3 d5 exd5 Nxd5",
+      "side": "w",
+      "it": "Con 4.Nxd4 il Bianco evita ogni problema e sta meglio.",
+      "en": "With 4.Nxd4 White avoids all trouble and stands better.",
+      "w": {
+       "it": "Nxd4, O-O e d3.",
+       "en": "Nxd4, O-O and d3."
+      },
+      "b": {
+       "it": "...Nf6 e ...d5.",
+       "en": "...Nf6 and ...d5."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "È una delle aperture più antiche: nel Cinquecento la studiavano Pedro Damiano e Giulio Polerio, e Gioachino Greco la mise in molte delle sue partite intorno al 1620.",
+    "en": "It is one of the oldest openings: Pedro Damiano and Giulio Polerio studied it in the 16th century, and Gioachino Greco featured it in many games around 1620."
+   },
+   {
+    "it": "L'etichetta «Giuoco Piano», cioè gioco tranquillo, compare nell'Ottocento presso scrittori inglesi; il nome «Italian Game» in inglese si è diffuso solo nel tardo Novecento.",
+    "en": "The label \"Giuoco Piano\", meaning quiet game, was attached by English writers in the early 19th century; the name \"Italian Game\" became common in English only late in the 20th century."
+   },
+   {
+    "it": "Nel Novecento la Spagnola la superò per popolarità; è tornata con le linee lente c3 e d3 negli anni Ottanta, e ancora di più quando la difesa Berlinese ha reso dura la Spagnola.",
+    "en": "In the 20th century the Ruy Lopez overtook it; it returned with the slow c3-d3 lines in the 1980s, and even more once the Berlin Defence made the Spanish hard to crack."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Italian_Game",
+   "https://en.wikipedia.org/wiki/Giuoco_Piano",
+   "https://en.wikipedia.org/wiki/Two_Knights_Defense",
+   "https://en.wikipedia.org/wiki/Evans_Gambit",
+   "https://en.wikipedia.org/wiki/Fried_Liver_Attack",
+   "https://en.wikipedia.org/wiki/Hungarian_Defense",
+   "https://en.wikipedia.org/wiki/Blackburne_Shilling_Gambit"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Anderssen – Dufresne 1852: la Sempreverde",
+     "en": "Anderssen – Dufresne 1852: the Evergreen"
+    },
+    "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d3 Qb3 Qf6 e5 Qg6 Re1 Nge7 Ba3 b5 Qxb5 Rb8 Qa4 Bb6 Nbd2 Bb7 Ne4 Qf5 Bxd3 Qh5 Nf6+ gxf6 exf6 Rg8 Rad1 Qxf3 Rxe7+ Nxe7 Qxd7+ Kxd7 Bf5+ Ke8 Bd7+ Kf8 Bxe7#",
+    "side": "w",
+    "it": "Un gambetto Evans diventato celebre: il Bianco cede materiale per arrivare al re.",
+    "en": "An Evans Gambit that became famous: White gives up material to reach the king.",
+    "source": "https://en.wikipedia.org/wiki/Evergreen_Game",
+    "notes": {
+     "7": [
+      "Il gambetto Evans.",
+      "The Evans Gambit."
+     ],
+     "13": [
+      "Sviluppo prima del materiale.",
+      "Development before material."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Hoffmann – Petrov 1844: l'Immortale di Petrov",
+     "en": "Hoffmann – Petrov 1844: Petrov's Immortal"
+    },
+    "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 Ne4 Bd5 Nxf2 Kxf2 dxc3+ Kg3 cxb2 Bxb2 Ne7 Ng5 Nxd5 Nxf7 O-O Nxd8 Bf2+ Kh3 d6+ e6 Nf4+ Kg4 Nxe6 Nxe6 Bxe6+ Kg5 Rf5+ Kg4 h5+ Kh3 Rf3#",
+    "side": "b",
+    "it": "Una celebre vittoria del Nero nella linea con 6.e5: sacrificio di pezzo e caccia al re.",
+    "en": "A famous Black win in the 6.e5 line: a piece sacrifice and a king hunt.",
+    "source": "https://en.wikipedia.org/wiki/Giuoco_Piano",
+    "notes": {
+     "11": [
+      "La spinta che caccia il cavallo.",
+      "The push that chases the knight."
+     ],
+     "14": [
+      "Il Nero sacrifica il cavallo per portare il re fuori.",
+      "Black sacrifices the knight to drag the king out."
+     ],
+     "17": [
+      "Il re bianco è costretto a camminare.",
+      "The white king is forced to walk."
+     ],
+     "24": [
+      "Il Nero lascia la donna: l'attacco vale di più.",
+      "Black leaves the queen: the attack is worth more."
+     ],
+     "26": [
+      "Lo scacco che apre la caccia finale.",
+      "The check that starts the final hunt."
+     ],
+     "40": [
+      "Matto.",
+      "Checkmate."
+     ]
+    }
+   }
+  ]
  }
 };
