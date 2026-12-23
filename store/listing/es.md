@@ -2,15 +2,15 @@
 (Traducción asistida de `store/LISTING.md`; no revisada por un hablante nativo.)
 
 ## Nombre
-ChessKing – Análisis y scouting de ajedrez
+AfterMate – Análisis y scouting de ajedrez
 
 ## Descripción corta
 Análisis posterior a la partida con Stockfish y scouting del rival para chess.com y Lichess. Sin ayuda en partidas en curso.
 
 ## Descripción detallada
-**Juego limpio ante todo**: ChessKing analiza **solo partidas ya terminadas**. El motor nunca se ejecuta en una partida en curso y no ofrece ayuda mientras juegas.
+**Juego limpio ante todo**: AfterMate analiza **solo partidas ya terminadas**. El motor nunca se ejecuta en una partida en curso y no ofrece ayuda mientras juegas.
 
-ChessKing añade un panel lateral a Chrome para mejorar en ajedrez: revisas tus partidas, estudias al rival, mides tu progreso, entrenas con tus errores y estudias aperturas.
+AfterMate añade un panel lateral a Chrome para mejorar en ajedrez: revisas tus partidas, estudias al rival, mides tu progreso, entrenas con tus errores y estudias aperturas.
 
 **Análisis de partidas (Stockfish 19, en local)**
 • Las 3 mejores jugadas en orden, con evaluación, variante y flechas en el tablero

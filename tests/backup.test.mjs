@@ -23,7 +23,7 @@ test('il repertorio viene esportato, validato e unito senza duplicati', () => {
   assert.equal(mergeBackup({ 'rep:lines': rep }, p)['rep:lines'].length, 1);
 });
 
-test('file non valido o non ChessKing viene rifiutato', () => {
+test('file non valido o non AfterMate viene rifiutato', () => {
   assert.throws(() => parseBackup('non json'), /not-json/);
   assert.throws(() => parseBackup('{"a":1}'), /not-backup/);
   assert.throws(() => parseBackup('{"format":"chessking-backup","records":1,"items":[]}'), /not-backup/);

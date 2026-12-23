@@ -13,7 +13,7 @@ export function buildBackup(store, version, now = Date.now()) {
 }
 
 
-// Restituisce { records, items, settings } validati; lancia Error se il file non è un backup ChessKing.
+// Restituisce { records, items, settings } validati; lancia Error se il file non è un backup AfterMate.
 export function parseBackup(text) {
   let j;
   try { j = JSON.parse(text); } catch { throw new Error('not-json'); }

@@ -3,11 +3,11 @@
 Versione del pacchetto: **1.1.0**. Screenshot da caricare (max 5, 1280×800): `store/screenshots/` → 1-analisi, 3-scouting, 7-aperture, 8-partite, 9-studio (di riserva: 5-progressi, 6-piano). Per le schede nelle altre lingue: stessi nomi in `store/screenshots/en/`, `es/`, `de/`, `fr/`. Icona: `store/icon-1024.png` (128 px nel pacchetto).
 
 ## Nome (campo localizzato `extName`)
-- it: ChessKing – Analisi e scouting scacchi
-- en: ChessKing – Chess analysis & scouting
-- es: ChessKing – Análisis y scouting de ajedrez
-- de: ChessKing – Schachanalyse & Scouting
-- fr: ChessKing – Analyse et scouting d'échecs
+- it: AfterMate – Analisi e scouting scacchi
+- en: AfterMate – Chess analysis & scouting
+- es: AfterMate – Análisis y scouting de ajedrez
+- de: AfterMate – Schachanalyse & Scouting
+- fr: AfterMate – Analyse et scouting d'échecs
 
 (Il nome non contiene «chess.com»: chess.com chiede di non usare il suo nome per strumenti di terzi. Il nome nel testo descrittivo resta ammesso.)
 
@@ -15,9 +15,9 @@ Versione del pacchetto: **1.1.0**. Screenshot da caricare (max 5, 1280×800): `s
 Analisi post-partita con Stockfish e scouting dell'avversario per chess.com e Lichess. Nessun aiuto sulle partite in corso.
 
 ## Descrizione dettagliata
-**Fair play prima di tutto**: ChessKing analizza **solo partite già terminate**. Il motore non parte mai su una partita in corso e non offre alcun aiuto durante il gioco.
+**Fair play prima di tutto**: AfterMate analizza **solo partite già terminate**. Il motore non parte mai su una partita in corso e non offre alcun aiuto durante il gioco.
 
-ChessKing aggiunge un pannello laterale a Chrome per migliorare agli scacchi: analizzi le tue partite, studi l'avversario, misuri i progressi, ti alleni sugli errori e studi le aperture.
+AfterMate aggiunge un pannello laterale a Chrome per migliorare agli scacchi: analizzi le tue partite, studi l'avversario, misuri i progressi, ti alleni sugli errori e studi le aperture.
 
 **Analisi partita (Stockfish 19, in locale)**
 • Le 3 mosse migliori in ordine, con valutazione e variante, e frecce sulla scacchiera

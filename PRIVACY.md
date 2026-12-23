@@ -1,12 +1,12 @@
-# Informativa sulla privacy – ChessKing
+# Informativa sulla privacy – AfterMate
 
 **Ultimo aggiornamento:** 22 dicembre 2026
 
-**In breve:** ChessKing gira interamente sul tuo dispositivo. Lo sviluppatore **non riceve, non raccoglie e non vende alcun dato personale**: niente account, niente server, niente analitica, niente pubblicità. I dati che l’estensione salva restano nel tuo browser e li controlli tu.
+**In breve:** AfterMate gira interamente sul tuo dispositivo. Lo sviluppatore **non riceve, non raccoglie e non vende alcun dato personale**: niente account, niente server, niente analitica, niente pubblicità. I dati che l’estensione salva restano nel tuo browser e li controlli tu.
 
 ## Chi è responsabile di cosa
 - **Sviluppatore del progetto:** Magagna999 (progetto indipendente e open source). **Contatto:** apri una segnalazione nel [repository del progetto](https://github.com/Magagna999/ChessKing/issues/new/choose). {{contact}}{{/contact}}
-- Poiché l’estensione non invia dati allo sviluppatore, lo sviluppatore non ha accesso ai dati che ChessKing salva sul tuo dispositivo: ne hai il pieno controllo.
+- Poiché l’estensione non invia dati allo sviluppatore, lo sviluppatore non ha accesso ai dati che AfterMate salva sul tuo dispositivo: ne hai il pieno controllo.
 - I servizi che contatti su tua richiesta (chess.com, Lichess, GitHub) sono **titolari autonomi** dei dati che ricevono e hanno la loro informativa.
 
 ## Dati che restano sul tuo dispositivo
@@ -34,7 +34,7 @@ Poiché lo sviluppatore non tratta i tuoi dati, non c’è un trattamento da giu
 Quando studi un avversario, l’estensione mostra sul tuo dispositivo dati **già pubblici** su chess.com (username, rating, partite). Non vengono raccolti né inviati a nessuno; restano in una cache locale a rotazione che puoi cancellare.
 
 ## Minori
-ChessKing non è rivolta ai minori e non raccoglie dati. Chess.com e Lichess hanno i propri limiti di età e regole per i minori.
+AfterMate non è rivolta ai minori e non raccoglie dati. Chess.com e Lichess hanno i propri limiti di età e regole per i minori.
 
 ## Decisioni automatizzate
 Nessuna. Statistiche, valutazioni e consigli sono calcoli locali a scopo informativo e di allenamento.
@@ -42,7 +42,7 @@ Nessuna. Statistiche, valutazioni e consigli sono calcoli locali a scopo informa
 ## I tuoi diritti e come esercitarli
 Non avendo i tuoi dati, lo sviluppatore non può accedervi, modificarli o cancellarli per te: puoi farlo da solo, subito, nell’estensione.
 - **Accesso e portabilità:** «Esporta dati» (scheda Progressi) salva statistiche, esercizi, repertorio e impostazioni in un file JSON sul tuo dispositivo; «Importa dati» lo rilegge. Il file non viene inviato a nessuno.
-- **Cancellazione:** «Elimina tutti i dati» (Impostazioni) cancella tutto ciò che ChessKing ha salvato e revoca il permesso Lichess; «Azzera statistiche» (scheda Progressi) cancella solo le statistiche; rimuovere l’estensione o i dati del sito dalle impostazioni di Chrome cancella tutto.
+- **Cancellazione:** «Elimina tutti i dati» (Impostazioni) cancella tutto ciò che AfterMate ha salvato e revoca il permesso Lichess; «Azzera statistiche» (scheda Progressi) cancella solo le statistiche; rimuovere l’estensione o i dati del sito dalle impostazioni di Chrome cancella tutto.
 - **Rettifica e opposizione:** i dati sono quelli che hai scritto tu e li modifichi direttamente.
 - **Verso chess.com, Lichess e GitHub:** esercita i diritti presso di loro, secondo le loro informative.
 - **Reclamo:** puoi rivolgerti all’autorità di controllo del tuo Paese (in Italia il [Garante per la protezione dei dati personali](https://www.garanteprivacy.it)).

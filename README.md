@@ -1,6 +1,6 @@
-<p align="center"><img src="store/icon-1024.png" width="140" alt="ChessKing"></p>
+<p align="center"><img src="store/icon-1024.png" width="140" alt="AfterMate"></p>
 
-# ChessKing – analisi e scouting per chess.com
+# AfterMate – analisi e scouting per chess.com
 
 Estensione Chrome (Manifest V3, pannello laterale) per **migliorare agli scacchi su chess.com**: analizza le tue partite
 **già terminate** con Stockfish, studia l'avversario dai dati pubblici, misura i tuoi progressi e ti fa allenare sui tuoi errori.
@@ -120,7 +120,7 @@ npm run typecheck                     # tsc sui moduli puri (JSDoc)
 npm test                              # 171 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
 npm install && npx playwright install chromium
 npm run test:e2e                      # test end-to-end in Chromium con l'estensione caricata e chess.com simulato
-npm run pack                          # dist/chessking-<versione>.zip per il Chrome Web Store
+npm run pack                          # dist/aftermate-<versione>.zip per il Chrome Web Store
 node scripts/store-screenshots.cjs    # rigenera gli screenshot 1280×800 (dati di esempio; LOC=en-US, es-ES, de-DE, fr-FR per le altre lingue)
 node scripts/build-pdf.cjs            # rigenera i PDF di docs/ dai sorgenti in docs/pdf/
 ```
@@ -167,7 +167,7 @@ Come segnalare una vulnerabilità: [`SECURITY.md`](SECURITY.md). Per contribuire
 
 <!--coffee-->
 ## Sostegno
-ChessKing è gratuito. Se ti è utile puoi [offrirmi un caffè](https://buymeacoffee.com/chessking): è facoltativo e non sblocca nulla.
+AfterMate è gratuito. Se ti è utile puoi [offrirmi un caffè](https://buymeacoffee.com/chessking): è facoltativo e non sblocca nulla.
 <!--/coffee-->
 
 ## Licenza

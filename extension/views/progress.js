@@ -65,7 +65,7 @@ $('btn-export').addEventListener('click', async () => {
   const b = buildBackup(await chrome.storage.local.get(null), chrome.runtime.getManifest().version);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(b)], { type: 'application/json' }));
-  a.download = 'chessking-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.download = 'aftermate-backup-' + new Date().toISOString().slice(0, 10) + '.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 $('btn-import').addEventListener('click', () => $('file-import').click());

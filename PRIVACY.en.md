@@ -1,12 +1,12 @@
-# Privacy policy – ChessKing
+# Privacy policy – AfterMate
 
 **Last updated:** 22 December 2026
 
-**In short:** ChessKing runs entirely on your device. The developer **does not receive, collect or sell any personal data**: no accounts, no servers, no analytics, no ads. The data the extension saves stays in your browser and you control it.
+**In short:** AfterMate runs entirely on your device. The developer **does not receive, collect or sell any personal data**: no accounts, no servers, no analytics, no ads. The data the extension saves stays in your browser and you control it.
 
 ## Who is responsible for what
 - **Project developer:** Magagna999 (independent, open-source project). **Contact:** open an issue in the [project repository](https://github.com/Magagna999/ChessKing/issues/new/choose). {{contact}}{{/contact}}
-- Because the extension sends no data to the developer, the developer has no access to what ChessKing saves on your device: you are in full control.
+- Because the extension sends no data to the developer, the developer has no access to what AfterMate saves on your device: you are in full control.
 - The services you contact at your request (chess.com, Lichess, GitHub) are **independent controllers** of the data they receive and have their own privacy notices.
 
 ## Data that stays on your device
@@ -34,7 +34,7 @@ Since the developer does not process your data, there is no processing for the d
 When you study an opponent, the extension shows on your device data that is **already public** on chess.com (username, rating, games). It is not collected or sent to anyone; it stays in a rotating local cache that you can delete.
 
 ## Children
-ChessKing is not aimed at children and collects no data. Chess.com and Lichess have their own age limits and rules for minors.
+AfterMate is not aimed at children and collects no data. Chess.com and Lichess have their own age limits and rules for minors.
 
 ## Automated decisions
 None. Statistics, evaluations and tips are local calculations for information and training only.
@@ -42,7 +42,7 @@ None. Statistics, evaluations and tips are local calculations for information an
 ## Your rights and how to exercise them
 Since the developer does not hold your data, the developer cannot access, change or delete it for you: you can do it yourself, right away, in the extension.
 - **Access and portability:** “Export data” (Progress tab) saves statistics, exercises, repertoire and settings to a JSON file on your device; “Import data” reads it back. The file is not sent to anyone.
-- **Erasure:** “Delete all data” (Settings) deletes everything ChessKing saved and revokes the Lichess permission; “Reset statistics” (Progress tab) deletes only the statistics; removing the extension or the site data in Chrome settings deletes everything.
+- **Erasure:** “Delete all data” (Settings) deletes everything AfterMate saved and revokes the Lichess permission; “Reset statistics” (Progress tab) deletes only the statistics; removing the extension or the site data in Chrome settings deletes everything.
 - **Rectification and objection:** the data is what you typed and you edit it directly.
 - **Towards chess.com, Lichess and GitHub:** exercise your rights with them, under their notices.
 - **Complaint:** you can contact the supervisory authority of your country (in Italy, the [Garante per la protezione dei dati personali](https://www.garanteprivacy.it)).

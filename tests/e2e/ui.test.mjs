@@ -46,7 +46,7 @@ test('analisi completa: precisione, mosse migliori, PGN, immagine e statistiche'
   assert.ok(await page.locator('#mistakes li').count() >= 1);
   const [pgn] = await Promise.all([page.waitForEvent('download'), page.click('#btn-pgn')]);
   const txt = readFileSync(await pgn.path(), 'utf8');
-  assert.match(txt, /\[Annotator "ChessKing"\]/); assert.match(txt, /\[%eval /);
+  assert.match(txt, /\[Annotator "AfterMate"\]/); assert.match(txt, /\[%eval /);
   const [img] = await Promise.all([page.waitForEvent('download'), page.click('#btn-share')]);
   const png = readFileSync(await img.path());
   assert.equal(png.subarray(1, 4).toString(), 'PNG'); assert.ok(png.length > 20000);
@@ -163,7 +163,7 @@ test('dati: esporta, azzera e reimporta il backup', T, () => withPanel(async ({ 
   await setStore(page, { me: 'Giulia', 'st:records': recs, 'tr:items': [{ id: 'x1', me: 'giulia', t: 1, box: 2, fen: 'x', good: ['e2e4'], white: true }] }); await reload();
   await page.click('[data-tab=progress]');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#btn-export')]);
-  assert.match(dl.suggestedFilename(), /^chessking-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  assert.match(dl.suggestedFilename(), /^aftermate-backup-\d{4}-\d{2}-\d{2}\.json$/);
   const file = await dl.path();
   await page.evaluate(() => chrome.storage.local.remove(['st:records', 'tr:items']));
   await page.setInputFiles('#file-import', file);
@@ -405,7 +405,7 @@ test('guide aperture: etichette, linea principale con anteprima, famiglie sorell
 
 test('primo avvio: guida in 3 passi una sola volta, «Novità» a ogni versione, link segnalazioni', T, () => withPanel(async ({ page, reload, errors }) => {
   assert.equal(await page.isVisible('#onboard'), true);
-  assert.match(await page.textContent('#onboard'), /Benvenuto in ChessKing/);
+  assert.match(await page.textContent('#onboard'), /Benvenuto in AfterMate/);
   assert.equal(await page.locator('#onboard li').count(), 3);
   assert.equal(await page.evaluate(() => document.activeElement.id), 'ob-go');       // il focus va al pulsante
   await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => !!document.activeElement.closest('main, .app-header, .tabbar')), false);   // con la guida aperta Tab non raggiunge la pagina sotto
@@ -419,7 +419,7 @@ test('primo avvio: guida in 3 passi una sola volta, «Novità» a ogni versione,
   await page.click('#btn-settings');
   assert.match(await page.getAttribute('#link-feedback', 'href'), /github\.com\/Magagna999\/ChessKing\/issues/);
   assert.equal(await page.getAttribute('#link-feedback', 'target'), '_blank');
-  assert.match(await page.textContent('#ver'), /ChessKing \d+\.\d+\.\d+/);
+  assert.match(await page.textContent('#ver'), /AfterMate \d+\.\d+\.\d+/);
   await page.click('#btn-tour'); assert.equal(await page.isVisible('#onboard'), true);
   assert.deepEqual(errors, []);
 }, { onboard: true }));
@@ -468,7 +468,7 @@ test('Anki: esporta gli esercizi in un file importabile', T, () => withPanel(asy
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#t-anki')]);
   const txt = readFileSync(await dl.path(), 'utf8');
   assert.match(txt, /^#separator:tab\n#html:true/); assert.match(txt, /<b>e4<\/b>/); assert.match(txt, /lichess\.org\/analysis\/standard\//);
-  assert.match(dl.suggestedFilename(), /^chessking-anki-\d{4}-\d{2}-\d{2}\.txt$/);
+  assert.match(dl.suggestedFilename(), /^aftermate-anki-\d{4}-\d{2}-\d{2}\.txt$/);
   assert.deepEqual(errors, []);
 }));
 

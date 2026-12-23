@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><title>ChessKing – guida all’uso</title>
+<html lang="it"><head><meta charset="utf-8"><title>AfterMate – guida all’uso</title>
 <style>
 @font-face{font-family:"Space Grotesk";font-weight:500 700;src:url(../../extension/fonts/space-grotesk-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Space Grotesk";font-weight:700;src:url(../../extension/fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
@@ -43,25 +43,25 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 <section class="page cover">
   <img src="img/mascot.png" alt="">
   <h1>Guida all’uso</h1>
-  <p>Come funziona ChessKing, passo dopo passo, con le schermate dell’estensione.</p>
+  <p>Come funziona AfterMate, passo dopo passo, con le schermate dell’estensione.</p>
   <span class="pill">Versione 1.1 · Chrome · pannello laterale</span>
   <div class="toc"><div>1 · Installazione e primo avvio</div><div>2 · Scegliere una partita</div><div>3 · Leggere la revisione</div><div>4 · Mosse migliori ed errori</div><div>5 · Lichess e PGN</div><div>6 · Studiare l’avversario</div><div>7 · Progressi e allenamento</div><div>8 · Aperture e guide</div><div>9 · Partite, matti, finali e tattica</div><div>10 · Impostazioni e problemi comuni</div></div>
 </section>
 <section class="page pg"><div class="kick">1 · Per cominciare</div><h2>Installazione e primo avvio</h2>
 <ol class="steps"><li>Estrai lo zip in una cartella che non cancellerai. Apri <code>chrome://extensions</code> (su Edge: <code>edge://extensions</code>) e attiva «Modalità sviluppatore».</li>
 <li>Clicca «Carica estensione non pacchettizzata» e scegli la cartella che contiene <code>manifest.json</code>. Fissa l’icona con il puzzle in alto a destra.</li>
-<li>Apri una partita <b>terminata</b> su chess.com e clicca l’icona di ChessKing: si apre il pannello laterale.</li>
+<li>Apri una partita <b>terminata</b> su chess.com e clicca l’icona di AfterMate: si apre il pannello laterale.</li>
 <li>La prima volta compare la guida in 3 passi: premi «Ho capito». Si può rivedere dalle Impostazioni.</li>
 <li>Scrivi il tuo <b>username chess.com</b> nel campo in alto: serve per trovare le tue partite e per riconoscere il tuo colore.</li></ol>
 <div class="imgs two"><figure><img src="img/guida/01-benvenuto.png" alt=""><figcaption>La guida iniziale (solo la prima volta)</figcaption></figure><figure><img src="img/guida/02-partita-vuota.png" alt=""><figcaption>Scheda Partita, con il tuo username</figcaption></figure></div>
-<div class="tip"><b>Fair play.</b> ChessKing analizza solo partite già terminate: il motore non parte mai su una partita in corso e non ti aiuta mentre giochi.</div><div class="foot"><span>ChessKing – guida all’uso</span><span>2</span></div></section>
+<div class="tip"><b>Fair play.</b> AfterMate analizza solo partite già terminate: il motore non parte mai su una partita in corso e non ti aiuta mentre giochi.</div><div class="foot"><span>AfterMate – guida all’uso</span><span>2</span></div></section>
 <section class="page pg"><div class="kick">2 · Scheda «Partita»</div><h2>Scegliere una partita da analizzare</h2>
 <p>In cima alla scheda il selettore <b>chess.com | Lichess</b> decide da dove prendere le partite (vedi capitolo 5 per Lichess). Con chess.com hai due modi:</p>
-<ol class="steps"><li><b>Analizza partita aperta</b>: con una partita terminata aperta su chess.com, ChessKing la riconosce dalla pagina e la analizza.</li>
+<ol class="steps"><li><b>Analizza partita aperta</b>: con una partita terminata aperta su chess.com, AfterMate la riconosce dalla pagina e la analizza.</li>
 <li><b>Le mie partite</b>: elenco delle tue ultime partite (circa due mesi). Tocca quella che vuoi: vedi avversario, rating, ritmo, data ed esito (V, S, P).</li>
 <li>L’analisi parte da sola. Una barra mostra l’avanzamento, il tempo rimanente stimato e il pulsante <b>Annulla</b>. Intanto puoi già guardare le prime posizioni.</li></ol>
 <div class="imgs two"><figure><img src="img/guida/03-elenco.png" alt=""><figcaption>L’elenco delle tue partite</figcaption></figure><figure><img src="img/guida/04-in-corso.png" alt=""><figcaption>Analisi in corso: avanzamento e tempo rimanente</figcaption></figure></div>
-<div class="tip"><b>Analisi automatica.</b> Se lasci il pannello aperto su una partita che sta finendo, a fine partita l’analisi parte da sola (si può disattivare nelle Impostazioni).</div><div class="foot"><span>ChessKing – guida all’uso</span><span>3</span></div></section>
+<div class="tip"><b>Analisi automatica.</b> Se lasci il pannello aperto su una partita che sta finendo, a fine partita l’analisi parte da sola (si può disattivare nelle Impostazioni).</div><div class="foot"><span>AfterMate – guida all’uso</span><span>3</span></div></section>
 <section class="page pg"><div class="kick">3 · Revisione</div><h2>Leggere la revisione</h2>
 <p>Quando l’analisi è pronta vedi, dall’alto in basso:</p>
 <ul><li><b>Esito e nome dell’apertura</b>, con un tocco per aprirla nella scheda Aperture.</li>
@@ -70,7 +70,7 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 <li><b>Fuori dal libro</b>: sotto il nome dell’apertura trovi la mossa in cui la partita esce dalla teoria nota e le mosse che il libro conosceva.</li>
 <li><b>Scacchiera</b> con barra della valutazione e <b>frecce colorate</b>: verde = mossa migliore, blu = seconda, arancione = terza.</li>
 <li>I pulsanti sotto la scacchiera (o le frecce ← → della tastiera) scorrono la partita mossa per mossa.</li></ul>
-<div class="imgs two"><figure><img src="img/guida/05-revisione.png" alt=""><figcaption>Esito, precisione e grafico</figcaption></figure><figure><img src="img/guida/06-scacchiera.png" alt=""><figcaption>Scacchiera con frecce e controlli</figcaption></figure></div><div class="foot"><span>ChessKing – guida all’uso</span><span>4</span></div></section>
+<div class="imgs two"><figure><img src="img/guida/05-revisione.png" alt=""><figcaption>Esito, precisione e grafico</figcaption></figure><figure><img src="img/guida/06-scacchiera.png" alt=""><figcaption>Scacchiera con frecce e controlli</figcaption></figure></div><div class="foot"><span>AfterMate – guida all’uso</span><span>4</span></div></section>
 <section class="page pg"><div class="kick">4 · Revisione</div><h2>Mosse migliori, notazione ed errori</h2>
 <ul><li><b>Mosse migliori</b>: le tre migliori in quella posizione, con valutazione (positivo = vantaggio del Bianco) e variante. «Giocata» segna la mossa che hai fatto davvero.</li>
 <li><b>Approfondisci questa posizione</b>: rianalizza a fondo la posizione corrente.</li>
@@ -78,28 +78,28 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 <li><b>Errori principali</b>: le sviste da rivedere, con la mossa migliore. Toccane una per andare alla posizione.</li>
 <li>In fondo: <b>Immagine da condividere</b>, <b>Apri su Lichess</b> (copia il PGN e apre la pagina di importazione) ed <b>Esporta PGN annotato</b>.</li></ul>
 <div class="imgs two"><figure><img src="img/guida/07-mosse-migliori.png" alt=""><figcaption>Le 3 mosse migliori</figcaption></figure><figure><img src="img/guida/08-errori.png" alt=""><figcaption>Notazione ed errori principali</figcaption></figure></div>
-<div class="tip"><b>Dal tuo errore all’esercizio.</b> Le tue sviste vengono salvate come esercizi: li ritrovi nella scheda Allenati (capitolo 7).</div><div class="foot"><span>ChessKing – guida all’uso</span><span>5</span></div></section>
+<div class="tip"><b>Dal tuo errore all’esercizio.</b> Le tue sviste vengono salvate come esercizi: li ritrovi nella scheda Allenati (capitolo 7).</div><div class="foot"><span>AfterMate – guida all’uso</span><span>5</span></div></section>
 <section class="page pg"><div class="kick">5 · Altre fonti</div><h2>Partite da Lichess e PGN incollato</h2>
 <ol class="steps"><li>Premi <b>Lichess</b> nel selettore in alto: compare il riquadro dedicato (la scelta viene ricordata).</li>
 <li>Scrivi il <b>tuo utente Lichess</b> e premi «Carica le mie partite da Lichess», oppure incolla il <b>link di una partita terminata</b> e premi «Analizza questa partita».</li>
 <li>La prima volta Chrome chiede il permesso per lichess.org: lo chiede solo quando clicchi, e a Lichess arriva solo il nome utente o l’ID della partita. Puoi revocarlo con «Revoca il permesso per Lichess».</li>
 <li>Il campo in alto resta il tuo username <b>chess.com</b>.</li></ol>
 <div class="imgs"><figure style="width:72mm"><img src="img/guida/09-lichess.png" alt=""><figcaption>Il riquadro Lichess</figcaption></figure></div>
-<p><b>PGN incollato.</b> Sotto «Incolla un PGN» puoi analizzare una partita da qualsiasi fonte. I PGN di partite non terminate sono rifiutati. Resta tutto in locale.</p><div class="foot"><span>ChessKing – guida all’uso</span><span>6</span></div></section>
+<p><b>PGN incollato.</b> Sotto «Incolla un PGN» puoi analizzare una partita da qualsiasi fonte. I PGN di partite non terminate sono rifiutati. Resta tutto in locale.</p><div class="foot"><span>AfterMate – guida all’uso</span><span>6</span></div></section>
 <section class="page pg"><div class="kick">6 · Scheda «Avversario»</div><h2>Studiare chi hai di fronte</h2>
 <ol class="steps"><li>Scrivi lo username chess.com dell’avversario (o premi «Rileva l’avversario dalla pagina aperta») e premi <b>Analizza</b>.</li>
 <li>In cima trovi <b>In sintesi</b> e i <b>Consigli</b>: forma recente, punti deboli, stile di gioco.</li>
 <li>Più sotto: rating e andamento, repertorio (che prima mossa gioca, come risponde a 1.e4 e 1.d4) e scontri diretti con te.</li>
 <li>Il <b>Piano di preparazione</b> dice cosa giocare con il Bianco e con il Nero. Apri «Linea tipica da studiare» per vedere la posizione e premi <b>Impara questa linea</b> per trasformarla in esercizi.</li></ol>
 <div class="imgs two"><figure><img src="img/guida/10-avversario.png" alt=""><figcaption>Profilo, sintesi e consigli</figcaption></figure><figure><img src="img/guida/11-piano.png" alt=""><figcaption>Piano di preparazione con anteprima</figcaption></figure></div>
-<div class="tip">I dati sono quelli pubblici di chess.com: con pochi giochi recenti i consigli sono meno affidabili, e l’app lo segnala.</div><div class="foot"><span>ChessKing – guida all’uso</span><span>7</span></div></section>
+<div class="tip">I dati sono quelli pubblici di chess.com: con pochi giochi recenti i consigli sono meno affidabili, e l’app lo segnala.</div><div class="foot"><span>AfterMate – guida all’uso</span><span>7</span></div></section>
 <section class="page pg"><div class="kick">7 · Progressi e allenamento</div><h2>Misurare i progressi e ripassare gli errori</h2>
 <ul><li><b>Progressi</b>: precisione media, migliore e peggiore, grafico partita per partita e «Cosa si ripete» (fase in cui perdi più punti, colore più debole, effetto di una sconfitta). I consigli compaiono dopo circa 12 partite analizzate.</li>
 <li><b>Allenati</b>: ogni svista diventa un esercizio. Premi «Inizia l’allenamento»: trova la mossa migliore sulla scacchiera (clic su un tuo pezzo e poi sulla casa, oppure da tastiera).</li>
 <li>Se sbagli o premi «Mostra la soluzione» vedi la mossa giusta con una freccia. Gli esercizi tornano a intervalli crescenti (1, 3, 7, 14, 30 giorni). Ci sono un obiettivo giornaliero e una serie di giorni.</li>
 <li>In Allenati, «Esporta per Anki» crea un file da importare in Anki (File → Importa).</li>
 <li>In Progressi, «Esporta dati» e «Importa dati» salvano e ripristinano tutto in un file sul tuo dispositivo.</li></ul>
-<div class="imgs four"><figure><img src="img/guida/12-progressi.png" alt=""><figcaption>Progressi</figcaption></figure><figure><img src="img/guida/13-allenati.png" alt=""><figcaption>Allenati: riepilogo</figcaption></figure><figure><img src="img/guida/14-esercizio.png" alt=""><figcaption>Un esercizio</figcaption></figure><figure><img src="img/guida/15-soluzione.png" alt=""><figcaption>La soluzione</figcaption></figure></div><div class="foot"><span>ChessKing – guida all’uso</span><span>8</span></div></section>
+<div class="imgs four"><figure><img src="img/guida/12-progressi.png" alt=""><figcaption>Progressi</figcaption></figure><figure><img src="img/guida/13-allenati.png" alt=""><figcaption>Allenati: riepilogo</figcaption></figure><figure><img src="img/guida/14-esercizio.png" alt=""><figcaption>Un esercizio</figcaption></figure><figure><img src="img/guida/15-soluzione.png" alt=""><figcaption>La soluzione</figcaption></figure></div><div class="foot"><span>AfterMate – guida all’uso</span><span>8</span></div></section>
 <section class="page pg"><div class="kick">8 · Scheda «Aperture»</div><h2>Aperture e guide</h2>
 <ol class="steps"><li>L’elenco comincia dalle aperture <b>principali</b> (quelle con la lampadina hanno una guida), poi i gruppi ECO A–E: oltre 3800 aperture e varianti, anche senza connessione.</li>
 <li>Cerca per nome o codice ECO (per esempio «Najdorf» o «B90»), oppure apri una famiglia.</li>
@@ -109,7 +109,7 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 <li><b>Puzzle</b>: in fondo alla lezione, «Allena i puzzle di questa apertura» li aggiunge ad Allenati (mosse chiave e colpi tattici delle trappole, con la spiegazione dopo la risposta).</li>
 <li><b>Il mio repertorio</b>: sotto ogni variante «Salva nel repertorio» (Bianco o Nero). Le linee salvate compaiono in cima all’elenco; «Allena tutto il repertorio» le trasforma in esercizi.</li></ol>
 <div class="imgs two sm"><figure><img src="img/guida/16-aperture.png" alt=""><figcaption>L’elenco delle aperture</figcaption></figure><figure><img src="img/guida/17-guida-apertura.png" alt=""><figcaption>La guida di una famiglia</figcaption></figure></div>
-<div class="tip">Guide e lezioni sono nelle cinque lingue (traduzioni non riviste da madrelingua). Sono consigli generali, non teoria completa.</div><div class="foot"><span>ChessKing – guida all’uso</span><span>9</span></div></section>
+<div class="tip">Guide e lezioni sono nelle cinque lingue (traduzioni non riviste da madrelingua). Sono consigli generali, non teoria completa.</div><div class="foot"><span>AfterMate – guida all’uso</span><span>9</span></div></section>
 <section class="page pg"><div class="kick">9 · Scheda «Aperture»</div><h2>Partite, matti, finali, tattica e mediogioco</h2>
 <p>In alto, nella scheda Aperture, un selettore porta da <b>Aperture</b> a <b>Partite celebri</b>, <b>Matti</b>, <b>Finali</b>, <b>Tattica</b> e <b>Mediogioco</b>. Ogni elenco si filtra per livello (principiante, intermedio, avanzato); i livelli sono indicativi.</p>
 <ol class="steps"><li><b>Partite celebri</b>: 18 partite storiche (l’Immortale, la Sempreverde, Byrne–Fischer, Kasparov–Topalov…). Scorri le mosse coi pulsanti o con le frecce ← →, guarda il grafico della valutazione e i <b>momenti critici</b> (toccali per saltarci). «Allena le mosse del vincitore» porta in Allenati le posizioni in cui la mossa del vincitore è unica.</li>
@@ -117,7 +117,7 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 <li><b>Finali</b>: 44 posizioni classiche e di torri (Lucena, Philidor, Vančura, regola del cinque, re e pedone, donna contro pedone…) con chi muove e il verdetto, controllato sulle tablebase (risultato esatto). Cerca «Torri» per i finali di torri pratici.</li>
 <li><b>Tattica</b>: 56 posizioni: forchette, inchiodature, infilate (dai puzzle di Lichess), scoperte, esche, interferenza e mulino. Trova la mossa, poi leggi la spiegazione; cerca il nome del motivo per vedere solo quello.</li><li><b>Mediogioco</b>: 22 concetti (pedoni deboli e passati, colonne aperte, avamposto, torre in settima, strutture tipiche e piani) con le case evidenziate sul diagramma.</li></ol>
 <div class="imgs four five"><figure><img src="img/guida/20-partite.png" alt=""><figcaption>Una partita celebre</figcaption></figure><figure><img src="img/guida/21-matti.png" alt=""><figcaption>Uno schema di matto</figcaption></figure><figure><img src="img/guida/22-finali.png" alt=""><figcaption>Un finale classico</figcaption></figure><figure><img src="img/guida/23-tattica.png" alt=""><figcaption>Un motivo tattico</figcaption></figure><figure><img src="img/guida/24-mediogioco.png" alt=""><figcaption>Una lezione di mediogioco</figcaption></figure></div>
-<div class="tip"><b>Da dove vengono.</b> Mosse e posizioni sono ricavate da Wikipedia (licenza CC BY-SA 4.0) e dai puzzle di Lichess (CC0), con la fonte indicata in ogni scheda, e controllate dal programma: mosse legali e, per matti, finali e tattica, verifica con Stockfish. I testi esplicativi sono nostri e non sono stati riletti da un giocatore forte.</div><div class="foot"><span>ChessKing – guida all’uso</span><span>10</span></div></section>
+<div class="tip"><b>Da dove vengono.</b> Mosse e posizioni sono ricavate da Wikipedia (licenza CC BY-SA 4.0) e dai puzzle di Lichess (CC0), con la fonte indicata in ogni scheda, e controllate dal programma: mosse legali e, per matti, finali e tattica, verifica con Stockfish. I testi esplicativi sono nostri e non sono stati riletti da un giocatore forte.</div><div class="foot"><span>AfterMate – guida all’uso</span><span>10</span></div></section>
 <section class="page pg"><div class="kick">10 · Impostazioni</div><h2>Impostazioni, privacy e problemi comuni</h2>
 <p>L’ingranaggio in alto apre le Impostazioni: lingua (italiano, inglese, spagnolo, tedesco, francese), tema della scacchiera, velocità di analisi, analisi automatica, segno sull’icona a fine analisi, «Scorciatoie da tastiera» (← → nella revisione e nelle partite celebri), «Rivedi la guida iniziale» e «Segnala un problema o suggerisci un’idea».</p>
 <div class="imgs"><figure style="width:46mm"><img src="img/guida/18-impostazioni.png" alt=""><figcaption>Impostazioni</figcaption></figure></div>
@@ -128,5 +128,5 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 <tr><td>Lichess non carica</td><td>Concedi il permesso quando Chrome lo chiede; controlla l’utente o il link.</td></tr>
 <tr><td>Voglio cancellare tutto</td><td>Impostazioni → «Elimina tutti i dati» (cancella statistiche, esercizi, repertorio, cache e impostazioni e revoca il permesso Lichess).</td></tr>
 <tr><td>Altro</td><td>Impostazioni → Diagnostica → copia il rapporto, poi «Segnala un problema» (senza dati personali).</td></tr></table>
-<div class="note"><b>Privacy.</b> Tutto gira nel tuo browser: nessun account, nessuna analitica. ChessKing contatta solo le API pubbliche di chess.com e, solo se lo chiedi tu, lichess.org. È un progetto indipendente, non affiliato a Chess.com né a Lichess.</div><div class="foot"><span>ChessKing – guida all’uso</span><span>11</span></div></section>
+<div class="note"><b>Privacy.</b> Tutto gira nel tuo browser: nessun account, nessuna analitica. AfterMate contatta solo le API pubbliche di chess.com e, solo se lo chiedi tu, lichess.org. È un progetto indipendente, non affiliato a Chess.com né a Lichess.</div><div class="foot"><span>AfterMate – guida all’uso</span><span>11</span></div></section>
 </body></html>

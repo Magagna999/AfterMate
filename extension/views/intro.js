@@ -7,7 +7,7 @@ import { LICHESS_ORIGIN } from '../lichess.js';
 // Va chiamata da app.js dopo aver impostato la lingua (i link dipendono da essa).
 export async function initIntro() {
   const VER = chrome.runtime.getManifest().version;
-  $('ver').textContent = 'ChessKing ' + VER;
+  $('ver').textContent = 'AfterMate ' + VER;
   $('link-privacy').href = $('ob-privacy').href = privacyUrl(getLang());
   if (supportUrl()) { $('link-support').href = supportUrl(); $('link-support').hidden = false; }   // donazione volontaria: nessuna funzione dipende da essa
   const ob = $('onboard');

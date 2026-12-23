@@ -63,7 +63,7 @@ test('PGN annotato: intestazioni, NAG, eval e mossa migliore', () => {
   };
   const cl = [classify(R, 0), null];
   const pgn = annotatedPgn(R, cl, '[Event "Live"]\n[White "a"]\n[Black "b"]\n[Result "1-0"]\n\n1. f3 e5 1-0', (i, u) => (u === 'e2e4' ? 'e4' : u));
-  assert.match(pgn, /\[Annotator "ChessKing"\]/);
+  assert.match(pgn, /\[Annotator "AfterMate"\]/);
   assert.match(pgn, /\[Result "1-0"\]/);
   assert.match(pgn, /1\. f3\?\? \{ \[%eval -8\.00\] Migliore: e4 \(0\.30\)\. \}/);
   assert.match(pgn, /e5 \{ \[%eval 0\.00\] \}/);

@@ -38,7 +38,7 @@ export async function trainHome(msg = '') {
     const txt = ankiTsv(all, { findW: t('tr.findW'), findB: t('tr.findB'), link: t('tr.ankiLink'), also: t('tr.ankiAlso') });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([txt], { type: 'text/tab-separated-values' }));
-    a.download = 'chessking-anki-' + new Date().toISOString().slice(0, 10) + '.txt';
+    a.download = 'aftermate-anki-' + new Date().toISOString().slice(0, 10) + '.txt';
     a.click(); URL.revokeObjectURL(a.href);
   });
   if (due.length) $('t-start').addEventListener('click', () => trainStart(today5, all));

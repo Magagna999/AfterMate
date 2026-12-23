@@ -1,4 +1,4 @@
-# Contribuire a ChessKing
+# Contribuire a AfterMate
 
 Grazie dell'interesse! Il progetto è piccolo e senza dipendenze di runtime.
 

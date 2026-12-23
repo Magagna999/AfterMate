@@ -20,7 +20,7 @@ jobs:
       - name: Pacchetto per lo store (senza motore completo)
         run: |
           npm run pack
-          test "$(stat -c%s dist/chessking-*.zip)" -lt 5000000
+          test "$(stat -c%s dist/aftermate-*.zip)" -lt 5000000
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 20

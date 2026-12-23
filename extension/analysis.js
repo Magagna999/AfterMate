@@ -129,7 +129,7 @@ const fmtEval = (R, i) => { // valutazione (punto di vista del bianco) della pos
 // sanOf(i, uci) -> SAN della mossa uci nella posizione i.
 export function annotatedPgn(R, cl, originalPgn, sanOf) {
   const head = (String(originalPgn).match(/^(\s*\[[^\]]*\]\s*)+/) || [''])[0].trim().split('\n').filter((l) => !/^\[(Annotator|Engine)\s/.test(l));
-  head.push('[Annotator "ChessKing"]', '[Engine "Stockfish 19"]');
+  head.push('[Annotator "AfterMate"]', '[Engine "Stockfish 19"]');
   const out = [];
   R.sans.forEach((san, i) => {
     const white = i % 2 === 0;

@@ -28,7 +28,7 @@ if (coffee !== null) {
     wr(f, s);
   }
   let readme = strip(rd('README.md'), /\n?<!--coffee-->[\s\S]*?<!--\/coffee-->\n?/);
-  if (coffee) readme = readme.replace(/\n## Licenza/, `\n<!--coffee-->\n## Sostegno\nChessKing è gratuito. Se ti è utile puoi [offrirmi un caffè](${coffee}): è facoltativo e non sblocca nulla.\n<!--/coffee-->\n\n## Licenza`);
+  if (coffee) readme = readme.replace(/\n## Licenza/, `\n<!--coffee-->\n## Sostegno\nAfterMate è gratuito. Se ti è utile puoi [offrirmi un caffè](${coffee}): è facoltativo e non sblocca nulla.\n<!--/coffee-->\n\n## Licenza`);
   wr('README.md', readme);
 }
 if (contact !== null) {

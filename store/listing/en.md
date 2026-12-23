@@ -2,15 +2,15 @@
 (Machine-assisted translation of `store/LISTING.md`; not reviewed by a native speaker.)
 
 ## Name
-ChessKing – Chess analysis & scouting
+AfterMate – Chess analysis & scouting
 
 ## Short description
 Post-game analysis with Stockfish and opponent scouting for chess.com and Lichess. No help during live games.
 
 ## Detailed description
-**Fair play first**: ChessKing analyzes **finished games only**. The engine never runs on a game in progress and gives no help while you play.
+**Fair play first**: AfterMate analyzes **finished games only**. The engine never runs on a game in progress and gives no help while you play.
 
-ChessKing adds a side panel to Chrome to help you improve at chess: review your games, study your opponent, track your progress, train on your mistakes and learn openings.
+AfterMate adds a side panel to Chrome to help you improve at chess: review your games, study your opponent, track your progress, train on your mistakes and learn openings.
 
 **Game analysis (Stockfish 19, runs locally)**
 • The 3 best moves in order, with evaluation, variation and arrows on the board
