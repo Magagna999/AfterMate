@@ -102,7 +102,7 @@ function deepHtml(name) {
   return `<div class="card"><h4>${icon('book', 14)}${t('op.deepTitle')}</h4>
     <details class="whys story"><summary>${t('op.story')}</summary>${d.history.map((h) => `<p class="lsnote">${esc(h[lg])}</p>`).join('')}<p class="ev small">${t('op.storySrc')} ${d.sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Wikipedia</a>`).join(', ')} (CC BY-SA 4.0).</p></details>
     ${d.sections.map((s) => `<h5 class="lsh">${esc(s.name[lg])}</h5>${s.items.map(item).join('')}`).join('')}
-    <h5 class="lsh">${t('op.models')}</h5>${d.models.map(model).join('')}
+    ${d.models.length ? `<h5 class="lsh">${t('op.models')}</h5>${d.models.map(model).join('')}` : ''}
     <button type="button" class="btn block" data-deep="${esc(name)}"><span>${t('op.deepTrain')}</span></button></div>`;
 }
 function guideCard(name) {
