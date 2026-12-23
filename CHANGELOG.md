@@ -9,6 +9,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Approfondimenti: aggiunta la Partita dei Quattro Cavalli (spagnola, Rubinstein, scozzese, Belgrado e altre linee, con Deep Blue–Kasparov 1996).
 - Approfondimenti: aggiunta la Difesa Philidor (Antoshin, Hanham, insidie, gambetti e la partita dell’Opera).
 - Approfondimenti: aggiunta la Difesa Petrov (classica, Nimzowitsch, Steinitz, Cochrane e altre linee, due partite del mondiale 2018).
 - Approfondimenti: aggiunta l’Apertura d’Alfiere (berlinese, Urusov, Boden–Kieseritzky, classica e gambetti).
