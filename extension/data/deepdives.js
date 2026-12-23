@@ -2347,19 +2347,19 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3",
       "side": "w",
-      "it": "Il Bianco ha spazio e sviluppo, il Nero ha la colonna c semiaperta e la maggioranza al centro.",
-      "en": "White has space and development, Black has the half-open c-file and a central majority.",
+      "it": "È il punto di partenza di quasi tutte le varianti principali. Il Bianco ha più spazio e sviluppa prima; il Nero ha un pedone centrale in più e la colonna c semiaperta, vantaggi che pesano sempre di più con il passare delle mosse. Per questo le partite sono combattute: nessuno dei due può permettersi di giocare in modo passivo.",
+      "en": "This is the starting point of almost every main line. White has more space and develops first; Black has an extra central pawn and the half-open c-file, assets that count for more as the game goes on. That is why these games are fighting ones: neither side can afford to be passive.",
       "w": {
-       "it": "Sviluppo rapido e, spesso, attacco al re.",
-       "en": "Quick development and often a king attack."
+       "it": "Sviluppare in fretta i pezzi, scegliere dove arroccare e usare lo spazio per attaccare: spesso con f3 o f4 e g4, o con un sacrificio di cavallo su d5, e6 o f5.",
+       "en": "Develop quickly, decide where to castle and use the space to attack: often with f3 or f4 and g4, or with a knight sacrifice on d5, e6 or f5."
       },
       "b": {
-       "it": "Controgioco sulla colonna c e al centro.",
-       "en": "Counterplay on the c-file and in the centre."
+       "it": "Controgioco sulla colonna c (torre in c8, a volte il sacrificio di qualità in c3), spinta ...b5 sul lato di donna e, quando è possibile, la rottura ...d5.",
+       "en": "Counterplay down the c-file (rook to c8, sometimes the exchange sacrifice on c3), the ...b5 push on the queenside and, when possible, the ...d5 break."
       },
       "x": {
-       "it": "Non aspettare: in Siciliana chi è lento subisce.",
-       "en": "Do not wait: in the Sicilian, the slow side suffers."
+       "it": "Non giocare mosse di attesa e non lasciare il re al centro mentre la posizione si apre: in Siciliana un tempo perso si paga caro. Il Bianco non deve cambiare troppi pezzi senza motivo, perché i finali tendono a favorire il Nero.",
+       "en": "Avoid waiting moves and do not leave the king in the centre while lines open: a lost tempo is costly in the Sicilian. White should not trade pieces without a reason, since endings tend to favour Black."
       }
      }
     ]
@@ -2377,19 +2377,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7",
       "side": "w",
-      "it": "La risposta più aggressiva: arrocco lungo e attacco.",
-      "en": "The most aggressive reply: long castling and attack.",
+      "it": "La linea più antica e affilata contro la Najdorf. Con Bg5 e f4 il Bianco minaccia di spingere e5 o di rompere il centro con un sacrificio. Il Nero risponde con sviluppo preciso e contrattacco sul lato di donna: ogni mossa conta, ed è una delle posizioni più studiate degli scacchi.",
+      "en": "The oldest and sharpest line against the Najdorf. With Bg5 and f4, White threatens to push e5 or to break through the centre with a sacrifice. Black answers with precise development and a queenside counterattack: every move matters, and it is one of the most studied positions in chess.",
       "w": {
-       "it": "f4, Qf3, O-O-O e g4.",
-       "en": "f4, Qf3, O-O-O and g4."
+       "it": "Arrocco lungo, poi g4-g5 per cacciare il cavallo f6; alfiere in d3 o e2 e idee di e5. Sacrifici in d5, e6 o b5 sono nell'aria.",
+       "en": "Castle long, then g4-g5 to drive away the f6 knight; bishop to d3 or e2 and ideas of e5. Sacrifices on d5, e6 or b5 are in the air."
       },
       "b": {
-       "it": "...Qc7, ...Nbd7 e ...b5.",
-       "en": "...Qc7, ...Nbd7 and ...b5."
+       "it": "...Qc7, ...Nbd7 e ...b5, poi ...Bb7 e la torre in c8. Il re spesso arrocca solo quando è chiaro dove arriva l'attacco.",
+       "en": "...Qc7, ...Nbd7 and ...b5, then ...Bb7 and a rook to c8. The king often waits to castle until it is clear where the attack is coming."
       },
       "h": {
-       "it": "Il nome viene dal grande maestro polacco-argentino Miguel Najdorf, anche se non fu il primo a giocarla.",
-       "en": "Named after the Polish-Argentine grandmaster Miguel Najdorf, although he was not the first to play it."
+       "it": "Il nome viene dal grande maestro polacco-argentino Miguel Najdorf, anche se non fu il primo a giocarla. Bobby Fischer rese famosa la variante del pedone avvelenato, 7...Qb6.",
+       "en": "Named after the Polish-Argentine grandmaster Miguel Najdorf, although he was not the first to play it. Bobby Fischer popularised the Poisoned Pawn, 7...Qb6."
+      },
+      "x": {
+       "it": "Il Nero non deve arroccare in modo automatico né giocare 6...e6 senza conoscere le risposte. Il Bianco non deve sacrificare solo perché la posizione sembra invitarlo.",
+       "en": "Black should not castle on autopilot, nor play 6...e6 without knowing the replies. White should not sacrifice just because the position seems to invite it."
       }
      },
      {
@@ -2399,15 +2403,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7",
       "side": "w",
-      "it": "Arrocchi opposti e corsa agli attacchi.",
-      "en": "Opposite castling and a race of attacks.",
+      "it": "Una delle risposte più usate oggi contro la Najdorf, perché ha un piano facile da capire: si completa la catena f3-g4, si arrocca lungo e si attacca. Il Nero ha però un controgioco altrettanto chiaro, e la partita diventa una gara di velocità.",
+      "en": "One of today's most popular answers to the Najdorf, thanks to a plan that is easy to follow: build f3-g4, castle long and attack. Black has an equally clear counterplay, and the game becomes a race.",
       "w": {
-       "it": "f3, Qd2, O-O-O e g4.",
-       "en": "f3, Qd2, O-O-O and g4."
+       "it": "f3, Qd2, O-O-O, poi g4-g5 e h4-h5; Bh6 per cambiare il difensore se il Nero gioca ...g6.",
+       "en": "f3, Qd2, O-O-O, then g4-g5 and h4-h5; Bh6 to trade the defender if Black plays ...g6."
       },
       "b": {
-       "it": "...Nbd7, ...b5 e controgioco sul lato di donna.",
-       "en": "...Nbd7, ...b5 and queenside counterplay."
+       "it": "...Nbd7, ...b5-b4 per cacciare il cavallo c3, torre in c8 e cavallo in b6 o c4. A volte ...h5 per frenare g4.",
+       "en": "...Nbd7, ...b5-b4 to kick the c3 knight, a rook to c8 and a knight to b6 or c4. Sometimes ...h5 to hold back g4."
+      },
+      "x": {
+       "it": "In una corsa di attacchi non si perdono tempi per guadagnare un pedone. Il Nero non deve permettere un cavallo bianco stabile in d5.",
+       "en": "In a race, do not spend tempi grabbing a pawn. Black must not allow a white knight to settle on d5."
+      },
+      "h": {
+       "it": "Il nome viene da un gruppo di giocatori inglesi, tra cui John Nunn, Nigel Short e Murray Chandler, che la adottarono negli anni Ottanta e Novanta.",
+       "en": "It is named after a group of English players, including John Nunn, Nigel Short and Murray Chandler, who took it up in the 1980s and 1990s."
       }
      },
      {
@@ -2417,15 +2429,19 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O",
       "side": "w",
-      "it": "Sviluppo posizionale: si lotta sulla casa d5.",
-      "en": "Positional development: the battle is over d5.",
+      "it": "La scelta di chi preferisce il gioco di manovra. Nessuno attacca subito: la lotta è tutta sulla casa d5 e sul momento giusto per f4 o a4.",
+      "en": "The choice for players who like manoeuvring. Nobody attacks at once: everything revolves around d5 and the right moment for f4 or a4.",
       "w": {
-       "it": "O-O, Be3 e controllo di d5.",
-       "en": "O-O, Be3 and control of d5."
+       "it": "O-O, Be3, a4 per frenare ...b5, poi Nd5 o f4 secondo la disposizione del Nero.",
+       "en": "O-O, Be3, a4 to hold back ...b5, then Nd5 or f4 depending on Black's setup."
       },
       "b": {
-       "it": "...Be6, ...Nbd7 e la rottura ...d5.",
-       "en": "...Be6, ...Nbd7 and the ...d5 break."
+       "it": "...Be6, ...Nbd7, torre in c8 e ...Qc7; se arriva la spinta ...d5 senza danni, il Nero ha risolto l'apertura.",
+       "en": "...Be6, ...Nbd7, a rook to c8 and ...Qc7; if ...d5 goes through safely, Black has solved the opening."
+      },
+      "x": {
+       "it": "Il Nero non deve dimenticare il pedone arretrato in d6: va difeso finché non avanza. Il Bianco non deve cambiare l'ultimo pezzo che controlla d5.",
+       "en": "Black must not forget the backward d6 pawn: it needs care until it can advance. White should not trade the last piece that controls d5."
       }
      }
     ]
@@ -2443,19 +2459,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4 h5",
       "side": "w",
-      "it": "La linea più famosa: arrocco lungo e attacco con h4-h5.",
-      "en": "The most famous line: long castling and an h4-h5 attack.",
+      "it": "La linea più famosa e violenta del Dragone. Il Bianco vuole aprire la colonna h e dare matto; il Nero vuole sfondare sul lato di donna usando l'alfiere in g7 e la colonna c. È una posizione in cui conoscere le mosse aiuta moltissimo.",
+      "en": "The most famous and violent line of the Dragon. White wants to open the h-file and mate; Black wants to break through on the queenside using the g7 bishop and the c-file. Knowing the moves helps enormously here.",
       "w": {
-       "it": "Bh6, h4-h5 e matto.",
-       "en": "Bh6, h4-h5 and mate."
+       "it": "h4-h5 (o g4), Bh6 per cambiare l'alfiere g7, poi la torre e la donna sulla colonna h. Spesso Kb1 per prudenza.",
+       "en": "h4-h5 (or g4), Bh6 to trade the g7 bishop, then rook and queen on the h-file. Kb1 is often a wise precaution."
       },
       "b": {
-       "it": "...Rc8, ...Ne5-c4 e sacrificio in c3.",
-       "en": "...Rc8, ...Ne5-c4 and a sacrifice on c3."
+       "it": "Torre in c8, cavallo in c4 e, quando funziona, il sacrificio di qualità ...Rxc3 per rovinare la difesa del re bianco.",
+       "en": "Rook to c8, knight to c4 and, when it works, the ...Rxc3 exchange sacrifice to wreck the white king's cover."
       },
       "h": {
-       "it": "La forma moderna del Dragone si deve a Louis Paulsen, attorno al 1880; il nome, secondo il maestro russo Dus-Chotimirsky, viene dalla somiglianza dei pedoni con la costellazione del Drago.",
-       "en": "The modern Dragon goes back to Louis Paulsen, around 1880; the Russian master Dus-Chotimirsky claimed he named it after the pawn shape's likeness to the constellation Draco."
+       "it": "La forma moderna del Dragone si deve a Louis Paulsen, attorno al 1880; il maestro russo Dus-Chotimirsky sostenne di averne coniato il nome, per la somiglianza dei pedoni con la costellazione del Drago. La variante Soltis (...h5) fu la linea principale fino alla fine degli anni Novanta.",
+       "en": "The modern Dragon goes back to Louis Paulsen, around 1880; the Russian master Dus-Chotimirsky claimed he named it, after the pawn shape's likeness to the constellation Draco. The Soltis Variation (...h5) was the main line until the late 1990s."
+      },
+      "x": {
+       "it": "Il Nero non deve lasciare che la colonna h si apra senza contromisure, né cambiare l'alfiere g7 alla leggera. Il Bianco non deve dimenticare la diagonale lunga verso b2.",
+       "en": "Black must not let the h-file open unanswered, nor give up the g7 bishop lightly. White must not forget the long diagonal to b2."
       }
      },
      {
@@ -2465,15 +2485,19 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Be3 Nc6 Nb3 Be6",
       "side": "b",
-      "it": "Gioco calmo: il Nero si sviluppa senza attacchi subito.",
-      "en": "Calm play: Black develops without facing an immediate attack.",
+      "it": "L'alternativa tranquilla all'attacco Jugoslavo: il Bianco arrocca corto e gioca sulla posizione. Il Nero si sviluppa con comodità e il suo alfiere in g7 resta molto attivo.",
+      "en": "The quiet alternative to the Yugoslav Attack: White castles short and plays positionally. Black develops comfortably and the g7 bishop stays very active.",
       "w": {
-       "it": "O-O, Be3 e f4.",
-       "en": "O-O, Be3 and f4."
+       "it": "Be3, Nb3, f4 e a volte g4; controllo di d5 con il cavallo c3.",
+       "en": "Be3, Nb3, f4 and sometimes g4; control of d5 with the c3 knight."
       },
       "b": {
-       "it": "...Nc6, ...Be6 e gioco sulla colonna c.",
-       "en": "...Nc6, ...Be6 and c-file play."
+       "it": "...Nc6, ...Be6, ...Na5-c4 o ...a5, e torre in c8. La rottura ...d5 di solito pareggia.",
+       "en": "...Nc6, ...Be6, ...Na5-c4 or ...a5, and a rook to c8. The ...d5 break usually equalises."
+      },
+      "x": {
+       "it": "Il Bianco non deve spingere f4-f5 senza aver controllato la diagonale lunga. Il Nero non deve restare passivo dietro i pedoni.",
+       "en": "White should not push f4-f5 without checking the long diagonal. Black should not sit passively behind the pawns."
       }
      },
      {
@@ -2483,15 +2507,19 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3 d6 f3 Bd7",
       "side": "b",
-      "it": "Il Nero gioca ...g6 senza ...d6 per avere ...d5 in un solo colpo.",
-      "en": "Black plays ...g6 without ...d6 to get ...d5 in one move.",
+      "it": "Il Nero rimanda ...d6 per poter giocare ...d5 in un colpo solo e risparmiare un tempo. In cambio concede al Bianco la scelta di c4 (la morsa Maroczy) al quinto tratto.",
+      "en": "Black delays ...d6 so as to play ...d5 in one move and save a tempo. In return, White gets the option of c4 (the Maroczy Bind) on move five.",
       "w": {
-       "it": "Bc4 e f3, attenti a ...d5.",
-       "en": "Bc4 and f3, watching for ...d5."
+       "it": "Nc3, Be3, Bc4 e f3; il Bianco può poi arroccare lungo come nel Dragone.",
+       "en": "Nc3, Be3, Bc4 and f3; White can then castle long as in the Dragon."
       },
       "b": {
-       "it": "...Qa5, ...d5 o ...d6 con ...Bd7.",
-       "en": "...Qa5, ...d5, or ...d6 with ...Bd7."
+       "it": "...Nf6, O-O e poi ...d5 se il Bianco lo permette; altrimenti ...d6, ...Bd7, ...Rc8 o ...Qa5.",
+       "en": "...Nf6, O-O and then ...d5 if White allows it; otherwise ...d6, ...Bd7, ...Rc8 or ...Qa5."
+      },
+      "x": {
+       "it": "Il Bianco non deve lasciar passare ...d5 gratis. Il Nero non deve giocare ...Ng4 senza controllare la risposta in c6.",
+       "en": "White should not let ...d5 through for free. Black should not play ...Ng4 without checking the reply on c6."
       }
      },
      {
@@ -2501,15 +2529,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 O-O Be2 d6",
       "side": "w",
-      "it": "Il Bianco gioca c4 e stringe la posizione.",
-      "en": "White plays c4 and squeezes Black for space.",
+      "it": "Una struttura molto diversa dalle altre Siciliane: poca tattica, molto spazio per il Bianco. Il Nero non è in pericolo immediato, ma deve liberarsi con pazienza.",
+      "en": "A structure quite unlike other Sicilians: little tactics, plenty of space for White. Black is in no immediate danger, but must free the game patiently.",
       "w": {
-       "it": "Mantenere il controllo di d5.",
-       "en": "Keep control of d5."
+       "it": "Be2, O-O, Qd2, torri in c1 e d1; cavallo in d5 al momento giusto e niente cambi inutili.",
+       "en": "Be2, O-O, Qd2, rooks to c1 and d1; a knight to d5 at the right moment and no needless trades."
       },
       "b": {
-       "it": "Cambiare pezzi e cercare ...b5 o ...f5.",
-       "en": "Trade pieces and look for ...b5 or ...f5."
+       "it": "Cambiare un paio di pezzi (...Nxd4, ...Bd7-c6), poi ...a5 o ...Nd7-c5 e preparare ...b5 o ...f5.",
+       "en": "Trade a couple of pieces (...Nxd4, ...Bd7-c6), then ...a5 or ...Nd7-c5 and prepare ...b5 or ...f5."
+      },
+      "x": {
+       "it": "Il Nero non deve spingere ...b5 o ...d5 senza preparazione. Il Bianco non deve indebolire d4 con spinte affrettate.",
+       "en": "Black should not push ...b5 or ...d5 unprepared. White should not weaken d4 with hasty advances."
+      },
+      "h": {
+       "it": "La struttura con i pedoni in c4 ed e4 porta il nome di Géza Maróczy.",
+       "en": "The structure with pawns on c4 and e4 is named after Géza Maróczy."
       }
      }
     ]
@@ -2527,19 +2563,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 a6 O-O-O Bd7",
       "side": "w",
-      "it": "Il Bianco inchioda il cavallo e arrocca lungo.",
-      "en": "White pins the knight and castles long.",
+      "it": "La risposta principale alla Siciliana Classica. Il Bianco prepara l'arrocco lungo e usa l'inchiodatura per limitare le scelte del Nero; il Nero conta sulla coppia degli alfieri e sull'avanzata ...b5.",
+      "en": "The main reply to the Classical Sicilian. White prepares long castling and uses the pin to limit Black's choices; Black relies on the bishop pair and the ...b5 advance.",
       "w": {
-       "it": "Qd2, O-O-O e f4.",
-       "en": "Qd2, O-O-O and f4."
+       "it": "Qd2, O-O-O, f4 e, se possibile, Bxf6 per raddoppiare i pedoni o sfondare in d6.",
+       "en": "Qd2, O-O-O, f4 and, if possible, Bxf6 to double the pawns or break through on d6."
       },
       "b": {
-       "it": "...a6, ...Bd7 e ...b5.",
-       "en": "...a6, ...Bd7 and ...b5."
+       "it": "...a6, ...Bd7, ...b5 e torre in c8; a volte ...h6 per chiedere all'alfiere cosa fare.",
+       "en": "...a6, ...Bd7, ...b5 and a rook to c8; sometimes ...h6 to question the bishop."
       },
       "h": {
-       "it": "Kurt Richter introdusse 6.Bg5; Vsevolod Rauzer il piano con Qd2 e O-O-O negli anni Trenta.",
-       "en": "Kurt Richter introduced 6.Bg5; Vsevolod Rauzer added the Qd2 and O-O-O plan in the 1930s."
+       "it": "Kurt Richter introdusse 6.Bg5; Vsevolod Rauzer il piano moderno con Qd2 e O-O-O negli anni Trenta.",
+       "en": "Kurt Richter introduced 6.Bg5; Vsevolod Rauzer added the modern Qd2 and O-O-O plan in the 1930s."
+      },
+      "x": {
+       "it": "Il Nero non deve permettere cambi che lasciano d6 indifeso. Il Bianco non deve cambiare in f6 senza un guadagno concreto, perché regala gli alfieri.",
+       "en": "Black must avoid trades that leave d6 defenceless. White should not take on f6 without a concrete gain, as it hands over the bishop pair."
       }
      },
      {
@@ -2549,15 +2589,19 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 a6 O-O Be7 f4 O-O Be3 Qc7",
       "side": "b",
-      "it": "Un centro piccolo ma solido, pieno di risorse.",
-      "en": "A small but solid centre full of resources.",
+      "it": "Il Nero rinuncia a occupare il centro e costruisce una fortezza flessibile. I pezzi hanno poco spazio ma nessuna debolezza, e da dietro il muro il contrattacco può partire in qualsiasi momento.",
+      "en": "Black gives up occupying the centre and builds a flexible fortress. The pieces have little room but no weaknesses, and a counterattack can spring from behind the wall at any moment.",
       "w": {
-       "it": "O-O, f4 e pressione sul re.",
-       "en": "O-O, f4 and pressure on the king."
+       "it": "O-O, f4, Be3, Qe1-g3 e le spinte e5 o f5.",
+       "en": "O-O, f4, Be3, Qe1-g3 and the e5 or f5 pushes."
       },
       "b": {
-       "it": "...a6, ...Qc7 e ...b5.",
-       "en": "...a6, ...Qc7 and ...b5."
+       "it": "...Qc7, ...Nc6, ...b5, ...Bb7 e ...Nxd4 o ...Na5-c4 al momento giusto.",
+       "en": "...Qc7, ...Nc6, ...b5, ...Bb7 and ...Nxd4 or ...Na5-c4 at the right moment."
+      },
+      "x": {
+       "it": "Il Nero non deve giocare ...e5 o ...d5 senza calcolare: il muro si incrina. Il Bianco non deve attaccare con pochi pezzi.",
+       "en": "Black should not play ...e5 or ...d5 without calculating: the wall cracks. White should not attack with too few pieces."
       }
      },
      {
@@ -2567,19 +2611,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6 h4 Nc6 Rg1 d5",
       "side": "w",
-      "it": "Il Bianco attacca subito il cavallo f6.",
-      "en": "White goes straight for the f6 knight.",
+      "it": "La mossa più aggressiva contro la Scheveningen: g4 sfrutta il fatto che, con il pedone in e6, l'alfiere c8 non controlla quella casa. Il Bianco guadagna spazio sul lato di re e pensa all'arrocco lungo.",
+      "en": "The most aggressive try against the Scheveningen: g4 exploits the fact that, with a pawn on e6, the c8 bishop no longer covers that square. White gains kingside space and plans long castling.",
       "w": {
-       "it": "g4, h4 e arrocco lungo.",
-       "en": "g4, h4 and long castling."
+       "it": "g5 per cacciare il cavallo, Be3, Qd2 o Qf3 e arrocco lungo.",
+       "en": "g5 to chase the knight, Be3, Qd2 or Qf3 and long castling."
       },
       "b": {
-       "it": "Reagire al centro con ...d5.",
-       "en": "Answer in the centre with ...d5."
+       "it": "...h6 per rallentare g5, ...Nc6 e la spinta centrale ...d5 prima che il Bianco sia pronto.",
+       "en": "...h6 to slow down g5, ...Nc6 and the central ...d5 strike before White is ready."
       },
       "h": {
-       "it": "Paul Keres lo introdusse nel 1943.",
-       "en": "Paul Keres introduced it in 1943."
+       "it": "Paul Keres lo introdusse nel 1943. Molti giocatori col Nero evitano questa linea scegliendo un altro ordine di mosse.",
+       "en": "Paul Keres introduced it in 1943. Many players avoid it as Black by choosing another move order."
+      },
+      "x": {
+       "it": "Il Nero non deve aspettare: senza ...d5 o ...b5 resta schiacciato. Il Bianco non deve dimenticare il proprio re al centro.",
+       "en": "Black must not wait: without ...d5 or ...b5 the position gets crushed. White must not forget the king still in the centre."
       }
      },
      {
@@ -2589,19 +2637,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 O-O Nc2",
       "side": "b",
-      "it": "Il Nero accetta un buco in d5 in cambio di attività e coppia degli alfieri.",
-      "en": "Black accepts a hole on d5 for activity and the bishop pair.",
+      "it": "Una delle idee più coraggiose delle aperture: il Nero accetta un pedone arretrato e un buco in d5, ma ottiene pezzi attivi, spazio e gli alfieri. Per molto tempo fu considerata sospetta; oggi è pienamente rispettata.",
+      "en": "One of the boldest ideas in opening play: Black accepts a backward pawn and a hole on d5 in return for active pieces, space and the bishops. It was long viewed with suspicion; today it is fully respected.",
       "w": {
-       "it": "Nd5 e controllo della casa.",
-       "en": "Nd5 and control of the square."
+       "it": "Tenere un cavallo in d5, riportare in gioco il cavallo a3 (c2-e3) e colpire b5 con a4.",
+       "en": "Keep a knight on d5, bring the a3 knight back (c2-e3) and hit b5 with a4."
       },
       "b": {
-       "it": "...f5 e alfieri attivi.",
-       "en": "...f5 and active bishops."
+       "it": "...Bg5, ...f5, torre in b8; se serve ...Be6 per cambiare il cavallo in d5.",
+       "en": "...Bg5, ...f5, a rook to b8; ...Be6 if needed to challenge the d5 knight."
       },
       "h": {
-       "it": "Fu sviluppata da Evgeny Sveshnikov e Gennadi Timoshchenko negli anni Settanta; prima si chiamava variante Lasker-Pelikan.",
+       "it": "Evgeny Sveshnikov e Gennadi Timoshchenko la svilupparono negli anni Settanta; prima si chiamava variante Lasker-Pelikan.",
        "en": "Evgeny Sveshnikov and Gennadi Timoshchenko pioneered it in the 1970s; before that it was called the Lasker-Pelikan."
+      },
+      "x": {
+       "it": "Il Nero non deve giocare in modo difensivo: il compenso è l'attività. Il Bianco non deve cedere il controllo di d5.",
+       "en": "Black must not play defensively: activity is the compensation. White must not give up control of d5."
       }
      },
      {
@@ -2611,19 +2663,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O Bb4 f3",
       "side": "b",
-      "it": "Sviluppo flessibile con ...Qc7 e ...a6.",
-      "en": "Flexible development with ...Qc7 and ...a6.",
+      "it": "Un sistema elastico che lascia al Nero molte scelte: l'alfiere camposcuro può andare in b4, c5 o e7, e il pedone d può restare in d7 a lungo.",
+      "en": "A supple system that leaves Black many options: the dark-squared bishop can go to b4, c5 or e7, and the d-pawn may stay on d7 for a long time.",
       "w": {
-       "it": "Be3, Qd2, O-O-O.",
-       "en": "Be3, Qd2, O-O-O."
+       "it": "Be3, Qd2, O-O-O e f3, oppure un piano calmo con Be2 e O-O.",
+       "en": "Be3, Qd2, O-O-O and f3, or a calm plan with Be2 and O-O."
       },
       "b": {
-       "it": "...Nf6, ...Bb4 e ...b5.",
-       "en": "...Nf6, ...Bb4 and ...b5."
+       "it": "...Nf6, ...Bb4, ...b5 e ...Ne5-c4.",
+       "en": "...Nf6, ...Bb4, ...b5 and ...Ne5-c4."
       },
       "h": {
        "it": "Porta il nome di Mark Taimanov.",
        "en": "Named after Mark Taimanov."
+      },
+      "x": {
+       "it": "Il Nero non deve ignorare la casa d6, che può diventare un buco. Il Bianco non deve trascurare il cavallo c3 inchiodato.",
+       "en": "Black should not ignore the d6 square, which can become a hole. White should not neglect the pinned c3 knight."
       }
      },
      {
@@ -2633,15 +2689,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Qe2 d6 c4 g6",
       "side": "b",
-      "it": "La più elastica: il Nero decide tardi dove mettere i pezzi.",
-      "en": "The most elastic: Black decides late where the pieces go.",
+      "it": "La più flessibile delle Siciliane con ...e6: il Nero muove pochi pezzi all'inizio e sceglie il piano secondo ciò che fa il Bianco.",
+      "en": "The most flexible of the ...e6 Sicilians: Black commits few pieces early and chooses a plan according to what White does.",
       "w": {
-       "it": "Bd3, c4 e spazio.",
-       "en": "Bd3, c4 and space."
+       "it": "Bd3, O-O, c4 per prendere spazio, poi Nc3, Be3 e torre in c1.",
+       "en": "Bd3, O-O, c4 to claim space, then Nc3, Be3 and a rook to c1."
       },
       "b": {
-       "it": "...Qc7, ...d6 e ...g6 o ...Be7.",
-       "en": "...Qc7, ...d6 and ...g6 or ...Be7."
+       "it": "...Qc7, ...Nf6, ...d6 e ...g6 o ...Be7; più tardi ...b6, ...Bb7 e la rottura ...b5 o ...d5.",
+       "en": "...Qc7, ...Nf6, ...d6 and ...g6 or ...Be7; later ...b6, ...Bb7 and the ...b5 or ...d5 break."
+      },
+      "x": {
+       "it": "Il Nero non deve ritardare troppo lo sviluppo. Il Bianco non deve spingere pedoni che lasciano case libere ai cavalli neri.",
+       "en": "Black should not delay development too long. White should not push pawns that leave squares to the black knights."
+      },
+      "h": {
+       "it": "Porta il nome di Ilya Kan; è chiamata anche variante Paulsen, da Louis Paulsen.",
+       "en": "Named after Ilya Kan; it has also been called the Paulsen Variation, after Louis Paulsen."
       }
      }
     ]
@@ -2659,19 +2723,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7",
       "side": "w",
-      "it": "Il Bianco vuole un centro di pedoni senza entrare nelle linee principali.",
-      "en": "White wants a pawn centre without entering the main lines.",
+      "it": "La più solida delle anti-Siciliane: il Bianco punta a un centro di pedoni e a una posizione chiara, con meno teoria da ricordare. Il Nero, se conosce le idee, ottiene gioco comodo.",
+      "en": "The most solid anti-Sicilian: White aims for a pawn centre and a clear position with less theory to remember. Black gets comfortable play by knowing the ideas.",
       "w": {
-       "it": "d4 e sviluppo attivo.",
-       "en": "d4 and active development."
+       "it": "d4, Nf3, Bc4 e O-O; il pedone e5 toglie spazio al Nero.",
+       "en": "d4, Nf3, Bc4 and O-O; the e5 pawn cramps Black."
       },
       "b": {
-       "it": "Attaccare il centro con ...d6 e ...Nc6.",
-       "en": "Attack the centre with ...d6 and ...Nc6."
+       "it": "Attaccare la catena con ...d6 e ...Nc6, con il cavallo forte in d5 o b6.",
+       "en": "Attack the chain with ...d6 and ...Nc6, with a strong knight on d5 or b6."
       },
       "h": {
-       "it": "Porta il nome del maestro russo Semyon Alapin (1856-1923).",
-       "en": "Named after the Russian master Semyon Alapin (1856-1923)."
+       "it": "Porta il nome del maestro russo Semyon Alapin (1856-1923). Deep Blue la giocò contro Kasparov nel 1996.",
+       "en": "Named after the Russian master Semyon Alapin (1856-1923). Deep Blue played it against Kasparov in 1996."
+      },
+      "x": {
+       "it": "Il Nero non deve lasciare il centro bianco indisturbato. Il Bianco non deve restare con pezzi a difendere i pedoni senza un piano.",
+       "en": "Black must not leave White's centre in peace. White should not tie pieces to the pawns without a plan."
       }
      },
      {
@@ -2681,15 +2749,19 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O Nc6 h3 Bh5",
       "side": "b",
-      "it": "Il Nero apre subito il centro e sviluppa la donna.",
-      "en": "Black opens the centre and brings the queen out.",
+      "it": "L'altra grande risposta all'Alapin: apre il centro e porta fuori la donna senza rischi, perché il cavallo b1 non ha la casa c3.",
+      "en": "The other great answer to the Alapin: it opens the centre and brings the queen out safely, because the b1 knight has no c3 square.",
       "w": {
-       "it": "d4, Nf3 e O-O.",
-       "en": "d4, Nf3 and O-O."
+       "it": "d4, Nf3, Be2, O-O e c4 o Be3 per guadagnare tempi sulla donna.",
+       "en": "d4, Nf3, Be2, O-O and c4 or Be3 to gain time on the queen."
       },
       "b": {
-       "it": "...Bg4, ...e6 e ...Nc6.",
-       "en": "...Bg4, ...e6 and ...Nc6."
+       "it": "...Nf6, ...Bg4, ...e6, ...Nc6 e poi ...cxd4 per lasciare al Bianco un pedone isolato.",
+       "en": "...Nf6, ...Bg4, ...e6, ...Nc6 and then ...cxd4 to leave White an isolated pawn."
+      },
+      "x": {
+       "it": "Il Nero non deve lasciare la donna esposta quando il Bianco gioca c4. Il Bianco non deve temere il pedone isolato: dà spazio e attività.",
+       "en": "Black must not leave the queen exposed when White plays c4. White need not fear the isolated pawn: it brings space and activity."
       }
      },
      {
@@ -2699,15 +2771,19 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e5 Nf3 Nge7 O-O O-O",
       "side": "w",
-      "it": "Gioco lento con g3 e f4, per chi non vuole studiare teoria.",
-      "en": "A slow game with g3 and f4, for players who avoid heavy theory.",
+      "it": "Il Bianco evita il duello teorico e costruisce un attacco lento sul lato di re. È una scelta pratica, adatta a chi preferisce capire i piani più che ricordare le mosse.",
+      "en": "White sidesteps the theoretical duel and builds a slow kingside attack. A practical choice for players who would rather understand plans than memorise moves.",
       "w": {
-       "it": "f4, Nf3 e attacco con f5.",
-       "en": "f4, Nf3 and an f5 attack."
+       "it": "g3, Bg2, d3, f4, Nf3, O-O, poi f5, Qe1-h4 e Be3-h6.",
+       "en": "g3, Bg2, d3, f4, Nf3, O-O, then f5, Qe1-h4 and Be3-h6."
       },
       "b": {
-       "it": "...g6, ...e5 e controgioco sul lato di donna.",
-       "en": "...g6, ...e5 and queenside play."
+       "it": "...g6, ...Bg7, ...d6, ...e6 o ...e5, e l'avanzata ...Rb8-b5-b4 sul lato di donna.",
+       "en": "...g6, ...Bg7, ...d6, ...e6 or ...e5, and the ...Rb8-b5-b4 advance on the queenside."
+      },
+      "x": {
+       "it": "Il Bianco non deve spingere f5 prima che i pezzi siano pronti. Il Nero non deve restare a guardare: il controgioco va avviato subito.",
+       "en": "White should not push f5 before the pieces are ready. Black should not just watch: counterplay must start at once."
       }
      },
      {
@@ -2717,15 +2793,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4 O-O Nxb5 Nxb5 d5",
       "side": "b",
-      "it": "Il Bianco gioca f4 presto e punta al re.",
-      "en": "White plays f4 early and aims at the king.",
+      "it": "Un attacco diretto, popolare tra i giocatori di club: pochi concetti, molta iniziativa se il Nero non reagisce al centro.",
+      "en": "A direct attack, popular at club level: few concepts and plenty of initiative if Black does not react in the centre.",
       "w": {
-       "it": "Nf3, Bb5 e f5.",
-       "en": "Nf3, Bb5 and f5."
+       "it": "Nf3, Bb5 o Bc4, O-O, poi d3, Qe1-h4 e f5.",
+       "en": "Nf3, Bb5 or Bc4, O-O, then d3, Qe1-h4 and f5."
       },
       "b": {
-       "it": "...Nd4 e ...d5 per contrattaccare.",
-       "en": "...Nd4 and ...d5 to counterattack."
+       "it": "...g6, ...Bg7, ...Nd4 per eliminare l'alfiere e la rottura ...d5.",
+       "en": "...g6, ...Bg7, ...Nd4 to remove the bishop and the ...d5 break."
+      },
+      "x": {
+       "it": "Il Nero non deve giocare ...d6 e ...Nf6 senza badare a f5. Il Bianco non deve sacrificare in f5 senza pezzi che seguono.",
+       "en": "Black should not play ...d6 and ...Nf6 while ignoring f5. White should not sacrifice on f5 without pieces to follow up."
+      },
+      "h": {
+       "it": "2.f4 è detta anche attacco McDonnell, da una partita giocata a Londra nel 1834 tra McDonnell e La Bourdonnais.",
+       "en": "2.f4 is also called the McDonnell Attack, after a game played in London in 1834 between McDonnell and La Bourdonnais."
       }
      },
      {
@@ -2735,15 +2819,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 c3 Nf6 Re1 O-O d4 d5",
       "side": "w",
-      "it": "Sviluppo rapido e niente Sveshnikov.",
-      "en": "Quick development and no Sveshnikov.",
+      "it": "La scelta di molti maestri per evitare le complicazioni della Siciliana Aperta. Il Bianco spesso cambia in c6 e gioca contro i pedoni doppiati, oppure mantiene la tensione e prepara d4.",
+      "en": "Many masters' way of avoiding the complications of the Open Sicilian. White often takes on c6 and plays against the doubled pawns, or keeps the tension and prepares d4.",
       "w": {
-       "it": "O-O, c3 e d4.",
-       "en": "O-O, c3 and d4."
+       "it": "O-O, Re1, c3 e d4; oppure Bxc6 seguito da d3, h3 e gioco contro i pedoni c.",
+       "en": "O-O, Re1, c3 and d4; or Bxc6 followed by d3, h3 and play against the c-pawns."
       },
       "b": {
-       "it": "...g6 e ...d5.",
-       "en": "...g6 and ...d5."
+       "it": "...Bg7, ...Nf6, O-O e ...d5; dopo un cambio in c6, sfruttare gli alfieri.",
+       "en": "...Bg7, ...Nf6, O-O and ...d5; after a trade on c6, use the bishops."
+      },
+      "x": {
+       "it": "Il Nero non deve aprire la posizione con il re ancora al centro. Il Bianco non deve cambiare in c6 senza sapere come giocare contro la coppia degli alfieri.",
+       "en": "Black should not open the position with the king still in the centre. White should not take on c6 without a plan against the bishop pair."
+      },
+      "h": {
+       "it": "Porta il nome di Nicolas Rossolimo ed è parente della variante di Mosca.",
+       "en": "Named after Nicolas Rossolimo, it is related to the Moscow Variation."
       }
      },
      {
@@ -2753,15 +2845,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4 d5 e5 Ne4",
       "side": "w",
-      "it": "Un modo semplice di arrivare a un centro d4.",
-      "en": "A simple way to reach a d4 centre.",
+      "it": "L'equivalente della Rossolimo quando il Nero ha giocato ...d6: porta a posizioni semplici, con un piccolo vantaggio di spazio per il Bianco.",
+      "en": "The counterpart of the Rossolimo after ...d6: it leads to simple positions with a slight space edge for White.",
       "w": {
-       "it": "c3, Re1 e d4.",
-       "en": "c3, Re1 and d4."
+       "it": "O-O, c3, Re1 e d4, oppure c4 in stile Maroczy.",
+       "en": "O-O, c3, Re1 and d4, or c4 in Maroczy style."
       },
       "b": {
-       "it": "...d5 e ...Ne4.",
-       "en": "...d5 and ...Ne4."
+       "it": "...Nc6, ...Nf6, ...e6 o ...g6 e, al momento giusto, ...d5.",
+       "en": "...Nc6, ...Nf6, ...e6 or ...g6 and, at the right moment, ...d5."
+      },
+      "x": {
+       "it": "Il Nero non deve permettere d4 e d5 senza reagire. Il Bianco non deve pensare che il cambio degli alfieri basti per avere vantaggio.",
+       "en": "Black should not let White play d4 and d5 unopposed. White should not assume the bishop trade alone brings an edge."
+      },
+      "h": {
+       "it": "È nota anche come attacco Canal-Sokolsky.",
+       "en": "It is also known as the Canal-Sokolsky Attack."
       }
      }
     ]
@@ -2779,19 +2879,23 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 e5",
       "side": "w",
-      "it": "Il Bianco dà un pedone per linee aperte e iniziativa.",
-      "en": "White gives a pawn for open lines and initiative.",
+      "it": "Il Bianco sacrifica un pedone per avere sviluppo rapido e due colonne aperte per le torri. Con gioco preciso il Nero tiene il pedone, ma a livello amatoriale l'iniziativa bianca è molto pericolosa.",
+      "en": "White gives up a pawn for quick development and two open files for the rooks. With accurate play Black holds the extra pawn, but at amateur level White's initiative is very dangerous.",
       "w": {
-       "it": "Bc4, O-O, Qe2 e Rd1.",
-       "en": "Bc4, O-O, Qe2 and Rd1."
+       "it": "Nf3, Bc4, O-O, Qe2, Rfd1 e Rac1; poi e5 o Nb5-d6.",
+       "en": "Nf3, Bc4, O-O, Qe2, Rfd1 and Rac1; then e5 or Nb5-d6."
       },
       "b": {
-       "it": "...d6, ...e6 e ...a6, senza fretta.",
-       "en": "...d6, ...e6 and ...a6, without rushing."
+       "it": "...d6, ...e6, ...a6, ...Be7 e ...O-O, restituendo il pedone se serve per completare lo sviluppo.",
+       "en": "...d6, ...e6, ...a6, ...Be7 and ...O-O, returning the pawn if needed to finish developing."
       },
       "h": {
-       "it": "Prende il nome dal francese Pierre Morra (1900-1969), che ne scrisse intorno al 1950, e dall'americano Ken Smith.",
-       "en": "Named after the Frenchman Pierre Morra (1900-1969), who wrote about it around 1950, and the American Ken Smith."
+       "it": "Prende il nome dal francese Pierre Morra (1900-1969), che ne scrisse intorno al 1950, e dall'americano Ken Smith, che pubblicò libri e articoli sul gambetto.",
+       "en": "Named after the Frenchman Pierre Morra (1900-1969), who wrote about it around 1950, and the American Ken Smith, who published books and articles on the gambit."
+      },
+      "x": {
+       "it": "Il Nero non deve accumulare mosse di pedone senza sviluppare. Il Bianco non deve cambiare i pezzi: con un pedone in meno serve l'attacco.",
+       "en": "Black should not pile up pawn moves without developing. White should avoid trades: a pawn down, the attack is what counts."
       }
      },
      {
@@ -2801,15 +2905,19 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6",
       "side": "b",
-      "it": "Il Nero evita le complicazioni del gambetto.",
-      "en": "Black avoids the gambit complications.",
+      "it": "Chi non vuole difendere una posizione sotto pressione può rifiutare il pedone: si entra nelle linee dell'Alapin, ben conosciute e solide.",
+      "en": "Players who prefer not to defend under pressure can decline the pawn, entering the well-known and solid Alapin lines.",
       "w": {
-       "it": "e5 e centro.",
-       "en": "e5 and a centre."
+       "it": "e5, Nf3, cxd4 e Bc4, con un centro che dà spazio.",
+       "en": "e5, Nf3, cxd4 and Bc4, with a centre that gives space."
       },
       "b": {
-       "it": "Attaccare il centro con ...d6.",
-       "en": "Challenge the centre with ...d6."
+       "it": "...Nd5, ...Nc6, ...d6 e pressione sul pedone d4.",
+       "en": "...Nd5, ...Nc6, ...d6 and pressure on the d4 pawn."
+      },
+      "x": {
+       "it": "Il Nero non deve lasciare il pedone e5 troppo a lungo. Il Bianco non deve spingere senza aver sviluppato.",
+       "en": "Black should not let the e5 pawn live too long. White should not advance before developing."
       }
      },
      {
@@ -2819,19 +2927,19 @@ export const DEEPDIVES = {
       },
       "line": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Qe2 Ng4 h3 Nd4",
       "side": "b",
-      "it": "Se il Bianco caccia il cavallo con h3, perde la donna.",
-      "en": "If White chases the knight with h3, the queen is lost.",
+      "it": "La trappola più nota del gambetto: con la donna in c7 e il cavallo in g4 il Nero crea due minacce insieme. Basta una mossa naturale del Bianco perché la partita finisca.",
+      "en": "The gambit's best-known trap: with the queen on c7 and a knight on g4, Black creates two threats at once. One natural move by White ends the game.",
       "w": {
-       "it": "Non giocare h3: meglio g3.",
-       "en": "Do not play h3: g3 is better."
+       "it": "Contro 8...Ng4 giocare 9.g3 (va bene anche 9.Nb5), mai 9.h3 o 9.Bb3.",
+       "en": "Against 8...Ng4 play 9.g3 (9.Nb5 is fine too), never 9.h3 or 9.Bb3."
       },
       "b": {
-       "it": "...Nd4!",
-       "en": "...Nd4!"
+       "it": "Preparare ...Qc7, ...Nf6 e ...Ng4, e solo allora ...Nd4.",
+       "en": "Prepare ...Qc7, ...Nf6 and ...Ng4, and only then ...Nd4."
       },
       "x": {
-       "it": "Dopo 9...Nd4, se 10.Nxd4 il Nero dà matto con ...Qh2.",
-       "en": "After 9...Nd4, if 10.Nxd4 Black mates with ...Qh2."
+       "it": "Il Bianco non deve cacciare il cavallo g4 senza controllare le minacce su h2. Il Nero non deve contare sulla trappola: se il Bianco gioca bene, serve un piano normale.",
+       "en": "White should not chase the g4 knight without checking the threats against h2. Black should not rely on the trap: if White plays well, a normal plan is needed."
       }
      }
     ]
@@ -2878,6 +2986,14 @@ export const DEEPDIVES = {
       "Il «pedone avvelenato»: materiale in cambio di tempi persi.",
       "The \"poisoned pawn\": material in exchange for lost time."
      ],
+     "17": [
+      "Il cavallo arretra e chiude la via di ritorno più comoda alla donna.",
+      "The knight drops back and cuts off the queen's easiest way home."
+     ],
+     "20": [
+      "La struttura nera si rovina, ma il Nero ha un pedone in più.",
+      "Black's structure is damaged, but Black is a pawn up."
+     ],
      "27": [
       "Mossa insolita: il cavallo torna indietro per intrappolare la donna.",
       "A surprising retreat: the knight goes back to hunt the queen."
@@ -2887,8 +3003,8 @@ export const DEEPDIVES = {
       "According to the engine Black starts to go wrong here: White gets the upper hand."
      ],
      "40": [
-      "Il Nero indebolisce la posizione: la donna resta in pericolo.",
-      "Black weakens the position: the queen stays in danger."
+      "Il Nero cede la partita: la donna è in pericolo e la posizione crolla.",
+      "Black's position collapses: the queen is in trouble."
      ],
      "61": [
       "Il Nero abbandona.",
@@ -2918,6 +3034,14 @@ export const DEEPDIVES = {
      "32": [
       "La mossa celebre: il cavallo entra in d3 e paralizza il Bianco.",
       "The famous move: the knight lands on d3 and paralyses White."
+     ],
+     "38": [
+      "Il Nero ha il cavallo in d3 e i due alfieri attivi: i pezzi bianchi sono dispersi.",
+      "Black has the knight on d3 and two active bishops: White's pieces are scattered."
+     ],
+     "59": [
+      "Sotto pressione, il Bianco cerca di liberarsi e apre linee contro il proprio re.",
+      "Under pressure, White tries to break free and opens lines against the own king."
      ],
      "67": [
       "Il Bianco dà la donna pur di eliminare il cavallo.",
