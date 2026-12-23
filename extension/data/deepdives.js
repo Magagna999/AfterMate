@@ -4862,5 +4862,470 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "King's Indian Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Be3 f5 f3 f4 Bf2 g5 Rc1 Ng6 c5 Nxc5 b4 Na6"
+   },
+   {
+    "white": true,
+    "line": "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nbd7 Nc3 e5 e4 c6 h3 Qb6 c5 dxc5 dxe5 Ne8"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La struttura est-indiana",
+       "en": "The King's Indian set-up"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6",
+      "side": "b",
+      "it": "Il Nero lascia al Bianco il centro di pedoni per attaccarlo dopo. L'alfiere in g7 è il protagonista: ...e5 o ...c5 decidono il carattere della partita. È un'apertura per chi ama posizioni sbilanciate.",
+      "en": "Black lets White build the pawn centre in order to attack it later. The g7 bishop is the star, and ...e5 or ...c5 set the character of the game. It suits players who like unbalanced positions.",
+      "w": {
+       "it": "Spazio al centro e gioco sul lato di donna.",
+       "en": "Central space and queenside play."
+      },
+      "b": {
+       "it": "...e5 o ...c5, poi attacco sul lato di re con ...f5.",
+       "en": "...e5 or ...c5, then a kingside attack with ...f5."
+      },
+      "x": {
+       "it": "Il Nero non resti senza rotture: senza ...e5 o ...c5 il centro bianco schiaccia. Il Bianco non sottovaluti l'attacco sul re.",
+       "en": "Black must not be left without a break: without ...e5 or ...c5 the white centre crushes. White should not underestimate the king attack."
+      },
+      "h": {
+       "it": "Fino a metà degli anni '30 era considerata sospetta; la resero rispettabile i sovietici Konstantinopolsky, Boleslavsky e Bronstein.",
+       "en": "Until the mid-1930s it was considered suspect; the Soviets Konstantinopolsky, Boleslavsky and Bronstein made it respectable."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La variante Classica (5.Nf3, 6.Be2 e5)",
+     "en": "The Classical Variation (5.Nf3, 6.Be2 e5)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Mar del Plata",
+       "en": "Mar del Plata"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Be3 f5 f3 f4 Bf2 g5 Rc1 Ng6 c5 Nxc5 b4 Na6",
+      "side": "b",
+      "it": "La linea più famosa: centro chiuso e due attacchi contrapposti. Il Bianco avanza c5 sul lato di donna, il Nero f5-f4-g5 sul re.",
+      "en": "The most famous line: a closed centre and two opposing attacks. White pushes c5 on the queenside, Black f5-f4-g5 against the king.",
+      "w": {
+       "it": "c5, Rc1, b4 e sfondamento sul lato di donna.",
+       "en": "c5, Rc1, b4 and a queenside breakthrough."
+      },
+      "b": {
+       "it": "...f5-f4, ...g5-g4 e pezzi verso il re.",
+       "en": "...f5-f4, ...g5-g4 and pieces towards the king."
+      },
+      "x": {
+       "it": "Il Bianco non si attardi: ogni tempo conta. Il Nero non lasci c5 senza una risposta.",
+       "en": "White must not dawdle: every tempo counts. Black should not leave c5 unanswered."
+      }
+     },
+     {
+      "name": {
+       "it": "Attacco a baionetta (9.b4)",
+       "en": "Bayonet Attack (9.b4)"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5 Re1 f5 Ng5 Nf6 Bf3 c6",
+      "side": "w",
+      "it": "Il Bianco parte subito sul lato di donna con 9.b4, prima che il Nero organizzi l'attacco.",
+      "en": "White launches on the queenside with 9.b4 before Black can organise the attack.",
+      "w": {
+       "it": "b4, c5 e spazio a sinistra.",
+       "en": "b4, c5 and space on the left."
+      },
+      "b": {
+       "it": "...Nh5-f4 e ...f5.",
+       "en": "...Nh5-f4 and ...f5."
+      },
+      "x": {
+       "it": "Il Nero non lasci e4 troppo forte.",
+       "en": "Black should not let e4 stay too strong."
+      },
+      "h": {
+       "it": "L'introdusse Korchnoi negli anni '70.",
+       "en": "Korchnoi introduced it in the 1970s."
+      }
+     },
+     {
+      "name": {
+       "it": "Variante Petrosian (7.d5)",
+       "en": "Petrosian Variation (7.d5)"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 d5 a5 Bg5 h6 Bh4 Na6 Nd2 Qe8 O-O Nh7 a3 Bd7",
+      "side": "w",
+      "it": "Il Bianco chiude il centro presto e inchioda con Bg5 per frenare ...f5.",
+      "en": "White closes the centre early and pins with Bg5 to slow ...f5.",
+      "w": {
+       "it": "Frenare ...f5 e spingere b4.",
+       "en": "Restrain ...f5 and push b4."
+      },
+      "b": {
+       "it": "...a5, ...Na6-c5, ...Qe8 e poi ...f5.",
+       "en": "...a5, ...Na6-c5, ...Qe8 and then ...f5."
+      },
+      "x": {
+       "it": "Il Nero non forzi ...f5 con l'inchiodatura ancora attiva.",
+       "en": "Black should not force ...f5 while the pin is still on."
+      },
+      "h": {
+       "it": "Porta il nome del campione del mondo Tigran Petrosian; anche Kramnik la giocò molto.",
+       "en": "Named after world champion Tigran Petrosian; Kramnik also played it often."
+      }
+     },
+     {
+      "name": {
+       "it": "Sistema Gligorić (7.Be3)",
+       "en": "Gligorić System (7.Be3)"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 Be3 Ng4 Bg5 f6 Bh4 Nc6 d5 Ne7 Nd2 Nh6 f3 c5",
+      "side": "w",
+      "it": "Il Bianco evita le linee più teoriche tenendo la tensione. Il Nero risponde spesso con ...Ng4.",
+      "en": "White sidesteps the most theoretical lines by keeping the tension. Black often replies with ...Ng4.",
+      "w": {
+       "it": "d5 al momento giusto e gioco sul lato di donna.",
+       "en": "d5 at the right moment and queenside play."
+      },
+      "b": {
+       "it": "...Ng4, ...f6 o ...exd4 con ...c6 e ...d5.",
+       "en": "...Ng4, ...f6, or ...exd4 with ...c6 and ...d5."
+      },
+      "x": {
+       "it": "Il Nero non giochi ...Nc6 in automatico.",
+       "en": "Black should not play ...Nc6 automatically."
+      },
+      "h": {
+       "it": "Porta il nome di Svetozar Gligorić, grande esperto della difesa con entrambi i colori.",
+       "en": "Named after Svetozar Gligorić, a great expert with both colours."
+      }
+     },
+     {
+      "name": {
+       "it": "Variante di Cambio",
+       "en": "Exchange Variation"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 dxe5 dxe5 Qxd8 Rxd8 Bg5 Re8 Nd5 Nxd5 cxd5 c6",
+      "side": "w",
+      "it": "Il Bianco cambia le donne e gioca un finale tranquillo. Non è innocua: il buco in d4 e le case c5 e d6 restano temi.",
+      "en": "White trades queens for a quiet ending. It is not harmless: d4, c5 and d6 remain themes.",
+      "w": {
+       "it": "Premere con Bg5, Nd5 e b4-c5.",
+       "en": "Press with Bg5, Nd5 and b4-c5."
+      },
+      "b": {
+       "it": "Controllare d4 e usare ...c6.",
+       "en": "Control d4 and use ...c6."
+      },
+      "x": {
+       "it": "Il Nero non accetti passivamente i cambi senza controllare d4.",
+       "en": "Black should not drift through the trades without watching d4."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La Sämisch (5.f3)",
+     "en": "The Sämisch (5.f3)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Arrocchi opposti con ...e5",
+       "en": "Opposite castling with ...e5"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7 Bd3 Nc5",
+      "side": "w",
+      "it": "Il Bianco sostiene e4, arrocca lungo e attacca; il Nero risponde sul lato di donna o con ...f5.",
+      "en": "White supports e4, castles long and attacks; Black answers on the queenside or with ...f5.",
+      "w": {
+       "it": "Qd2, O-O-O, g4 e h4.",
+       "en": "Qd2, O-O-O, g4 and h4."
+      },
+      "b": {
+       "it": "...Nh5, ...f5 o ...c6 con ...b5.",
+       "en": "...Nh5, ...f5, or ...c6 with ...b5."
+      },
+      "x": {
+       "it": "Il Bianco non dimentichi il proprio re.",
+       "en": "White should not forget the king at home."
+      },
+      "h": {
+       "it": "Prende il nome da Friedrich Sämisch, che la sviluppò negli anni '20.",
+       "en": "Named after Friedrich Sämisch, who developed it in the 1920s."
+      }
+     },
+     {
+      "name": {
+       "it": "Gambetto Sämisch",
+       "en": "Sämisch Gambit"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 dxc5 dxc5 Qxd8 Rxd8 Bxc5 Nc6",
+      "side": "b",
+      "it": "Il Nero offre un pedone con ...c5 per cambiare le donne e attivare i pezzi.",
+      "en": "Black offers a pawn with ...c5 to trade queens and activate the pieces.",
+      "w": {
+       "it": "Tenere il pedone o restituirlo per sviluppare.",
+       "en": "Keep the pawn or give it back to develop."
+      },
+      "b": {
+       "it": "...Rxd8, ...Nc6 e pressione sul centro.",
+       "en": "...Rxd8, ...Nc6 and central pressure."
+      },
+      "x": {
+       "it": "Il Bianco non pensi che il pedone basti: serve sviluppare.",
+       "en": "White should not think the pawn is enough: development matters."
+      },
+      "h": {
+       "it": "Un tempo era considerato dubbio; oggi il gambetto ha buona reputazione.",
+       "en": "Once thought dubious, the gambit now enjoys a good reputation."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altri sistemi",
+     "en": "Other systems"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Attacco dei quattro pedoni (5.f4)",
+       "en": "Four Pawns Attack (5.f4)"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Re8 Nd2 Na6 O-O Nc7 a4 b6",
+      "side": "w",
+      "it": "Il Bianco prende quanto più spazio possibile. Il centro è grande ma può diventare un bersaglio.",
+      "en": "White grabs as much space as possible. The centre is huge but can become a target.",
+      "w": {
+       "it": "e5 al momento giusto e attacco.",
+       "en": "e5 at the right moment and attack."
+      },
+      "b": {
+       "it": "...c5, ...e6 e pressione sulla colonna e.",
+       "en": "...c5, ...e6 and pressure down the e-file."
+      },
+      "x": {
+       "it": "Il Nero non resti fermo: senza ...c5 il centro avanza.",
+       "en": "Black should not sit still: without ...c5 the centre rolls."
+      }
+     },
+     {
+      "name": {
+       "it": "Variante Averbach (5.Be2, 6.Bg5)",
+       "en": "Averbakh Variation (5.Be2, 6.Bg5)"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5 c5 d5 h6 Bf4 e6",
+      "side": "w",
+      "it": "L'alfiere in g5 ferma ...e5 per un momento; il Nero passa a ...c5.",
+      "en": "The g5 bishop holds back ...e5 for a moment; Black switches to ...c5.",
+      "w": {
+       "it": "d5 e spazio al centro.",
+       "en": "d5 and central space."
+      },
+      "b": {
+       "it": "...c5, ...h6 e ...e6.",
+       "en": "...c5, ...h6 and ...e6."
+      },
+      "x": {
+       "it": "Il Nero non giochi ...e5 subito: c'è un problema tattico in d8.",
+       "en": "Black should not rush ...e5: there is a tactical problem on d8."
+      }
+     },
+     {
+      "name": {
+       "it": "Variante del fianchetto (3.Nf3, g3)",
+       "en": "Fianchetto Variation (3.Nf3, g3)"
+      },
+      "line": "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nbd7 Nc3 e5 e4 c6 h3 Qb6 c5 dxc5 dxe5 Ne8",
+      "side": "w",
+      "it": "Il Bianco blinda il re con g3 e Bg2: la linea più solida contro l'Est-Indiana.",
+      "en": "White shelters the king with g3 and Bg2: the soundest line against the King's Indian.",
+      "w": {
+       "it": "Premere sul centro e sulla diagonale lunga.",
+       "en": "Press the centre and the long diagonal."
+      },
+      "b": {
+       "it": "...Nbd7, ...e5, ...c6 e ...Qb6.",
+       "en": "...Nbd7, ...e5, ...c6 and ...Qb6."
+      },
+      "x": {
+       "it": "Il Nero non apra il centro senza preparazione.",
+       "en": "Black should not open the centre unprepared."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Un trucco da conoscere",
+     "en": "A trick to know"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il pedone e5 non è gratis",
+       "en": "The e5 pawn is not free"
+      },
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 dxe5 dxe5 Qxd8 Rxd8 Nxe5 Nxe4 Nxe4 Bxe5",
+      "side": "b",
+      "it": "Dopo il cambio delle donne, 9.Nxe5 sembra vincere un pedone: 9...Nxe4 lo recupera subito.",
+      "en": "After the queen trade, 9.Nxe5 seems to win a pawn: 9...Nxe4 wins it straight back.",
+      "w": {
+       "it": "Non contare su questo pedone.",
+       "en": "Do not count on that pawn."
+      },
+      "b": {
+       "it": "...Nxe4 e ...Bxe5.",
+       "en": "...Nxe4 and ...Bxe5."
+      },
+      "x": {
+       "it": "Il Nero non si spaventi di perdere il pedone e5 in questo tipo di finale: controlli prima ...Nxe4.",
+       "en": "Black need not fear losing e5 in this ending: check ...Nxe4 first."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Il nome «Difesa Indiana» compare già nel 1884; le denominazioni moderne come «Est-Indiana» risalgono alla metà del Novecento e sono attribuite a Hans Kmoch.",
+    "en": "The name \"Indian Defence\" appears as early as 1884; modern names such as \"King's Indian\" date from the mid-20th century and are attributed to Hans Kmoch."
+   },
+   {
+    "it": "Fino a metà degli anni '30 era ritenuta sospetta: la rivalutarono Konstantinopolsky, Boleslavsky e Bronstein.",
+    "en": "Until the mid-1930s it was regarded as suspect: Konstantinopolsky, Boleslavsky and Bronstein rehabilitated it."
+   },
+   {
+    "it": "Fu un'arma preferita di Kasparov, Fischer e Tal.",
+    "en": "It was a favourite of Kasparov, Fischer and Tal."
+   },
+   {
+    "it": "All'inizio degli anni 2000 la sua popolarità calò dopo i successi di Kramnik contro di essa; oggi la giocano Nakamura, Radjabov e Ding Liren.",
+    "en": "In the early 2000s it lost popularity after Kramnik's successes against it; today Nakamura, Radjabov and Ding Liren play it."
+   },
+   {
+    "it": "Nel mondiale del 1990 tra Kasparov e Karpov fu la protagonista di diverse partite.",
+    "en": "In the 1990 world championship between Kasparov and Karpov it featured in several games."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/King%27s_Indian_Defence",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1990"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Karpov – Kasparov, mondiale 1990 (partita 3)",
+     "en": "Karpov – Kasparov, world championship 1990 (game 3)"
+    },
+    "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 Be3 Qe7 dxe5 dxe5 Nd5 Qd8 Bc5 Nxe4 Be7 Qd7 Bxf8 Kxf8 Qc2 Nc5 Rd1 Nc6 O-O Ne6 Nb6 axb6 Rxd7 Bxd7 Qd2 Be8 b3 e4 Ne1 f5 Bd1 Ne5 Nc2 Rxa2 Qd5 Ke7 Nb4 c6 Qxe6+ Kxe6 Nxa2 Nf7 Be2 Nd6 Nb4 Bc3 Nc2 f4 Rd1 h5 f3 e3 g3 g5 Bd3 h4 Kf1 c5 Ke2 b5 cxb5 Nxb5 Bc4+ Ke7 Rd5 Bf6 Rxc5 Nc3+ Kf1 Bg6 Ne1 Kd6 Ra5 fxg3 hxg3 hxg3 Ng2 b5 Ra6+ Ke7 Ra7+ Ke8 Ra8+ Bd8 Nxe3 bxc4 Nxc4 g4 Kg2 Ne2 Ne5 gxf3+ Kxf3 g2 Rxd8+",
+    "side": "b",
+    "it": "Kasparov sacrifica la donna per materiale e iniziativa in un sistema Gligorić. Patta dopo una lunga lotta.",
+    "en": "Kasparov gives up the queen for material and initiative in a Gligorić System. A draw after a long fight.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1990",
+    "notes": {
+     "13": [
+      "7.Be3: il sistema Gligorić.",
+      "7.Be3: the Gligorić System."
+     ],
+     "20": [
+      "10...Nxe4: il Nero entra in complicazioni.",
+      "10...Nxe4: Black enters complications."
+     ],
+     "34": [
+      "Il Nero cede la donna: prende in d7 con l'alfiere dopo lo scambio con la torre.",
+      "Black has given up the queen, recapturing the rook on d7 with the bishop."
+     ],
+     "44": [
+      "La torre nera entra in a2.",
+      "The black rook invades a2."
+     ],
+     "105": [
+      "La partita termina patta.",
+      "The game ends drawn."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Karpov – Kasparov, mondiale 1990 (partita 11)",
+     "en": "Karpov – Kasparov, world championship 1990 (game 11)"
+    },
+    "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 Be3 exd4 Nxd4 Re8 f3 c6 Qd2 d5 exd5 cxd5 O-O Nc6 c5 Rxe3 Qxe3 Qf8 Nxc6 bxc6 Kh1 Rb8 Na4 Rb4 b3 Be6 Nb2 Nh5 Nd3 Rh4 Qf2 Qe7 g4 Bd4 Qxd4 Rxh2+ Kxh2 Qh4+",
+    "side": "b",
+    "it": "Un sacrificio di qualità in e3 che resta un classico, e una patta per scacco perpetuo.",
+    "en": "An exchange sacrifice on e3 that became a classic, and a draw by perpetual check.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1990",
+    "notes": {
+     "14": [
+      "Il Nero cede il centro per giocare rapido ...c6 e ...d5.",
+      "Black gives up the centre for quick ...c6 and ...d5."
+     ],
+     "26": [
+      "13...Rxe3: il sacrificio di torre per alfiere.",
+      "13...Rxe3: the rook-for-bishop sacrifice."
+     ],
+     "46": [
+      "23...Rxh2+: la torre sfonda davanti al re.",
+      "23...Rxh2+: the rook smashes in front of the king."
+     ],
+     "48": [
+      "Lo scacco perpetuo chiude la partita.",
+      "Perpetual check ends the game."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Karpov – Kasparov, mondiale 1990 (partita 23)",
+     "en": "Karpov – Kasparov, world championship 1990 (game 23)"
+    },
+    "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 Qh4+ g3 Qe7 O-O-O f5 exf5 gxf5 Nh3 Na6 Rg1 Nf6 Nf2 Kh8 Be2 Bd7 Bg5 Nc5 g4 e4 fxe4 fxe4 Be3 Na4 g5 Nxc3 bxc3 Ng8 Ng4 c5 dxc6 Bxc6 h4 d5 cxd5 Bxd5 Qxd5 Rac8 Qd6 Rxc3+ Kb1 Qf7 Bd4",
+    "side": "w",
+    "it": "La Sämisch vince: arrocchi opposti e il Bianco arriva per primo.",
+    "en": "The Sämisch prevails: opposite castling and White gets there first.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1990",
+    "notes": {
+     "9": [
+      "5.f3: la Sämisch.",
+      "5.f3: the Sämisch."
+     ],
+     "16": [
+      "8...Qh4+ disturba il re bianco.",
+      "8...Qh4+ disturbs the white king."
+     ],
+     "19": [
+      "Il Bianco arrocca lungo.",
+      "White castles long."
+     ],
+     "33": [
+      "Il Bianco spinge g4 sull'ala di re.",
+      "White pushes g4 on the kingside."
+     ],
+     "57": [
+      "La mossa che chiude: il Nero abbandona.",
+      "The finishing move: Black resigns."
+     ]
+    }
+   }
+  ]
  }
 };
