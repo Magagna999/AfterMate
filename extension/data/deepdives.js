@@ -4335,5 +4335,532 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "London System": {
+  "repertoire": [
+   {
+    "white": true,
+    "line": "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 b6 Ne5 Bb7 f4"
+   },
+   {
+    "white": false,
+    "line": "d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qc1 e6"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La struttura di base",
+       "en": "The basic set-up"
+      },
+      "line": "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6",
+      "side": "w",
+      "it": "Il Sistema di Londra è uno schema più che una sequenza di mosse: d4, Bf4, e3, Nf3, c3, Nbd2 e Bd3. Il Bianco lo può usare contro quasi tutto. L'alfiere esce dalla catena prima di e3, ed e5 è la casa da conquistare.",
+      "en": "The London System is a set-up more than a move order: d4, Bf4, e3, Nf3, c3, Nbd2 and Bd3. White can use it against almost anything. The bishop gets outside the pawn chain before e3, and e5 is the square to win.",
+      "w": {
+       "it": "Ne5, poi f4 o Qf3 e attacco sul re; oppure e4 al centro.",
+       "en": "Ne5, then f4 or Qf3 and a king attack; or e4 in the centre."
+      },
+      "b": {
+       "it": "...c5 contro d4, scambiare l'alfiere f4 con ...Bd6 e non lasciare b2 in pace.",
+       "en": "...c5 against d4, trade the f4 bishop with ...Bd6 and keep an eye on b2."
+      },
+      "x": {
+       "it": "Il Bianco non giochi le mosse a occhi chiusi: ...c5 e ...Qb6 chiedono attenzione. Il Nero non resti passivo.",
+       "en": "White should not play the moves blindly: ...c5 and ...Qb6 need care. Black should not sit passively."
+      },
+      "h": {
+       "it": "James Mason fu il primo maestro a usarlo con regolarità, tra cui a Vienna 1882.",
+       "en": "James Mason was the first master to use it regularly, including at Vienna 1882."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Contro 1...d5",
+     "en": "Against 1...d5"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea principale con ...c5 e ...Bd6",
+       "en": "The main line with ...c5 and ...Bd6"
+      },
+      "line": "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 b6 Ne5 Bb7 f4",
+      "side": "w",
+      "it": "Il Nero sviluppa bene e sfida il centro. Il Bianco risponde con il triangolo c3-d4-e3, ritira l'alfiere in g3 e usa e5.",
+      "en": "Black develops well and challenges the centre. White answers with the c3-d4-e3 triangle, retreats the bishop to g3 and uses e5.",
+      "w": {
+       "it": "Ne5, f4 e attacco; hxg3 se il Nero cambia in g3.",
+       "en": "Ne5, f4 and attack; hxg3 if Black takes on g3."
+      },
+      "b": {
+       "it": "...b6 e ...Bb7, o ...Nxe5 per togliere il cavallo forte.",
+       "en": "...b6 and ...Bb7, or ...Nxe5 to remove the strong knight."
+      },
+      "x": {
+       "it": "Il Nero non lasci il cavallo in e5 per sempre.",
+       "en": "Black should not leave the knight on e5 for ever."
+      }
+     },
+     {
+      "name": {
+       "it": "Con ...Qb6 subito",
+       "en": "With an early ...Qb6"
+      },
+      "line": "d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qc1 e6",
+      "side": "b",
+      "it": "La risposta più critica: la donna attacca b2 e il Nero avanza in c4 e ...Bf5. Il Bianco deve accettare di ritirare la donna.",
+      "en": "The most critical reply: the queen hits b2, and Black follows with ...c4 and ...Bf5. White has to accept a queen retreat.",
+      "w": {
+       "it": "Qc2 e poi b3 per rompere il cuneo c4.",
+       "en": "Qc2 and later b3 to break the c4 wedge."
+      },
+      "b": {
+       "it": "...c4, ...Bf5 e gioco sul lato di donna.",
+       "en": "...c4, ...Bf5 and queenside play."
+      },
+      "x": {
+       "it": "Il Bianco non dimentichi b2.",
+       "en": "White must not forget b2."
+      }
+     },
+     {
+      "name": {
+       "it": "La risposta simmetrica",
+       "en": "The symmetrical reply"
+      },
+      "line": "d4 d5 Bf4 Bf5 e3 e6 c4 c6 Nc3 Nf6 Qb3 Qb6",
+      "side": "b",
+      "it": "Se il Nero copia con ...Bf5, il Bianco gioca c4: il Sistema diventa un Gambetto di Donna e b7 è debole.",
+      "en": "If Black copies with ...Bf5, White plays c4: the system turns into a Queen's Gambit and b7 is weak.",
+      "w": {
+       "it": "c4, Nc3, Qb3 contro b7 e d5.",
+       "en": "c4, Nc3, Qb3 against b7 and d5."
+      },
+      "b": {
+       "it": "...c6 e ...Qb6, oppure il cambio in b1.",
+       "en": "...c6 and ...Qb6, or the exchange on b1."
+      },
+      "x": {
+       "it": "Il Nero non copi a lungo senza pensare a b7.",
+       "en": "Black should not keep copying without minding b7."
+      }
+     },
+     {
+      "name": {
+       "it": "Cavallo in e5",
+       "en": "The knight jumps to e5"
+      },
+      "line": "d4 d5 Bf4 Nf6 Nf3 e6 e3 Bd6 Ne5 Bxe5 dxe5 Nfd7 Nd2",
+      "side": "w",
+      "it": "Con 3.Nf3 il Bianco può installare il cavallo in e5 anche a costo di cambiare l'alfiere. Il pedone in e5 dà spazio.",
+      "en": "With 3.Nf3 White can plant the knight on e5 even at the price of the bishop trade. The e5 pawn gains space.",
+      "w": {
+       "it": "Usare lo spazio di e5 e attaccare sul re.",
+       "en": "Use the e5 space and attack the king."
+      },
+      "b": {
+       "it": "Colpire e5 con ...Nfd7, ...Nc6 e ...f6.",
+       "en": "Hit e5 with ...Nfd7, ...Nc6 and ...f6."
+      },
+      "x": {
+       "it": "Il Bianco non lasci il pedone e5 senza difese.",
+       "en": "White should not leave the e5 pawn undefended."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Contro 1...Nf6",
+     "en": "Against 1...Nf6"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Con ...c5 e ...Qb6",
+       "en": "With ...c5 and ...Qb6"
+      },
+      "line": "d4 Nf6 Bf4 c5 e3 Qb6 Nc3 a6",
+      "side": "b",
+      "it": "Il Nero attacca d4 e b2 prima di ...d5. Johnsen e Kovačević la considerano la linea più critica.",
+      "en": "Black attacks d4 and b2 before playing ...d5. Johnsen and Kovačević consider it the most critical line.",
+      "w": {
+       "it": "Nc3 e gioco attivo con Nb5.",
+       "en": "Nc3 and active play with Nb5."
+      },
+      "b": {
+       "it": "...a6 e ...d6 o ...d5 con calma.",
+       "en": "...a6, then ...d6 or ...d5 calmly."
+      },
+      "x": {
+       "it": "Il Bianco non giochi c3 in automatico senza guardare b2.",
+       "en": "White should not play c3 automatically without watching b2."
+      }
+     },
+     {
+      "name": {
+       "it": "Struttura Ovest-indiana",
+       "en": "Queen's Indian set-up"
+      },
+      "line": "d4 Nf6 Bf4 e6 e3 b6 Nf3 Bb7 Bd3 Be7 h3 O-O O-O c5 c3 d6 Nbd2 Nbd7",
+      "side": "w",
+      "it": "Il Nero usa il fianchetto di donna e aspetta. Il Bianco completa lo schema e tiene l'alfiere in h2 dopo h3.",
+      "en": "Black uses the queenside fianchetto and waits. White completes the set-up and keeps the bishop safe on h2 after h3.",
+      "w": {
+       "it": "h3, c3, Nbd2 e gioco sul re con Ne5 o e4.",
+       "en": "h3, c3, Nbd2 and play against the king with Ne5 or e4."
+      },
+      "b": {
+       "it": "...c5, ...d6 e impedire Ne5.",
+       "en": "...c5, ...d6 and keeping the knight off e5."
+      },
+      "x": {
+       "it": "Il Bianco non dimentichi h3: l'alfiere può restare intrappolato.",
+       "en": "White should not forget h3: the bishop can be trapped."
+      }
+     },
+     {
+      "name": {
+       "it": "Struttura Est-indiana",
+       "en": "King's Indian set-up"
+      },
+      "line": "d4 Nf6 Bf4 g6 Nf3 Bg7 e3 O-O Be2 d6 h3 Nbd7 O-O Qe8 Bh2 e5",
+      "side": "b",
+      "it": "Il Nero fa il fianchetto di re e prepara ...e5. Il Bianco mette l'alfiere in e2 e gioca h3.",
+      "en": "Black fianchettoes on the kingside and prepares ...e5. White puts the bishop on e2 and plays h3.",
+      "w": {
+       "it": "h3, c3 o c4 e spazio sul lato di donna.",
+       "en": "h3, c3 or c4 and space on the queenside."
+      },
+      "b": {
+       "it": "...d6, ...Nbd7, ...Qe8 ed ...e5.",
+       "en": "...d6, ...Nbd7, ...Qe8 and ...e5."
+      },
+      "x": {
+       "it": "Il Bianco non lasci ...e5 con tempo sull'alfiere: h2 è la casa giusta.",
+       "en": "White should not let ...e5 come with tempo on the bishop: h2 is the right square."
+      }
+     },
+     {
+      "name": {
+       "it": "Fianchetto con ...c5",
+       "en": "Fianchetto with ...c5"
+      },
+      "line": "d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 c5 c3 b6",
+      "side": "b",
+      "it": "Il Nero fianchetta e colpisce d4 con ...c5, poi sviluppa in b7.",
+      "en": "Black fianchettoes, strikes d4 with ...c5, then develops on b7.",
+      "w": {
+       "it": "c3 e arrocco, con un centro solido.",
+       "en": "c3 and castling, with a solid centre."
+      },
+      "b": {
+       "it": "...c5, ...b6 e ...Bb7.",
+       "en": "...c5, ...b6 and ...Bb7."
+      },
+      "x": {
+       "it": "Il Nero non lasci d4 senza pressione.",
+       "en": "Black should not let d4 go unchallenged."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Il Londra di Jobava (Nc3)",
+     "en": "The Jobava London (Nc3)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Jobava contro ...d5",
+       "en": "Jobava against ...d5"
+      },
+      "line": "d4 d5 Nc3 Nf6 Bf4 e6 e3 c5 Nb5 Na6 c3 Be7",
+      "side": "w",
+      "it": "Con Nc3 invece di c3 il Bianco gioca all'attacco: la minaccia Nb5 punta c7.",
+      "en": "With Nc3 instead of c3 White plays to attack: the Nb5 threat targets c7.",
+      "w": {
+       "it": "Nb5, poi c3 e gioco su d6 e c7.",
+       "en": "Nb5, then c3 and pressure on d6 and c7."
+      },
+      "b": {
+       "it": "...Na6 o ...Bd6 per difendere c7.",
+       "en": "...Na6 or ...Bd6 to defend c7."
+      },
+      "x": {
+       "it": "Il Nero non sottovaluti Nb5.",
+       "en": "Black should not underestimate Nb5."
+      },
+      "h": {
+       "it": "Prende il nome dai grandi maestri Richárd Rapport e Baadur Jobava.",
+       "en": "Named after grandmasters Richárd Rapport and Baadur Jobava."
+      }
+     },
+     {
+      "name": {
+       "it": "Jobava contro il fianchetto",
+       "en": "Jobava against the fianchetto"
+      },
+      "line": "d4 Nf6 Nc3 d5 Bf4 g6 e3 Bg7 h4 O-O",
+      "side": "w",
+      "it": "Contro ...g6 il Jobava è molto popolare: il pedone h avanza verso il re nero.",
+      "en": "Against ...g6 the Jobava is very popular: the h-pawn rushes at the black king.",
+      "w": {
+       "it": "h4-h5, Qd2 e arrocco lungo.",
+       "en": "h4-h5, Qd2 and long castling."
+      },
+      "b": {
+       "it": "...c5 al centro, subito: la risposta a un attacco laterale.",
+       "en": "...c5 in the centre, quickly: the answer to a flank attack."
+      },
+      "x": {
+       "it": "Il Nero non resti fermo sul lato di re.",
+       "en": "Black should not stand still on the kingside."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altre risposte del Nero",
+     "en": "Other black replies"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Con ...Nc6 e ...Bg4",
+       "en": "With ...Nc6 and ...Bg4"
+      },
+      "line": "d4 d5 Bf4 Nc6 e3 Bg4 Be2 Bxe2 Nxe2 e6",
+      "side": "b",
+      "it": "Il Nero gioca in stile Chigorin: sviluppa rapidamente e cambia l'alfiere di donna.",
+      "en": "Black plays in Chigorin style: quick development and trading the queen's bishop.",
+      "w": {
+       "it": "Tenere la coppia degli alfieri e spingere c4.",
+       "en": "Keep the bishop pair and push c4."
+      },
+      "b": {
+       "it": "...e6 e ...Bd6, poi ...e5 se possibile.",
+       "en": "...e6 and ...Bd6, then ...e5 if possible."
+      },
+      "x": {
+       "it": "Il Nero non chiuda il proprio cavallo in c6 senza un piano per ...e5.",
+       "en": "Black needs a plan for ...e5 or the c6 knight gets in the way of the c-pawn."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Trappole e gambetti",
+     "en": "Traps and gambits"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il sacrificio greco in h7",
+       "en": "The Greek gift on h7"
+      },
+      "line": "d4 d5 Bf4 Nf6 e3 e6 Nd2 c5 c3 Nc6 Ngf3 Bd6 Bg3 O-O Bd3 Qe7 Ne5 Nd7 Nxd7 Bxd7 Bxd6 Qxd6 dxc5 Qxc5 Bxh7+ Kxh7 Qh5+ Kg8 Ne4",
+      "side": "w",
+      "it": "L'attacco più famoso del Londra: alfiere in d3, cavallo in e5 e un sacrificio in h7. La linea segue la partita Kamsky–Shankland: il Nero sbaglia con ...Qxc5.",
+      "en": "The most famous London attack: bishop on d3, knight on e5 and a sacrifice on h7. The line follows Kamsky–Shankland: Black goes wrong with ...Qxc5.",
+      "w": {
+       "it": "Bxh7+, Qh5+ e il cavallo in e4 o g5.",
+       "en": "Bxh7+, Qh5+ and the knight to e4 or g5."
+      },
+      "b": {
+       "it": "Non prendere in c5 con la donna: serve pensare al re.",
+       "en": "Do not take on c5 with the queen: think about the king first."
+      },
+      "x": {
+       "it": "Il Nero non sottovaluti la batteria d3-h5.",
+       "en": "Black should not underestimate the d3-h5 battery."
+      }
+     },
+     {
+      "name": {
+       "it": "Il gambetto in c5",
+       "en": "The c5 gambit line"
+      },
+      "line": "d4 d5 Bf4 Nf6 e3 c5 dxc5 e6 b4 a5 c3 axb4 cxb4",
+      "side": "w",
+      "it": "Il Bianco prende in c5 e prova a tenere il pedone con b4: il Nero risponde con ...a5.",
+      "en": "White takes on c5 and tries to hold the pawn with b4: Black answers with ...a5.",
+      "w": {
+       "it": "Tenere la catena b4-c3 o restituire il pedone con sviluppo.",
+       "en": "Hold the b4-c3 chain or give the pawn back for development."
+      },
+      "b": {
+       "it": "...a5 e ...b6 per demolire la catena.",
+       "en": "...a5 and ...b6 to knock down the chain."
+      },
+      "x": {
+       "it": "Il Bianco non resti indietro di sviluppo per salvare un pedone.",
+       "en": "White should not fall behind in development to save a pawn."
+      }
+     },
+     {
+      "name": {
+       "it": "Il pedone b2 avvelenato",
+       "en": "The poisoned b2 pawn"
+      },
+      "line": "d4 d5 Bf4 c5 e3 Qb6 Nc3 Qxb2 Nb5",
+      "side": "w",
+      "it": "Prendere in b2 con la donna spesso sembra gratis, ma dopo Nb5 il Nero deve difendersi con precisione.",
+      "en": "Taking on b2 with the queen often looks free, but after Nb5 Black has to defend precisely.",
+      "w": {
+       "it": "Nb5 con minaccia di Nc7+ e poi Rb1.",
+       "en": "Nb5, threatening Nc7+, and then Rb1."
+      },
+      "b": {
+       "it": "Non prendere in b2 senza aver calcolato Nb5.",
+       "en": "Do not take on b2 without calculating Nb5."
+      },
+      "x": {
+       "it": "Il Nero non lasci c7 senza difesa.",
+       "en": "Black should not leave c7 unguarded."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "James Mason, irlandese-americano, fu il primo maestro a usare regolarmente il Londra, per esempio a Vienna 1882.",
+    "en": "The Irish-American James Mason was the first master to use the London regularly, for instance at Vienna 1882."
+   },
+   {
+    "it": "Il nome viene dal grande torneo di Londra del 1922, dove lo schema comparve sette volte, anche con Capablanca, Alekhine e Rubinstein.",
+    "en": "The name comes from the great London tournament of 1922, where the set-up appeared seven times, including games by Capablanca, Alekhine and Rubinstein."
+   },
+   {
+    "it": "Il libro del 2005 di Johnsen e Kovačević rese comune giocare Bf4 già alla seconda mossa.",
+    "en": "The 2005 book by Johnsen and Kovačević made it common to play Bf4 on move two."
+   },
+   {
+    "it": "Nel XXI secolo è diventato popolarissimo tra i giocatori di circolo per la solidità e i piani chiari.",
+    "en": "In the 21st century it became very popular with club players for its solidity and clear plans."
+   },
+   {
+    "it": "Nel mondiale del 2023 Ding Liren lo usò nella sesta partita e batté Nepomniachtchi.",
+    "en": "In the 2023 world championship Ding Liren used it in game six and beat Nepomniachtchi."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/London_System",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_2023"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Ding – Nepomniachtchi, Astana 2023 (mondiale, partita 6)",
+     "en": "Ding – Nepomniachtchi, Astana 2023 (world championship, game 6)"
+    },
+    "line": "d4 Nf6 Nf3 d5 Bf4 c5 e3 Nc6 Nbd2 cxd4 exd4 Bf5 c3 e6 Bb5 Bd6 Bxd6 Qxd6 O-O O-O Re1 h6 Ne5 Ne7 a4 a6 Bf1 Nd7 Nxd7 Qxd7 a5 Qc7 Qf3 Rfc8 Ra3 Bg6 Nb3 Nc6 Qg3 Qe7 h4 Re8 Nc5 e5 Rb3 Nxa5 Rxe5 Qf6 Ra3 Nc4 Bxc4 dxc4 h5 Bc2 Nxb7 Qb6 Nd6 Rxe5 Qxe5 Qxb2 Ra5 Kh7 Rc5 Qc1+ Kh2 f6 Qg3 a5 Nxc4 a4 Ne3 Bb1 Rc7 Rg8 Nd5 Kh8 Ra7 a3 Ne7 Rf8 d5 a2 Qc7 Kh7 Ng6 Rg8 Qf7",
+    "side": "w",
+    "it": "La prima volta del Sistema di Londra in un mondiale: Ding accumula un piccolo vantaggio e lo trasforma in attacco.",
+    "en": "The London System's first appearance in a world championship match: Ding builds a small edge and turns it into an attack.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2023",
+    "notes": {
+     "5": [
+      "Ding sceglie il Londra.",
+      "Ding chooses the London."
+     ],
+     "17": [
+      "Il Bianco cambia l'alfiere in d6: niente coppia da difendere.",
+      "White trades the dark bishops on d6."
+     ],
+     "31": [
+      "La mossa 16.a5 blocca il lato di donna nero: un piccolo vantaggio.",
+      "16.a5 fixes Black's queenside and gives a small edge."
+     ],
+     "53": [
+      "27.h5: il Bianco guadagna spazio sul re.",
+      "27.h5 gains space near the king."
+     ],
+     "87": [
+      "La donna arriva in f7: il Nero abbandona.",
+      "The queen lands on f7 and Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Kamsky – Shankland, Sturbridge 2014",
+     "en": "Kamsky – Shankland, Sturbridge 2014"
+    },
+    "line": "d4 Nf6 Bf4 d5 e3 e6 Nd2 c5 c3 Nc6 Ngf3 Bd6 Bg3 O-O Bd3 Qe7 Ne5 Nd7 Nxd7 Bxd7 Bxd6 Qxd6 dxc5 Qxc5 Bxh7+ Kxh7 Qh5+ Kg8 Ne4 Qc4 Ng5 Rfd8 Qxf7+ Kh8 Qh5+ Kg8 Rd1 e5 Qf7+ Kh8 e4 Ne7 Qxe7 Bb5 Rd2 Qxa2 Qf7 Qa1+ Rd1 Qxb2 Qh5+ Kg8 Qh7+ Kf8 Qh8+ Ke7 Qxg7+ Kd6 Rxd5+ Kc6 Qf6+",
+    "side": "w",
+    "it": "Un attacco da manuale con il sacrificio greco in h7.",
+    "en": "A textbook attack with the Greek gift on h7.",
+    "source": "https://en.wikipedia.org/wiki/London_System",
+    "notes": {
+     "23": [
+      "Il Bianco prende in c5 e invita la donna.",
+      "White takes on c5, inviting the queen."
+     ],
+     "25": [
+      "Il sacrificio greco: 13.Bxh7+.",
+      "The Greek gift: 13.Bxh7+."
+     ],
+     "29": [
+      "Il cavallo entra in e4 con tempo sulla donna.",
+      "The knight arrives on e4 with tempo on the queen."
+     ],
+     "37": [
+      "19.Rd1: la torre entra in gioco con calma.",
+      "19.Rd1: the rook joins calmly."
+     ],
+     "61": [
+      "31.Qf6+ e il re nero non ha scampo.",
+      "31.Qf6+ and the black king has no escape."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Carlsen – Tomashevsky, Wijk aan Zee 2016",
+     "en": "Carlsen – Tomashevsky, Wijk aan Zee 2016"
+    },
+    "line": "d4 Nf6 Nf3 e6 Bf4 b6 e3 Bb7 h3 Be7 Bd3 O-O O-O c5 c3 Nc6 Nbd2 d5 Qe2 Bd6 Rfe1 Ne7 Rad1 Ng6 Bxg6 hxg6 Bxd6 Qxd6 Ne5 g5 f4 gxf4 Rf1 Nd7 Qh5 Nf6 Qh4 Qd8 Rxf4 Ne4 Nxe4 Qxh4 Rxh4 dxe4 dxc5 bxc5 Rd7 Rab8 b3 a5 Rc7 a4 bxa4 Ba8 a5 Rb7 Rxc5 Ra7 Nc4",
+    "side": "w",
+    "it": "Carlsen usa il Londra per un lungo gioco di pressione: prima sull'ala di re, poi nel finale con la torre in settima.",
+    "en": "Carlsen uses the London for long pressure: first on the kingside, then a rook on the seventh in the endgame.",
+    "source": "https://en.wikipedia.org/wiki/London_System",
+    "notes": {
+     "5": [
+      "L'alfiere esce in f4 dopo Nf3.",
+      "The bishop goes to f4 after Nf3."
+     ],
+     "25": [
+      "Il Bianco cambia in g6 e rovina i pedoni neri.",
+      "White takes on g6 and damages the black pawns."
+     ],
+     "29": [
+      "Il cavallo si installa in e5.",
+      "The knight settles on e5."
+     ],
+     "47": [
+      "La torre arriva in settima: finale dominante.",
+      "The rook reaches the seventh rank: a dominating endgame."
+     ],
+     "59": [
+      "30.Nc4: il Nero abbandona.",
+      "30.Nc4 and Black resigns."
+     ]
+    }
+   }
+  ]
  }
 };

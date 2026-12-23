@@ -9,6 +9,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Approfondimenti: aggiunto il Sistema di Londra (contro ...d5 e ...Nf6, Jobava, sacrificio greco, tre partite modello).
 - Approfondimenti: aggiunta la Difesa Francese (Winawer, Classica, McCutcheon, Rubinstein, Tarrasch, Spinta, trappole, tre partite modello).
 - Approfondimenti: aggiunto il Gambetto di Donna (Rifiutato, Accettato, Slava e Semi-Slava, risposte dinamiche, trappole, tre partite modello).
 - Nuovo logo con la scritta AfterMate nelle intestazioni; l'icona è l'alfiere dorato del logo.
