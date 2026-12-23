@@ -132,6 +132,13 @@ document.addEventListener('toggle', (e) => {
   const d = e.target;
   if (d.classList && d.classList.contains('lineprev') && d.open) { const m = d.querySelector('.mini'); if (!m.firstChild) m.innerHTML = miniBoard(d.dataset.line, d.dataset.flip === '1'); }
 }, true);
+// Partite modello: toccando un commento la scacchiera mostra la posizione dopo quella mossa.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-ply]');
+  const d = b && b.closest('details.lineprev'); if (!d) return;
+  d.querySelector('.mini').innerHTML = miniBoard(d.dataset.line.split(' ').slice(0, +b.dataset.ply).join(' '), d.dataset.flip === '1');
+  d.querySelectorAll('[data-ply]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+});
 
 
 // «Impara questa linea»: ogni tua mossa della linea diventa un esercizio in Allenati.

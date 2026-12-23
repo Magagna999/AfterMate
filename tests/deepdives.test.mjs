@@ -16,6 +16,14 @@ test('approfondimenti: apertura con guida, linee legali, testi it/en', () => {
   }
 });
 
+test('approfondimenti: partite modello legali, con commenti it/en e fonte', () => {
+  for (const d of Object.values(DEEPDIVES)) for (const g of d.models) {
+    play(g.line); const m = g.line.split(' ');
+    assert.ok(g.it && g.en && ['w', 'b'].includes(g.side) && g.source.startsWith('https://en.wikipedia.org/wiki/'), g.name.it);
+    for (const [p, n] of Object.entries(g.notes)) assert.ok(+p >= 1 && +p <= m.length && n[0] && n[1], `${g.name.en} ${p}`);
+  }
+});
+
 test('approfondimenti: ogni mossa di ogni linea ha la sua spiegazione', () => {
   for (const [name, d] of Object.entries(DEEPDIVES)) {
     for (const x of d.sections.flatMap((s) => s.items)) x.line.split(' ').forEach((_, i, m) => {
