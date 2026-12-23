@@ -14,7 +14,7 @@ export function ankiTsv(items, text) {
     const alt = (it.good || []).slice(1).map((u) => sanFor(it.fen, u)).filter((s) => s && s !== it.bestSan);
     const front = `${esc(it.white ? text.findW : text.findB)}<br><code>${esc(it.fen)}</code><br><a href="${esc(lichessUrl(it.fen))}">${esc(text.link)}</a>`;
     const back = `<b>${esc(it.bestSan)}</b>${it.ev ? ` (${esc(it.ev)})` : ''}${alt.length ? `<br>${esc(text.also)} ${esc(alt.join(', '))}` : ''}`;
-    return [front, back, 'ChessKing'].join('\t');
+    return [front, back, 'AfterMate'].join('\t');
   });
   return ['#separator:tab', '#html:true', '#tags column:3', ...rows].join('\n') + '\n';
 }

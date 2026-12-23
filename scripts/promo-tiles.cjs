@@ -26,7 +26,7 @@ p{margin:0;font:600 ${big ? 24 : 13}px/1.35 system-ui,sans-serif;color:#cfd2ff}
 p b{display:block;color:#fff;font-weight:700;margin-bottom:${big ? 6 : 3}px}
 .shot{position:absolute;border-radius:${big ? 24 : 14}px;box-shadow:0 ${big ? 24 : 12}px ${big ? 60 : 30}px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.18)}
 </style><body>
-<div class="col"><div class="logo"><img src="${img('mascot.png')}"><span>ChessKing</span></div>
+<div class="col"><div class="logo"><img src="${img('mascot.png')}"><span>AfterMate</span></div>
 <h1>${T[l][0]}</h1><p><b>${T[l][1]}</b>${T[l][2]}</p></div>
 ${big ? `<img class="shot" style="left:850px;top:60px;width:240px" src="${shotImg(l, 'partita-1')}"><img class="shot" style="left:1120px;top:130px;width:240px" src="${shotImg(l, 'avversario')}">`
       : `<img class="shot" style="left:312px;top:24px;width:110px" src="${shotImg(l, 'partita-1')}">`}`;

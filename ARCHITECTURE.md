@@ -1,4 +1,4 @@
-# Architettura di ChessKing
+# Architettura di AfterMate
 
 Una pagina per orientarsi nel codice. Per la storia delle scelte vedi [`docs/SVILUPPO.md`](docs/SVILUPPO.md); per la sicurezza
 [`SECURITY.md`](SECURITY.md).

@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "ChessKing – Análisis y scouting de ajedrez"
+    "message": "AfterMate – Análisis y scouting de ajedrez"
   },
   "extDescription": {
     "message": "Análisis posterior a la partida con Stockfish y scouting de rivales para chess.com y Lichess. Sin ayuda en partidas en curso."

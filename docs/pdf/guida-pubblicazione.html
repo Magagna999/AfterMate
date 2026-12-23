@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><title>ChessKing – guida alla pubblicazione</title>
+<html lang="it"><head><meta charset="utf-8"><title>AfterMate – guida alla pubblicazione</title>
 <style>
 @font-face{font-family:"Space Grotesk";font-weight:500 700;src:url(../../extension/fonts/space-grotesk-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Space Grotesk";font-weight:700;src:url(../../extension/fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
@@ -38,13 +38,13 @@ code{background:#eceefb;border-radius:1mm;padding:0 1mm;font-size:8.6pt}
 </style></head><body>
 
 <section class="page">
-  <div class="kick">ChessKing · versione 1.1.0</div><h2>Schema: dalla versione pronta alla pubblicazione</h2>
+  <div class="kick">AfterMate · versione 1.1.0</div><h2>Schema: dalla versione pronta alla pubblicazione</h2>
   <p class="lead">Tutto quello che serve per pubblicare l'estensione su Chrome, Edge, Opera e Firefox, nell'ordine giusto. Le cose che posso fare io (Claude) sono separate da quelle che devi fare tu.</p>
   <div class="legend"><span><span class="tag me">Tu</span> passaggio da fare a mano</span><span><span class="tag ai">Claude</span> lo preparo io</span><span><span class="tag done">Fatto</span> già pronto</span><span><span class="tag warn">Da verificare</span> non provato</span></div>
   <div class="flow">
     <div class="row"><div class="phase p0">0 · Pronto<small>nel repository</small></div><div class="steps">
       <div class="box"><b>Codice e test <span class="tag done">Fatto</span></b>Test verdi, versione 1.1.0 su <code>main</code></div>
-      <div class="box"><b>Zip per lo store <span class="tag done">Fatto</span></b><code>bash scripts/pack.sh</code> → <code>dist/chessking-1.1.0.zip</code> (circa 2 MB)</div>
+      <div class="box"><b>Zip per lo store <span class="tag done">Fatto</span></b><code>bash scripts/pack.sh</code> → <code>dist/aftermate-1.1.0.zip</code> (circa 2 MB)</div>
       <div class="box"><b>Scheda e screenshot <span class="tag done">Fatto</span></b><code>store/LISTING.md</code> e 5 immagini scelte tra le 7 in <code>store/screenshots/</code></div></div></div>
     <div class="arrow">▼</div>
     <div class="row"><div class="phase p1">1 · Prima di tutto<small>una volta sola</small></div><div class="steps">
@@ -72,7 +72,7 @@ code{background:#eceefb;border-radius:1mm;padding:0 1mm;font-size:8.6pt}
       <div class="box"><b>Prove su Firefox <span class="tag ai">Claude</span> <span class="tag me">Tu</span></b>Motore Stockfish e script di sfondo</div>
       <div class="box"><b>Account Mozilla + caricamento <span class="tag me">Tu</span></b>Con il codice sorgente</div></div></div>
   </div>
-  <div class="foot"><span>ChessKing – guida alla pubblicazione</span><span>1</span></div>
+  <div class="foot"><span>AfterMate – guida alla pubblicazione</span><span>1</span></div>
 </section>
 
 <section class="page">
@@ -85,12 +85,12 @@ code{background:#eceefb;border-radius:1mm;padding:0 1mm;font-size:8.6pt}
   <ul class="chk"><li>Apri la console per sviluppatori del Chrome Web Store con l'account Google che userai.</li>
     <li>Paga la quota una tantum (5 $) e completa la verifica dell'identità.</li></ul>
   <h3>3. Creare l'elemento</h3>
-  <ul class="chk"><li>Crea un nuovo elemento e carica <code>dist/chessking-1.1.0.zip</code> (lo ricrei con <code>bash scripts/pack.sh</code>).</li>
+  <ul class="chk"><li>Crea un nuovo elemento e carica <code>dist/aftermate-1.1.0.zip</code> (lo ricrei con <code>bash scripts/pack.sh</code>).</li>
     <li><b>Scheda dello store</b>: nome, descrizione breve e dettagliata, categoria, lingua principale: copia da <code>store/LISTING.md</code>.</li>
     <li><b>Immagini</b>: icona 128 px (già nel pacchetto), fino a 5 screenshot 1280×800 da <code>store/screenshots/</code> (1, 3, 7, 8, 9).</li>
     <li><b>Privacy practices</b>: scopo unico, giustificazione di ogni permesso, «nessun codice remoto», dichiarazione sull'uso dei dati, indirizzo dell'informativa. Il testo è in <code>LISTING.md</code>; confrontalo con le domande che mostra il pannello.</li>
     <li>Distribuzione: pubblico, tutti i paesi (o scegli tu).</li></ul>
-  <div class="note"><b>Fair play e nome.</b> Nella descrizione resta in apertura che il motore parte solo a partita finita. Il nome dell'estensione è «ChessKing» senza «chess.com»: chess.com chiede di non usare il suo nome per strumenti di terzi.</div>
+  <div class="note"><b>Fair play e nome.</b> Nella descrizione resta in apertura che il motore parte solo a partita finita. Il nome dell'estensione è «AfterMate» senza «chess.com»: chess.com chiede di non usare il suo nome per strumenti di terzi.</div>
   <h3>4. Invio e dopo</h3>
   <ul class="chk"><li>Invia per la revisione. Controlla l'email dell'account: Google può chiedere chiarimenti.</li>
     <li>Quando è approvato, copia il link pubblico e dimmelo: lo inserisco in README e nelle schede degli altri store.</li></ul>
@@ -98,9 +98,9 @@ code{background:#eceefb;border-radius:1mm;padding:0 1mm;font-size:8.6pt}
   <table><tr><th>Motivo</th><th>Cosa abbiamo già fatto</th></tr>
     <tr><td>Permessi non giustificati</td><td>Un solo permesso facoltativo (lichess.org), chiesto al clic; ogni permesso ha la sua spiegazione.</td></tr>
     <tr><td>Informativa mancante o non coerente</td><td>Pagina pronta e testo verificato da un test; da pubblicare con Pages.</td></tr>
-    <tr><td>Nome o marchio di terzi</td><td>Tolto «chess.com» dal nome. «ChessKing» non è stato controllato su altri marchi.</td></tr>
+    <tr><td>Nome o marchio di terzi</td><td>Tolto «chess.com» dal nome. «AfterMate» non è stato controllato su altri marchi.</td></tr>
     <tr><td>Strumento che aiuta durante le partite</td><td>Il motore parte solo su partite terminate; scritto in scheda e nell'app.</td></tr></table>
-  <div class="foot"><span>ChessKing – guida alla pubblicazione</span><span>2</span></div>
+  <div class="foot"><span>AfterMate – guida alla pubblicazione</span><span>2</span></div>
 </section>
 
 <section class="page">
@@ -128,7 +128,7 @@ code{background:#eceefb;border-radius:1mm;padding:0 1mm;font-size:8.6pt}
     <tr><td>Opera</td><td>Gratis</td><td>Forse</td><td>Supporto al pannello laterale</td></tr>
     <tr><td>Firefox</td><td>Gratis</td><td>Sì, moderate</td><td>Barra laterale, motore, revisione</td></tr></table>
   <div class="info"><b>Ordine consigliato:</b> Chrome → Edge → Opera (se la prova va bene) → Firefox solo se ti serve davvero.</div>
-  <div class="foot"><span>ChessKing – guida alla pubblicazione</span><span>3</span></div>
+  <div class="foot"><span>AfterMate – guida alla pubblicazione</span><span>3</span></div>
 </section>
 
 <section class="page">
@@ -149,7 +149,7 @@ code{background:#eceefb;border-radius:1mm;padding:0 1mm;font-size:8.6pt}
       <li>Far rileggere le traduzioni e le guide sulle aperture.</li></ul></div></div>
   <h3>File utili nel repository</h3>
   <table><tr><th>File</th><th>A cosa serve</th></tr>
-    <tr><td><code>dist/chessking-1.1.0.zip</code></td><td>Il pacchetto da caricare (si ricrea con <code>bash scripts/pack.sh</code>)</td></tr>
+    <tr><td><code>dist/aftermate-1.1.0.zip</code></td><td>Il pacchetto da caricare (si ricrea con <code>bash scripts/pack.sh</code>)</td></tr>
     <tr><td><code>store/LISTING.md</code></td><td>Testi della scheda, scopo unico, permessi, dichiarazione dati, note per la revisione</td></tr>
     <tr><td><code>store/listing/</code></td><td>Schede dello store in inglese, spagnolo, tedesco e francese (traduzioni non riviste da madrelingua)</td></tr>
     <tr><td><code>docs/index.html</code>, <code>docs/en.html</code></td><td>Pagina pubblica del progetto (con Pages, insieme alla privacy)</td></tr>
@@ -163,6 +163,6 @@ code{background:#eceefb;border-radius:1mm;padding:0 1mm;font-size:8.6pt}
     <li>Privacy practices del Chrome Web Store: developer.chrome.com/docs/webstore/cws-dashboard-privacy</li>
     <li>Microsoft Edge Add-ons: partner.microsoft.com (Partner Center) · Opera: addons.opera.com · Firefox: addons.mozilla.org/developers</li></ul>
   <div class="note"><b>Prima di inviare:</b> le regole degli store cambiano. Leggi la versione corrente delle norme e delle domande del pannello: le mie risposte consigliate in <code>LISTING.md</code> si basano su riassunti, non sulle pagine ufficiali.</div>
-  <div class="foot"><span>ChessKing – guida alla pubblicazione</span><span>4</span></div>
+  <div class="foot"><span>AfterMate – guida alla pubblicazione</span><span>4</span></div>
 </section>
 </body></html>

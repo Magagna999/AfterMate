@@ -1,6 +1,6 @@
 ---
 name: Proposta di funzione
-about: Un'idea per migliorare ChessKing
+about: Un'idea per migliorare AfterMate
 labels: enhancement
 ---
 

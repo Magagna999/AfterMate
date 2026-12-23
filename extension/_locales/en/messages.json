@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "ChessKing – Chess analysis & scouting"
+    "message": "AfterMate – Chess analysis & scouting"
   },
   "extDescription": {
     "message": "Post-game analysis with Stockfish and opponent scouting for chess.com and Lichess. No help during live games."

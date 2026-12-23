@@ -1,4 +1,4 @@
-name: ChessKing CodeQL
+name: AfterMate CodeQL
 # Codice di terze parti incluso così com'è (con impronte SHA-256 in THIRD_PARTY_NOTICES.md): non si modifica qui,
 # si aggiorna dal progetto originale.
 paths-ignore:

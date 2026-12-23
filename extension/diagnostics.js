@@ -10,7 +10,7 @@ const t = async (name, fn, out) => {
 };
 
 export async function runDiagnostics({ pageInfo, me }) {
-  const out = [`ChessKing ${chrome.runtime.getManifest().version} · Chrome ${(navigator.userAgent.match(/Chrome\/([\d.]+)/) || [])[1] || '?'}`];
+  const out = [`AfterMate ${chrome.runtime.getManifest().version} · Chrome ${(navigator.userAgent.match(/Chrome\/([\d.]+)/) || [])[1] || '?'}`];
   const user = me || 'hikaru';
 
   await t('Pagina attiva / content script', async () => {

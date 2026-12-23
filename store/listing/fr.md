@@ -2,15 +2,15 @@
 (Traduction assistée de `store/LISTING.md` ; non relue par un locuteur natif.)
 
 ## Nom
-ChessKing – Analyse et scouting d'échecs
+AfterMate – Analyse et scouting d'échecs
 
 ## Description courte
 Analyse après-partie avec Stockfish et scouting de l'adversaire pour chess.com et Lichess. Aucune aide pendant les parties en cours.
 
 ## Description détaillée
-**Le fair-play d'abord** : ChessKing analyse **uniquement des parties terminées**. Le moteur ne se lance jamais sur une partie en cours et n'offre aucune aide pendant que vous jouez.
+**Le fair-play d'abord** : AfterMate analyse **uniquement des parties terminées**. Le moteur ne se lance jamais sur une partie en cours et n'offre aucune aide pendant que vous jouez.
 
-ChessKing ajoute un panneau latéral à Chrome pour progresser aux échecs : revoir vos parties, étudier l'adversaire, mesurer vos progrès, vous entraîner sur vos erreurs et étudier les ouvertures.
+AfterMate ajoute un panneau latéral à Chrome pour progresser aux échecs : revoir vos parties, étudier l'adversaire, mesurer vos progrès, vous entraîner sur vos erreurs et étudier les ouvertures.
 
 **Analyse de partie (Stockfish 19, en local)**
 • Les 3 meilleurs coups dans l'ordre, avec évaluation, variante et flèches sur l'échiquier

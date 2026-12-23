@@ -1,4 +1,4 @@
-# Storia dello sviluppo di ChessKing
+# Storia dello sviluppo di AfterMate
 
 Racconto passo passo di come l'estensione è stata costruita, nell'ordine in cui è successo, con le decisioni prese e i limiti
 noti. Le sigle tra parentesi sono i commit (`git log` mostra i dettagli).
@@ -159,7 +159,7 @@ Non verificato: Lichess reale (partite e confronto) e traduzioni da parte di mad
 - **`openings.js`** (puro, testato): `identify` (variante più lunga che coincide con le mosse), `lookup` (dal nome di chess.com, con ripiego sul prefisso), `search` (nome o ECO), famiglie.
 - **Scheda Aperture**: elenco delle famiglie, ricerca, varianti con anteprima della posizione (stessa scacchierina dell'Avversario) e «Impara con il Bianco/Nero» (esercizi `kind: 'line'` con `book: true`).
 - **Collegamenti**: pulsante libro nelle aperture dell'avversario e in quelle deboli dei Progressi; sopra la revisione il nome dell'apertura giocata.
-- **Guide scritte** (`data/guides.js`): idea, piano di gioco e cosa evitare per 30 aperture principali (con colore, livello, stile e linea principale con anteprima), in italiano e inglese (le altre lingue mostrano l'inglese). Testi scritti per ChessKing, consigli generali: test controllano che ogni famiglia esista e che le tre parti ci siano.
+- **Guide scritte** (`data/guides.js`): idea, piano di gioco e cosa evitare per 30 aperture principali (con colore, livello, stile e linea principale con anteprima), in italiano e inglese (le altre lingue mostrano l'inglese). Testi scritti per AfterMate, consigli generali: test controllano che ogni famiglia esista e che le tre parti ci siano.
 
 ## Fase 14 – Avvio guidato, sito e release
 - **Primo avvio** (`views/intro.js`): guida in 3 passi una sola volta (`onboarded` in `chrome.storage.local`), riquadro «Novità» a ogni nuova versione (`seenVersion`), link «Segnala un problema» (apre le Issues di GitHub in una scheda nuova, nessun permesso) e «Rivedi la guida». Con la guida aperta il resto della pagina è `inert`. I test e2e partono a primo avvio concluso (`withPanel({ onboard: true })` per provarlo).
@@ -220,7 +220,7 @@ Misure fatte prima di cambiare (pannello su Chromium, dati simulati): avvio fino
 - **Non provato con Lichess reale** (dal mio ambiente non è raggiungibile): formato JSON di `/game/export/{id}` verificato sulla documentazione, risposte simulate nei test.
 
 ## Fase 13 – Verso la pubblicazione
-- **Nome**: resta «ChessKing»; dal nome dell'estensione è stato tolto «chess.com» (chess.com chiede di non usare il suo nome per strumenti di terzi). Il nome è localizzato (`extName` in `_locales`, 5 lingue) e la descrizione cita chess.com e Lichess. Versione 1.1.0.
+- **Nome**: resta «AfterMate»; dal nome dell'estensione è stato tolto «chess.com» (chess.com chiede di non usare il suo nome per strumenti di terzi). Il nome è localizzato (`extName` in `_locales`, 5 lingue) e la descrizione cita chess.com e Lichess. Versione 1.1.0.
 - **Scheda dello store** (`store/LISTING.md`) riscritta: fair play in apertura, funzioni attuali, scopo unico, permessi, dichiarazione dati, note per la revisione.
 - **Screenshot**: 5 (analisi, scouting, piano, aperture, progressi), rigenerati con `scripts/store-screenshots.cjs`.
 - **Pacchetto** provato: zip 1,8 MB, installato da zip senza errori, nome e versione corretti.

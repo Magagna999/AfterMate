@@ -5,7 +5,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const root = path.resolve(__dirname, '..');
-const DOCS = { cosa: ['cosa-puo-fare.html', 'ChessKing-cosa-puo-fare.pdf'], guida: ['guida-pubblicazione.html', 'ChessKing-guida-pubblicazione.pdf'], utente: ['guida-utente.html', 'ChessKing-guida-utente.pdf'] };
+const DOCS = { cosa: ['cosa-puo-fare.html', 'AfterMate-cosa-puo-fare.pdf'], guida: ['guida-pubblicazione.html', 'AfterMate-guida-pubblicazione.pdf'], utente: ['guida-utente.html', 'AfterMate-guida-utente.pdf'] };
 (async () => {
   const which = process.argv[2] ? [process.argv[2]] : Object.keys(DOCS);
   const b = await chromium.launch();

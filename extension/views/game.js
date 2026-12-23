@@ -163,7 +163,7 @@ $('btn-share').addEventListener('click', async () => {
   const blob = await renderShareBlob(shareData(S.R, S.R.cl), L, 'icons/logo.png');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `chessking_${S.R.g.white.username}_vs_${S.R.g.black.username}.png`;
+  a.download = `aftermate_${S.R.g.white.username}_vs_${S.R.g.black.username}.png`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 });

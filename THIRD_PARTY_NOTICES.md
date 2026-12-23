@@ -12,7 +12,7 @@ Il progetto è distribuito con licenza **GPL-3.0-or-later** (vedi `LICENSE`), co
 Il codice sorgente completo dell'estensione è in questo repository (cartella `extension/`); per Stockfish.js vedi
 <https://github.com/nmrugg/stockfish.js> e per Stockfish <https://github.com/official-stockfish/Stockfish>.
 
-ChessKing non è affiliato né approvato da Chess.com. "Chess.com" è un marchio dei rispettivi proprietari; l'estensione
+AfterMate non è affiliato né approvato da Chess.com. "Chess.com" è un marchio dei rispettivi proprietari; l'estensione
 usa solo le API pubbliche documentate.
 
 ## Integrità dei file inclusi

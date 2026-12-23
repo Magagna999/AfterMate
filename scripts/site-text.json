@@ -10,7 +10,7 @@
    "Esercizio di tattica con soluzione spiegata"
   ],
   "fairt": "Fair play prima di tutto.",
-  "fair": "ChessKing analizza solo partite già terminate: il motore non parte mai su una partita in corso e non dà alcun aiuto mentre giochi.",
+  "fair": "AfterMate analizza solo partite già terminate: il motore non parte mai su una partita in corso e non dà alcun aiuto mentre giochi.",
   "stats": [
    [
     "3865",
@@ -127,14 +127,14 @@
   ],
   "inst": "Come installarlo",
   "steps": [
-   "Apri la pagina di ChessKing sul Chrome Web Store e premi «Aggiungi».",
+   "Apri la pagina di AfterMate sul Chrome Web Store e premi «Aggiungi».",
    "Apri una partita terminata su chess.com.",
-   "Premi l’icona di ChessKing: si apre il pannello.",
+   "Premi l’icona di AfterMate: si apre il pannello.",
    "Scrivi il tuo username e inizia a rivedere le partite."
   ],
   "supt": "Ti è utile?",
-  "sup": "ChessKing è gratuito e nessuna funzione è a pagamento. Se vuoi, puoi aiutarmi a continuare a migliorarlo.",
-  "foot": "ChessKing è un progetto indipendente, non affiliato a Chess.com né a Lichess. Open source (GPL-3.0). Database delle aperture: Lichess (CC0).",
+  "sup": "AfterMate è gratuito e nessuna funzione è a pagamento. Se vuoi, puoi aiutarmi a continuare a migliorarlo.",
+  "foot": "AfterMate è un progetto indipendente, non affiliato a Chess.com né a Lichess. Open source (GPL-3.0). Database delle aperture: Lichess (CC0).",
   "soon": "In arrivo sul Chrome Web Store",
   "add": "Aggiungi a Chrome",
   "see": "Guarda le schermate",
@@ -156,7 +156,7 @@
    "Tactics exercise with explained solution"
   ],
   "fairt": "Fair play first.",
-  "fair": "ChessKing only analyses finished games: the engine never runs on a game in progress and gives no help while you play.",
+  "fair": "AfterMate only analyses finished games: the engine never runs on a game in progress and gives no help while you play.",
   "stats": [
    [
     "3,865",
@@ -273,14 +273,14 @@
   ],
   "inst": "How to install it",
   "steps": [
-   "Open ChessKing’s page on the Chrome Web Store and press “Add”.",
+   "Open AfterMate’s page on the Chrome Web Store and press “Add”.",
    "Open a finished game on chess.com.",
-   "Press the ChessKing icon: the side panel opens.",
+   "Press the AfterMate icon: the side panel opens.",
    "Type your username and start reviewing your games."
   ],
   "supt": "Finding it useful?",
-  "sup": "ChessKing is free and no feature is paid. If you like, you can help me keep improving it.",
-  "foot": "ChessKing is an independent project, not affiliated with Chess.com or Lichess. Open source (GPL-3.0). Openings database: Lichess (CC0).",
+  "sup": "AfterMate is free and no feature is paid. If you like, you can help me keep improving it.",
+  "foot": "AfterMate is an independent project, not affiliated with Chess.com or Lichess. Open source (GPL-3.0). Openings database: Lichess (CC0).",
   "soon": "Coming soon to the Chrome Web Store",
   "add": "Add to Chrome",
   "see": "See the screenshots",

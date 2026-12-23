@@ -32,7 +32,7 @@ export function drawShare(c, d, logo, L) {
   c.globalAlpha = 1;
   // intestazione
   if (logo) { c.save(); rr(c, 60, 52, 84, 84, 20); c.clip(); c.drawImage(logo, 60, 52, 84, 84); c.restore(); }
-  c.fillStyle = '#ffd666'; c.font = `800 52px ${F}`; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText('ChessKing', 164, 94);
+  c.fillStyle = '#ffd666'; c.font = `800 52px ${F}`; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText('AfterMate', 164, 94);
   c.fillStyle = '#b8bcf0'; c.font = `500 26px ${F}`; c.textAlign = 'right';
   c.fillText([d.tc && d.tc[0].toUpperCase() + d.tc.slice(1), d.date ? new Date(d.date * 1000).toLocaleDateString(L.locale) : ''].filter(Boolean).join(' · '), 1020, 94);
   // giocatori
