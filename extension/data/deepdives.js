@@ -9654,5 +9654,404 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Philidor Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1 c6 a4 a5"
+   },
+   {
+    "white": false,
+    "line": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2 Nc6 O-O-O Nxd4 Qxd4 Be6"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Una difesa solida ma passiva",
+       "en": "Solid but passive"
+      },
+      "line": "e4 e5 Nf3 d6",
+      "side": "b",
+      "it": "Il Nero sostiene e5 con ...d6: struttura robusta, ma l'alfiere di re resta chiuso per un po'.",
+      "en": "Black holds e5 with ...d6: a sturdy set-up, but the king's bishop stays shut for a while.",
+      "w": {
+       "it": "Spazio con d4 e sviluppo rapido.",
+       "en": "Space with d4 and quick development."
+      },
+      "b": {
+       "it": "...Be7, ...c6 e arrocco, poi controgioco.",
+       "en": "...Be7, ...c6, castling and then counterplay."
+      },
+      "x": {
+       "it": "Il Nero non giochi automaticamente: certe mosse perdono un pedone.",
+       "en": "Black must not move on autopilot: some moves lose a pawn."
+      },
+      "h": {
+       "it": "Prende il nome da Philidor, grande maestro del Settecento.",
+       "en": "Named after Philidor, the great 18th-century master."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "3.d4 exd4",
+     "en": "3.d4 exd4"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La variante di Antoshin (5...Be7)",
+       "en": "The Antoshin Variation (5...Be7)"
+      },
+      "line": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2 Nc6 O-O-O Nxd4 Qxd4 Be6",
+      "side": "w",
+      "it": "Il Nero ottiene una posizione difensiva robusta dopo ...O-O.",
+      "en": "Black reaches a sturdy defensive position after ...O-O.",
+      "w": {
+       "it": "Bf4, Qd2 e arrocco lungo.",
+       "en": "Bf4, Qd2 and castling long."
+      },
+      "b": {
+       "it": "...Be7, ...O-O e ...Nc6.",
+       "en": "...Be7, ...O-O and ...Nc6."
+      },
+      "x": {
+       "it": "Il Nero non resti senza controgioco contro l'arrocco lungo.",
+       "en": "Black needs counterplay against long castling."
+      },
+      "h": {
+       "it": "Porta il nome del sovietico Antoshin; Aronian ne è un esponente moderno.",
+       "en": "Named after Soviet player Antoshin; Aronian is a modern exponent."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 6.Bc4",
+       "en": "The 6.Bc4 line"
+      },
+      "line": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bc4 O-O O-O c6",
+      "side": "b",
+      "it": "Con ...c6 il Nero si avvicina alla parità.",
+      "en": "With ...c6 Black approaches equality.",
+      "w": {
+       "it": "Alfiere su f7 e sviluppo.",
+       "en": "Bishop on f7 and development."
+      },
+      "b": {
+       "it": "...O-O e ...c6.",
+       "en": "...O-O and ...c6."
+      },
+      "x": {
+       "it": "È considerata meno temibile per il Nero.",
+       "en": "It is regarded as less dangerous for Black."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 4...g6",
+       "en": "The 4...g6 line"
+      },
+      "line": "e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6",
+      "side": "b",
+      "it": "Il Nero fianchetta l'alfiere di re.",
+      "en": "Black fianchettoes the king's bishop.",
+      "w": {
+       "it": "Be3, Qd2 e sviluppo.",
+       "en": "Be3, Qd2 and development."
+      },
+      "b": {
+       "it": "...g6, ...Bg7 e ...Nf6.",
+       "en": "...g6, ...Bg7 and ...Nf6."
+      },
+      "x": {
+       "it": "Il Nero stia attento al centro.",
+       "en": "Black should watch the centre."
+      },
+      "h": {
+       "it": "Larsen la provò in alcune partite, pattando con Tal nel 1969.",
+       "en": "Larsen tried it, drawing with Tal in 1969."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea di Morphy (4.Qxd4)",
+       "en": "Morphy's line (4.Qxd4)"
+      },
+      "line": "e4 e5 Nf3 d6 d4 exd4 Qxd4 Nc6 Bb5 Bd7 Bxc6 Bxc6 Nc3 Nf6 Bg5 Be7 O-O-O O-O",
+      "side": "w",
+      "it": "La donna riprende, l'alfiere inchioda e il re va sul lato di donna.",
+      "en": "The queen recaptures, the bishop pins and the king goes long.",
+      "w": {
+       "it": "Sviluppo rapido e O-O-O.",
+       "en": "Quick development and O-O-O."
+      },
+      "b": {
+       "it": "...Nc6, ...Bd7 e ...Be7.",
+       "en": "...Nc6, ...Bd7 and ...Be7."
+      },
+      "x": {
+       "it": "La donna bianca non resti al centro troppo a lungo.",
+       "en": "White's queen should not stay central too long."
+      },
+      "h": {
+       "it": "Fu la preferita di Paul Morphy in molte partite dell'Ottocento.",
+       "en": "A favourite of Paul Morphy in 19th-century games."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La Hanham (3.d4 Nd7 o Nf6)",
+     "en": "The Hanham (3.d4 Nd7 or Nf6)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La Hanham classica",
+       "en": "The classic Hanham"
+      },
+      "line": "e4 e5 Nf3 d6 d4 Nd7 Bc4 c6 O-O Be7 dxe5 dxe5 Ng5 Bxg5 Qh5 Qe7",
+      "side": "w",
+      "it": "Il Nero vuole tenere il pedone e5; il Bianco insidia f7.",
+      "en": "Black wants to hold e5; White probes f7.",
+      "w": {
+       "it": "Bc4, dxe5 e Ng5.",
+       "en": "Bc4, dxe5 and Ng5."
+      },
+      "b": {
+       "it": "...c6, ...Be7 e difesa precisa.",
+       "en": "...c6, ...Be7 and precise defence."
+      },
+      "x": {
+       "it": "Il Nero non riprenda e5 col cavallo: perde un pedone.",
+       "en": "Black must not retake e5 with the knight: a pawn is lost."
+      },
+      "h": {
+       "it": "Porta il nome dell'americano James Moore Hanham.",
+       "en": "Named after American master James Moore Hanham."
+      }
+     },
+     {
+      "name": {
+       "it": "La Hanham migliorata (3...Nf6)",
+       "en": "The Improved Hanham (3...Nf6)"
+      },
+      "line": "e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1 c6 a4 a5",
+      "side": "b",
+      "it": "L'ordine con 3...Nf6 e 4...Nbd7 evita le insidie di 4.Bc4.",
+      "en": "The 3...Nf6 and 4...Nbd7 order avoids the 4.Bc4 tricks.",
+      "w": {
+       "it": "Bc4, a4 e spazio.",
+       "en": "Bc4, a4 and space."
+      },
+      "b": {
+       "it": "...Be7, ...O-O, ...c6 e ...a5.",
+       "en": "...Be7, ...O-O, ...c6 and ...a5."
+      },
+      "x": {
+       "it": "Il Nero non si lasci sfuggire ...a5.",
+       "en": "Black should not forget ...a5."
+      },
+      "h": {
+       "it": "La chiamò «migliorata» Tony Kosten.",
+       "en": "Tony Kosten called it \"improved\"."
+      }
+     },
+     {
+      "name": {
+       "it": "La cattura immediata 4.dxe5",
+       "en": "The immediate 4.dxe5"
+      },
+      "line": "e4 e5 Nf3 d6 d4 Nf6 dxe5 Nxe4 Qd5 Nc5 Bg5 Be7",
+      "side": "w",
+      "it": "Il Bianco cambia in e5 per evitare la Hanham.",
+      "en": "White captures on e5 to avoid the Hanham.",
+      "w": {
+       "it": "Qd5 e gioco contro e4.",
+       "en": "Qd5 with play against e4."
+      },
+      "b": {
+       "it": "...Nxe4 e ...Nc5.",
+       "en": "...Nxe4 and ...Nc5."
+      },
+      "x": {
+       "it": "Il Nero non lasci il cavallo scoperto.",
+       "en": "Black should not leave the knight loose."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Insidie e gambetti",
+     "en": "Traps and gambits"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "L'errore 4...Ngf6",
+       "en": "The 4...Ngf6 mistake"
+      },
+      "line": "e4 e5 Nf3 d6 d4 Nd7 Bc4 Ngf6 dxe5 Nxe5 Nxe5 dxe5 Bxf7+ Kxf7 Qxd8 Bb4+ Qd2 Bxd2+ Nxd2",
+      "side": "w",
+      "it": "Un sacrificio in f7 vince la donna e un pedone.",
+      "en": "A sacrifice on f7 wins the queen back with a pawn.",
+      "w": {
+       "it": "dxe5 e Bxf7+.",
+       "en": "dxe5 and Bxf7+."
+      },
+      "b": {
+       "it": "Giocare invece 4...c6.",
+       "en": "Play 4...c6 instead."
+      },
+      "x": {
+       "it": "Il Nero non sviluppi alla cieca contro Bc4.",
+       "en": "Black must not develop blindly against Bc4."
+      }
+     },
+     {
+      "name": {
+       "it": "Il finale con 1...d6",
+       "en": "The 1...d6 endgame"
+      },
+      "line": "e4 d6 d4 Nf6 Nc3 e5 dxe5 dxe5 Qxd8+ Kxd8 Bc4 Be6",
+      "side": "w",
+      "it": "Il Bianco cambia le donne e il re nero perde l'arrocco.",
+      "en": "White trades queens and the black king loses castling.",
+      "w": {
+       "it": "Sviluppo sul re e f7.",
+       "en": "Pressure on f7 and development."
+      },
+      "b": {
+       "it": "...Be6 e difesa attenta.",
+       "en": "...Be6 and careful defence."
+      },
+      "x": {
+       "it": "Con gioco preciso il Nero non ha molto da temere.",
+       "en": "With accurate play Black has little to fear."
+      }
+     },
+     {
+      "name": {
+       "it": "La mossa di Philidor (3...f5)",
+       "en": "Philidor's move (3...f5)"
+      },
+      "line": "e4 e5 Nf3 d6 d4 f5 Nc3 fxe4 Nxe4 d5",
+      "side": "b",
+      "it": "La continuazione rischiosa che Philidor consigliava.",
+      "en": "The risky continuation that Philidor advocated.",
+      "w": {
+       "it": "Nc3 e sviluppo per punire.",
+       "en": "Nc3 and development to punish."
+      },
+      "b": {
+       "it": "...fxe4 e ...d5.",
+       "en": "...fxe4 and ...d5."
+      },
+      "x": {
+       "it": "È rischiosa: il Bianco ottiene gioco facile.",
+       "en": "Risky: White gets easy play."
+      }
+     },
+     {
+      "name": {
+       "it": "La difesa della «Partita dell'Opera» (3...Bg4)",
+       "en": "The Opera Game defence (3...Bg4)"
+      },
+      "line": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7",
+      "side": "w",
+      "it": "L'inchiodatura sembra naturale ma regala al Bianco sviluppo e iniziativa.",
+      "en": "The pin looks natural but gives White development and initiative.",
+      "w": {
+       "it": "dxe5, Qxf3 e Bc4.",
+       "en": "dxe5, Qxf3 and Bc4."
+      },
+      "b": {
+       "it": "Giocare invece 3...exd4 o 3...Nf6.",
+       "en": "Choose 3...exd4 or 3...Nf6 instead."
+      },
+      "x": {
+       "it": "Il Nero non lasci che f7 e b7 restino sotto tiro.",
+       "en": "Black must not leave f7 and b7 exposed."
+      },
+      "h": {
+       "it": "Era una deviazione usata nella celebre partita del 1858.",
+       "en": "The move from the famous 1858 game."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Ruy López nel 1561 giudicava 2...d6 superiore a 2...Nc6.",
+    "en": "In 1561 Ruy López judged 2...d6 better than 2...Nc6."
+   },
+   {
+    "it": "Philidor, grande giocatore del Settecento, la sostenne e propose l'ardita 3...f5.",
+    "en": "Philidor, the great 18th-century player, championed it and proposed the bold 3...f5."
+   },
+   {
+    "it": "Nella «Partita dell'Opera» del 1858 Morphy batté il duca di Brunswick e il conte Isouard in una Philidor.",
+    "en": "In the 1858 \"Opera Game\" Morphy beat the Duke of Brunswick and Count Isouard in a Philidor."
+   },
+   {
+    "it": "La popolarità calò con il gioco posizionale: prima della Grande guerra era quasi sparita ai vertici.",
+    "en": "Its popularity fell with positional play: by World War I it had nearly vanished from the top."
+   },
+   {
+    "it": "Negli ultimi vent'anni è risalita un po' tra i maestri e nel gioco rapido.",
+    "en": "In the last twenty years it has recovered somewhat among masters and in fast chess."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Philidor_Defence",
+   "https://en.wikipedia.org/wiki/Opera_Game"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Morphy – Duca di Brunswick e conte Isouard, «la partita dell'Opera» (1858)",
+     "en": "Morphy vs Duke of Brunswick and Count Isouard, the Opera Game (1858)"
+    },
+    "line": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#",
+    "side": "w",
+    "it": "Il capolavoro dello sviluppo: ogni pezzo entra in gioco e il finale è un matto spettacolare.",
+    "en": "The classic lesson in development: every piece joins in and it ends in a spectacular mate.",
+    "source": "https://en.wikipedia.org/wiki/Opera_Game",
+    "notes": {
+     "6": [
+      "3...Bg4: un errore.",
+      "3...Bg4: a mistake."
+     ],
+     "19": [
+      "10.Nxb5: il sacrificio di cavallo.",
+      "10.Nxb5: the knight sacrifice."
+     ],
+     "23": [
+      "12.O-O-O: la torre entra in gioco.",
+      "12.O-O-O: the rook joins."
+     ],
+     "31": [
+      "16.Qb8+: il sacrificio di donna.",
+      "16.Qb8+: the queen sacrifice."
+     ],
+     "33": [
+      "17.Rd8 matto.",
+      "17.Rd8 mate."
+     ]
+    }
+   }
+  ]
  }
 };

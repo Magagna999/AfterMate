@@ -9,6 +9,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Approfondimenti: aggiunta la Difesa Philidor (Antoshin, Hanham, insidie, gambetti e la partita dell’Opera).
 - Approfondimenti: aggiunta la Difesa Petrov (classica, Nimzowitsch, Steinitz, Cochrane e altre linee, due partite del mondiale 2018).
 - Approfondimenti: aggiunta l’Apertura d’Alfiere (berlinese, Urusov, Boden–Kieseritzky, classica e gambetti).
 - Approfondimenti: aggiunta la Partita Viennese (3.f4, Frankenstein–Dracula, g3, gambetti di Steinitz e Allgaier, con Alekhine–Euwe 1935).
