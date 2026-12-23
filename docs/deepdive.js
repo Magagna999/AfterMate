@@ -18,7 +18,7 @@
 
   function setup(box) {
     const d = JSON.parse(box.dataset.ex);
-    const board = el('div', 'board play'), msg = el('p', 'msg'), bar = el('div', 'bar');
+    const board = el('div', 'board play'), msg = el('p', 'msg'), why = el('p', 'why'), bar = el('div', 'bar');
     msg.setAttribute('role', 'status');
     let i = d.from, trying = false, pick = null, timer = null;
     const mine = () => (i % 2 === 0) === (d.first === d.side);   // tocca a chi si esercita
@@ -38,7 +38,7 @@
       }
     }
     const played = () => d.san.slice(0, i).map((m, k) => ((k + d.offset) % 2 ? '' : (k + d.offset) / 2 + 1 + '.') + (k === 0 && d.offset % 2 ? Math.ceil(d.offset / 2) + '...' : '') + m).join(' ');
-    function say(text) { msg.textContent = text || played(); }
+    function say(text) { msg.textContent = text || played(); why.textContent = (i && d.why?.[i - 1]) || ''; }
     function advance(text) {
       i++; pick = null; draw();
       if (!trying) return say(text);
@@ -68,7 +68,7 @@
     button('▶', () => { stop(); if (i >= d.san.length) return; if (trying) return advance(); i++; draw(); say(); }, S.next);
     button(S.try, () => reset(true));
     box.textContent = '';
-    box.append(board, bar, msg);
+    box.append(board, bar, msg, why);
     reset(false);
   }
 
