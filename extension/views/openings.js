@@ -3,6 +3,7 @@
 import { $, me, saveItems } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { loadBook, groupRows, norm } from '../openings.js';
+import { noteText } from '../movenote.js';
 import { needsContent, puzzleText } from '../studytext.js';
 import { t, getLang } from '../i18n.js';
 import { addLine, byColor, clean, hasLine, removeLine } from '../repertoire.js';
@@ -98,7 +99,7 @@ function deepHtml(name) {
   const why = (x) => { const m = x.line.split(' '); return `<details class="whys"><summary>${t('op.whys')}</summary><ul>${m.map((san, i) => { const n = whys[name]?.[m.slice(0, i + 1).join(' ')]; return n ? `<li><b>${Math.floor(i / 2) + 1}${i % 2 ? '...' : '.'}${esc(san)}</b> ${esc(n[lg === 'it' ? 0 : 1])}</li>` : ''; }).join('')}</ul></details>`; };
   const item = (x) => `<details class="lineprev lesson" data-line="${esc(x.line)}" data-flip="${x.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(x.name[lg])}</span></summary><div class="mini"></div><p class="lsnote">${esc(x[lg])}</p>${plans(x)}${why(x)}</details>`;
   // Partite modello: stessa anteprima delle varianti, con commenti solo nei momenti chiave.
-  const model = (g) => { const m = g.line.split(' '); return `<details class="lineprev lesson model" data-line="${esc(g.line)}" data-flip="${g.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(g.name[lg])}</span></summary><div class="mini"></div><p class="lsnote">${esc(g[lg])}</p><ul class="moments">${Object.entries(g.notes).map(([p, n]) => `<li><button type="button" class="link" data-ply="${p}" aria-pressed="false">${Math.ceil(p / 2)}${p % 2 ? '.' : '...'}${esc(m[p - 1])}</button> ${esc(n[lg === 'it' ? 0 : 1])}</li>`).join('')}</ul><p class="ev small">${t('gm.src')} <a href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">Wikipedia</a> (CC BY-SA 4.0).</p></details>`; };
+  const model = (g) => { const m = g.line.split(' '); return `<details class="lineprev lesson model" data-line="${esc(g.line)}" data-flip="${g.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(g.name[lg])}</span></summary><div class="mini"></div><p class="lsnote">${esc(g[lg])}</p><ul class="moments">${Object.entries(g.notes).map(([p, n]) => `<li><button type="button" class="link" data-ply="${p}" aria-pressed="false">${Math.ceil(p / 2)}${p % 2 ? '.' : '...'}${esc(m[p - 1])}</button> ${esc(noteText(n[lg === 'it' ? 0 : 1], +p))}</li>`).join('')}</ul><p class="ev small">${t('gm.src')} <a href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">Wikipedia</a> (CC BY-SA 4.0).</p></details>`; };
   return `<div class="card"><h4>${icon('book', 14)}${t('op.deepTitle')}</h4>
     <details class="whys story"><summary>${t('op.story')}</summary>${d.history.map((h) => `<p class="lsnote">${esc(h[lg])}</p>`).join('')}<p class="ev small">${t('op.storySrc')} ${d.sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Wikipedia</a>`).join(', ')} (CC BY-SA 4.0).</p></details>
     ${d.sections.map((s) => `<h5 class="lsh">${esc(s.name[lg])}</h5>${s.items.map(item).join('')}`).join('')}
