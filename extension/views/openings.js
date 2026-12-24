@@ -153,18 +153,19 @@ function render() {
 }
 
 const GI = { es: 0, de: 1, fr: 2 };
+let loaded = false;
 async function loadData() {
-  deep = (await import('../data/deepdives.js')).DEEPDIVES;
-  finds = (await import('../data/findmove.js')).FINDMOVE;
-  traps = (await import('../data/traps.js')).TRAPS;
-  whys = (await import('../data/deepnotes.js')).DEEPNOTES;
-  [guides, lessons, puzzles] = await Promise.all([import('../data/guides.js').then((m) => { famous = m.FAMOUS; return m.GUIDES; }), import('../data/lessons.js').then((m) => m.LESSONS), import('../data/puzzles.js').then((m) => m.PUZZLES)]);
-  if (needsContent(getLang())) [gtr, ltr] = await Promise.all([import('../data/guides-i18n.js').then((m) => m.GUIDES_TR), import('../data/lessons-i18n.js').then((m) => m.LESSONS_TR)]);
+  const data = (f) => import(`../data/${f}.js`);
+  const [dd, fm, tr, dn, gu, le, pz] = await Promise.all(['deepdives', 'findmove', 'traps', 'deepnotes', 'guides', 'lessons', 'puzzles'].map(data));
+  deep = dd.DEEPDIVES; finds = fm.FINDMOVE; traps = tr.TRAPS; whys = dn.DEEPNOTES;
+  famous = gu.FAMOUS; guides = gu.GUIDES; lessons = le.LESSONS; puzzles = pz.PUZZLES;
+  if (needsContent(getLang())) [gtr, ltr] = await Promise.all([data('guides-i18n').then((m) => m.GUIDES_TR), data('lessons-i18n').then((m) => m.LESSONS_TR)]);
+  loaded = true;
 }
 
 export async function showOpenings() {
   await loadRep(); render();
-  if (!book) { try { book = await loadBook(); await loadData(); } catch { $('op-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } render(); }
+  if (!loaded) { try { book = book || await loadBook(); await loadData(); } catch { $('op-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; } render(); }
 }
 
 /** Apre la scheda Aperture sulla variante che corrisponde al nome (come lo scrive chess.com). */
