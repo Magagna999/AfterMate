@@ -48,3 +48,20 @@ test('gioca contro il computer: col Nero muove prima il computer; promozione sce
   assert.match((await sans(page))[8], /^hxg8=N/);
   assert.deepEqual(errors, []);
 }));
+
+test('gioca contro il computer: con una partita di chess.com aperta il computer non muove, anche senza script di pagina', T, () => withPanel(async ({ page, errors }) => {
+  const stub = (url) => page.evaluate((u) => {
+    chrome.tabs.query = async () => [{ id: 1, url: u }];
+    chrome.tabs.sendMessage = async () => { throw new Error('nessuno script di pagina'); };
+  }, url);
+  await stub('https://www.chess.com/it/game/live/123');
+  await page.click('.tab[data-tab="train"]'); await page.click('#play-open');
+  await page.click('#play-start');
+  await page.click(sq('e2')); await page.click(sq('e4'));
+  await page.waitForSelector('#play-retry:not([hidden])');
+  assert.deepEqual(await sans(page), ['e4']);
+  await stub('https://www.chess.com/analysis/game/live/123');   // analisi di una partita finita
+  await page.click('#play-retry');
+  await page.waitForFunction(() => document.querySelector('#play-moves').textContent.split(' ').length >= 3, null, { timeout: 60000 });
+  assert.deepEqual(errors, []);
+}));

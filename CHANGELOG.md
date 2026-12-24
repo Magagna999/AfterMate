@@ -12,6 +12,8 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Corretto: con una scheda di chess.com aperta prima di installare o ricaricare l’estensione, il computer poteva muovere durante una partita in corso; riconosciuti anche gli indirizzi con il prefisso della lingua.
+- Corretti: la scelta della promozione ora si può annullare; la schermata di Allenati non ricompare sopra la partita; la web app non mescola file di due versioni e parla di Lichess senza citare i permessi di Chrome.
 - Documentazione, guide PDF, sito, schede dello store e informativa privacy aggiornate per la partita contro il computer; il pacchetto ora include la licenza GPL-3.0 e le note sulle licenze di terze parti.
 - Corretto: nella scacchiera di Allenati le case di destinazione erano disegnate male (restringevano la casa).
 - Corretti: «Approfondisci questa posizione» bloccato cambiando partita; due partite aperte in rapida successione potevano mescolarsi; la scheda Aperture non riprovava dopo un caricamento fallito (e ora carica i dati in parallelo).

@@ -18,7 +18,8 @@ function pageInfo() {
   });
   const profile = location.pathname.match(/^\/member\/([^/]+)/);
   // Pagina di una partita non ancora finita: il computer di AfterMate non muove (fair play).
-  const inGame = /^\/(game|live|daily)\//.test(location.pathname) && !document.querySelector(OVER);
+  // (anche con il prefisso della lingua, es. /it/game/…; la pagina /analysis/… è di una partita finita)
+  const inGame = /^\/(?:[a-z]{2}(?:-[a-zA-Z]{2})?\/)?(game|live|daily)\//.test(location.pathname) && !document.querySelector(OVER);
   return {
     url,
     inGame,
