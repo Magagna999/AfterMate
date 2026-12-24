@@ -42,6 +42,10 @@ AfterMate ajoute un panneau latéral à Chrome pour progresser aux échecs : rev
 • Vos gaffes deviennent des exercices avec révision espacée, objectif du jour et série
 • Export et import de vos données dans un fichier sur votre appareil ; export des exercices pour Anki
 
+**Jouez contre l’ordinateur**
+• Cinq niveaux (Elo indicatif d’environ 600 à plus de 2500), avec la couleur de votre choix : annulez un coup, abandonnez et analysez la partie à la fin
+• Aucune aide ni évaluation pendant la partie
+
 **Autres sources (facultatives)**
 • Sélecteur chess.com | Lichess dans l'onglet Partie (pseudo Lichess, liste de vos parties, lien d'une partie) et PGN collé : parties terminées uniquement ; l'autorisation pour lichess.org n'est demandée que lorsque vous utilisez la fonction
 

@@ -49,6 +49,10 @@ AfterMate aggiunge un pannello laterale a Chrome per migliorare agli scacchi: an
 • Le tue sviste diventano esercizi con ripasso a intervalli crescenti, allenamento di oggi e serie di giorni
 • Esporta e importa i dati in un file sul tuo dispositivo; esporta gli esercizi per Anki
 
+**Gioca contro il computer**
+• Cinque livelli (Elo indicativo da circa 600 a oltre 2500), con il colore che vuoi: annulli una mossa, abbandoni, e a fine partita la analizzi
+• Durante il gioco nessun suggerimento né valutazione
+
 **Altre fonti (facoltative)**
 • Selettore chess.com | Lichess nella scheda Partita (utente Lichess, elenco delle tue partite, link di una partita) e PGN incollato: solo partite terminate; il permesso per lichess.org è chiesto solo quando usi la funzione
 
@@ -60,12 +64,12 @@ Interfaccia in italiano, inglese, spagnolo, tedesco e francese.
 Progetto indipendente, non affiliato a Chess.com né a Lichess. Open source (GPL-3.0). Le guide sulle aperture sono consigli generali.
 
 ## Scopo unico (campo «Single purpose»)
-Analizzare partite di scacchi già terminate e aiutare a prepararsi e allenarsi: analisi con il motore Stockfish, scouting dell'avversario dai dati pubblici, statistiche personali, studio delle aperture ed esercizi.
+Analizzare partite di scacchi già terminate e aiutare a prepararsi e allenarsi: analisi con il motore Stockfish, partite di allenamento contro il computer, scouting dell'avversario dai dati pubblici, statistiche personali, studio delle aperture ed esercizi.
 
 ## Giustificazione dei permessi
 - `sidePanel`: mostra l'interfaccia nel pannello laterale.
 - `storage`: salva in locale username, preferenze, cache delle analisi, statistiche dei progressi ed esercizi di allenamento.
-- `host: https://www.chess.com/*`: legge ID partita e nomi giocatori dalla pagina aperta per precompilare i campi; non legge né invia mosse.
+- `host: https://www.chess.com/*`: legge ID partita e nomi giocatori dalla pagina aperta per precompilare i campi e riconosce se la partita è finita; non legge né invia mosse.
 - `host: https://api.chess.com/*`: scarica profilo, statistiche e partite pubbliche.
 - `optional host: https://lichess.org/*`: **richiesto a runtime solo quando l'utente preme «Carica le mie partite da Lichess» o «Analizza questa partita»**; invia solo il nome utente Lichess scritto dall'utente o l'ID della partita, per scaricare partite terminate. Revocabile dall'utente.
 - `wasm-unsafe-eval` (CSP): necessario per eseguire Stockfish in WebAssembly.

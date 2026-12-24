@@ -1,6 +1,6 @@
 # Privacy policy – AfterMate
 
-**Last updated:** 22 December 2026
+**Last updated:** 24 December 2026
 
 **In short:** AfterMate runs entirely on your device. The developer **does not receive, collect or sell any personal data**: no accounts, no servers, no analytics, no ads. The data the extension saves stays in your browser and you control it.
 
@@ -13,12 +13,13 @@
 Saved only in your browser’s `chrome.storage.local`, never sent to any server of ours:
 - the **chess.com username** (and, if you use it, Lichess) you type, and your **preferences** (language, speed, engine, board theme, game source selector, state of the quick start and of the version already seen);
 - **analyses already computed** and **downloaded months of games** (rotating cache: at most 15 analyses and 12 months, within a few MB);
-- **statistics of the games you analyzed** (accuracy, mistakes, openings, endgames), **training exercises** and day streaks, and your saved **repertoire**.
+- **statistics of the games you analyzed** (accuracy, mistakes, openings, endgames), **training exercises** and day streaks, and your saved **repertoire**;
+- the current or just finished **game against the computer** (moves, colour and level): only one is kept, and a new one replaces it.
 
 **Retention:** until you delete them (see “Your rights”) or remove the extension; caches empty themselves beyond the limits above.
 
 ## The chess.com page you have open
-The content script only reads the game ID and the players’ names from the URL and the page, to pre-fill fields, and looks for a “game over” element (class names only) to know that the game has ended. It does not read or transmit moves, messages or other content.
+The content script only reads the game ID and the players’ names from the URL and the page, to pre-fill fields, and looks for a “game over” element (class names only) to know that the game has ended. The same check, together with the page address, tells whether there is a game that is not over yet: in that case the AfterMate computer opponent does not move. It does not read or transmit moves, messages or other content.
 
 ## Network communication and recipients
 - **chess.com:** the extension only calls the public API (`https://api.chess.com/pub/…`) to download the public profile, statistics and games of the requested username (including an opponent you want to study). chess.com sees your IP address and the requested username, like any website.

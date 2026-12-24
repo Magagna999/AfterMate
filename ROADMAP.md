@@ -14,8 +14,11 @@ In ordine consigliato. «Io» = lo può fare Claude; «Tu» = serve una persona.
 - Tattica: 45 posizioni di forchetta, inchiodatura e infilata.
 - Finali di torri pratici (21 posizioni) e verifica di tutti i finali con le tablebase.
 
+- Gioca contro il computer (cinque livelli con Elo indicativo).
+- Revisione finale di documenti, informativa, schede dello store e contenuto del pacchetto (licenza inclusa).
+
 ## 1. Prima di pubblicare
-1. **Prova su chess.com e Lichess veri** (Tu): finora solo dati simulati. Io correggo quello che trovi.
+1. **Prova su chess.com e Lichess veri** (Tu): finora solo dati simulati. Compresa la partita contro il computer con una partita di chess.com aperta (non deve muovere) e con una finita (deve muovere). Io correggo quello che trovi.
 2. **Protezione del ramo `main`** (Tu): impostazioni del repository su GitHub.
 3. **Account sviluppatore Chrome e invio allo store** (Tu).
 

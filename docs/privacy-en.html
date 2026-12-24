@@ -7,7 +7,7 @@
 <header class="top"><a class="brand" href="en.html"><img class="wm" src="img/wordmark.png" alt="AfterMate" width="180" height="52"></a><nav><a href="en.html">Home</a><a href="privacy.html">Italiano</a></nav></header>
 <main class="doc">
 <h1>Privacy policy – AfterMate</h1>
-<p><strong>Last updated:</strong> 22 December 2026</p>
+<p><strong>Last updated:</strong> 24 December 2026</p>
 <p><strong>In short:</strong> AfterMate runs entirely on your device. The developer <strong>does not receive, collect or sell any personal data</strong>: no accounts, no servers, no analytics, no ads. The data the extension saves stays in your browser and you control it.</p>
 <h2>Who is responsible for what</h2>
 <ul>
@@ -20,11 +20,12 @@
 <ul>
 <li>the <strong>chess.com username</strong> (and, if you use it, Lichess) you type, and your <strong>preferences</strong> (language, speed, engine, board theme, game source selector, state of the quick start and of the version already seen);</li>
 <li><strong>analyses already computed</strong> and <strong>downloaded months of games</strong> (rotating cache: at most 15 analyses and 12 months, within a few MB);</li>
-<li><strong>statistics of the games you analyzed</strong> (accuracy, mistakes, openings, endgames), <strong>training exercises</strong> and day streaks, and your saved <strong>repertoire</strong>.</li>
+<li><strong>statistics of the games you analyzed</strong> (accuracy, mistakes, openings, endgames), <strong>training exercises</strong> and day streaks, and your saved <strong>repertoire</strong>;</li>
+<li>the current or just finished <strong>game against the computer</strong> (moves, colour and level): only one is kept, and a new one replaces it.</li>
 </ul>
 <p><strong>Retention:</strong> until you delete them (see “Your rights”) or remove the extension; caches empty themselves beyond the limits above.</p>
 <h2>The chess.com page you have open</h2>
-<p>The content script only reads the game ID and the players’ names from the URL and the page, to pre-fill fields, and looks for a “game over” element (class names only) to know that the game has ended. It does not read or transmit moves, messages or other content.</p>
+<p>The content script only reads the game ID and the players’ names from the URL and the page, to pre-fill fields, and looks for a “game over” element (class names only) to know that the game has ended. The same check, together with the page address, tells whether there is a game that is not over yet: in that case the AfterMate computer opponent does not move. It does not read or transmit moves, messages or other content.</p>
 <h2>Network communication and recipients</h2>
 <ul>
 <li><strong>chess.com:</strong> the extension only calls the public API (<code>https://api.chess.com/pub/…</code>) to download the public profile, statistics and games of the requested username (including an opponent you want to study). chess.com sees your IP address and the requested username, like any website.</li>

@@ -42,6 +42,10 @@ AfterMate añade un panel lateral a Chrome para mejorar en ajedrez: revisas tus 
 • Tus errores graves se convierten en ejercicios con repaso espaciado, objetivo diario y racha
 • Exporta e importa tus datos en un archivo de tu dispositivo; exporta los ejercicios para Anki
 
+**Juega contra el ordenador**
+• Cinco niveles (Elo orientativo de unos 600 a más de 2500), con el color que quieras: deshaz una jugada, abandona y analiza la partida al terminar
+• Sin pistas ni valoraciones durante la partida
+
 **Otras fuentes (opcionales)**
 • Selector chess.com | Lichess en la pestaña Partida (usuario de Lichess, lista de tus partidas, enlace de una partida) y PGN pegado: solo partidas terminadas; el permiso para lichess.org se pide solo cuando usas la función
 

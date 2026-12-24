@@ -284,3 +284,9 @@ Il proxy di questa sessione non permette di creare regole sul repository: vanno 
 ## Fase 33 – Screenshot nelle 5 lingue
 - `scripts/store-screenshots.cjs` salva le lingue diverse dall'italiano in `store/screenshots/<lingua>/`. Aspetta la fine dell'approfondimento (prima lo scatto poteva mostrare la barra ancora in corso).
 - Guardando gli scatti sono emersi e sono stati corretti: singolare/plurale nei contatori della revisione, formato delle date in es/de/fr.
+
+## Fase 34 – Partita contro il computer
+- `play.js` (logica pura) e `views/play.js` (scheda Allenati). Il motore gioca soltanto: nessuna valutazione a schermo. Usa un'istanza di Stockfish separata da quella dell'analisi.
+- Livelli 1–2: «Skill Level» 0 con profondità limitata e una quota di mosse a caso; 3–4: `UCI_Elo` (minimo 1320); 5: senza limiti. Elo stimato facendo giocare le configurazioni tra loro (60–80 partite per coppia) e contro `UCI_Elo` 1320: ~640, ~880, livello 3 ~1370 contro un nominale di 1400. Il 4 e il 5 non sono misurati.
+- Fair play: `content.js` dice se la pagina è una partita non finita (indirizzo di partita senza elemento «game over»); in quel caso il computer non muove. Copre solo la scheda attiva di chess.com; il selettore non è verificato sul sito reale.
+- Trovato con gli screenshot: la classe `.dot` delle case di destinazione si scontrava con quella delle legende e restringeva le case anche in Allenati. Ora è `.tgt`, con un controllo nel test end-to-end.
