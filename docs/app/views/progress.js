@@ -76,6 +76,11 @@ $('file-import').addEventListener('change', async (e) => {
     const b = parseBackup(await f.text());
     const cur = await chrome.storage.local.get(['st:records', 'tr:items', 'tr:days', 'rep:lines']);
     await chrome.storage.local.set(mergeBackup(cur, b));
+    // Impostazioni del backup: solo quelle che qui mancano (su un dispositivo nuovo servono, prima di tutto lo username).
+    const have = await chrome.storage.local.get(Object.keys(b.settings));
+    const add = Object.fromEntries(Object.entries(b.settings).filter(([k, v]) => v !== '' && (have[k] === undefined || have[k] === '')));
+    await chrome.storage.local.set(add);
+    if (add.me) { $('me').value = add.me; $('me').dispatchEvent(new Event('input')); $('me').dispatchEvent(new Event('change')); }
     setStatus($('data-status'), t('pr.importOk', { r: b.records.length, i: b.items.length }));
     renderProgress();
   } catch (err) { setStatus($('data-status'), t('pr.importBad'), true); logErr('import', err); }

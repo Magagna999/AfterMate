@@ -6,7 +6,7 @@ import { Chess } from '../lib/chess.js';
 import { Engine } from '../engine.js';
 import { annotatedPgn, classify as classifyImpl, evalWhite as evalWhiteImpl, refine } from '../analysis.js';
 import { fmtSecs } from '../clock.js';
-import { gameIdOf, recentGames } from '../chesscom.js';
+import { gameIdOf, isStandard, recentGames } from '../chesscom.js';
 import { t } from '../i18n.js';
 import { logErr } from '../errlog.js';
 import { recordProgress } from './progress.js';
@@ -19,7 +19,7 @@ export async function loadList() {
   setStatus($('game-status'), '');
   $('game-empty').hidden = true;
   $('game-list').innerHTML = '<div class="skel"></div>'.repeat(4);
-  try { S.games = await recentGames(me(), { months: 2, max: 40 }); }
+  try { S.games = (await recentGames(me(), { months: 2, max: 40 })).filter(isStandard); }
   catch (e) {
     $('game-list').innerHTML = ''; $('game-empty').hidden = false;
     setStatus($('game-status'), errText(e), true);
@@ -40,7 +40,7 @@ export function paintList() {
     const li = document.createElement('li');
     li.style.animationDelay = i * 25 + 'ms';
     li.innerHTML = `<span class="chip ${white ? 'w' : 'b'}"><img src="pieces/${white ? 'w' : 'b'}k.svg" width="22" height="22" alt="${t(white ? 'p.white' : 'p.black')}"></span>
-      <div class="mid"><b>${esc(opp.username)} <span class="ev">(${opp.rating})</span></b><span>${icon(TC_ICON[g.time_class] || 'clock', 12)} ${esc(g.time_class)} · ${date(g.end_time)} · ${esc(resName(mine.result))}</span></div>
+      <div class="mid"><b>${esc(opp.username)} ${opp.rating ? ` <span class="ev">(${opp.rating})</span>` : ''}</b><span>${icon(TC_ICON[g.time_class] || 'clock', 12)} ${esc(g.time_class)} · ${date(g.end_time)} · ${esc(resName(mine.result))}</span></div>
       <span class="res ${o}">${t('p.' + o)}</span>`;
     clickable(li, () => analyzeGame(g));
     ul.appendChild(li);
@@ -67,9 +67,13 @@ $('btn-current').addEventListener('click', async () => {
   const info = await pageInfo();
   if (info && info.lichessId) { analyzeLichessId(info.lichessId); return; }
   if (!info || !info.gameId) { setStatus($('game-status'), t('p.openGame')); return; }
-  const list = S.games.length ? S.games : await loadList();
-  if (!list) return;
-  const g = list.find((x) => gameIdOf(x) === info.gameId);
+  const same = (x) => gameIdOf(x) === info.gameId;
+  let g = S.games.find(same);
+  if (!g) {   // l'elenco può essere di prima che la partita finisse (o di Lichess): si riscarica
+    const list = await loadList();
+    if (!list) return;
+    g = list.find(same);
+  }
   if (!g) {
     setStatus($('game-status'), t('p.notFound'));
     return;
@@ -95,6 +99,7 @@ export const evalWhite = (i) => evalWhiteImpl(S.R, i);
 export const classify = (i) => classifyImpl(S.R, i);
 
 export async function analyzeGame(g) {
+  if (!isStandard(g)) { setStatus($('game-status'), t('src.liVariant'), true); return; }
   const my = ++S.run;
   if (S.engine) S.engine.destroy();
   S.engine = new Engine(useFull());
@@ -127,6 +132,14 @@ export async function analyzeGame(g) {
     summarize(); drawGraph(); render(); recordProgress();
     return;
   }
+  try { await runEngine(my, fens, finalOver, movetime, ckey); }
+  catch (err) {   // il motore non parte o si blocca (es. poca memoria): si dice, invece di restare «in corso»
+    logErr('motore', err);
+    if (my === S.run) { backToList(); setStatus($('game-status'), errText(err), true); }
+  }
+}
+
+async function runEngine(my, fens, finalOver, movetime, ckey) {
   // Passaggio 1: tutta la partita a tempo ridotto
   const t0 = performance.now();
   for (let i = 0; i < fens.length; i++) {
@@ -181,14 +194,17 @@ $('btn-deep').addEventListener('click', async () => {
   if (!S.R || !S.engine || !$('progress').classList.contains('done')) return;
   const i = S.R.cur, run = S.run, btn = $('btn-deep');
   if (!S.R.an[i]) return;
-  btn.disabled = true; $('deep-label').textContent = t('p.deepRun');
+  deepRunning = true; btn.disabled = true; $('deep-label').textContent = t('p.deepRun');
   try {
     const r = await S.engine.analyze(S.R.fens[i], 6000);
     if (run === S.run) (S.R.deep = S.R.deep || {})[i] = r;
   } catch (e) { logErr('analisi approfondita', e); }
+  deepRunning = false;
   $('deep-label').textContent = t('p.deep'); updateDeep(); showBest();
 });
-export const updateDeep = () => { $('btn-deep').disabled = !S.R || !S.engine || !$('progress').classList.contains('done') || !S.R.an[S.R.cur] || !!(S.R.deep && S.R.deep[S.R.cur]); };
+// un solo calcolo alla volta: cambiando mossa mentre approfondisce, il pulsante resta spento
+let deepRunning = false;
+export const updateDeep = () => { $('btn-deep').disabled = deepRunning || !S.R || !S.engine || !$('progress').classList.contains('done') || !S.R.an[S.R.cur] || !!(S.R.deep && S.R.deep[S.R.cur]); };
 $('btn-back').addEventListener('click', backToList);
 $('btn-cancel').addEventListener('click', backToList);   // annulla l'analisi in corso e torna all'elenco
 $('btn-pgn').addEventListener('click', () => {

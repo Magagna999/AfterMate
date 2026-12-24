@@ -44,6 +44,13 @@ export async function recentGames(user, { months = 3, max = 300 } = {}) {
   return out;
 }
 
+// Si analizzano solo scacchi standard dalla posizione iniziale: le varianti (Chess960, Re della collina, Tre scacchi…) e le
+// posizioni su misura darebbero valutazioni sbagliate e falserebbero statistiche ed esercizi.
+export function isStandard(g) {
+  const fen = (String(g.pgn || '').match(/\[FEN "([^"]+)"\]/) || [])[1];
+  return (!g.rules || g.rules === 'chess') && (!fen || fen.startsWith('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w'));
+}
+
 // ID numerico delle partite di chess.com; per altre fonti (Lichess, PGN incollato) null: si usa l'URL intero come chiave.
 export function gameIdOf(g) { if (!/chess\.com\//.test(g.url || '')) return null; const m = g.url.match(/(\d+)$/); return m ? m[1] : null; }
 import { computeScout } from './scouting.js';
