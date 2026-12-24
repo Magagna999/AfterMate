@@ -8,14 +8,16 @@ export class Engine {
     this.w = new Worker(chrome.runtime.getURL(full ? 'engine/stockfish-19-single.js' : 'engine/stockfish-19-lite-single.js'));
     this.listeners = new Set();
     this.w.onmessage = (e) => this.listeners.forEach((l) => l(String(e.data)));
+    this.failed = new Promise((_, reject) => { this.w.onerror = () => reject(new Error('Stockfish non disponibile')); });
+    this.failed.catch(() => {});
     this.ready = this._init();
   }
   send(c) { this.w.postMessage(c); }
   _wait(pred) {
-    return new Promise((res) => {
+    return Promise.race([this.failed, new Promise((res) => {
       const l = (line) => { const r = pred(line); if (r !== undefined) { this.listeners.delete(l); res(r); } };
       this.listeners.add(l);
-    });
+    })]);
   }
   async _init() {
     this.send('uci');
