@@ -9,6 +9,8 @@ export const DE = {
   'w.failed': 'Prüfung fehlgeschlagen, ich versuche es erneut.',
   'w.already': 'Diese Partie wurde bereits analysiert.',
   'w.watching': 'Ich beobachte die Partie: Die Analyse startet nach dem Ende von selbst.',
+  'c.loadProfile': "Profil und Statistiken werden geladen…",
+  'c.loadGames': "Letzte Partien werden geladen…",
   'c.rate': 'chess.com hat die Anfrage nach den Partien abgelehnt (Frequenzlimit). Versuche es in ein paar Minuten erneut: Profil und Wertung sind trotzdem gültig.',
   'c.fail': 'Die letzten Partien konnten nicht geladen werden ({msg}).',
   'a.best': 'Ausgezeichnet', 'a.good': 'Gut', 'a.inacc': 'Ungenauigkeit', 'a.mistake': 'Fehler', 'a.blunder': 'Patzer', 'a.top': 'Beste',

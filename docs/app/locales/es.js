@@ -9,6 +9,8 @@ export const ES = {
   'w.failed': 'La comprobación falló, lo intento de nuevo.',
   'w.already': 'Esta partida ya fue analizada.',
   'w.watching': 'Vigilando la partida: el análisis empieza solo al terminar.',
+  'c.loadProfile': "Descargando perfil y estadísticas…",
+  'c.loadGames': "Descargando las partidas recientes…",
   'c.rate': 'chess.com rechazó la solicitud de partidas (límite de frecuencia). Inténtalo en unos minutos: el perfil y el rating siguen siendo válidos.',
   'c.fail': 'No se pudieron descargar las partidas recientes ({msg}).',
   'a.best': 'Excelente', 'a.good': 'Buena', 'a.inacc': 'Imprecisión', 'a.mistake': 'Error', 'a.blunder': 'Metedura de pata', 'a.top': 'Mejor',

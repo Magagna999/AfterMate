@@ -11,6 +11,8 @@ export const IT = {
   'w.already': 'Questa partita è già stata analizzata.',
   'w.watching': 'Sorveglio la partita: l’analisi parte da sola a fine partita.',
   // --- chesscom
+  'c.loadProfile': "Scarico profilo e statistiche…",
+  'c.loadGames': "Scarico le partite recenti…",
   'c.rate': 'chess.com ha rifiutato la richiesta delle partite (limite di frequenza). Riprova tra qualche minuto: profilo e rating sono comunque validi.',
   'c.fail': 'Impossibile scaricare le partite recenti ({msg}).',
   // --- analysis
