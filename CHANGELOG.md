@@ -9,6 +9,8 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Approfondimenti: ricontrollo generale col motore. Corrette una linea di Londra che lasciava un alfiere in presa, la linea di Londra con il pedone b2 avvelenato e due linee della Scandinava, più alcune frasi. Nelle partite modello la mossa non compare più due volte.
+- Approfondimenti: tre partite modello in più (Chigorin–Steinitz 1892, Steinitz–Zukertort e Zukertort–Steinitz 1886) e due varianti in più per Est di Donna, Catalana e Réti.
 - Approfondimenti: aggiunta la Difesa Bogo-Indiana (4.Bd2, 4.Nbd2 e altre linee, con Gukesh–Ding 2024).
 - Approfondimenti: aggiunta la Difesa Moderna (4.f4, Averbakh, Monkey’s Bum e altre linee, con Kavalek–Suttles 1974).
 - Approfondimenti: aggiunta l’Apertura Réti (2...d4, 2...dxc4, doppio fianchetto e altre linee, con Gukesh–Ding 2024).

@@ -4641,13 +4641,13 @@ export const DEEPDIVES = {
        "it": "Con ...Nc6 e ...Bg4",
        "en": "With ...Nc6 and ...Bg4"
       },
-      "line": "d4 d5 Bf4 Nc6 e3 Bg4 Be2 Bxe2 Nxe2 e6",
+      "line": "d4 d5 Bf4 Nc6 Nf3 Bg4 e3 e6 Nbd2 Bd6",
       "side": "b",
-      "it": "Il Nero gioca in stile Chigorin: sviluppa rapidamente e cambia l'alfiere di donna.",
-      "en": "Black plays in Chigorin style: quick development and trading the queen's bishop.",
+      "it": "Il Nero gioca in stile Chigorin: sviluppa rapidamente e porta fuori l'alfiere di donna prima di chiudere con ...e6.",
+      "en": "Black plays in Chigorin style: quick development, getting the queen's bishop out before closing with ...e6.",
       "w": {
-       "it": "Tenere la coppia degli alfieri e spingere c4.",
-       "en": "Keep the bishop pair and push c4."
+       "it": "Completare lo sviluppo e spingere c4; l'inchiodatura si spezza con Be2 quando serve.",
+       "en": "Finish development and push c4; Be2 breaks the pin when needed."
       },
       "b": {
        "it": "...e6 e ...Bd6, poi ...e5 se possibile.",
@@ -4715,17 +4715,17 @@ export const DEEPDIVES = {
        "it": "Il pedone b2 avvelenato",
        "en": "The poisoned b2 pawn"
       },
-      "line": "d4 d5 Bf4 c5 e3 Qb6 Nc3 Qxb2 Nb5",
+      "line": "d4 d5 Bf4 c5 e3 Qb6 Nc3 Qxb2 Nxd5 cxd4 Bb5+ Bd7 Rb1 Qa3",
       "side": "w",
-      "it": "Prendere in b2 con la donna spesso sembra gratis, ma dopo Nb5 il Nero deve difendersi con precisione.",
-      "en": "Taking on b2 with the queen often looks free, but after Nb5 Black has to defend precisely.",
+      "it": "Prendere in b2 con la donna spesso sembra gratis, ma dopo Nxd5 il Nero è in grave difficoltà.",
+      "en": "Taking on b2 with the queen often looks free, but after Nxd5 Black is in serious trouble.",
       "w": {
-       "it": "Nb5 con minaccia di Nc7+ e poi Rb1.",
-       "en": "Nb5, threatening Nc7+, and then Rb1."
+       "it": "Nxd5 con la minaccia Nc7+, poi Rb1 contro la donna.",
+       "en": "Nxd5, threatening Nc7+, and then Rb1 against the queen."
       },
       "b": {
-       "it": "Non prendere in b2 senza aver calcolato Nb5.",
-       "en": "Do not take on b2 without calculating Nb5."
+       "it": "Non prendere in b2 senza aver calcolato Nxd5.",
+       "en": "Do not take on b2 without calculating Nxd5."
       },
       "x": {
        "it": "Il Nero non lasci c7 senza difesa.",
@@ -5429,13 +5429,13 @@ export const DEEPDIVES = {
        "it": "Con 8.O-O",
        "en": "With 8.O-O"
       },
-      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 O-O Nbd7 Re1 Qc7 Ne4 Be7",
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 O-O Nbd7 Re1 Qc7 Qe2 Be7",
       "side": "w",
       "it": "La linea tranquilla: sviluppo e piccola iniziativa al centro.",
       "en": "The quiet line: development and a small central initiative.",
       "w": {
-       "it": "Re1, Ne4 e spazio.",
-       "en": "Re1, Ne4 and space."
+       "it": "Re1, Qe2 e spazio al centro.",
+       "en": "Re1, Qe2 and central space."
       },
       "b": {
        "it": "...Nbd7, ...Qc7, ...Be7 e arrocco.",
@@ -5473,7 +5473,7 @@ export const DEEPDIVES = {
        "it": "Gambetto Kotrč–Mieses (4.b4)",
        "en": "Kotrč–Mieses Gambit (4.b4)"
       },
-      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 b4 Qxb4 Rb1 Qd6 Nf3 Nf6 d4 c6 Bc4 Bf5",
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 b4 Qxb4 Rb1 Qd6 Nf3 Nf6 d4 g6 Bc4 Bg7",
       "side": "b",
       "it": "Un gambetto speculativo: con gioco preciso il Nero tiene il pedone in più, ma la pratica richiede attenzione.",
       "en": "A speculative gambit: with accurate play Black keeps the extra pawn, but it takes care in practice.",
@@ -5482,15 +5482,15 @@ export const DEEPDIVES = {
        "en": "Gain time on the queen and develop."
       },
       "b": {
-       "it": "...Qd6, ...Nf6, ...c6 e ...Bf5.",
-       "en": "...Qd6, ...Nf6, ...c6 and ...Bf5."
+       "it": "...Qd6, ...Nf6, ...g6 e ...Bg7.",
+       "en": "...Qd6, ...Nf6, ...g6 and ...Bg7."
       },
       "x": {
        "it": "Il Bianco sappia che il compenso è discutibile.",
        "en": "White should know the compensation is doubtful."
       },
       "h": {
-       "it": "È attribuito a Jan Kotrč; lo giocò anche Lasker, Capablanca e Keres.",
+       "it": "È attribuito a Jan Kotrč; la giocarono anche Lasker, Capablanca e Keres.",
        "en": "It is credited to Jan Kotrč; Lasker, Capablanca and Keres have played it."
       }
      }
@@ -8117,7 +8117,8 @@ export const DEEPDIVES = {
   ],
   "sources": [
    "https://en.wikipedia.org/wiki/King%27s_Gambit",
-   "https://en.wikipedia.org/wiki/Immortal_Game"
+   "https://en.wikipedia.org/wiki/Immortal_Game",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1892"
   ],
   "models": [
    {
@@ -8150,6 +8151,59 @@ export const DEEPDIVES = {
      "45": [
       "23.Be7: scacco matto.",
       "23.Be7: checkmate."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Chigorin – Steinitz, mondiale 1892 (partita 23)",
+     "en": "Chigorin – Steinitz, 1892 world championship (game 23)"
+    },
+    "line": "e4 e5 f4 exf4 Nf3 Nf6 e5 Nh5 Be2 g6 d4 Bg7 O-O d6 Nc3 O-O Ne1 dxe5 Bxh5 gxh5 dxe5 Qxd1 Nxd1 Nc6 Bxf4 Bf5 Ne3 Be4 Nf3 Rfe8 Ng5 Bg6 Nd5 Bxe5 Nxc7 Bxc7 Bxc7 Rac8 Bg3 Nd4 c3 Ne2+ Kf2 h4 Bd6 Nd4 cxd4 Rc2+ Kg1 Ree2 Rae1 Rxg2+ Kh1 Kg7 Re8 f5 Ne6+ Kf6 Re7 Rge2 d5 Rcd2 Bb4 Rxh2+",
+    "side": "b",
+    "it": "Chigorin, sotto di una vittoria, gioca il Gambetto di Re, ottiene un pezzo in più e poi perde tutto in una mossa. Steinitz resta campione.",
+    "en": "Chigorin, one win behind, plays the King's Gambit, wins a piece and then throws it all away in a single move. Steinitz keeps the title.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1892",
+    "notes": {
+     "3": [
+      "2.f4: il Gambetto di Re. Chigorin è sotto, otto vittorie contro nove, e sceglie l'apertura più combattiva.",
+      "2.f4: the King's Gambit. Chigorin trails eight wins to nine and picks the most combative opening."
+     ],
+     "6": [
+      "3...Nf6: Steinitz sviluppa il cavallo invece di difendere subito il pedone con ...g5.",
+      "3...Nf6: Steinitz develops the knight instead of holding the pawn at once with ...g5."
+     ],
+     "17": [
+      "9.Ne1: il cavallo si ritira per riaprire la strada alla torre e all'alfiere, con l'idea Bxh5.",
+      "9.Ne1: the knight steps back to clear lines for the rook and bishop, with Bxh5 in mind."
+     ],
+     "22": [
+      "11...Qxd1: le donne escono dalla scacchiera e si va verso il finale.",
+      "11...Qxd1: the queens come off and the game heads for an ending."
+     ],
+     "44": [
+      "22...h4: ambiziosa ma imprecisa; era più forte 22...Nxg3.",
+      "22...h4: ambitious but inaccurate; 22...Nxg3 was stronger."
+     ],
+     "46": [
+      "23...Nd4: un errore. Il Bianco può prendere il cavallo e restare con un pezzo in più.",
+      "23...Nd4: a mistake. White can take the knight and stay a piece up."
+     ],
+     "48": [
+      "24...Rc2+: con un pezzo in meno, il Nero conta tutto sulle torri che entrano nel campo bianco.",
+      "24...Rc2+: a piece down, Black stakes everything on the rooks breaking in."
+     ],
+     "52": [
+      "26...Rxg2+: la seconda torre arriva in seconda traversa; serve ancora precisione dal Bianco.",
+      "26...Rxg2+: the second rook reaches the seventh rank; White still needs care."
+     ],
+     "63": [
+      "32.Bb4: uno degli errori più famosi di un mondiale. Bastava 32.Rxb7 e il Bianco doveva vincere.",
+      "32.Bb4: one of the most famous blunders in world championship play. 32.Rxb7 should have won."
+     ],
+     "64": [
+      "32...Rxh2+: il Bianco abbandona, perché dopo 33.Kg1 segue 33...Rdg2 matto.",
+      "32...Rxh2+: White resigns, since 33.Kg1 is met by 33...Rdg2 mate."
      ]
     }
    }
@@ -8915,7 +8969,8 @@ export const DEEPDIVES = {
   ],
   "sources": [
    "https://en.wikipedia.org/wiki/Vienna_Game",
-   "https://en.wikipedia.org/wiki/World_Chess_Championship_1935"
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1935",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1886"
   ],
   "models": [
    {
@@ -8940,6 +8995,59 @@ export const DEEPDIVES = {
      "81": [
       "41.b6: il Nero abbandona.",
       "41.b6 and Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Steinitz – Zukertort, mondiale 1886 (partita 20)",
+     "en": "Steinitz – Zukertort, 1886 world championship (game 20)"
+    },
+    "line": "e4 e5 Nc3 Nc6 f4 exf4 d4 d5 exd5 Qh4+ Ke2 Qe7+ Kf2 Qh4+ g3 fxg3+ Kg2 Nxd4 hxg3 Qg4 Qe1+ Be7 Bd3 Nf5 Nf3 Bd7 Bf4 f6 Ne4 Ngh6 Bxh6 Nxh6 Rxh6 gxh6 Nxf6+ Kf7 Nxg4",
+    "side": "w",
+    "it": "La partita che chiude il primo mondiale ufficiale: Steinitz porta il re in mezzo alla scacchiera, resiste e attacca, e vince in 19 mosse.",
+    "en": "The game that ended the first official world championship: Steinitz marches his king forward, holds, strikes back and wins in 19 moves.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1886",
+    "notes": {
+     "5": [
+      "3.f4: la Viennese in versione gambetto: il Bianco rinvia Nf3 e attacca il centro col pedone f.",
+      "3.f4: the Vienna Gambit: White delays Nf3 and hits the centre with the f-pawn."
+     ],
+     "8": [
+      "4...d5: Zukertort contrattacca al centro invece di proteggere il pedone.",
+      "4...d5: Zukertort counters in the centre instead of holding the pawn."
+     ],
+     "11": [
+      "6.Ke2: il re rinuncia all'arrocco. Steinitz si fidava del suo re anche al centro.",
+      "6.Ke2: the king gives up castling. Steinitz trusted his king even in the centre."
+     ],
+     "15": [
+      "8.g3: mossa audace che evita la ripetizione; la donna nera si trova più esposta del re bianco.",
+      "8.g3: a bold move that avoids repetition; Black's queen ends up more exposed than White's king."
+     ],
+     "24": [
+      "12...Nf5: imprecisa; era meglio mettere al sicuro il re con 12...Kf8.",
+      "12...Nf5: inaccurate; securing the king with 12...Kf8 was better."
+     ],
+     "30": [
+      "15...Ngh6: un altro errore, che permette al Bianco di eliminare il cavallo e scatenare la torre.",
+      "15...Ngh6: another mistake, letting White remove the knight and release the rook."
+     ],
+     "33": [
+      "17.Rxh6: la torre si sacrifica per scardinare la posizione del re.",
+      "17.Rxh6: the rook is offered to tear open Black's position."
+     ],
+     "34": [
+      "17...gxh6: l'errore decisivo; conveniva arroccare lungo e lasciare la torre in h6.",
+      "17...gxh6: the losing move; castling long was the way to go."
+     ],
+     "35": [
+      "18.Nxf6+: la forchetta colpisce il re e la donna.",
+      "18.Nxf6+: the fork hits king and queen."
+     ],
+     "37": [
+      "19.Nxg4: il Bianco ha vinto la donna, il Nero abbandona e Steinitz è il primo campione del mondo ufficiale.",
+      "19.Nxg4: White has won the queen, Black resigns and Steinitz is the first official world champion."
      ]
     }
    }
@@ -10381,7 +10489,8 @@ export const DEEPDIVES = {
   ],
   "sources": [
    "https://en.wikipedia.org/wiki/Four_Knights_Game",
-   "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"
+   "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1886"
   ],
   "models": [
    {
@@ -10410,6 +10519,55 @@ export const DEEPDIVES = {
      "94": [
       "Il Bianco abbandona.",
       "White resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Zukertort – Steinitz, mondiale 1886 (partita 11)",
+     "en": "Zukertort – Steinitz, 1886 world championship (game 11)"
+    },
+    "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O Nd5 Nxd5 exd5 e4 dxc6 exf3 Qxf3 dxc6 Bd3 Bd6 b3 Qg5 Bb2 Qxd2 Bc1 Qa5 Bf4 Be6 Rae1 Rfe8 Re3 Bd5 Bxh7+ Kxh7 Qh5+ Kg8 Rh3 f6 Qh7+ Kf7 Qh5+ Kf8 Qh8+ Kf7 Qh5+ Kf8 Qh8+ Kf7 Qh5+ Kf8 Qh8+ Kf7 Qh5+ Kf8 Qh8+ Kf7 Qh5+ Kf8 Qh8+ Kf7 Qh5+ Ke7 Re3+ Kf8 Qh8+ Bg8 Bh6 Re7 Rxe7 Kxe7 Bxg7 Qf5 Re1+ Kf7 Bh6 Qh7 Qxh7+ Bxh7 c4 a5 Be3 c5 Rd1 a4",
+    "side": "b",
+    "it": "Quattro Cavalli con sacrificio in h7: Zukertort ha scacchi a volontà ma niente di più, e Steinitz vince con il materiale in più.",
+    "en": "A Four Knights with a sacrifice on h7: Zukertort has checks at will but nothing more, and Steinitz wins with the extra material.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1886",
+    "notes": {
+     "7": [
+      "4.Bb5: la versione spagnola dei Quattro Cavalli.",
+      "4.Bb5: the Spanish version of the Four Knights."
+     ],
+     "11": [
+      "6.Nd5: il cavallo si porta al centro e invita il cambio per aprire le linee.",
+      "6.Nd5: the knight heads to the centre, inviting a trade that opens lines."
+     ],
+     "14": [
+      "7...e4: il Nero non riprende subito e attacca il cavallo f3.",
+      "7...e4: Black does not recapture at once but hits the f3 knight."
+     ],
+     "24": [
+      "12...Qxd2: il Nero prende un pedone ed è pronto a difendersi.",
+      "12...Qxd2: Black takes a pawn and gets ready to defend."
+     ],
+     "33": [
+      "17.Bxh7+: il sacrificio dell'alfiere per portare la donna sul re.",
+      "17.Bxh7+: the bishop is given up to bring the queen to the king."
+     ],
+     "39": [
+      "20.Qh7+: l'errore. Con 20.Bxd6 cxd6 21.c4 il Bianco restava in partita.",
+      "20.Qh7+: the error. 20.Bxd6 cxd6 21.c4 would have kept White in the game."
+     ],
+     "50": [
+      "25...Kf8: gli scacchi si ripetono, ma la regola della triplice ripetizione non era in vigore.",
+      "25...Kf8: the checks repeat, but the threefold repetition rule was not in force."
+     ],
+     "62": [
+      "31...Ke7: il re lascia infine il lato di re; la difesa nera ha retto.",
+      "31...Ke7: the king finally leaves the kingside; the defence has held."
+     ],
+     "84": [
+      "42...a4: il Bianco abbandona.",
+      "42...a4: White resigns."
      ]
     }
    }
@@ -11815,6 +11973,50 @@ export const DEEPDIVES = {
        "it": "Il Nero non abbia fretta con ...c5.",
        "en": "Black need not rush ...c5."
       }
+     },
+     {
+      "name": {
+       "it": "La linea con 4.Bf4",
+       "en": "The 4.Bf4 line"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 b6 Bf4 Bb7 e3 Bb4+ Nbd2 O-O",
+      "side": "b",
+      "it": "Il Bianco porta fuori l'alfiere come nel sistema di Londra prima di giocare e3: il Nero sviluppa con lo scacco in b4.",
+      "en": "White gets the bishop out as in the London System before e3; Black develops with a check on b4.",
+      "w": {
+       "it": "e3, Bd3 e arrocco, con un centro solido.",
+       "en": "e3, Bd3 and castling with a solid centre."
+      },
+      "b": {
+       "it": "...Bb4+, arrocco e poi ...d5 o ...c5.",
+       "en": "...Bb4+, castling and then ...d5 or ...c5."
+      },
+      "x": {
+       "it": "Il Nero non trascuri e4: è la casa da contendere.",
+       "en": "Black must keep an eye on e4, the key square."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 4.Bg5 e il salto in e4",
+       "en": "4.Bg5 and the jump to e4"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 b6 Bg5 Bb7 e3 h6 Bh4 Be7 Nc3 Ne4 Bxe7 Qxe7",
+      "side": "b",
+      "it": "Il Bianco inchioda il cavallo f6: con ...h6, ...Be7 e ...Ne4 il Nero scioglie l'inchiodatura e scambia i pezzi.",
+      "en": "White pins the f6 knight; with ...h6, ...Be7 and ...Ne4 Black breaks the pin and trades pieces.",
+      "w": {
+       "it": "Mantenere la pressione e spingere d5 quando è possibile.",
+       "en": "Keep up the pressure and push d5 when possible."
+      },
+      "b": {
+       "it": "Semplificare con ...Ne4 e poi ...d6 con ...Nd7.",
+       "en": "Simplify with ...Ne4, then ...d6 and ...Nd7."
+      },
+      "x": {
+       "it": "Il Nero non lasci il re al centro troppo a lungo.",
+       "en": "Black should not leave the king in the centre too long."
+      }
      }
     ]
    }
@@ -12379,6 +12581,28 @@ export const DEEPDIVES = {
        "it": "Il Nero non insista a tenere c4.",
        "en": "Do not cling to the c4 pawn."
       }
+     },
+     {
+      "name": {
+       "it": "La linea con 5...Nc6",
+       "en": "The 5...Nc6 line"
+      },
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Nc6 Qa4 Bb4+ Bd2 Nd5",
+      "side": "b",
+      "it": "Il Nero tiene d'occhio il pedone c4 sviluppando i pezzi: ...Nc6 e ...Bb4+ lo aiutano a non restare indietro.",
+      "en": "Black keeps an eye on c4 while developing: ...Nc6 and ...Bb4+ help avoid falling behind.",
+      "w": {
+       "it": "Riprendere il pedone in c4 e usare la diagonale lunga.",
+       "en": "Win back the c4 pawn and use the long diagonal."
+      },
+      "b": {
+       "it": "Lo scacco in b4 e il cavallo in d5 per cambiare pezzi.",
+       "en": "The check on b4 and the knight on d5 to trade pieces."
+      },
+      "x": {
+       "it": "Il Bianco non abbia fretta di riprendere in c4: prima lo sviluppo.",
+       "en": "White should not rush to regain c4: develop first."
+      }
      }
     ]
    },
@@ -12504,6 +12728,28 @@ export const DEEPDIVES = {
       "x": {
        "it": "Il Nero non presuma che sia un altro sistema.",
        "en": "Black should recognise the Catalan set-up."
+      }
+     },
+     {
+      "name": {
+       "it": "La risposta con ...c5 (stile Tarrasch)",
+       "en": "The ...c5 reply (Tarrasch style)"
+      },
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 c5 cxd5 Nxd5 Nf3 Nc6 O-O Be7",
+      "side": "b",
+      "it": "Il Nero colpisce subito il centro con ...c5: la partita somiglia a una Tarrasch con l'alfiere bianco in g2.",
+      "en": "Black hits the centre at once with ...c5: the game resembles a Tarrasch with the white bishop on g2.",
+      "w": {
+       "it": "Sfruttare la diagonale lunga contro d5 e b7.",
+       "en": "Use the long diagonal against d5 and b7."
+      },
+      "b": {
+       "it": "Sviluppo rapido e cambi in c6 o d4 al momento giusto.",
+       "en": "Develop quickly and exchange on c6 or d4 at the right time."
+      },
+      "x": {
+       "it": "Il Nero non dimentichi la pressione sulla grande diagonale.",
+       "en": "Black should not forget the pressure on the long diagonal."
       }
      }
     ]
@@ -12838,6 +13084,50 @@ export const DEEPDIVES = {
       "x": {
        "it": "Il Nero non abbia fretta di aprire la posizione.",
        "en": "Black need not rush to open the position."
+      }
+     },
+     {
+      "name": {
+       "it": "L'Attacco Est-indiano",
+       "en": "The King's Indian Attack"
+      },
+      "line": "Nf3 Nf6 g3 g6 Bg2 Bg7 O-O O-O d3 d5 Nbd2 c5 e4",
+      "side": "w",
+      "it": "Il Bianco gioca la struttura dell'Est-indiana a colori invertiti: prima lo sviluppo, poi la spinta e4.",
+      "en": "White plays the King's Indian set-up with colours reversed: develop first, then push e4.",
+      "w": {
+       "it": "e4, e5 quando è possibile e attacco sul re.",
+       "en": "e4, then e5 when possible and a kingside attack."
+      },
+      "b": {
+       "it": "...c5, ...Nc6 e spazio sull'ala di donna.",
+       "en": "...c5, ...Nc6 and space on the queenside."
+      },
+      "x": {
+       "it": "Il Nero non sottovaluti la spinta e5.",
+       "en": "Black should not underestimate the e5 push."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 1...c5: la simmetrica",
+       "en": "1...c5: the symmetrical set-up"
+      },
+      "line": "Nf3 c5 c4 Nc6 g3 g6 Bg2 Bg7 O-O e6 Nc3 Nge7",
+      "side": "w",
+      "it": "Quando il Nero risponde con ...c5 la Réti si incrocia con l'Inglese simmetrica: conta chi spinge per primo al centro.",
+      "en": "When Black answers ...c5 the Réti merges with the Symmetrical English: what matters is who breaks in the centre first.",
+      "w": {
+       "it": "Preparare d4 con e3 o la spinta b4.",
+       "en": "Prepare d4 with e3, or push b4."
+      },
+      "b": {
+       "it": "...e6, ...Nge7 e la rottura ...d5.",
+       "en": "...e6, ...Nge7 and the ...d5 break."
+      },
+      "x": {
+       "it": "Il Bianco non lasci che ...d5 arrivi senza resistenza.",
+       "en": "White should not let ...d5 happen unopposed."
       }
      }
     ]

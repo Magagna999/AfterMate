@@ -9,6 +9,7 @@ import { DEEPDIVES } from '../extension/data/deepdives.js';
 import { DEEPNOTES } from '../extension/data/deepnotes.js';
 import { Chess } from '../extension/lib/chess.js';
 import { supportUrl } from '../extension/config.js';
+import { noteText } from '../extension/movenote.js';
 
 /** Indirizzo della scheda sul Chrome Web Store: vuoto finché non è pubblicata (il pulsante dice «In arrivo»). */
 export const STORE_URL = '';
@@ -134,7 +135,7 @@ function deep(lang, key) {
   };
   const model = (x) => {
     const ex = lineEx(x.line, x.side);
-    ex.why = ex.san.map((_, i) => x.notes[i + 1]?.[lang === 'it' ? 0 : 1] || '');
+    ex.why = ex.san.map((_, i) => noteText(x.notes[i + 1]?.[lang === 'it' ? 0 : 1] || '', i + 1));
     const list = `<ul class="whys">${ex.why.map((w, i) => (w ? `<li><b>${Math.floor(i / 2) + 1}${i % 2 ? '...' : '.'}${esc(ex.san[i])}</b> ${esc(w)}</li>` : '')).join('')}</ul>`;
     return exercise(x.name[lang], ex, `<p>${esc(x[lang])}</p>${list}<p class="small">${t.models[1]} <a href="${x.source}">Wikipedia</a> (CC BY-SA 4.0).</p>`);
   };
