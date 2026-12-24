@@ -52,7 +52,7 @@ Motore *completo* (opzionale, non nel repository; `npm run fetch-engine` ne veri
 | `stockfish-19-single.js` | `8071dee87312f74805a859de933e1a1ef465579ab1a51fbd597388cdce9d444d` |
 | `stockfish-19-single.wasm` | `991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740` |
 
-## Approfondimenti sulle aperture (`extension/data/deepdives.js`, `extension/data/deepnotes.js`, `extension/data/findmove.js`)
+## Approfondimenti sulle aperture (`extension/data/deepdives.js`, `extension/data/deepnotes.js`, `extension/data/findmove.js`, `extension/data/traps.js`)
 I testi dell'approfondimento non sono coperti dalla licenza GPL-3.0 del codice e non possono essere riutilizzati senza consenso.
 
 Le mosse delle partite modello e le notizie storiche riportano fatti tratti da pagine di [Wikipedia](https://en.wikipedia.org) (CC BY-SA 4.0), riscritti con parole nostre; le pagine sono elencate accanto al testo.

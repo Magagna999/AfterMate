@@ -99,6 +99,11 @@ export function findItems(list, models, me, family, lang = 'it', now = Date.now(
   return puzzleItems(list.map((p) => ({ ...p, kind: `find${p.game}` })), me, family, lang, now, (p) => `${models[p.game].name[lang]}. ${p[lang]}`);
 }
 
+// Esercizi «punisci l'errore» (data/traps.js): un esercizio per ogni mossa di chi si esercita.
+export function trapItems(list, me, family, lang = 'it', now = Date.now()) {
+  return list.flatMap((x, k) => puzzleItems(x.pos.map((p) => ({ ...p, kind: `trap${k}` })), me, family, lang, now, () => `${x.name[lang === 'it' ? 'it' : 'en']}. ${x[lang === 'it' ? 'it' : 'en']}`));
+}
+
 // Esercizi «trova la mossa» da una partita celebre (data/games.js): posizioni già verificate dal motore, spiegazione in `note`.
 export function gameItems(g, lang = 'it', now = Date.now()) {
   const who = (w) => (w ? g.white : g.black);
