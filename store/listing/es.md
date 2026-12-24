@@ -31,7 +31,7 @@ AfterMate añade un panel lateral a Chrome para mejorar en ajedrez: revisas tus 
 • Base de datos abierta de Lichess incluida (3865 aperturas y variantes), también sin conexión
 • Búsqueda por nombre o código ECO, vista previa de la posición, guías breves de 30 aperturas con nivel y línea principal (en 5 idiomas)
 • Lecciones de 30 aperturas: jugadas clave con tablero, trampas, qué hacer si el rival se desvía; en la revisión, dónde la partida sale de la teoría
-• Profundizaciones sobre la Italiana, la Española, la Siciliana, la Caro-Kann, el Gambito de Dama, la Francesa, el Sistema Londres, la India de Rey, la Escandinava, la Escocesa, la Eslava, la Nimzoindia, la Grünfeld, la Inglesa, el Gambito de Rey, la Pirc, la Vienesa, la Apertura de Alfil, la Petrov, la Philidor, los Cuatro Caballos, la Alekhine, la Holandesa y la Benoni: planes de ambos bandos, errores a evitar y el porqué de cada jugada (en inglés e italiano)
+• Profundizaciones sobre la Italiana, la Española, la Siciliana, la Caro-Kann, el Gambito de Dama, la Francesa, el Sistema Londres, la India de Rey, la Escandinava, la Escocesa, la Eslava, la Nimzoindia, la Grünfeld, la Inglesa, el Gambito de Rey, la Pirc, la Vienesa, la Apertura de Alfil, la Petrov, la Philidor, los Cuatro Caballos, la Alekhine, la Holandesa, la Benoni y la India de Dama: planes de ambos bandos, errores a evitar y el porqué de cada jugada (en inglés e italiano)
 • Puzles de cada apertura (jugadas clave y golpes tácticos), con repaso espaciado
 • «Aprender esta línea»: la línea se convierte en ejercicios de repaso
 • Partidas famosas (18), patrones de mate (27), finales clásicos, táctica y medio juego, por nivel, con ejercicios; jugadas y posiciones de Wikipedia (CC BY-SA 4.0) y puzles de Lichess (CC0)
