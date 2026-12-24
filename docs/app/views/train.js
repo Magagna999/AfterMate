@@ -19,6 +19,7 @@ export async function trainHome(msg = '') {
   if (!$('play').hidden) return;   // si sta giocando contro il computer
   $('play-open').hidden = false;
   const every = await loadItems();
+  if (!$('play').hidden) return;
   if (kind && !every.some((x) => kindOf(x) === kind)) kind = '';
   const all = kind ? every.filter((x) => kindOf(x) === kind) : every, due = pickDue(all, me(), Date.now(), 1000), today5 = pickDaily(all, me(), Date.now(), DAILY_GOAL);
   $('train-empty').hidden = every.length > 0; $('train-play').hidden = true;
@@ -32,6 +33,7 @@ export async function trainHome(msg = '') {
   const chips = present.length > 1 ? `<div class="gchips" id="t-kinds">${['', ...present].map((k) => `<button type="button" class="gchip gf${kind === k ? ' on' : ''}" data-kind="${k}" aria-pressed="${kind === k}">${t(k ? 'tr.k.' + k : 'tr.k.all')} (${k ? every.filter((x) => kindOf(x) === k).length : every.length})</button>`).join('')}</div>` : '';
   const learned = all.filter((x) => x.box >= 3).length;
   const days = await loadDays(), st = streak(days), today = days[dayKey(Date.now())] || 0;
+  if (!$('play').hidden) return;   // la partita col computer è stata aperta mentre si leggeva l'archivio
   const goal = `<div class="goal"><div class="goalhead"><b>${icon('flame', 16)} ${t(st === 0 ? 'tr.streak0' : st === 1 ? 'tr.streak1' : 'tr.streak', { n: st })}</b><span>${t('tr.today', { n: Math.min(today, DAILY_GOAL), g: DAILY_GOAL })}</span></div><div class="gbar"><i style="width:${Math.min(100, Math.round((today / DAILY_GOAL) * 100))}%"></i></div></div>`;
   out.innerHTML = (msg ? `<div class="callout">${icon('info', 18)}<p>${esc(msg)}</p></div>` : '') + goal + chips + `<div class="tstats"><div class="tile"><b>${due.length}</b><span>${t('tr.due')}</span></div><div class="tile"><b>${all.length}</b><span>${t('tr.total')}</span></div><div class="tile"><b>${learned}</b><span>${t('tr.mastered')}</span></div></div>`
     + (due.length ? `<button id="t-start" class="btn primary block"><span>${t('tr.start')}</span></button>` : `<div class="callout study"><img src="mascots/study-s.jpg" alt="" width="56" height="56"><p>${t('tr.none')}</p></div>`);

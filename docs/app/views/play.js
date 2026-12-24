@@ -71,7 +71,8 @@ function draw() {
 }
 
 function click(sq) {
-  if (busy || over() || !myTurn() || promo) return;
+  if (busy || over() || !myTurn()) return;
+  if (promo) { promo = null; sel = null; draw(); return; }   // un tocco sulla scacchiera annulla la scelta del pezzo
   if (sel && sel !== sq) {
     const found = chess.moves({ square: sel, verbose: true }).filter((m) => m.to === sq);
     if (found.length > 1) { promo = { from: sel, to: sq }; draw(); $('play-promo').querySelector('button')?.focus(); return; }
@@ -100,7 +101,7 @@ async function reply() {
     if (blocked) return;
     const level = levelOf(G.level), started = Date.now();
     let uci = randomMove(chess, level);
-    if (!uci) { engine = engine || new Engine(); uci = await engine.bestMove(chess.fen(), level); }
+    if (!uci) { engine = engine || new Engine(false, 16); uci = await engine.bestMove(chess.fen(), level); }   // poca memoria: per giocare basta
     await new Promise((r) => setTimeout(r, Math.max(0, 450 - (Date.now() - started))));   // una pausa: la mossa istantanea disorienta
     if (my !== run) return;
     chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });

@@ -8,8 +8,11 @@ import { LICHESS_ORIGIN } from '../lichess.js';
 export async function initIntro() {
   const VER = chrome.runtime.getManifest().version;
   $('ver').textContent = 'AfterMate ' + VER;
-  // nella web app non c'è una scheda di chess.com accanto: il terzo passo cambia
-  if (globalThis.AFTERMATE_WEB) document.querySelector('[data-i18n="ob.s3"]').textContent = t('ob.s3web');
+  // nella web app non c'è una scheda di chess.com accanto né i permessi di Chrome: due testi cambiano
+  if (globalThis.AFTERMATE_WEB) {
+    document.querySelector('[data-i18n="ob.s3"]').textContent = t('ob.s3web');
+    document.querySelector('[data-i18n="src.liNote"]').textContent = t('src.liNoteWeb');   // qui non c'è un permesso di Chrome
+  }
   $('link-privacy').href = $('ob-privacy').href = privacyUrl(getLang());
   if (supportUrl()) { $('link-support').href = supportUrl(); $('link-support').hidden = false; }   // donazione volontaria: nessuna funzione dipende da essa
   const ob = $('onboard');

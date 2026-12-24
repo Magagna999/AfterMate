@@ -27,7 +27,11 @@ export async function pageInfo() {
   const lid = tab && /^https:\/\/lichess\.org\//.test(tab.url || '') ? parseLichessId(tab.url) : null;
   if (lid) return { url: tab.url, players: [], lichessId: lid };
   if (!tab || !/^https:\/\/www\.chess\.com\//.test(tab.url || '')) return null;
-  try { return await chrome.tabs.sendMessage(tab.id, { type: 'getPageInfo' }); } catch (e) { logErr('content script', e); return { url: tab.url, players: [] }; }
+  try { return await chrome.tabs.sendMessage(tab.id, { type: 'getPageInfo' }); } catch (e) {
+    // Scheda aperta prima di installare o ricaricare l'estensione: lo script di pagina non c'è. Nel dubbio una pagina di partita vale come «in corso».
+    logErr('content script', e);
+    return { url: tab.url, players: [], inGame: /^\/(?:[a-z]{2}(?:-[a-zA-Z]{2})?\/)?(game|live|daily)\//.test(new URL(tab.url).pathname) };
+  }
 }
 export const me = () => $('me').value.trim();
 // Da che parte gioco in questa partita? Le partite di altre fonti portano meColor; per le altre si confronta l'username chess.com.
