@@ -21,6 +21,12 @@ Salvati solo nel `chrome.storage.local` del tuo browser, mai inviati a nessun se
 ## Pagina chess.com aperta
 Lo script di contenuto legge solo l’ID della partita e i nomi dei giocatori dall’URL e dalla pagina, per precompilare i campi, e cerca la comparsa di un elemento «game over» (solo nomi di classe) per sapere che la partita è finita. Con lo stesso controllo, e con l’indirizzo della pagina, capisce se c’è una partita non ancora finita: in quel caso il computer di AfterMate non muove. Non legge né trasmette mosse, messaggi o altri contenuti.
 
+## Web app (versione per telefono)
+La web app è la stessa AfterMate aperta nel browser (`https://magagna999.github.io/AfterMate/app/`). Valgono le stesse regole, con queste differenze:
+- i dati stanno nell’archivio del browser per quel sito (IndexedDB), sul tuo dispositivo; si cancellano con «Elimina tutti i dati» o cancellando i dati del sito dal browser;
+- i file sono serviti da **GitHub Pages**: come ogni sito, GitHub vede il tuo indirizzo IP (vedi la sua informativa). Dopo il primo avvio una copia resta sul dispositivo per funzionare senza rete;
+- non legge pagine di altri siti. Per Lichess non c’è un permesso di Chrome: il contatto avviene solo quando premi il relativo pulsante.
+
 ## Comunicazioni di rete e destinatari
 - **chess.com:** l’estensione chiama solo le API pubbliche (`https://api.chess.com/pub/…`) per scaricare profilo, statistiche e partite pubbliche dell’username richiesto (anche di un avversario che vuoi studiare). chess.com vede il tuo indirizzo IP e l’username richiesto, come ogni sito.
 - **Lichess (facoltativo):** solo se usi «Carica le mie partite da Lichess» (invia il nome utente Lichess che hai scritto) o «Analizza questa partita» da link o scheda lichess.org (invia l’ID della partita). Chrome chiede il permesso la prima volta, al clic, e puoi revocarlo dal riquadro Lichess della scheda Partita. Si leggono solo partite **terminate**. Non vengono inviati username di chess.com, posizioni o altri dati.

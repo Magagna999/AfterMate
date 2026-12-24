@@ -17,6 +17,8 @@ In ordine consigliato. «Io» = lo può fare Claude; «Tu» = serve una persona.
 - Gioca contro il computer (cinque livelli con Elo indicativo).
 - Revisione finale di documenti, informativa, schede dello store e contenuto del pacchetto (licenza inclusa).
 
+- Web app per telefono (`/app/`).
+
 ## 1. Prima di pubblicare
 1. **Prova su chess.com e Lichess veri** (Tu): finora solo dati simulati. Compresa la partita contro il computer con una partita di chess.com aperta (non deve muovere) e con una finita (deve muovere). Io correggo quello che trovi.
 2. **Protezione del ramo `main`** (Tu): impostazioni del repository su GitHub.
@@ -26,4 +28,5 @@ In ordine consigliato. «Io» = lo può fare Claude; «Tu» = serve una persona.
 4. **Rilettura dei testi** (Tu): un giocatore forte per i contenuti, un madrelingua per le traduzioni.
 
 ## 3. Più avanti
-5. **Firefox** (Io): richiede di adattare il pannello laterale.
+5. **App per il Play Store** (Io + Tu): impacchettare la web app; serve un account Google Play.
+6. **Firefox** (Io): richiede di adattare il pannello laterale.

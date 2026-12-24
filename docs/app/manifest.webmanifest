@@ -1,0 +1,17 @@
+{
+  "name": "AfterMate – Analisi e scouting scacchi",
+  "short_name": "AfterMate",
+  "description": "Analisi con Stockfish delle partite finite, scouting, allenamento e partite contro il computer.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0d2e",
+  "theme_color": "#0d0d2e",
+  "icons": [
+    { "src": "web-icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "web-icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "web-icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

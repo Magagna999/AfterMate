@@ -26,6 +26,13 @@
 <p><strong>Conservazione:</strong> fino a quando li cancelli tu (vedi «I tuoi diritti») o rimuovi l’estensione; le cache si svuotano da sole oltre i limiti indicati.</p>
 <h2>Pagina chess.com aperta</h2>
 <p>Lo script di contenuto legge solo l’ID della partita e i nomi dei giocatori dall’URL e dalla pagina, per precompilare i campi, e cerca la comparsa di un elemento «game over» (solo nomi di classe) per sapere che la partita è finita. Con lo stesso controllo, e con l’indirizzo della pagina, capisce se c’è una partita non ancora finita: in quel caso il computer di AfterMate non muove. Non legge né trasmette mosse, messaggi o altri contenuti.</p>
+<h2>Web app (versione per telefono)</h2>
+<p>La web app è la stessa AfterMate aperta nel browser (<code>https://magagna999.github.io/AfterMate/app/</code>). Valgono le stesse regole, con queste differenze:</p>
+<ul>
+<li>i dati stanno nell’archivio del browser per quel sito (IndexedDB), sul tuo dispositivo; si cancellano con «Elimina tutti i dati» o cancellando i dati del sito dal browser;</li>
+<li>i file sono serviti da <strong>GitHub Pages</strong>: come ogni sito, GitHub vede il tuo indirizzo IP (vedi la sua informativa). Dopo il primo avvio una copia resta sul dispositivo per funzionare senza rete;</li>
+<li>non legge pagine di altri siti. Per Lichess non c’è un permesso di Chrome: il contatto avviene solo quando premi il relativo pulsante.</li>
+</ul>
 <h2>Comunicazioni di rete e destinatari</h2>
 <ul>
 <li><strong>chess.com:</strong> l’estensione chiama solo le API pubbliche (<code>https://api.chess.com/pub/…</code>) per scaricare profilo, statistiche e partite pubbliche dell’username richiesto (anche di un avversario che vuoi studiare). chess.com vede il tuo indirizzo IP e l’username richiesto, come ogni sito.</li>

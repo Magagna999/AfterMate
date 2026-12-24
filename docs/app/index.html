@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>AfterMate</title>
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self' https://api.chess.com https://lichess.org">
+<meta name="aftermate-version" content="1.1.0">
+<meta name="theme-color" content="#0d0d2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="web-icons/192.png">
+<script src="shim.js"></script>
+<link rel="stylesheet" href="sidepanel.css">
+<link rel="stylesheet" href="web.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <div><h1><img class="wordmark" src="icons/wordmark.png" alt="AfterMate" width="166" height="48"></h1><small data-i18n="h.tag">Analisi e scouting per chess.com</small></div>
+  </div>
+  <button id="btn-settings" class="icon-btn gear" aria-label="Settings" data-i18n-aria="st.title" aria-pressed="false"><span data-icon="gear"></span></button>
+  <label class="account">
+    <span id="me-avatar" class="avatar-slot"></span>
+    <input id="me" placeholder="Il tuo username chess.com" data-i18n-ph="h.me" autocomplete="off" spellcheck="false" aria-label="Il tuo username chess.com" data-i18n-aria="h.me">
+  </label>
+</header>
+<div class="tabbar">
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="game" role="tab"><span data-icon="chart"></span><span data-i18n="h.tabGame">Analisi partita</span></button>
+    <button class="tab" data-tab="scout" role="tab"><span data-icon="target"></span><span data-i18n="h.tabOpp">Avversario</span></button>
+    <button class="tab" data-tab="progress" role="tab"><span data-icon="trend"></span><span data-i18n="h.tabProg">Progressi</span></button>
+    <button class="tab" data-tab="train" role="tab"><span data-icon="bulb"></span><span data-i18n="h.tabTrain">Allenati</span></button>
+    <button class="tab" data-tab="openings" role="tab"><span data-icon="book"></span><span data-i18n="h.tabOpen">Aperture</span></button>
+  </nav>
+</div>
+
+<div id="onboard" class="onboard" role="dialog" aria-modal="true" aria-labelledby="ob-title" hidden>
+  <div class="obcard">
+    <img class="mascot art" src="mascots/teach.jpg" alt="" width="96" height="96">
+    <h2 id="ob-title" data-i18n="ob.title">Benvenuto in AfterMate</h2>
+    <p class="muted" data-i18n="ob.sub">Tre passi per iniziare:</p>
+    <ol class="obsteps"><li data-i18n="ob.s1"></li><li data-i18n="ob.s2"></li><li data-i18n="ob.s3"></li></ol>
+    <p class="muted small" data-i18n="ob.note"></p>
+    <p class="muted small"><span data-i18n="ob.priv"></span> <a id="ob-privacy" href="#" target="_blank" rel="noopener noreferrer" data-i18n="st.privacy">Informativa sulla privacy</a></p>
+    <button id="ob-go" type="button" class="btn primary block"><span data-i18n="ob.go">Ho capito</span></button>
+  </div>
+</div>
+
+<main>
+  <section id="tab-game">
+    <div id="whatsnew" class="callout wn" hidden><span data-icon="info"></span><div><b data-i18n="wn.title"></b>
+      <ul><li data-i18n="wn.1"></li><li data-i18n="wn.2"></li><li data-i18n="wn.3"></li></ul>
+      <button id="wn-close" type="button" class="link"><span data-i18n="wn.close">Chiudi</span></button></div></div>
+    <div class="srcsw" role="group" data-i18n-aria="src.swAria" aria-label="Da dove prendere le partite">
+      <button type="button" data-src="chess" class="on" aria-pressed="true">chess.com</button>
+      <button type="button" data-src="lichess" aria-pressed="false">Lichess</button>
+    </div>
+    <div class="toolbar">
+      <button id="btn-current" class="btn primary"><span data-icon="chart"></span><span data-i18n="h.current">Analizza partita aperta</span></button>
+      <button id="btn-refresh" class="btn"><span data-icon="refresh"></span><span data-i18n="h.mine">Le mie partite</span></button>
+    </div>
+    <div id="li-box" class="card" hidden>
+      <label class="fld"><span data-i18n="src.liUser">Il tuo utente Lichess</span>
+        <input id="lichess-user" autocomplete="off" spellcheck="false" maxlength="30" aria-label="Lichess"></label>
+      <div class="row"><button id="btn-lichess-games" class="btn primary"><span data-i18n="src.liLoad">Carica le mie partite da Lichess</span></button></div>
+      <hr>
+      <label class="fld"><span data-i18n="src.liLinkLabel">Link di una partita Lichess (terminata)</span>
+        <input id="lichess-link" autocomplete="off" spellcheck="false" placeholder="https://lichess.org/AbCdEfGh" aria-label="Link Lichess"></label>
+      <div class="row"><button id="btn-lichess-link" class="btn"><span data-i18n="src.liLinkGo">Analizza questa partita</span></button>
+        <button id="btn-lichess-revoke" class="link" hidden><span data-i18n="src.liRevoke">Revoca il permesso per Lichess</span></button></div>
+      <p class="muted" data-i18n="src.liNote"></p>
+    </div>
+    <div id="watch" class="watch" hidden><i></i><span id="watch-text"></span></div>
+    <div class="callout"><span data-icon="info"></span><p data-i18n-html="h.callout">Il motore analizza solo partite <b>già terminate</b>: nessun aiuto durante le partite in corso.</p></div>
+    <details class="diag" id="more-src"><summary><span data-icon="download"></span><span data-i18n="src.h">Altre fonti</span></summary>
+      <label class="fld"><span data-i18n="src.pgnLabel">Incolla un PGN (solo partite terminate)</span>
+        <textarea id="pgn-in" rows="5" spellcheck="false" placeholder="[White &quot;…&quot;] 1. e4 e5 …" aria-label="PGN"></textarea></label>
+      <div class="row"><button id="btn-pgn-go" class="btn"><span data-i18n="src.pgnGo">Analizza PGN</span></button></div>
+    </details>
+    <div id="game-status" class="status" role="status"></div>
+    <ul id="game-list" class="glist"></ul>
+    <div id="game-empty" class="empty">
+      <span class="mwrap"><img class="mascot art" src="mascots/study.jpg" alt="" width="120" height="120"><span class="mbadge"><span data-icon="chart"></span></span></span>
+      <h2 data-i18n="h.emptyT">Rivedi le tue partite</h2>
+      <p data-i18n="h.emptyP">Inserisci il tuo username e scegli una partita terminata: otterrai le mosse migliori, gli errori e le tattiche.</p>
+    </div>
+
+    <div id="review" hidden>
+      <button id="btn-back" class="link"><span data-icon="prev"></span><span data-i18n="h.all">Tutte le partite</span></button>
+      <button id="peek" class="peek" hidden aria-live="off"><span id="peek-ply"></span><span id="peek-best"></span><b id="peek-ev"></b></button>
+      <div id="review-head" class="players"></div>
+      <div id="rv-opening" class="rvopen"></div>
+      <div class="progress" id="progress"><div class="track"><div id="bar"></div></div><span id="prog-label"></span><button id="btn-cancel" class="link" data-i18n="p.cancel">Annulla</button></div>
+      <div id="acc" class="acc"></div>
+      <div id="graph" class="graph card" role="button" tabindex="0" aria-label="Clicca sul grafico per saltare a una posizione" data-i18n-aria="h.graph"></div>
+
+      <div class="boardcard">
+        <div id="strip-top" class="strip"></div>
+        <div class="boardwrap">
+          <div id="evalbar"><div id="evalfill"></div><span id="evaltxt"></span></div>
+          <div id="boardbox"><div id="board"></div><svg id="arrows" viewBox="0 0 8 8"></svg></div>
+        </div>
+        <div id="strip-bot" class="strip"></div>
+        <div class="controls">
+          <button id="first" class="icon-btn" aria-label="Inizio" data-i18n-aria="h.first"><span data-icon="first"></span></button>
+          <button id="prev" class="icon-btn" aria-label="Mossa precedente" data-i18n-aria="h.prev"><span data-icon="prev"></span></button>
+          <span id="ply-label"></span>
+          <button id="next" class="icon-btn" aria-label="Mossa successiva" data-i18n-aria="h.next"><span data-icon="next"></span></button>
+          <button id="last" class="icon-btn" aria-label="Fine" data-i18n-aria="h.last"><span data-icon="last"></span></button>
+        </div>
+        <div id="pos-info" class="posinfo"></div>
+        <div class="legend"><i style="background:var(--arrow-1)"></i><span data-i18n="h.l1">1ª</span> <i style="background:var(--arrow-2)"></i><span data-i18n="h.l2">2ª</span> <i style="background:var(--arrow-3)"></i><span data-i18n="h.l3">3ª</span> <i style="background:var(--c-blunder)"></i><span data-i18n="h.lp">giocata (se errore)</span> <span class="kbd">← →</span></div>
+      </div>
+
+      <h3 class="sec" data-i18n="h.best">Mosse migliori</h3>
+      <ol id="best" class="best"></ol>
+      <button id="btn-deep" class="btn block" disabled><span data-icon="target"></span><span id="deep-label" data-i18n="p.deep">Approfondisci questa posizione</span></button>
+
+
+      <h3 class="sec" data-i18n="h.notation">Notazione</h3>
+      <div id="moves" class="moves card"></div>
+
+      <div id="timecard"></div>
+      <div id="brilliants"></div>
+      <h3 class="sec" data-i18n="h.errors">Errori principali</h3>
+      <ul id="mistakes" class="mlist"></ul>
+
+      <div class="actions">
+      <button id="btn-share" class="btn act" disabled><span data-icon="link"></span><span data-i18n="sh.btn">Immagine da condividere</span></button>
+      <button id="btn-lichess" class="btn act" disabled><span data-icon="link"></span><span data-i18n="li.btn">Apri su Lichess</span></button>
+      <button id="btn-pgn" class="btn act" disabled><span data-icon="download"></span><span data-i18n="h.pgn">Esporta PGN annotato</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-scout" hidden>
+    <div class="searchbar">
+      <span data-icon="user"></span>
+      <input id="opp" placeholder="Username avversario" data-i18n-ph="h.opp" autocomplete="off" spellcheck="false" aria-label="Username avversario" data-i18n-aria="h.opp">
+      <button id="btn-scout" class="btn primary" data-i18n="h.scout">Analizza</button>
+    </div>
+    <button id="btn-detect" class="link"><span data-icon="target"></span><span data-i18n="h.detect">Rileva l'avversario dalla pagina aperta</span></button>
+    <div id="scout-status" class="status" role="status"></div>
+    <div id="scout-empty" class="empty">
+      <span class="mwrap"><img class="mascot art" src="mascots/teach.jpg" alt="" width="120" height="120"><span class="mbadge"><span data-icon="target"></span></span></span>
+      <h2 data-i18n="h.scoutT">Studia chi hai di fronte</h2>
+      <p data-i18n="h.scoutP">Profilo, rating, aperture preferite, punti deboli e consigli per prepararti, dai dati pubblici di chess.com.</p>
+    </div>
+    <div id="scout-out"></div>
+  </section>
+
+  <section id="tab-progress" hidden>
+    <div id="prog-empty" class="empty">
+      <span class="mwrap"><img class="mascot art" src="mascots/victory.jpg" alt="" width="120" height="120"><span class="mbadge"><span data-icon="trend"></span></span></span>
+      <h2 data-i18n="pr.emptyT">I tuoi progressi nel tempo</h2>
+      <p data-i18n="pr.emptyP"></p>
+    </div>
+    <div id="prog-out"></div>
+    <div class="datarow">
+      <button id="btn-export" class="link"><span data-i18n="pr.export">Esporta dati</span></button>
+      <button id="btn-import" class="link"><span data-i18n="pr.import">Importa dati</span></button>
+      <input type="file" id="file-import" accept="application/json,.json" hidden>
+    </div>
+    <div id="data-status" class="status" role="status"></div>
+  </section>
+
+  <section id="tab-openings" hidden>
+    <div class="srcsw" id="study-sw" role="group" data-i18n-aria="st.swAria" aria-label="Studio">
+      <button type="button" data-study="openings" class="on" aria-pressed="true" data-i18n="st.swOp">Aperture</button>
+      <button type="button" data-study="games" aria-pressed="false" data-i18n="st.swGm">Partite celebri</button>
+      <button type="button" data-study="mates" aria-pressed="false" data-i18n="st.swMt">Matti</button>
+      <button type="button" data-study="endings" aria-pressed="false" data-i18n="st.swEg">Finali</button>
+      <button type="button" data-study="tactics" aria-pressed="false" data-i18n="st.swTc">Tattica</button>
+      <button type="button" data-study="strategy" aria-pressed="false" data-i18n="st.swSg">Mediogioco</button>
+    </div>
+    <div id="study-strategy" hidden><div id="sg-out" aria-live="polite"></div></div>
+    <div id="study-tactics" hidden><div id="tc-out" aria-live="polite"></div></div>
+    <div id="study-endings" hidden><div id="eg-out" aria-live="polite"></div></div>
+    <div id="study-mates" hidden><div id="mt-out" aria-live="polite"></div></div>
+    <div id="study-games" hidden><div id="gm-out" aria-live="polite"></div></div>
+    <div id="study-openings">
+    <div class="searchbar"><span data-icon="search"></span>
+      <input id="op-q" type="search" autocomplete="off" spellcheck="false" placeholder="Cerca (es. Najdorf, B90)" data-i18n-ph="op.ph" aria-label="Cerca un'apertura" data-i18n-aria="op.search"></div>
+    <div id="op-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="tab-train" hidden>
+    <div id="train-empty" class="empty">
+      <span class="mwrap"><img class="mascot art" src="mascots/study.jpg" alt="" width="120" height="120"><span class="mbadge"><span data-icon="bulb"></span></span></span>
+      <h2 data-i18n="tr.emptyT">Allenati sui tuoi errori</h2>
+      <p data-i18n="tr.emptyP"></p>
+      <button type="button" id="train-go" class="btn primary"><span data-i18n="tr.goGame">Vai alle partite</span></button>
+    </div>
+    <div id="train-home"></div>
+    <div id="train-play" hidden>
+      <div class="tbar"><i id="tbar"></i></div>
+      <div class="tprompt"><span class="dotc" id="tdot"></span><div><b id="tfind"></b><span id="tctx"></span></div></div>
+      <div class="boardcard">
+        <div id="tboardbox"><div id="tboard"></div><svg id="tarrows" viewBox="0 0 8 8"></svg></div>
+        <div id="tfeed" class="tfeed" hidden></div>
+        <div class="trow"><button id="t-show" class="btn"><span data-i18n="tr.show">Mostra la soluzione</span></button><button id="t-next" class="btn primary" hidden><span data-i18n="tr.next">Prossimo</span></button></div>
+      </div>
+      <button id="t-quit" class="link"><span data-i18n="tr.quit">Esci</span></button>
+    </div>
+    <button type="button" id="play-open" class="btn block"><span data-i18n="pl.open">Gioca contro il computer</span></button>
+    <div id="play" hidden>
+      <button type="button" id="play-back" class="link"><span data-icon="prev"></span><span data-i18n="h.tabTrain">Allenati</span></button>
+      <div id="play-setup" class="card">
+        <h2 class="sec" data-i18n="pl.open">Gioca contro il computer</h2>
+        <div class="srcsw" id="play-color" role="group" data-i18n-aria="pl.color" aria-label="Con quale colore giochi">
+          <button type="button" data-color="w" class="on" aria-pressed="true" data-i18n="p.white">Bianco</button>
+          <button type="button" data-color="b" aria-pressed="false" data-i18n="p.black">Nero</button>
+          <button type="button" data-color="r" aria-pressed="false" data-i18n="pl.random">A caso</button>
+        </div>
+        <label class="fld"><span data-i18n="pl.level">Livello</span><select id="play-level"></select></label>
+        <p class="muted small" data-i18n="pl.eloNote"></p>
+        <p class="muted small" data-i18n="pl.note"></p>
+        <button type="button" id="play-start" class="btn primary block"><span data-i18n="pl.start">Inizia la partita</span></button>
+      </div>
+      <div id="play-game" hidden>
+        <div id="play-status" class="status" role="status"></div>
+        <div class="boardcard">
+          <div id="pboardbox"><div id="pboard"></div></div>
+          <div id="play-promo" class="row" role="group" data-i18n-aria="pl.promo" aria-label="Scegli il pezzo" hidden>
+            <button type="button" class="btn" data-promo="q" data-i18n="pc.q"></button><button type="button" class="btn" data-promo="r" data-i18n="pc.r"></button>
+            <button type="button" class="btn" data-promo="b" data-i18n="pc.b"></button><button type="button" class="btn" data-promo="n" data-i18n="pc.n"></button>
+          </div>
+          <p id="play-moves" class="opmoves"></p>
+        </div>
+        <button type="button" id="play-retry" class="btn block" hidden><span data-i18n="pl.retry">Riprova</span></button>
+        <button type="button" id="play-analyze" class="btn primary block" hidden><span data-i18n="pl.analyze">Analizza la partita</span></button>
+        <div class="row"><button type="button" id="play-undo" class="btn"><span data-i18n="pl.undo">Annulla mossa</span></button>
+          <button type="button" id="play-resign" class="btn"><span data-i18n="pl.resign">Abbandona</span></button>
+          <button type="button" id="play-new" class="btn"><span data-i18n="pl.new">Nuova partita</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-settings" hidden>
+    <h2 class="sec" data-i18n="st.title">Impostazioni</h2>
+    <div class="card setcard">
+      <div class="setrow"><span data-i18n="st.lang">Lingua</span><select id="lang"  aria-label="Language" title="Language / Lingua"><option value="it">IT</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option><option value="fr">FR</option></select></div>
+      <div class="setrow"><span data-i18n="st.board">Scacchiera</span><div class="themes" id="themes" role="group" aria-label="Board theme"><button data-b="green" title="Green"></button><button data-b="brown" title="Brown"></button><button data-b="blue" title="Blue"></button><button data-b="slate" title="Slate"></button></div></div>
+      <div class="setrow"><label class="select" title="Tempo di analisi per posizione" data-i18n-title="h.speedT"><span data-i18n="h.speed">Velocità</span>
+        <select id="speed"><option value="250" data-i18n="h.fast">Veloce</option><option value="450" selected data-i18n="h.normal">Normale</option><option value="1000" data-i18n="h.deep">Profonda</option></select>
+      </label></div>
+      <div class="setrow"><label class="select" id="engine-sel" hidden title="Stockfish completo: analisi più forte ma più lenta e più memoria" data-i18n-title="h.engineT"><span data-i18n="h.engine">Motore</span>
+      <select id="engine-kind"><option value="lite" data-i18n="h.engLite">Lite (veloce)</option><option value="full" data-i18n="h.engFull">Completo (più forte)</option></select>
+    </label></div>
+      <div class="setrow"><label class="switch" title="Quando la partita aperta termina, l'analisi parte da sola" data-i18n-title="h.autoT">
+      <input type="checkbox" id="auto" checked><span class="sw"></span><span class="swl" data-i18n="h.auto">Analisi automatica a fine partita</span>
+    </label></div>
+      <div class="setrow"><label class="switch" title="Se non stai guardando il pannello, mostra un segno sull'icona quando l'analisi è finita" data-i18n-title="h.notifyT">
+      <input type="checkbox" id="notify" checked><span class="sw"></span><span class="swl" data-i18n="h.notify">Segnala sull'icona a fine analisi</span>
+    </label></div>
+    </div>
+    <div class="setlinks">
+      <a id="link-feedback" class="link" href="https://github.com/Magagna999/AfterMate/issues/new/choose" target="_blank" rel="noopener noreferrer"><span data-i18n="st.feedback">Segnala un problema o suggerisci un’idea</span></a>
+      <button id="btn-tour" type="button" class="link"><span data-i18n="st.tour">Rivedi la guida iniziale</span></button>
+      <a id="link-privacy" class="link" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="st.privacy">Informativa sulla privacy</span></a>
+      <button id="btn-wipe" type="button" class="link danger"><span data-i18n="st.wipe">Elimina tutti i dati</span></button>
+      <a id="link-support" class="link" href="#" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="st.support">Offrimi un caffè</span></a>
+      <small id="ver" class="muted"></small>
+    </div>
+  <details class="diag"><summary><span data-icon="info"></span><span data-i18n="st.keys">Scorciatoie da tastiera</span></summary>
+    <ul class="keys"><li data-i18n="st.k1"></li><li data-i18n="st.k2"></li><li data-i18n="st.k3"></li><li data-i18n="st.k4"></li><li data-i18n="st.k5"></li></ul>
+  </details>
+  <details class="diag"><summary><span data-icon="info"></span><span data-i18n="h.diag">Diagnostica</span></summary>
+    <p class="muted" data-i18n="h.diagP">Se qualcosa non funziona, esegui la diagnostica e copia il rapporto.</p>
+    <p class="muted small" data-i18n="h.diagWarn"></p>
+    <div class="row"><button id="btn-diag" class="btn" data-i18n="h.diagRun">Esegui diagnostica</button><button id="btn-copy" class="btn" disabled><span data-icon="copy"></span><span data-i18n="h.copy">Copia</span></button></div>
+    <pre id="diag-out"></pre>
+  </details>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -145,7 +145,8 @@
    "Home",
    "Aperture",
    "Schermate"
-  ]
+  ],
+  "web": "Usala sul telefono"
  },
  "en": {
   "pill": "Chrome extension · free · open source",
@@ -293,6 +294,7 @@
    "Home",
    "Openings",
    "Screenshots"
-  ]
+  ],
+  "web": "Use it on your phone"
  }
 }

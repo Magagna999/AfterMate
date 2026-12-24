@@ -99,6 +99,13 @@ Intestazione che scorre via con la pagina (resta fissa solo la barra delle sched
 Messaggi d'errore chiari (utente inesistente, troppe richieste, server o rete non raggiungibili), campo username evidenziato alla prima
 apertura, elenchi e scacchiera di allenamento usabili da tastiera, contrasti verificati a livello AA in tema chiaro e scuro.
 
+## Web app (telefono)
+`https://magagna999.github.io/AfterMate/app/` è la stessa AfterMate nel browser del telefono: su Android, dal menu di Chrome, **Installa app** (o «Aggiungi a schermata Home»). Dopo il primo avvio funziona anche senza rete, tranne il download delle partite. I dati restano sul telefono e **non** si sincronizzano con l'estensione: per spostarli usa Esporta / Importa dati.
+
+Rispetto all'estensione mancano le funzioni che richiedono una scheda di chess.com accanto: «Analizza partita aperta», rilevamento dell'avversario, analisi automatica e Diagnostica. Anche il blocco del computer durante una partita di chess.com non c'è. Non è ancora stata provata su un telefono vero.
+
+Si genera da `extension/` più `web/` con `node scripts/build-web.mjs` (cartella `docs/app/`, da non modificare a mano; un test controlla che sia aggiornata).
+
 ## Fair play
 L'analisi con motore è volutamente limitata alle **partite già terminate** (lette dall'archivio pubblico): durante una
 partita in corso l'aiuto di un engine è vietato dal regolamento di chess.com. Lo scouting usa solo dati pubblici.
