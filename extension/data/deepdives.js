@@ -11563,5 +11563,339 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Queen's Indian Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5 Ne5 Nfd7"
+   },
+   {
+    "white": false,
+    "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O Nc3 Ne4 Qc2 Nxc3 Qxc3"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Controllare e4 da lontano",
+       "en": "Controlling e4 from afar"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 b6",
+      "side": "b",
+      "it": "Il Nero non occupa il centro con i pedoni: controlla e4 e d5 con i pezzi.",
+      "en": "Black does not occupy the centre with pawns but controls e4 and d5 with pieces.",
+      "w": {
+       "it": "Fianchetto g3, o a3 per fermare ...Bb4.",
+       "en": "A g3 fianchetto, or a3 to stop ...Bb4."
+      },
+      "b": {
+       "it": "...b6, ...Bb7 o ...Ba6 e poi ...d5 o ...c5.",
+       "en": "...b6, ...Bb7 or ...Ba6, then ...d5 or ...c5."
+      },
+      "x": {
+       "it": "Il Nero non perda di vista la casa e4.",
+       "en": "Black must not lose sight of e4."
+      },
+      "h": {
+       "it": "È la «sorella» della Nimzo-Indiana: il Bianco la incontra con 3.Nf3.",
+       "en": "It is the sister of the Nimzo-Indian, met with 3.Nf3."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La linea principale 4.g3",
+     "en": "The main line 4.g3"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea moderna con 4...Ba6",
+       "en": "The modern 4...Ba6 line"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5 Ne5 Nfd7",
+      "side": "b",
+      "it": "Lo scacco attira l'alfiere bianco in c3, dove blocca la colonna.",
+      "en": "The check lures White's bishop to c3, where it blocks the c-file.",
+      "w": {
+       "it": "Ne5 e poi e4 per guadagnare spazio.",
+       "en": "Ne5 then e4 for space."
+      },
+      "b": {
+       "it": "...Ba6, ...Bb4+, ...c6, ...d5 e ...Nfd7.",
+       "en": "...Ba6, ...Bb4+, ...c6, ...d5 and ...Nfd7."
+      },
+      "x": {
+       "it": "Il Bianco non giochi 6.Nbd2: perde materiale.",
+       "en": "White must not play 6.Nbd2: it loses material."
+      },
+      "h": {
+       "it": "Divenne la linea principale negli anni Ottanta.",
+       "en": "It became the main line in the 1980s."
+      }
+     },
+     {
+      "name": {
+       "it": "La classica con 4...Bb7",
+       "en": "The classical 4...Bb7"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O Nc3 Ne4 Qc2 Nxc3 Qxc3",
+      "side": "b",
+      "it": "Linee note per la loro tendenza alla patta.",
+      "en": "Lines well known for their drawish tendency.",
+      "w": {
+       "it": "Qc2 e Qxc3 con un piccolo vantaggio.",
+       "en": "Qc2 and Qxc3 with a small edge."
+      },
+      "b": {
+       "it": "...Be7, ...O-O, ...Ne4 e ...c5 o ...f5.",
+       "en": "...Be7, ...O-O, ...Ne4 and ...c5 or ...f5."
+      },
+      "x": {
+       "it": "Il Bianco non abbia fretta: il Nero non ha debolezze.",
+       "en": "White should be patient: Black has no weaknesses."
+      },
+      "h": {
+       "it": "Fu la più giocata dagli anni Cinquanta agli anni Ottanta.",
+       "en": "The most played line from the 1950s to the 1980s."
+      }
+     },
+     {
+      "name": {
+       "it": "Il sacrificio 7.d5",
+       "en": "The 7.d5 pawn sacrifice"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O d5 exd5 Nh4",
+      "side": "w",
+      "it": "Il Bianco offre un pedone per l'iniziativa.",
+      "en": "White offers a pawn for the initiative.",
+      "w": {
+       "it": "Nh4 e Nf5 o recupero del pedone.",
+       "en": "Nh4, aiming at Nf5 or regaining the pawn."
+      },
+      "b": {
+       "it": "...exd5 e difesa precisa.",
+       "en": "...exd5 and accurate defence."
+      },
+      "x": {
+       "it": "Il Nero stia attento alla casa f5.",
+       "en": "Black must watch the f5 square."
+      },
+      "h": {
+       "it": "L'idea è di Arturo Pomar, rilanciata da Polugaevsky.",
+       "en": "Introduced by Arturo Pomar, revived by Polugaevsky."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante 5.Qc2",
+       "en": "The 5.Qc2 line"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 Qc2 Bb7 Bg2 c5 d5 exd5",
+      "side": "w",
+      "it": "La donna sostiene c4 e prepara il sacrificio d5.",
+      "en": "The queen supports c4 and prepares the d5 sacrifice.",
+      "w": {
+       "it": "Qc2, Bg2 e d5.",
+       "en": "Qc2, Bg2 and d5."
+      },
+      "b": {
+       "it": "...Bb7 e ...c5.",
+       "en": "...Bb7 and ...c5."
+      },
+      "x": {
+       "it": "Il Nero deve conoscere bene il gambetto.",
+       "en": "Black needs to know the gambit well."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 4...Bb4+",
+       "en": "The 4...Bb4+ line"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb4+ Bd2 Bxd2+ Qxd2 Bb7 Bg2 O-O",
+      "side": "b",
+      "it": "Il Nero cambia subito l'alfiere di case scure.",
+      "en": "Black trades the dark-squared bishop at once.",
+      "w": {
+       "it": "Piccolo vantaggio di spazio.",
+       "en": "A small space advantage."
+      },
+      "b": {
+       "it": "...Bb4+, ...Bxd2+ e sviluppo.",
+       "en": "...Bb4+, ...Bxd2+ and development."
+      },
+      "x": {
+       "it": "Tende a lasciare il Nero un po' passivo.",
+       "en": "It tends to leave Black a bit passive."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altre quarte mosse",
+     "en": "Other fourth moves"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La variante Petrosian (4.a3)",
+       "en": "The Petrosian Variation (4.a3)"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 b6 a3 Bb7 Nc3 d5 cxd5 Nxd5",
+      "side": "w",
+      "it": "Il Bianco evita l'inchiodatura e prepara un grande centro.",
+      "en": "White avoids the pin and prepares a big centre.",
+      "w": {
+       "it": "Nc3 ed e4.",
+       "en": "Nc3 and e4."
+      },
+      "b": {
+       "it": "...Bb7 e ...d5 contro e4.",
+       "en": "...Bb7 and ...d5 against e4."
+      },
+      "x": {
+       "it": "Il Nero non lasci al Bianco un centro libero.",
+       "en": "Black must not give White a free centre."
+      },
+      "h": {
+       "it": "Porta il nome di Tigran Petrosian.",
+       "en": "Named after Tigran Petrosian."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 4.Nc3 Bb4",
+       "en": "With 4.Nc3 Bb4"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb4 Bg5 Bb7 e3 h6 Bh4 Bxc3+ bxc3 d6",
+      "side": "b",
+      "it": "Posizione simile alla Nimzo: il Nero cambia in c3.",
+      "en": "A Nimzo-like position: Black takes on c3.",
+      "w": {
+       "it": "Bg5 e gioco sulla colonna b.",
+       "en": "Bg5 and b-file play."
+      },
+      "b": {
+       "it": "...Bb7, ...h6, ...Bxc3+ e ...d6.",
+       "en": "...Bb7, ...h6, ...Bxc3+ and ...d6."
+      },
+      "x": {
+       "it": "Il Nero non si lasci schiacciare dalla coppia degli alfieri.",
+       "en": "Black must not let White's bishops dominate."
+      }
+     },
+     {
+      "name": {
+       "it": "Il sistema con 4.e3",
+       "en": "The 4.e3 system"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 b6 e3 Bb7 Bd3 d5 O-O Bd6",
+      "side": "w",
+      "it": "Uno sviluppo solido e tranquillo.",
+      "en": "A solid and quiet way to develop.",
+      "w": {
+       "it": "e3, Bd3 e O-O.",
+       "en": "e3, Bd3 and O-O."
+      },
+      "b": {
+       "it": "...Bb7, ...d5 e ...Bd6.",
+       "en": "...Bb7, ...d5 and ...Bd6."
+      },
+      "x": {
+       "it": "Il Nero non abbia fretta con ...c5.",
+       "en": "Black need not rush ...c5."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Il nome viene dal fianchetto di donna contro il pedone di donna.",
+    "en": "The name comes from the queenside fianchetto against the queen's pawn."
+   },
+   {
+    "it": "Il Nero cerca il controllo del centro in stile ipermoderno.",
+    "en": "Black controls the centre in hypermodern style."
+   },
+   {
+    "it": "4...Bb7 dominò dagli anni Cinquanta finché 4...Ba6 divenne di moda negli anni Ottanta.",
+    "en": "4...Bb7 ruled from the 1950s until 4...Ba6 became fashionable in the 1980s."
+   },
+   {
+    "it": "Grandi maestri come Beliavsky, Topalov e Carlsen hanno poi provato 5.Qc2.",
+    "en": "Grandmasters such as Beliavsky, Topalov and Carlsen later played 5.Qc2."
+   },
+   {
+    "it": "Fu ripetutamente in campo nel mondiale Karpov–Kasparov del 1986.",
+    "en": "It appeared repeatedly in the 1986 Karpov–Kasparov match."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Queen%27s_Indian_Defense",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1986"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Kasparov – Karpov, mondiale 1986 (partita 18)",
+     "en": "Kasparov – Karpov, 1986 World Championship (game 18)"
+    },
+    "line": "d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb4 Bg5 Bb7 e3 h6 Bh4 Bxc3+ bxc3 d6 Nd2 g5 Bg3 Qe7 a4 a5 h4 Rg8 hxg5 hxg5 Qb3 Na6 Rb1 Kf8 Qd1 Bc6 Rh2 Kg7 c5 bxc5 Bb5 Nb8 dxc5 d5 Be5 Kf8 Rh6 Ne8 Qh5 f6 Rh7 Ng7 Qf3 Kf7 Qh5+ Kf8 Qf3 Kf7 Rh6 Ne8 e4 g4 Qf4 Bxb5 Rxb5 Nd7 Bxc7 Nxc5 Qe3 Nxe4 Nxe4 dxe4 Bxa5 f5 Bb4 Qd7 Qd4 Ra7 Rh7+ Ng7 a5 Kg6 Qxd7 Rxd7 Rh4 Rgd8 c4 Rd1+ Ke2 Rc1 a6 Rc2+ Ke1 Ra2 Rb6 Rd3 c5 Ra1+ Ke2 Ra2+ Ke1 g3 fxg3 Rxg3 Kf1 Rgxg2 Be1 Rgc2 c6 Ra1 Rh3 f4 Rb4 Kf5 Rb5+ e5 Ra5 Rd1 a7 e3",
+    "side": "b",
+    "it": "Karpov vince con il Nero un lungo finale.",
+    "en": "Karpov wins a long ending with Black.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1986",
+    "notes": {
+     "8": [
+      "4...Bb4: inchioda c3.",
+      "4...Bb4: pinning c3."
+     ],
+     "14": [
+      "7...Bxc3+: il Nero cambia e rovina la struttura.",
+      "7...Bxc3+: Black trades and damages the structure."
+     ],
+     "116": [
+      "58...e3: il Bianco abbandona.",
+      "58...e3: White resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Kasparov – Karpov, mondiale 1986 (partita 24)",
+     "en": "Kasparov – Karpov, 1986 World Championship (game 24)"
+    },
+    "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Bb4+ Bd2 a5 O-O O-O Bg5 Be7 Qc2 h6 Bxf6 Bxf6 Nc3 g6 Rad1 d6 h4 h5 e4 Nd7 e5 Bg7 d5 Nxe5 Nxe5 Bxe5 dxe6 Bxg2 exf7+ Kxf7 Kxg2 Bxc3 Qxc3 Qf6 Qxf6+ Kxf6 a4 Rae8 Rfe1 Rxe1 Rxe1 Rd8 Rd1 c6 Kf3 Ke5 Ke3 Rf8 f3 Rh8 Re1 Rb8 Kd3+ Kf6 Re4 d5 cxd5 cxd5 Re2 b5 Kd4 bxa4 Kxd5 Rb3 Ke4 Rb4+ Kd5 Rb5+ Kd4 Rb4+ Kd5 Rb3 Ke4",
+    "side": "w",
+    "it": "L'ultima partita del match: patta dopo un finale di torri.",
+    "en": "The last game of the match: a draw in a rook ending.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1986",
+    "notes": {
+     "8": [
+      "4...Bb7: la classica.",
+      "4...Bb7: the classical choice."
+     ],
+     "31": [
+      "16.d5: la spinta al centro.",
+      "16.d5: the central push."
+     ],
+     "81": [
+      "41.Ke4: patta.",
+      "41.Ke4: drawn."
+     ]
+    }
+   }
+  ]
  }
 };
