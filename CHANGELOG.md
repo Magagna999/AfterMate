@@ -3,12 +3,15 @@
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le date sono quelle di sviluppo.
 
 ## [1.1.0] – dicembre 2026
+### Aggiunto
+- **Gioca contro il computer** (scheda Allenati): cinque livelli da circa 600 a oltre 2500 Elo indicativi, colore a scelta, annulla mossa, abbandona, partita salvata e analisi a fine partita. Nessun suggerimento durante il gioco; il computer non muove se nella scheda attiva c’è una partita di chess.com non finita.
 ### Corretto
 - Il progetto si chiama **AfterMate** (prima ChessKing): nome, icone, schermate, sito e documentazione. Repository e sito ora si chiamano `AfterMate`; formato dei backup invariato.
 - Aperture: approfondimento interattivo sulla Spagnola (nell’app e sul sito, con scacchiere da giocare, trappole e puzzle), «Le più famose» e suddivisione per livello.
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Corretto: nella scacchiera di Allenati le case di destinazione erano disegnate male (restringevano la casa).
 - Corretti: «Approfondisci questa posizione» bloccato cambiando partita; due partite aperte in rapida successione potevano mescolarsi; la scheda Aperture non riprovava dopo un caricamento fallito (e ora carica i dati in parallelo).
 - Sito: l’elenco delle aperture negli approfondimenti è compatto, richiudibile, in ordine alfabetico e con i nomi nella lingua della pagina.
 - Sito: indice in cima a ogni approfondimento; la sezione finale ora si chiama «Le mosse chiave dell’apertura».

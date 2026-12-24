@@ -47,6 +47,18 @@ export class Engine {
     this.listeners.delete(l);
     return Object.keys(lines).sort((a, b) => a - b).map((k) => lines[k]);
   }
+  // Una sola mossa per la partita contro il computer (usare un motore dedicato: cambia le opzioni UCI).
+  // Con `elo` la forza è limitata da Stockfish (UCI_Elo, minimo 1320); altrimenti vale «Skill Level».
+  async bestMove(fen, { skill = 20, elo, depth, movetime = 500 } = {}) {
+    await this.ready;
+    this.send('setoption name MultiPV value 1');
+    this.send('setoption name UCI_LimitStrength value ' + !!elo);
+    if (elo) this.send('setoption name UCI_Elo value ' + elo);
+    this.send('setoption name Skill Level value ' + skill);
+    this.send('position fen ' + fen);
+    this.send(depth ? 'go depth ' + depth : 'go movetime ' + movetime);
+    return this._wait((l) => (l.startsWith('bestmove') ? l.split(' ')[1] : undefined));
+  }
   stop() { this.send('stop'); }
   destroy() { this.w.terminate(); }
 }

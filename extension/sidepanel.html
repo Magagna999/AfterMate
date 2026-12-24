@@ -197,6 +197,38 @@
       </div>
       <button id="t-quit" class="link"><span data-i18n="tr.quit">Esci</span></button>
     </div>
+    <button type="button" id="play-open" class="btn block"><span data-i18n="pl.open">Gioca contro il computer</span></button>
+    <div id="play" hidden>
+      <button type="button" id="play-back" class="link"><span data-icon="prev"></span><span data-i18n="h.tabTrain">Allenati</span></button>
+      <div id="play-setup" class="card">
+        <h2 class="sec" data-i18n="pl.open">Gioca contro il computer</h2>
+        <div class="srcsw" id="play-color" role="group" data-i18n-aria="pl.color" aria-label="Con quale colore giochi">
+          <button type="button" data-color="w" class="on" aria-pressed="true" data-i18n="p.white">Bianco</button>
+          <button type="button" data-color="b" aria-pressed="false" data-i18n="p.black">Nero</button>
+          <button type="button" data-color="r" aria-pressed="false" data-i18n="pl.random">A caso</button>
+        </div>
+        <label class="fld"><span data-i18n="pl.level">Livello</span><select id="play-level"></select></label>
+        <p class="muted small" data-i18n="pl.eloNote"></p>
+        <p class="muted small" data-i18n="pl.note"></p>
+        <button type="button" id="play-start" class="btn primary block"><span data-i18n="pl.start">Inizia la partita</span></button>
+      </div>
+      <div id="play-game" hidden>
+        <div id="play-status" class="status" role="status"></div>
+        <div class="boardcard">
+          <div id="pboardbox"><div id="pboard"></div></div>
+          <div id="play-promo" class="row" role="group" data-i18n-aria="pl.promo" aria-label="Scegli il pezzo" hidden>
+            <button type="button" class="btn" data-promo="q" data-i18n="pc.q"></button><button type="button" class="btn" data-promo="r" data-i18n="pc.r"></button>
+            <button type="button" class="btn" data-promo="b" data-i18n="pc.b"></button><button type="button" class="btn" data-promo="n" data-i18n="pc.n"></button>
+          </div>
+          <p id="play-moves" class="opmoves"></p>
+        </div>
+        <button type="button" id="play-retry" class="btn block" hidden><span data-i18n="pl.retry">Riprova</span></button>
+        <button type="button" id="play-analyze" class="btn primary block" hidden><span data-i18n="pl.analyze">Analizza la partita</span></button>
+        <div class="row"><button type="button" id="play-undo" class="btn"><span data-i18n="pl.undo">Annulla mossa</span></button>
+          <button type="button" id="play-resign" class="btn"><span data-i18n="pl.resign">Abbandona</span></button>
+          <button type="button" id="play-new" class="btn"><span data-i18n="pl.new">Nuova partita</span></button></div>
+      </div>
+    </div>
   </section>
 
   <section id="tab-settings" hidden>

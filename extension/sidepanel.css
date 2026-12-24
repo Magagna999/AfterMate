@@ -149,12 +149,12 @@ details.card[open]>summary{margin-bottom:10px}
 #evalbar{position:relative;width:20px;flex:none;border-radius:6px;overflow:hidden;background:#222;border:1px solid var(--border-strong)}
 #evalfill{position:absolute;left:0;right:0;bottom:0;height:50%;background:#f0f0ea;transition:height .3s ease}
 #evaltxt{position:absolute;left:0;right:0;font-size:9px;font-weight:700;text-align:center;top:3px;color:#aaa;mix-blend-mode:difference}
-#boardbox,#tboardbox{position:relative;flex:1;aspect-ratio:1;min-width:0}
-#board,#tboard{display:grid;grid-template-columns:repeat(8,1fr);width:100%;height:100%;border-radius:8px;overflow:hidden}
-#board>div,#tboard>div{position:relative;container-type:size}
-#board .l,#tboard .l{background:var(--sq-l)}#board .d,#tboard .d{background:var(--sq-d)}
-#board .hl,#tboard .hl{background:var(--sq-hl)!important}
-#board img,#tboard img{position:absolute;inset:0;width:100%;height:100%;z-index:1;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+#boardbox,:is(#tboardbox,#pboardbox){position:relative;flex:1;aspect-ratio:1;min-width:0}
+#board,:is(#tboard,#pboard){display:grid;grid-template-columns:repeat(8,1fr);width:100%;height:100%;border-radius:8px;overflow:hidden}
+#board>div,:is(#tboard,#pboard)>div{position:relative;container-type:size}
+#board .l,:is(#tboard,#pboard) .l{background:var(--sq-l)}#board .d,:is(#tboard,#pboard) .d{background:var(--sq-d)}
+#board .hl,:is(#tboard,#pboard) .hl{background:var(--sq-hl)!important}
+#board img,:is(#tboard,#pboard) img{position:absolute;inset:0;width:100%;height:100%;z-index:1;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
 .co{position:absolute;font-size:9px;font-weight:700;line-height:1;z-index:0;opacity:.85;pointer-events:none}
 .l .co{color:var(--sq-d)}.d .co{color:var(--sq-l)}
 .co.r{top:2px;left:2px}.co.f{bottom:2px;right:3px}
@@ -341,8 +341,8 @@ body{background:
 @keyframes ringin{from{opacity:.2}to{opacity:1}}
 .ring b{font-size:18px;letter-spacing:-.02em}
 /* Scacchiera */
-#boardbox,#tboardbox{filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
-#board,#tboard{border-radius:10px;box-shadow:0 0 0 3px color-mix(in srgb,var(--text) 10%,transparent)}
+#boardbox,:is(#tboardbox,#pboardbox){filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+#board,:is(#tboard,#pboard){border-radius:10px;box-shadow:0 0 0 3px color-mix(in srgb,var(--text) 10%,transparent)}
 #evalbar{border-radius:8px;box-shadow:inset 0 0 8px rgba(0,0,0,.45)}
 #board .hl{box-shadow:inset 0 0 0 100px color-mix(in srgb,var(--sq-hl) 100%,transparent)}
 #board img{transition:transform .15s}
@@ -381,11 +381,11 @@ body{background:
 #btn-reset{margin:8px auto 0;display:flex}
 
 /* Allenamento */
-#tboard>div{cursor:pointer}
-#tboard .sel{box-shadow:inset 0 0 0 3px var(--accent-2)!important}
-#tboard .dot::after{content:"";position:absolute;left:35%;top:35%;width:30%;height:30%;border-radius:50%;background:rgba(20,20,60,.35);z-index:2}
-#tboard .okmv{background:color-mix(in srgb,var(--c-best) 60%,var(--sq-l))!important}
-#tboard .badmv{background:color-mix(in srgb,var(--c-blunder) 60%,var(--sq-l))!important}
+:is(#tboard,#pboard)>div{cursor:pointer}
+:is(#tboard,#pboard) .sel{box-shadow:inset 0 0 0 3px var(--accent-2)!important}
+:is(#tboard,#pboard) .tgt::after{content:"";position:absolute;left:35%;top:35%;width:30%;height:30%;border-radius:50%;background:rgba(20,20,60,.35);z-index:2}
+:is(#tboard,#pboard) .okmv{background:color-mix(in srgb,var(--c-best) 60%,var(--sq-l))!important}
+:is(#tboard,#pboard) .badmv{background:color-mix(in srgb,var(--c-blunder) 60%,var(--sq-l))!important}
 #tarrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .tstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
 .tprompt{display:flex;gap:10px;align-items:center;margin:0 0 10px}
@@ -410,7 +410,7 @@ body{background:
 .mini{display:grid;grid-template-columns:repeat(8,1fr);width:min(220px,100%);aspect-ratio:1;margin:8px auto 2px;border-radius:8px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.3)}
 .mini>div{position:relative}.mini .l{background:var(--sq-l)}.mini .d{background:var(--sq-d)}.mini .hl{background:var(--sq-hl)!important}
 .mini img{position:absolute;inset:0;width:100%;height:100%}
-#tboard>div:focus-visible{outline:3px solid var(--accent-2);outline-offset:-3px;border-radius:0;z-index:5}
+:is(#tboard,#pboard)>div:focus-visible{outline:3px solid var(--accent-2);outline-offset:-3px;border-radius:0;z-index:5}
 .datarow { display: flex; gap: 14px; justify-content: center; margin: 14px 0 4px; }
 
 .gear{position:absolute;top:10px;right:12px;width:30px;height:30px}
@@ -502,7 +502,7 @@ body{background:none}
 .account{height:40px;border-radius:20px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
 .card,.players,.accbox,.boardcard,.glist li,.best li,.mlist li{background:var(--card-bg);border-color:var(--card-line);border-radius:var(--r)}
 .boardcard{padding:14px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));box-shadow:0 20px 50px rgba(0,0,0,.35)}
-#board,#tboard{border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 12px 30px rgba(0,0,0,.4)}
+#board,:is(#tboard,#pboard){border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 12px 30px rgba(0,0,0,.4)}
 #evalbar{width:10px;border-radius:6px;border:0;background:#1b1e40}
 #evalfill{background:linear-gradient(180deg,#fff,#d8dbf5)}
 #evaltxt{display:none}
@@ -538,7 +538,7 @@ main{padding-bottom:104px}
 .themes [data-b=green]{background:linear-gradient(135deg,#ebe8d6 50%,#6f9275 50%)}
 /* Scacchiera: coordinate leggibili, evidenziazione morbida */
 .co{font-size:10px;opacity:1}
-#board .hl,#tboard .hl{background:var(--sq-hl)!important}
+#board .hl,:is(#tboard,#pboard) .hl{background:var(--sq-hl)!important}
 /* Gerarchia: consiglio principale come card evidenziata */
 .keytip{padding:16px;border-radius:var(--r);background:linear-gradient(145deg,rgba(255,200,61,.18),rgba(255,159,28,.06));border:1px solid rgba(255,200,61,.4)}
 .keytip small{font:700 11px var(--display);letter-spacing:.1em}
@@ -666,7 +666,7 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:92px;backgr
 @media (prefers-color-scheme:light){.opfam,.lineprev summary{background:rgba(255,255,255,.92)}}
 
 /* Allenamento: la scacchiera non supera lo spazio sopra la barra in basso (niente sfumatura sulle case) */
-#tboardbox{flex:none;width:min(100%,max(240px,calc(100vh - 310px)));margin:0 auto}
+:is(#tboardbox,#pboardbox){flex:none;width:min(100%,max(240px,calc(100vh - 310px)));margin:0 auto}
 
 /* ===== Colori v3: più vivace e caldo ===== */
 :root{--hot:#ff6a5c;--grad-hot:linear-gradient(135deg,#ffd35a 0%,#ff9a3c 55%,#ff5f6d 100%);--grad-violet:linear-gradient(135deg,#8f7dff,#c06bff)}
@@ -787,3 +787,6 @@ details.opgrp>details.lineprev{margin:6px 8px}
 /* Logo con la scritta nell'intestazione */
 .brand h1{line-height:0;margin-bottom:2px}
 .wordmark{display:block;width:166px;height:auto}
+
+/* Partita contro il computer */
+#play-promo{justify-content:center;margin-top:10px}#play-moves{margin:10px 2px 0;max-height:4.6em;overflow:auto}#play-moves:empty{display:none}#play-open{margin-top:14px}#play .row{flex-wrap:wrap}

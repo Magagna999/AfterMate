@@ -9,6 +9,7 @@ import { analyzeGame } from './views/game.js';
 import { $, me, pageInfo } from './views/shared.js';
 import { renderProgress } from './views/progress.js';
 import { trainHome } from './views/train.js';
+import './views/play.js';
 import './views/scout.js';
 import './views/sources.js';
 import { initIntro } from './views/intro.js';
