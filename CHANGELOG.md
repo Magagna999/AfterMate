@@ -4,6 +4,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 
 ## [1.1.0] – dicembre 2026
 ### Aggiunto
+- **Web app per telefono** (installabile da Chrome su Android, funziona anche senza rete): stesse schede dell’estensione, salvo le funzioni legate alla scheda di chess.com.
 - **Gioca contro il computer** (scheda Allenati): cinque livelli da circa 600 a oltre 2500 Elo indicativi, colore a scelta, annulla mossa, abbandona, partita salvata e analisi a fine partita. Nessun suggerimento durante il gioco; il computer non muove se nella scheda attiva c’è una partita di chess.com non finita.
 ### Corretto
 - Il progetto si chiama **AfterMate** (prima ChessKing): nome, icone, schermate, sito e documentazione. Repository e sito ora si chiamano `AfterMate`; formato dei backup invariato.

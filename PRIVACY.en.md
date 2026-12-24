@@ -21,6 +21,12 @@ Saved only in your browser’s `chrome.storage.local`, never sent to any server 
 ## The chess.com page you have open
 The content script only reads the game ID and the players’ names from the URL and the page, to pre-fill fields, and looks for a “game over” element (class names only) to know that the game has ended. The same check, together with the page address, tells whether there is a game that is not over yet: in that case the AfterMate computer opponent does not move. It does not read or transmit moves, messages or other content.
 
+## Web app (phone version)
+The web app is the same AfterMate opened in the browser (`https://magagna999.github.io/AfterMate/app/`). The same rules apply, with these differences:
+- data is kept in the browser storage for that site (IndexedDB), on your device; delete it with “Delete all data” or by clearing the site data in your browser;
+- the files are served by **GitHub Pages**: like any website, GitHub sees your IP address (see its policy). After the first start a copy stays on the device so that it works offline;
+- it does not read pages of other sites. There is no Chrome permission for Lichess: it is contacted only when you press the related button.
+
 ## Network communication and recipients
 - **chess.com:** the extension only calls the public API (`https://api.chess.com/pub/…`) to download the public profile, statistics and games of the requested username (including an opponent you want to study). chess.com sees your IP address and the requested username, like any website.
 - **Lichess (optional):** only if you use “Load my games from Lichess” (sends the Lichess username you typed) or “Analyze this game” from a link or a lichess.org tab (sends the game ID). Chrome asks for permission the first time, on click, and you can revoke it from the Lichess box in the Game tab. Only **finished** games are read. No chess.com usernames, positions or other data are sent.

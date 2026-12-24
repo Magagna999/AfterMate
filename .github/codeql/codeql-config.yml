@@ -5,3 +5,4 @@ paths-ignore:
   - extension/lib
   - extension/engine
   - extension/pieces
+  - docs/app   # copia generata di extension/ (scripts/build-web.mjs)

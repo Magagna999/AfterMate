@@ -452,6 +452,7 @@ export const FR = {
   'ob.s1': 'Saisis ton pseudo chess.com dans le champ du haut.',
   'ob.s2': 'Dans l’onglet Partie, choisis la source : chess.com ou Lichess.',
   'ob.s3': 'Ouvre une partie terminée et appuie sur « Analyser la partie ouverte », ou choisis-en une dans la liste.',
+  'ob.s3web': "Choisissez une partie terminée dans la liste, ou collez un PGN ou le lien d’une partie Lichess.",
   'ob.note': 'Le moteur n’analyse que des parties terminées : aucune aide pendant les parties en cours.',
   'ob.go': 'Compris',
   'wn.title': 'Nouveautés de la version 1.1',

@@ -290,3 +290,9 @@ Il proxy di questa sessione non permette di creare regole sul repository: vanno 
 - Livelli 1–2: «Skill Level» 0 con profondità limitata e una quota di mosse a caso; 3–4: `UCI_Elo` (minimo 1320); 5: senza limiti. Elo stimato facendo giocare le configurazioni tra loro (60–80 partite per coppia) e contro `UCI_Elo` 1320: ~640, ~880, livello 3 ~1370 contro un nominale di 1400. Il 4 e il 5 non sono misurati.
 - Fair play: `content.js` dice se la pagina è una partita non finita (indirizzo di partita senza elemento «game over»); in quel caso il computer non muove. Copre solo la scheda attiva di chess.com; il selettore non è verificato sul sito reale.
 - Trovato con gli screenshot: la classe `.dot` delle case di destinazione si scontrava con quella delle legende e restringeva le case anche in Allenati. Ora è `.tgt`, con un controllo nel test end-to-end.
+
+## Fase 35 – Web app
+- `scripts/build-web.mjs` copia `extension/` in `docs/app/` (pubblicata con Pages) e aggiunge `web/`: `shim.js` sostituisce le poche API di Chrome (archivio su IndexedDB), `sw.js` mette tutto in cache, manifest e icone per l'installazione. CSP nel tag `meta`: rete solo verso `api.chess.com` e `lichess.org`.
+- La copia generata sta nel repository perché Pages pubblica dal ramo; `tests/web.test.mjs` fallisce se non è aggiornata, `tests/e2e/web.test.mjs` la prova in un Chromium con schermo da telefono, anche senza rete.
+- Non verificati: telefono Android vero, installazione, Lichess reale (CORS).
+

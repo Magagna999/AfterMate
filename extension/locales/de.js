@@ -452,6 +452,7 @@ export const DE = {
   'ob.s1': 'Gib oben deinen chess.com-Benutzernamen ein.',
   'ob.s2': 'Wähle im Tab Partie die Quelle: chess.com oder Lichess.',
   'ob.s3': 'Öffne eine beendete Partie und drücke „Offene Partie analysieren“, oder wähle eine aus der Liste.',
+  'ob.s3web': "Wähle eine beendete Partie aus der Liste oder füge ein PGN oder den Link einer Lichess-Partie ein.",
   'ob.note': 'Die Engine analysiert nur beendete Partien: keine Hilfe während laufender Partien.',
   'ob.go': 'Verstanden',
   'wn.title': 'Neu in Version 1.1',

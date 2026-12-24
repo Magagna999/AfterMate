@@ -456,6 +456,7 @@ export const IT = {
   'ob.s1': 'Scrivi il tuo username chess.com nel campo in alto.',
   'ob.s2': 'Nella scheda Partita scegli la fonte: chess.com o Lichess.',
   'ob.s3': 'Apri una partita terminata e premi «Analizza partita aperta», oppure scegline una dall’elenco.',
+  'ob.s3web': "Scegli una partita terminata dall’elenco, oppure incolla un PGN o il link di una partita Lichess.",
   'ob.note': 'Il motore analizza solo partite già terminate: nessun aiuto durante le partite in corso.',
   'ob.go': 'Ho capito',
   'wn.title': 'Novità della versione 1.1',

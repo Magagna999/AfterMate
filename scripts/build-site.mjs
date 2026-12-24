@@ -67,7 +67,7 @@ ${body}
 
 const img = (lang, name, alt, lazy) => `<img src="img/${lang === 'en' ? 'en-' : ''}${name}.png" alt="${esc(alt)}" width="440" height="${{ 'app-analisi': 754, 'app-partita-2': 712 }[name] || 800}"${lazy ? ' loading="lazy"' : ''}>`;
 const phone = (lang, name, alt, lazy = true) => `<div class="phone">${img(lang, name, alt, lazy)}</div>`;
-const cta = (lang) => (STORE_URL ? `<a class="btn" href="${STORE_URL}">${TEXT[lang].add}</a><a class="btn alt" href="${PAGES[lang].shots}">${TEXT[lang].see}</a>` : `<a class="btn" href="${PAGES[lang].shots}">${TEXT[lang].see}</a><a class="btn alt" href="${PAGES[lang].openings}">${L[lang].allOpenings}</a>`);
+const cta = (lang) => (STORE_URL ? `<a class="btn" href="${STORE_URL}">${TEXT[lang].add}</a><a class="btn alt" href="${PAGES[lang].shots}">${TEXT[lang].see}</a>` : `<a class="btn" href="${PAGES[lang].shots}">${TEXT[lang].see}</a><a class="btn alt" href="${PAGES[lang].openings}">${L[lang].allOpenings}</a>`) + `<a class="btn alt" href="app/">${TEXT[lang].web}</a>`;
 
 function home(lang) {
   const t = TEXT[lang], a = t.alt;

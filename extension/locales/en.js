@@ -452,6 +452,7 @@ export const EN = {
   'ob.s1': 'Type your chess.com username in the field at the top.',
   'ob.s2': 'In the Game tab pick the source: chess.com or Lichess.',
   'ob.s3': 'Open a finished game and press “Analyze open game”, or pick one from the list.',
+  'ob.s3web': "Pick a finished game from the list, or paste a PGN or a Lichess game link.",
   'ob.note': 'The engine only analyzes finished games: no help during live games.',
   'ob.go': 'Got it',
   'wn.title': 'What’s new in version 1.1',
