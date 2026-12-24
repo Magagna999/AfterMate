@@ -23,7 +23,7 @@ extension/
     board.js             scacchiera, mosse migliori, grafico, tastiera, barra compatta
     sources.js           selettore chess.com | Lichess (utente, elenco partite, link) e PGN incollato; Lichess è facoltativo
     intro.js             primo avvio (guida in 3 passi), «Novità» della versione, link per le segnalazioni
-    openings.js          scheda Aperture: famiglie, ricerca, varianti, «Impara»
+    openings.js          scheda Lezioni: famiglie, ricerca, varianti, «Impara»
     games.js, mates.js, endings.js, tactics.js, strategy.js   Partite celebri, Matti, Finali, Tattica e Mediogioco (dati in data/games.js, mates.js, endgames.js, tactics.js, motifs.js, strategy.js, generati da scripts/build-*.mjs; traduzioni es/de/fr in data/content-i18n.js, guides-i18n.js e lessons-i18n.js, scelta della lingua in studytext.js)
     scout.js, progress.js, train.js   avversario, progressi, allenamento
     manage.js            «Gestisci esercizi»: cerca, rimuovi, annulla

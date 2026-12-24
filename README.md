@@ -30,7 +30,7 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
 - **Lezioni** (tutte le 30 aperture con guida): mosse chiave commentate con la scacchiera, **trappole** verificate con Stockfish e cosa fare se l'avversario devia. In **revisione**, sotto il nome dell'apertura, «Fuori dal libro» dice dove la partita esce dalla teoria nota e quali mosse conosceva il libro.
 - **Puzzle per ogni apertura** (119, in tutte le 30 aperture): il pulsante «Allena i puzzle di questa apertura» in fondo alla lezione li trasforma in esercizi di Allenati, con la spiegazione della lezione dopo la risposta. Sono mosse chiave della teoria (valgono anche le alternative entro 0,4 pedoni dalla migliore) e colpi tattici delle trappole (unica mossa buona). Generati e controllati con Stockfish (`node scripts/build-puzzles.cjs`).
 - **Approfondimenti** (Italiana, Spagnola, Siciliana, Caro-Kann, Gambetto di Donna, Francese, Sistema di Londra, Est-Indiana, Scandinava, Scozzese, Slava, Nimzo-Indiana, Grünfeld, Inglese, Gambetto di Re, Pirc, Viennese, Apertura d'Alfiere, Petrov, Philidor, Quattro Cavalli, Alekhine, Olandese, Benoni, Est di Donna, Semi-Slava, Catalana, Réti, Moderna e Bogo-Indiana): per ogni variante i piani dei due colori, gli errori da evitare e il perché di ogni mossa, nell’app e sul [sito](https://magagna999.github.io/AfterMate/approfondimenti.html) con scacchiere da giocare. In 29 aperture ci sono anche gli esercizi «Trova la mossa» presi dalle partite modello, e in 11 quelli «Punisci l’errore» sulle trappole. Testi in italiano e inglese.
-- **Il mio repertorio** (scheda Aperture): da ogni variante «Salva nel repertorio» (Bianco o Nero); le linee salvate stanno in cima all'elenco, con anteprima, e «Allena tutto il repertorio» le trasforma in esercizi. Fa parte di esporta/importa dati.
+- **Il mio repertorio** (scheda Lezioni): da ogni variante «Salva nel repertorio» (Bianco o Nero); le linee salvate stanno in cima all'elenco, con anteprima, e «Allena tutto il repertorio» le trasforma in esercizi. Fa parte di esporta/importa dati.
 - **Esporta per Anki** (scheda Allenati): file di testo con fronte (consegna, posizione FEN e collegamento a Lichess), retro (mossa migliore e alternative) ed etichetta, da importare in Anki.
 - **Scorciatoie da tastiera** elencate nelle Impostazioni.
 - **Allenamento di oggi** (5 esercizi scelti tra i più utili) e **Impara questa linea**: la linea del piano di preparazione diventa esercizi.
@@ -52,7 +52,7 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
 ![Scouting](store/screenshots/3-scouting.png)
 ![Piano di preparazione](store/screenshots/6-piano.png)
 
-### Scheda «Aperture»
+### Scheda «Lezioni»
 - Il database aperto di Lichess (CC0) è **dentro l'estensione**: 3865 aperture e varianti, 149 famiglie, anche senza connessione.
 - Cerca per nome o codice ECO (es. «Najdorf», «B90»), scorri le varianti, guarda la posizione su una scacchiera e premi **Impara con il Bianco / il Nero**: ogni tua mossa della linea diventa un esercizio in Allenati.
 - Per 30 aperture principali (Italiana, Spagnola, Siciliana, Francese, Caro-Kann, Gambetto di Donna, Londra, Indiana di Re…) c'è una **guida breve**: l'idea, il piano di gioco e cosa evitare (nelle 5 lingue).
@@ -74,7 +74,7 @@ Ogni tua svista o errore diventa un **esercizio**: stessa posizione, trova la mo
 (sono accettate la migliore e le alternative quasi equivalenti). Ripasso a intervalli crescenti (1, 3, 7, 14, 30 giorni;
 subito se sbagli). In cima alla scheda trovi la **serie di giorni di allenamento** e l'obiettivo giornaliero (5 esercizi).
 
-### Gioca contro il computer (scheda Allenati)
+### Gioca contro il computer (prima schermata o scheda Allenati)
 Colore a scelta (o a caso), cinque livelli, **annulla mossa**, **abbandona** e, a partita finita, **analizzala** come le altre. La partita resta salvata se chiudi il pannello. Durante il gioco non ci sono suggerimenti né valutazioni, e il computer non muove se nella scheda attiva c'è una partita di chess.com non finita. Le partite col computer non entrano nelle statistiche dei Progressi.
 
 | Livello | Elo indicativo | Come è ottenuto |
@@ -154,7 +154,7 @@ Struttura di `extension/`:
 | `analysis.js`, `clock.js`, `endgame.js` | valutazione mosse, tempo, finali (puri) |
 | `scouting.js`, `prep.js` | profilo avversario e piano di preparazione (puri) |
 | `progress.js`, `training.js`, `share.js` | statistiche, esercizi, immagine (parte pura testata) |
-| `app.js`, `views/*.js` | interfaccia del pannello: bootstrap, tab Partita / Avversario / Progressi / Allenati / Aperture |
+| `app.js`, `views/*.js` | interfaccia del pannello: bootstrap, tab Partita / Avversario / Progressi / Allenati / Lezioni |
 | `openings.js`, `studytext.js`, `data/*.js` | libro delle aperture; lingua dei testi di studio; aperture, lezioni, partite, matti, finali, tattica e mediogioco |
 | `backup.js` | esporta/importa progressi e allenamento in un file JSON (parte pura testata) |
 | `play.js`, `views/play.js` | partita contro il computer: livelli, esito, PGN (parte pura testata) e interfaccia |
