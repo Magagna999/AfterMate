@@ -7,6 +7,7 @@ mkdir -p dist
 out="dist/aftermate-$ver.zip"
 stage=$(mktemp -d); trap 'rm -rf "$stage"' EXIT
 cp -r extension/. "$stage/"
+cp LICENSE THIRD_PARTY_NOTICES.md "$stage/"   # GPL: la licenza viaggia con il programma
 rm -f "$stage"/engine/stockfish-19-single.* "$stage/icons/icon.svg"
 sed -i 's/HAS_FULL = true/HAS_FULL = false/' "$stage/build.js"
 rm -f "$out"

@@ -42,6 +42,10 @@ AfterMate adds a side panel to Chrome to help you improve at chess: review your 
 • Your blunders become exercises with spaced review, daily goal and streak
 • Export and import your data to a file on your device; export the exercises for Anki
 
+**Play against the computer**
+• Five levels (indicative Elo from about 600 to over 2500), with the colour you like: take back a move, resign, and analyse the game when it is over
+• No hints or evaluations while you play
+
 **Other sources (optional)**
 • chess.com | Lichess switch in the Game tab (Lichess username, your games list, a game link) and pasted PGN: finished games only; the lichess.org permission is requested only when you use the feature
 

@@ -41,13 +41,14 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 .toc{columns:2;column-gap:10mm;margin-top:8mm;font-size:10pt;color:#dcdcff}.toc div{margin:1.4mm 0}
 .imgs.five{gap:3mm}.imgs.five figure{flex:1 1 0;min-width:0}.imgs.five{grid-template-columns:repeat(5,1fr)}
 .imgs.two.sm.low figure{width:42mm}
+.lv{border-collapse:collapse;margin:3mm 0;font-size:10pt}.lv td,.lv th{border-bottom:1px solid #e4e5f6;padding:1mm 8mm 1mm 0;text-align:left}.lv th{color:#4a3fc0}
 </style></head><body>
 <section class="page cover">
   <img class="wm" src="img/wordmark.png" alt="AfterMate">
   <h1>Guida all’uso</h1>
   <p>Come funziona AfterMate, passo dopo passo, con le schermate dell’estensione.</p>
   <span class="pill">Versione 1.1 · Chrome · pannello laterale</span>
-  <div class="toc"><div>1 · Installazione e primo avvio</div><div>2 · Scegliere una partita</div><div>3 · Leggere la revisione</div><div>4 · Mosse migliori ed errori</div><div>5 · Lichess e PGN</div><div>6 · Studiare l’avversario</div><div>7 · Progressi e allenamento</div><div>8 · Aperture e guide</div><div>9 · Partite, matti, finali e tattica</div><div>10 · Impostazioni e problemi comuni</div></div>
+  <div class="toc"><div>1 · Installazione e primo avvio</div><div>2 · Scegliere una partita</div><div>3 · Leggere la revisione</div><div>4 · Mosse migliori ed errori</div><div>5 · Lichess e PGN</div><div>6 · Studiare l’avversario</div><div>7 · Progressi e allenamento</div><div>8 · Giocare contro il computer</div><div>9 · Aperture e guide</div><div>10 · Partite, matti, finali e tattica</div><div>11 · Impostazioni e problemi comuni</div></div>
 </section>
 <section class="page pg"><div class="kick">1 · Per cominciare</div><h2>Installazione e primo avvio</h2>
 <ol class="steps"><li>Estrai lo zip in una cartella che non cancellerai. Apri <code>chrome://extensions</code> (su Edge: <code>edge://extensions</code>) e attiva «Modalità sviluppatore».</li>
@@ -102,7 +103,16 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 <li>In Allenati, «Esporta per Anki» crea un file da importare in Anki (File → Importa).</li>
 <li>In Progressi, «Esporta dati» e «Importa dati» salvano e ripristinano tutto in un file sul tuo dispositivo.</li></ul>
 <div class="imgs four"><figure><img src="img/guida/12-progressi.png" alt=""><figcaption>Progressi</figcaption></figure><figure><img src="img/guida/13-allenati.png" alt=""><figcaption>Allenati: riepilogo</figcaption></figure><figure><img src="img/guida/14-esercizio.png" alt=""><figcaption>Un esercizio</figcaption></figure><figure><img src="img/guida/15-soluzione.png" alt=""><figcaption>La soluzione</figcaption></figure></div><div class="foot"><span>AfterMate – guida all’uso</span><span>8</span></div></section>
-<section class="page pg"><div class="kick">8 · Scheda «Aperture»</div><h2>Aperture e guide</h2>
+<section class="page pg"><div class="kick">8 · Scheda «Allenati»</div><h2>Giocare contro il computer</h2>
+<ol class="steps"><li>Apri <b>Allenati</b> e tocca <b>Gioca contro il computer</b>.</li>
+<li>Scegli il colore (Bianco, Nero o a caso) e il livello, poi <b>Inizia la partita</b>.</li>
+<li>Muovi toccando il pezzo e poi la casa (i pallini mostrano le mosse possibili), oppure da tastiera.</li>
+<li><b>Annulla mossa</b> torna all’ultima volta in cui toccava a te; <b>Abbandona</b> chiude la partita; <b>Nuova partita</b> ricomincia.</li>
+<li>A partita finita, <b>Analizza la partita</b> apre la revisione come per le altre.</li></ol>
+<table class="lv"><tr><th>Livello</th><th>Elo indicativo</th></tr><tr><td>1 · Principiante</td><td>~600</td></tr><tr><td>2 · Facile</td><td>~900</td></tr><tr><td>3 · Medio</td><td>~1400</td></tr><tr><td>4 · Difficile</td><td>~1900</td></tr><tr><td>5 · Massimo</td><td>2500+</td></tr></table>
+<div class="imgs two sm"><figure><img src="img/guida/25-gioca.png" alt=""><figcaption>Colore e livello</figcaption></figure><figure><img src="img/guida/26-gioca-partita.png" alt=""><figcaption>La partita in corso</figcaption></figure></div>
+<div class="tip">L’Elo è una stima rispetto a Stockfish, non il punteggio di chess.com. Durante la partita non ci sono suggerimenti né valutazioni; il computer non muove se nella scheda attiva c’è una partita di chess.com non finita. La partita resta salvata, ma non entra nelle statistiche dei Progressi.</div><div class="foot"><span>AfterMate – guida all’uso</span><span>9</span></div></section>
+<section class="page pg"><div class="kick">9 · Scheda «Aperture»</div><h2>Aperture e guide</h2>
 <ol class="steps"><li>L’elenco comincia dalle aperture <b>principali</b> (quelle con la lampadina hanno una guida), poi i gruppi ECO A–E: oltre 3800 aperture e varianti, anche senza connessione.</li>
 <li>Cerca per nome o codice ECO (per esempio «Najdorf» o «B90»), oppure apri una famiglia.</li>
 <li>La <b>guida</b> mostra per ogni apertura se si gioca col Bianco o col Nero, il livello (principiante, intermedio, avanzato), lo stile, l’idea, il piano di gioco e cosa evitare, più la <b>linea principale</b> con anteprima.</li>
@@ -112,16 +122,16 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 <li><b>Puzzle</b>: in fondo alla lezione, «Allena i puzzle di questa apertura» li aggiunge ad Allenati (mosse chiave e colpi tattici delle trappole, con la spiegazione dopo la risposta). Nell’approfondimento, «Trova la mossa nelle partite modello» e «Punisci l’errore» (le trappole da giocare) li aggiungono ad Allenati.</li>
 <li><b>Il mio repertorio</b>: sotto ogni variante «Salva nel repertorio» (Bianco o Nero). Le linee salvate compaiono in cima all’elenco; «Allena tutto il repertorio» le trasforma in esercizi.</li></ol>
 <div class="imgs two sm low"><figure><img src="img/guida/16-aperture.png" alt=""><figcaption>L’elenco delle aperture</figcaption></figure><figure><img src="img/guida/17-guida-apertura.png" alt=""><figcaption>La guida di una famiglia</figcaption></figure></div>
-<div class="tip">Guide e lezioni sono nelle cinque lingue (traduzioni non riviste da madrelingua). Sono consigli generali, non teoria completa.</div><div class="foot"><span>AfterMate – guida all’uso</span><span>9</span></div></section>
-<section class="page pg"><div class="kick">9 · Scheda «Aperture»</div><h2>Partite, matti, finali, tattica e mediogioco</h2>
+<div class="tip">Guide e lezioni sono nelle cinque lingue (traduzioni non riviste da madrelingua). Sono consigli generali, non teoria completa.</div><div class="foot"><span>AfterMate – guida all’uso</span><span>10</span></div></section>
+<section class="page pg"><div class="kick">10 · Scheda «Aperture»</div><h2>Partite, matti, finali, tattica e mediogioco</h2>
 <p>In alto, nella scheda Aperture, un selettore porta da <b>Aperture</b> a <b>Partite celebri</b>, <b>Matti</b>, <b>Finali</b>, <b>Tattica</b> e <b>Mediogioco</b>. Ogni elenco si filtra per livello (principiante, intermedio, avanzato); i livelli sono indicativi.</p>
 <ol class="steps"><li><b>Partite celebri</b>: 18 partite storiche (l’Immortale, la Sempreverde, Byrne–Fischer, Kasparov–Topalov…). Scorri le mosse coi pulsanti o con le frecce ← →, guarda il grafico della valutazione e i <b>momenti critici</b> (toccali per saltarci). «Allena le mosse del vincitore» porta in Allenati le posizioni in cui la mossa del vincitore è unica.</li>
 <li><b>Matti</b>: 27 schemi con la posizione di matto, la spiegazione e fino a tre esercizi «trova il matto in 1» (la soluzione si rivela con un tocco).</li>
 <li><b>Finali</b>: 44 posizioni classiche e di torri (Lucena, Philidor, Vančura, regola del cinque, re e pedone, donna contro pedone…) con chi muove e il verdetto, controllato sulle tablebase (risultato esatto). Cerca «Torri» per i finali di torri pratici.</li>
 <li><b>Tattica</b>: 56 posizioni: forchette, inchiodature, infilate (dai puzzle di Lichess), scoperte, esche, interferenza e mulino. Trova la mossa, poi leggi la spiegazione; cerca il nome del motivo per vedere solo quello.</li><li><b>Mediogioco</b>: 22 concetti (pedoni deboli e passati, colonne aperte, avamposto, torre in settima, strutture tipiche e piani) con le case evidenziate sul diagramma.</li></ol>
 <div class="imgs four five"><figure><img src="img/guida/20-partite.png" alt=""><figcaption>Una partita celebre</figcaption></figure><figure><img src="img/guida/21-matti.png" alt=""><figcaption>Uno schema di matto</figcaption></figure><figure><img src="img/guida/22-finali.png" alt=""><figcaption>Un finale classico</figcaption></figure><figure><img src="img/guida/23-tattica.png" alt=""><figcaption>Un motivo tattico</figcaption></figure><figure><img src="img/guida/24-mediogioco.png" alt=""><figcaption>Una lezione di mediogioco</figcaption></figure></div>
-<div class="tip"><b>Da dove vengono.</b> Mosse e posizioni sono ricavate da Wikipedia (licenza CC BY-SA 4.0) e dai puzzle di Lichess (CC0), con la fonte indicata in ogni scheda, e controllate dal programma: mosse legali e, per matti, finali e tattica, verifica con Stockfish. I testi esplicativi sono nostri e non sono stati riletti da un giocatore forte.</div><div class="foot"><span>AfterMate – guida all’uso</span><span>10</span></div></section>
-<section class="page pg"><div class="kick">10 · Impostazioni</div><h2>Impostazioni, privacy e problemi comuni</h2>
+<div class="tip"><b>Da dove vengono.</b> Mosse e posizioni sono ricavate da Wikipedia (licenza CC BY-SA 4.0) e dai puzzle di Lichess (CC0), con la fonte indicata in ogni scheda, e controllate dal programma: mosse legali e, per matti, finali e tattica, verifica con Stockfish. I testi esplicativi sono nostri e non sono stati riletti da un giocatore forte.</div><div class="foot"><span>AfterMate – guida all’uso</span><span>11</span></div></section>
+<section class="page pg"><div class="kick">11 · Impostazioni</div><h2>Impostazioni, privacy e problemi comuni</h2>
 <p>L’ingranaggio in alto apre le Impostazioni: lingua (italiano, inglese, spagnolo, tedesco, francese), tema della scacchiera, velocità di analisi, analisi automatica, segno sull’icona a fine analisi, «Scorciatoie da tastiera» (← → nella revisione e nelle partite celebri), «Rivedi la guida iniziale» e «Segnala un problema o suggerisci un’idea».</p>
 <div class="imgs"><figure style="width:46mm"><img src="img/guida/18-impostazioni.png" alt=""><figcaption>Impostazioni</figcaption></figure></div>
 <h3>Se qualcosa non funziona</h3>
@@ -131,5 +141,5 @@ th{text-align:left;color:#4a3fc0;padding:2mm 0;border-bottom:1px solid #cfd0ee}t
 <tr><td>Lichess non carica</td><td>Concedi il permesso quando Chrome lo chiede; controlla l’utente o il link.</td></tr>
 <tr><td>Voglio cancellare tutto</td><td>Impostazioni → «Elimina tutti i dati» (cancella statistiche, esercizi, repertorio, cache e impostazioni e revoca il permesso Lichess).</td></tr>
 <tr><td>Altro</td><td>Impostazioni → Diagnostica → copia il rapporto, poi «Segnala un problema» (senza dati personali).</td></tr></table>
-<div class="note"><b>Privacy.</b> Tutto gira nel tuo browser: nessun account, nessuna analitica. AfterMate contatta solo le API pubbliche di chess.com e, solo se lo chiedi tu, lichess.org. È un progetto indipendente, non affiliato a Chess.com né a Lichess.</div><div class="foot"><span>AfterMate – guida all’uso</span><span>11</span></div></section>
+<div class="note"><b>Privacy.</b> Tutto gira nel tuo browser: nessun account, nessuna analitica. AfterMate contatta solo le API pubbliche di chess.com e, solo se lo chiedi tu, lichess.org. È un progetto indipendente, non affiliato a Chess.com né a Lichess.</div><div class="foot"><span>AfterMate – guida all’uso</span><span>12</span></div></section>
 </body></html>

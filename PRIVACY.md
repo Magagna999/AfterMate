@@ -1,6 +1,6 @@
 # Informativa sulla privacy – AfterMate
 
-**Ultimo aggiornamento:** 22 dicembre 2026
+**Ultimo aggiornamento:** 24 dicembre 2026
 
 **In breve:** AfterMate gira interamente sul tuo dispositivo. Lo sviluppatore **non riceve, non raccoglie e non vende alcun dato personale**: niente account, niente server, niente analitica, niente pubblicità. I dati che l’estensione salva restano nel tuo browser e li controlli tu.
 
@@ -13,12 +13,13 @@
 Salvati solo nel `chrome.storage.local` del tuo browser, mai inviati a nessun server nostro:
 - **Username chess.com** (e, se lo usi, Lichess) che scrivi, e le **preferenze** (lingua, velocità, motore, tema della scacchiera, selettore della fonte, stato della guida iniziale e della versione già vista);
 - **analisi già calcolate** e **mesi di partite scaricati** (cache a rotazione: al massimo 15 analisi e 12 mesi, entro pochi MB);
-- **statistiche delle tue partite analizzate** (precisione, errori, aperture, finali), **esercizi di allenamento** e serie di giorni, **repertorio** salvato.
+- **statistiche delle tue partite analizzate** (precisione, errori, aperture, finali), **esercizi di allenamento** e serie di giorni, **repertorio** salvato;
+- la **partita contro il computer** in corso o appena finita (mosse, colore e livello): se ne tiene una sola, quella nuova sostituisce la precedente.
 
 **Conservazione:** fino a quando li cancelli tu (vedi «I tuoi diritti») o rimuovi l’estensione; le cache si svuotano da sole oltre i limiti indicati.
 
 ## Pagina chess.com aperta
-Lo script di contenuto legge solo l’ID della partita e i nomi dei giocatori dall’URL e dalla pagina, per precompilare i campi, e cerca la comparsa di un elemento «game over» (solo nomi di classe) per sapere che la partita è finita. Non legge né trasmette mosse, messaggi o altri contenuti.
+Lo script di contenuto legge solo l’ID della partita e i nomi dei giocatori dall’URL e dalla pagina, per precompilare i campi, e cerca la comparsa di un elemento «game over» (solo nomi di classe) per sapere che la partita è finita. Con lo stesso controllo, e con l’indirizzo della pagina, capisce se c’è una partita non ancora finita: in quel caso il computer di AfterMate non muove. Non legge né trasmette mosse, messaggi o altri contenuti.
 
 ## Comunicazioni di rete e destinatari
 - **chess.com:** l’estensione chiama solo le API pubbliche (`https://api.chess.com/pub/…`) per scaricare profilo, statistiche e partite pubbliche dell’username richiesto (anche di un avversario che vuoi studiare). chess.com vede il tuo indirizzo IP e l’username richiesto, come ogni sito.

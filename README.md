@@ -3,12 +3,12 @@
 # AfterMate – analisi e scouting per chess.com
 
 Estensione Chrome (Manifest V3, pannello laterale) per **migliorare agli scacchi su chess.com**: analizza le tue partite
-**già terminate** con Stockfish, studia l'avversario dai dati pubblici, misura i tuoi progressi e ti fa allenare sui tuoi errori.
+**già terminate** con Stockfish, studia l'avversario dai dati pubblici, misura i tuoi progressi e ti fa allenare sui tuoi errori. Puoi anche giocare contro il computer.
 Tutto gira nel browser, senza server né account. Interfaccia in **italiano, inglese, spagnolo, tedesco e francese**.
 
 ![Analisi partita](store/screenshots/1-analisi.png)
 
-> **Stato del progetto.** Il codice è completo e coperto da 191 test automatici veloci e 63 test end-to-end (eseguiti anche in CI
+> **Stato del progetto.** Il codice è completo e coperto da 250 test automatici veloci e 65 test end-to-end (eseguiti anche in CI
 > su GitHub); l'interfaccia è stata verificata in Chromium con dati simulati. Non è ancora stato provato su chess.com reale (l'ambiente di sviluppo non ci può accedere): al primo uso
 > esegui la **Diagnostica** (vedi sotto) e segnala eventuali problemi.
 
@@ -74,6 +74,19 @@ Ogni tua svista o errore diventa un **esercizio**: stessa posizione, trova la mo
 (sono accettate la migliore e le alternative quasi equivalenti). Ripasso a intervalli crescenti (1, 3, 7, 14, 30 giorni;
 subito se sbagli). In cima alla scheda trovi la **serie di giorni di allenamento** e l'obiettivo giornaliero (5 esercizi).
 
+### Gioca contro il computer (scheda Allenati)
+Colore a scelta (o a caso), cinque livelli, **annulla mossa**, **abbandona** e, a partita finita, **analizzala** come le altre. La partita resta salvata se chiudi il pannello. Durante il gioco non ci sono suggerimenti né valutazioni, e il computer non muove se nella scheda attiva c'è una partita di chess.com non finita. Le partite col computer non entrano nelle statistiche dei Progressi.
+
+| Livello | Elo indicativo | Come è ottenuto |
+|---|---|---|
+| 1 Principiante | ~600 | Stockfish al minimo, profondità 1, una mossa su 5 a caso |
+| 2 Facile | ~900 | Stockfish al minimo, profondità 3, una mossa su 10 a caso |
+| 3 Medio | ~1400 | limite di forza di Stockfish (`UCI_Elo` 1400) |
+| 4 Difficile | ~1900 | limite di forza di Stockfish (`UCI_Elo` 1900) |
+| 5 Massimo | 2500+ | Stockfish senza limiti, 1,5 s a mossa |
+
+I livelli 1–3 sono stati stimati con qualche centinaio di partite tra le configurazioni, avendo come riferimento Stockfish limitato a 1320; il 4 e il 5 non sono stati misurati. Sono Elo «da motore», non punteggi di chess.com o Lichess: l'ordine è affidabile, il numero è orientativo.
+
 ### Impostazioni (icona a ingranaggio) e dati
 Lingua, tema della scacchiera, velocità, motore, analisi automatica e **Diagnostica** sono raccolti in un unico pannello.
 Nella scheda Progressi, **Esporta dati / Importa dati** salvano e ripristinano statistiche, esercizi e impostazioni in un file JSON
@@ -101,7 +114,8 @@ Requisiti: Chrome ≥ 114. Per sviluppare/testare: Node ≥ 20.
 1. Apri una **tua partita già finita** (`…/game/live/ID`) e premi **Analizza partita aperta**.
 2. Se qualcosa non funziona, in fondo al pannello apri **Diagnostica** → «Esegui diagnostica» → «Copia» e allega il
    rapporto alla segnalazione: controlla pagina attiva, API di chess.com, archivio, avvio automatico, motore e archivio locale.
-3. Punti non verificabili in sviluppo: risposta dell'archivio delle partite, ritardo tra fine partita e comparsa
+3. Prova **Gioca contro il computer** con una tua partita di chess.com ancora in corso nella scheda attiva (il computer non deve muovere) e con una finita (deve muovere): il riconoscimento della fine partita nella pagina non è verificato sul sito reale.
+4. Punti non verificabili in sviluppo: risposta dell'archivio delle partite, ritardo tra fine partita e comparsa
    nell'archivio, riconoscimento «game over» nella pagina (se non scatta, il controllo lento di riserva lo compensa).
 
 ## Motore completo (opzionale)
@@ -118,7 +132,7 @@ conviene con velocità «Profonda».
 ```bash
 npm run lint                          # ESLint
 npm run typecheck                     # tsc sui moduli puri (JSDoc)
-npm test                              # 191 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
+npm test                              # 250 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
 npm install && npx playwright install chromium
 npm run test:e2e                      # test end-to-end in Chromium con l'estensione caricata e chess.com simulato
 npm run pack                          # dist/aftermate-<versione>.zip per il Chrome Web Store
@@ -136,6 +150,7 @@ Struttura di `extension/`:
 | `app.js`, `views/*.js` | interfaccia del pannello: bootstrap, tab Partita / Avversario / Progressi / Allenati / Aperture |
 | `openings.js`, `studytext.js`, `data/*.js` | libro delle aperture; lingua dei testi di studio; aperture, lezioni, partite, matti, finali, tattica e mediogioco |
 | `backup.js` | esporta/importa progressi e allenamento in un file JSON (parte pura testata) |
+| `play.js`, `views/play.js` | partita contro il computer: livelli, esito, PGN (parte pura testata) e interfaccia |
 | `watcher.js` | avvio automatico a fine partita (timer iniettabili) |
 | `chesscom.js` | client delle API pubbliche (throttling, cache, errori) |
 | `engine.js`, `engine/`, `lib/`, `pieces/` | wrapper UCI, Stockfish WASM, chess.js, pezzi SVG |
@@ -149,7 +164,7 @@ Le funzioni pure ricevono le dipendenze per parametro, quindi si testano senza b
 ogni testo esista in tutte le lingue con gli stessi segnaposto.
 
 ## Privacy
-Nessun server, nessuna analitica. Username, preferenze, cache, statistiche ed esercizi stanno solo nel
+Nessun server, nessuna analitica. Username, preferenze, cache, statistiche, esercizi e la partita col computer stanno solo nel
 `chrome.storage.local`; la rete è usata solo per le API pubbliche di chess.com (e, solo se usi le funzioni facoltative su Lichess, per scaricare le tue partite — il solo nome utente — o una partita — il solo ID). Dettagli in [`PRIVACY.md`](PRIVACY.md).
 
 **GDPR.** L'informativa ([`PRIVACY.md`](PRIVACY.md), inglese in [`PRIVACY.en.md`](PRIVACY.en.md)) dichiara ruoli, dati, destinatari, trasferimenti, conservazione, base giuridica, diritti e reclamo. I diritti si esercitano nell'estensione: **Esporta dati** (accesso e portabilità), **Elimina tutti i dati** (cancellazione, revoca anche del permesso Lichess) e **Azzera statistiche**. I test fanno rispettare le promesse: `tests/network.test.mjs` (solo gli indirizzi dichiarati, permessi minimi) e `tests/privacy.test.mjs` (informativa completa e allineata alle pagine pubbliche).
