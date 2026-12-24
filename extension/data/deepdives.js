@@ -12261,5 +12261,335 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Catalan Opening": {
+  "repertoire": [
+   {
+    "white": true,
+    "line": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 a6 O-O Nc6 e3 Rb8 Qe2 b5"
+   },
+   {
+    "white": true,
+    "line": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O Nbd7 Qc2 c6 b3 b6"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "L'alfiere di Catalogna",
+       "en": "The Catalan bishop"
+      },
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2",
+      "side": "w",
+      "it": "Il Bianco unisce il Gambetto di donna al fianchetto e preme sulla diagonale lunga.",
+      "en": "White combines the Queen's Gambit with a fianchetto and presses the long diagonal.",
+      "w": {
+       "it": "g3, Bg2, pressione su d5 e c6, poi e4.",
+       "en": "g3, Bg2, pressure on d5 and c6, then e4."
+      },
+      "b": {
+       "it": "...d5 e scelta tra ...dxc4 (aperta) e ...Be7 (chiusa).",
+       "en": "...d5, then ...dxc4 (open) or ...Be7 (closed)."
+      },
+      "x": {
+       "it": "Il Nero deve opporsi alla diagonale con ...c6 o ...Bd7-c6.",
+       "en": "Black should contest the diagonal with ...c6 or ...Bd7-c6."
+      },
+      "h": {
+       "it": "Il nome viene dalla Catalogna.",
+       "en": "Named after Catalonia."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La Catalana aperta",
+     "en": "The Open Catalan"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea con ...a6 e ...b5",
+       "en": "The line with ...a6 and ...b5"
+      },
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 a6 O-O Nc6 e3 Rb8 Qe2 b5",
+      "side": "b",
+      "it": "Il Nero prova a tenere il pedone c4 con ...a6 e ...b5.",
+      "en": "Black tries to keep the c4 pawn with ...a6 and ...b5.",
+      "w": {
+       "it": "e3, Qe2 e poi a4 per riprendere c4.",
+       "en": "e3, Qe2 and then a4 to regain c4."
+      },
+      "b": {
+       "it": "...Nc6, ...Rb8 e ...b5.",
+       "en": "...Nc6, ...Rb8 and ...b5."
+      },
+      "x": {
+       "it": "Se il pedone resta, serve controgioco con ...c5.",
+       "en": "If Black keeps the pawn, counterplay is needed."
+      }
+     },
+     {
+      "name": {
+       "it": "Il recupero con 5.Qa4+",
+       "en": "Regaining with 5.Qa4+"
+      },
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Qa4+ Nbd7 Qxc4 a6 Qc2 c5",
+      "side": "w",
+      "it": "Il Bianco riprende subito il pedone con la donna.",
+      "en": "White wins the pawn back at once with the queen.",
+      "w": {
+       "it": "Qxc4 e poi Qc2.",
+       "en": "Qxc4 and then Qc2."
+      },
+      "b": {
+       "it": "...Nbd7, ...a6 e ...c5.",
+       "en": "...Nbd7, ...a6 and ...c5."
+      },
+      "x": {
+       "it": "La donna non resti troppo esposta.",
+       "en": "The queen should not be left exposed."
+      }
+     },
+     {
+      "name": {
+       "it": "La rottura 5...c5",
+       "en": "The 5...c5 break"
+      },
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 c5 O-O Nc6 Qa4",
+      "side": "b",
+      "it": "Il Nero colpisce il centro e restituisce il pedone per la parità.",
+      "en": "Black strikes the centre and returns the pawn to equalise.",
+      "w": {
+       "it": "O-O e Qa4 per recuperare c4.",
+       "en": "O-O and Qa4 to regain c4."
+      },
+      "b": {
+       "it": "...c5 e ...Nc6.",
+       "en": "...c5 and ...Nc6."
+      },
+      "x": {
+       "it": "Il Nero non insista a tenere c4.",
+       "en": "Do not cling to the c4 pawn."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "La Catalana chiusa",
+     "en": "The Closed Catalan"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La chiusa classica",
+       "en": "The classical closed line"
+      },
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O Nbd7 Qc2 c6 b3 b6",
+      "side": "w",
+      "it": "Il Bianco prepara e4; il Nero sviluppa dietro a ...d5.",
+      "en": "White prepares e4 while Black develops behind ...d5.",
+      "w": {
+       "it": "Qc2, b3, Bb2 e poi e4.",
+       "en": "Qc2, b3, Bb2 and then e4."
+      },
+      "b": {
+       "it": "...Nbd7, ...c6 e ...b6.",
+       "en": "...Nbd7, ...c6 and ...b6."
+      },
+      "x": {
+       "it": "Il Nero resta un po' passivo ma solido.",
+       "en": "Black is a bit passive but solid."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 4...Bb4+",
+       "en": "With 4...Bb4+"
+      },
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 Bb4+ Bd2 Be7 Nf3 O-O O-O c6 Qc2 b6",
+      "side": "b",
+      "it": "Lo scacco costringe il Bianco a mettere l'alfiere in d2.",
+      "en": "The check makes White put the bishop on d2.",
+      "w": {
+       "it": "Sviluppo, Qc2 e gioco al centro.",
+       "en": "Development, Qc2 and central play."
+      },
+      "b": {
+       "it": "...Be7, ...c6 e ...b6.",
+       "en": "...Be7, ...c6 and ...b6."
+      },
+      "x": {
+       "it": "Il Bianco badi a che l'alfiere in d2 non resti inutile.",
+       "en": "White's d2 bishop should not be passive."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altre risposte",
+     "en": "Other replies"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La risposta 3...c5",
+       "en": "The 3...c5 reply"
+      },
+      "line": "d4 Nf6 c4 e6 g3 c5 d5 exd5 cxd5 d6 Nc3 g6",
+      "side": "b",
+      "it": "Il Nero trasforma in una Benoni migliorata.",
+      "en": "Black turns the game into an improved Benoni.",
+      "w": {
+       "it": "d5, cxd5 e Nc3.",
+       "en": "d5, cxd5 and Nc3."
+      },
+      "b": {
+       "it": "...exd5, ...d6 e ...g6.",
+       "en": "...exd5, ...d6 and ...g6."
+      },
+      "x": {
+       "it": "Il fianchetto contro la Benoni non è molto pericoloso per il Nero.",
+       "en": "The fianchetto is not very critical for Black."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 4...c6",
+       "en": "With 4...c6"
+      },
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 c6 Nf3 Nbd7 O-O",
+      "side": "b",
+      "it": "Il Nero rinforza d5 e neutralizza la diagonale.",
+      "en": "Black reinforces d5 and blunts the diagonal.",
+      "w": {
+       "it": "Nf3, O-O e sviluppo.",
+       "en": "Nf3, O-O and development."
+      },
+      "b": {
+       "it": "...c6, ...Nbd7 e poi ...b6.",
+       "en": "...c6, ...Nbd7 and then ...b6."
+      },
+      "x": {
+       "it": "Il Nero non resti senza rotture.",
+       "en": "Black needs a pawn break later."
+      }
+     },
+     {
+      "name": {
+       "it": "L'ordine con 1...d5",
+       "en": "The 1...d5 move order"
+      },
+      "line": "d4 d5 Nf3 Nf6 g3 e6 Bg2 Be7 O-O O-O c4",
+      "side": "w",
+      "it": "Il Bianco rimanda c4 per evitare deviazioni.",
+      "en": "White delays c4 to avoid sidelines.",
+      "w": {
+       "it": "Nf3, g3, Bg2 e poi c4.",
+       "en": "Nf3, g3, Bg2 and only then c4."
+      },
+      "b": {
+       "it": "...Nf6, ...e6 e ...Be7.",
+       "en": "...Nf6, ...e6 and ...Be7."
+      },
+      "x": {
+       "it": "Il Nero non presuma che sia un altro sistema.",
+       "en": "Black should recognise the Catalan set-up."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Il nome viene dal torneo di Barcellona del 1929, quando gli organizzatori chiesero a Tartakower una nuova apertura.",
+    "en": "It comes from the 1929 Barcelona tournament, where organisers asked Tartakower for a new line."
+   },
+   {
+    "it": "Negli anni Trenta e Quaranta la usarono Capablanca, Alekhine e Botvinnik.",
+    "en": "Capablanca, Alekhine and Botvinnik used it in the 1930s and 40s."
+   },
+   {
+    "it": "Nel 1983 Kasparov e Korchnoi la giocarono nella semifinale dei candidati.",
+    "en": "Kasparov and Korchnoi played it in their 1983 Candidates semifinal."
+   },
+   {
+    "it": "Kramnik e Anand la usarono nei mondiali del 2006 e 2010.",
+    "en": "Kramnik and Anand used it in the 2006 and 2010 World Championships."
+   },
+   {
+    "it": "Carlsen ne fece la sua arma principale alla fine degli anni 2010.",
+    "en": "Carlsen made it his main weapon in the late 2010s."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Catalan_Opening",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_2010"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Anand – Topalov, mondiale 2010 (partita 2)",
+     "en": "Anand – Topalov, 2010 World Championship (game 2)"
+    },
+    "line": "d4 Nf6 c4 e6 Nf3 d5 g3 dxc4 Bg2 a6 Ne5 c5 Na3 cxd4 Naxc4 Bc5 O-O O-O Bd2 Nd5 Rc1 Nd7 Nd3 Ba7 Ba5 Qe7 Qb3 Rb8 Qa3 Qxa3 bxa3 N7f6 Nce5 Re8 Rc2 b6 Bd2 Bb7 Rfc1 Rbd8 f4 Bb8 a4 a5 Nc6 Bxc6 Rxc6 h5 R1c4 Ne3 Bxe3 dxe3 Bf3 g6 Rxb6 Ba7 Rb3 Rd4 Rc7 Bb8 Rc5 Bd6 Rxa5 Rc8 Kg2 Rc2 a3 Ra2 Nb4 Bxb4 axb4 Nd5 b5 Raxa4 Rxa4 Rxa4 Bxd5 exd5 b6 Ra8 b7 Rb8 Kf3 d4 Ke4",
+    "side": "w",
+    "it": "Anand pareggia il match con una Catalana di pazienza e un finale vinto.",
+    "en": "Anand levels the match with a patient Catalan and a won ending.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2010",
+    "notes": {
+     "7": [
+      "4.g3: la Catalana.",
+      "4.g3: the Catalan."
+     ],
+     "8": [
+      "4...dxc4: la variante aperta.",
+      "4...dxc4: the Open Catalan."
+     ],
+     "30": [
+      "15...Qxa3: il cambio delle donne.",
+      "15...Qxa3: queens come off."
+     ],
+     "85": [
+      "43.Ke4: il Nero abbandona.",
+      "43.Ke4: Black resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Anand – Topalov, mondiale 2010 (partita 4)",
+     "en": "Anand – Topalov, 2010 World Championship (game 4)"
+    },
+    "line": "d4 Nf6 c4 e6 Nf3 d5 g3 dxc4 Bg2 Bb4+ Bd2 a5 Qc2 Bxd2+ Qxd2 c6 a4 b5 Na3 Bd7 Ne5 Nd5 e4 Nb4 O-O O-O Rfd1 Be8 d5 Qd6 Ng4 Qc5 Ne3 N8a6 dxc6 bxa4 Naxc4 Bxc6 Rac1 h6 Nd6 Qa7 Ng4 Rad8 Nxh6+ gxh6 Qxh6 f6 e5 Bxg2 exf6 Rxd6 Rxd6 Be4 Rxe6 Nd3 Rc2 Qh7 f7+ Qxf7 Rxe4 Qf5 Re7",
+    "side": "w",
+    "it": "Una vittoria spettacolare di Anand con un sacrificio in h6.",
+    "en": "A spectacular Anand win with a sacrifice on h6.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2010",
+    "notes": {
+     "10": [
+      "5...Bb4+: lo scacco.",
+      "5...Bb4+: the check."
+     ],
+     "45": [
+      "23.Nxh6+: il sacrificio di cavallo.",
+      "23.Nxh6+: the knight sacrifice."
+     ],
+     "63": [
+      "32.Re7: il Nero abbandona.",
+      "32.Re7: Black resigns."
+     ]
+    }
+   }
+  ]
  }
 };
