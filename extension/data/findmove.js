@@ -1,5 +1,5 @@
-// «Trova la mossa» dalle partite modello degli approfondimenti (data/deepdives.js): posizioni in cui la mossa giocata
-// dal vincitore è, secondo il motore (profondità 20), nettamente la migliore. game = indice della partita, ply = semi-mossa.
+// «Trova la mossa» dalle partite modello degli approfondimenti (data/deepdives.js): posizioni in cui la mossa giocata è,
+// secondo il motore (profondità 18-23), nettamente la migliore. game = indice della partita, ply = semi-mossa.
 // Spiegazioni in italiano e inglese. Questi testi NON sono coperti dalla licenza GPL del codice (vedi THIRD_PARTY_NOTICES.md).
 export const FINDMOVE = {
  "Ruy Lopez": [
@@ -534,6 +534,130 @@ export const FINDMOVE = {
    "san": "exf6",
    "it": "Il pedone prende in f6 e minaccia matto in g7: il Nero deve cedere molto materiale.",
    "en": "The pawn takes on f6 and threatens mate on g7: Black has to give up a lot of material."
+  }
+ ],
+ "Scandinavian Defense": [
+  {
+   "game": 0,
+   "ply": 15,
+   "fen": "rn1qkb1r/ppp2ppp/4pn2/8/2B5/2N2Q1P/PPPP1PP1/R1B1K2R w KQkq - 0 8",
+   "white": true,
+   "good": [
+    "f3b7"
+   ],
+   "san": "Qxb7",
+   "it": "La donna prende in b7, un pedone senza difesa; dopo Nbd7 il cavallo salta in b5 e preme su c7.",
+   "en": "The queen takes on b7, an undefended pawn; after Nbd7 the knight jumps to b5 and presses on c7."
+  }
+ ],
+ "Benoni Defense": [
+  {
+   "game": 0,
+   "ply": 82,
+   "fen": "6k1/5p2/3p4/1p1P1b1p/1PpQ2p1/1q4P1/4KP1P/2B5 b - - 13 41",
+   "white": false,
+   "good": [
+    "f5d3"
+   ],
+   "san": "Bd3+",
+   "it": "Lo scacco d’alfiere in d3 apre la strada alla donna: dopo Ke1 segue Qxb4+ e il Nero raccoglie pedoni con l’attacco. Il Bianco abbandonò.",
+   "en": "The bishop check on d3 opens the way for the queen: after Ke1 comes Qxb4+ and Black collects pawns with an attack. White resigned."
+  }
+ ],
+ "Réti Opening": [
+  {
+   "game": 0,
+   "ply": 57,
+   "fen": "1rq3k1/1p2rp2/2n1p1pb/pRN4p/P1PpQ3/3P2PP/5PB1/1R4K1 w - - 4 29",
+   "white": true,
+   "good": [
+    "e4c6"
+   ],
+   "san": "Qxc6",
+   "it": "La donna prende il cavallo in c6: se bxc6, la torre in b5 cattura in b8 e l’altra torre la sostiene, così il Bianco resta con un pezzo in più.",
+   "en": "The queen takes the knight on c6: if bxc6, the b5 rook captures on b8 with the other rook behind it, leaving White a piece up."
+  }
+ ],
+ "Scotch Game": [
+  {
+   "game": 1,
+   "ply": 193,
+   "fen": "3K4/5k2/6p1/5bPn/8/2B1R3/8/8 w - - 65 97",
+   "white": true,
+   "good": [
+    "e3e7"
+   ],
+   "san": "Re7+",
+   "it": "Lo scacco spinge il re nero in f8 e poi l’alfiere va in e5: il Bianco coordina torre e alfiere contro il re e i pezzi neri.",
+   "en": "The check pushes the black king to f8 and then the bishop goes to e5: White coordinates rook and bishop against the king and the black pieces."
+  }
+ ],
+ "English Opening": [
+  {
+   "game": 0,
+   "ply": 45,
+   "fen": "1r1qr1k1/1pp2pp1/1nn3bp/1N4b1/p1PPp3/P3B1PP/1PQ1NPBK/3RR3 w - - 2 23",
+   "white": true,
+   "good": [
+    "e2f4"
+   ],
+   "san": "Nf4",
+   "it": "Il cavallo in f4 attacca l’alfiere g6: dopo gli scambi su f4 il Bianco ha la coppia degli alfieri e può spingere d5.",
+   "en": "The knight on f4 attacks the g6 bishop: after the trades on f4 White has the bishop pair and can push d5."
+  },
+  {
+   "game": 2,
+   "ply": 100,
+   "fen": "8/6pk/5p1p/2B1n3/4P3/6P1/bR1KP2P/8 b - - 0 50",
+   "white": false,
+   "good": [
+    "e5c4"
+   ],
+   "san": "Nc4+",
+   "it": "Il cavallo dà scacco in c4 e attacca anche la torre in b2: la torre si cambia con il cavallo e la posizione è patta.",
+   "en": "The knight checks from c4 and also hits the rook on b2: the rook is traded for the knight and the position is drawn."
+  }
+ ],
+ "Modern Defense": [
+  {
+   "game": 0,
+   "ply": 46,
+   "fen": "6k1/2pB1pBp/3p2p1/3Pp2P/8/5N2/2PQ1PPK/rq6 b - - 0 23",
+   "white": false,
+   "good": [
+    "b1h1"
+   ],
+   "san": "Qh1+",
+   "it": "Prima di riprendere l’alfiere in g7 il Nero dà scacco in h1: il re è costretto in g3 e la presa in g7 arriva senza concedere h6 con scacco.",
+   "en": "Before recapturing the bishop on g7 Black checks on h1: the king is forced to g3 and the capture on g7 follows without allowing h6 with check."
+  }
+ ],
+ "Bogo-Indian Defense": [
+  {
+   "game": 0,
+   "ply": 45,
+   "fen": "1r4k1/q3bppp/1N2pn2/2p5/3P4/5BP1/r3PP1P/1QRR2K1 w - - 3 23",
+   "white": true,
+   "good": [
+    "d4c5"
+   ],
+   "san": "dxc5",
+   "it": "L’unica mossa che tiene: il Bianco libera la tensione con dxc5 e resta in equilibrio; le alternative lasciavano il Nero in netto vantaggio.",
+   "en": "The only move that holds: White releases the tension with dxc5 and keeps the balance; the alternatives left Black clearly better."
+  }
+ ],
+ "Petrov's Defense": [
+  {
+   "game": 1,
+   "ply": 18,
+   "fen": "r1b1kb1r/ppp2ppp/3p4/3N4/4n3/8/PPPPnPPP/RNB1KB1R b KQkq - 1 9",
+   "white": false,
+   "good": [
+    "e2d4"
+   ],
+   "san": "Nd4",
+   "it": "Il cavallo arretrato in e2 deve trovare una casa: solo d4 mantiene l’equilibrio; mosse come c6 lasciano il Bianco in forte vantaggio per il salto in c7.",
+   "en": "The knight on e2 needs a square: only d4 keeps the balance; moves such as c6 leave White much better thanks to the jump to c7."
   }
  ]
 };
