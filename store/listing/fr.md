@@ -31,7 +31,7 @@ AfterMate ajoute un panneau latéral à Chrome pour progresser aux échecs : rev
 • Base de données ouverte de Lichess incluse (3865 ouvertures et variantes), même hors ligne
 • Recherche par nom ou code ECO, aperçu de la position, guides courts pour 30 ouvertures principales avec niveau et ligne principale (en 5 langues)
 • Leçons pour 30 ouvertures : coups clés avec échiquier, pièges, que faire si l’adversaire dévie ; dans la revue, où la partie quitte la théorie
-• Approfondissements sur la partie italienne, la partie espagnole, la Sicilienne, la Caro-Kann, le gambit dame, la Française, le système de Londres, l'est-indienne, la scandinave, l'écossaise, la slave, la nimzo-indienne, la Grünfeld, l'anglaise, le gambit du roi, la Pirc, la viennoise, l'ouverture du fou, la Petrov, la Philidor, les quatre cavaliers et la Alekhine : plans des deux camps, erreurs à éviter et la raison de chaque coup (en anglais et en italien)
+• Approfondissements sur la partie italienne, la partie espagnole, la Sicilienne, la Caro-Kann, le gambit dame, la Française, le système de Londres, l'est-indienne, la scandinave, l'écossaise, la slave, la nimzo-indienne, la Grünfeld, l'anglaise, le gambit du roi, la Pirc, la viennoise, l'ouverture du fou, la Petrov, la Philidor, les quatre cavaliers, la Alekhine et la Hollandaise : plans des deux camps, erreurs à éviter et la raison de chaque coup (en anglais et en italien)
 • Problèmes pour chaque ouverture (coups clés et coups tactiques), avec révision espacée
 • « Apprendre cette ligne » : la ligne devient des exercices de révision
 • Parties célèbres (18), schémas de mat (27), finales classiques, tactique et milieu de jeu, par niveau, avec exercices ; coups et positions de Wikipédia (CC BY-SA 4.0) et problèmes de Lichess (CC0)
