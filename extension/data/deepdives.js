@@ -10808,5 +10808,399 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Dutch Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 c4 c6 O-O Bd6 b3 Qe7"
+   },
+   {
+    "white": false,
+    "line": "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Lottare per la casa e4",
+       "en": "The fight for e4"
+      },
+      "line": "d4 f5",
+      "side": "b",
+      "it": "L'Olandese è aggressiva e sbilancia: il Nero vuole un attacco sul re, al prezzo di qualche debolezza.",
+      "en": "The Dutch is aggressive and unbalancing: Black wants a kingside attack, at the cost of some weakness.",
+      "w": {
+       "it": "Spesso g3 e Bg2 per sfruttare le case indebolite.",
+       "en": "Often g3 and Bg2 to use the weakened squares."
+      },
+      "b": {
+       "it": "Controllo di e4 e poi attacco.",
+       "en": "Control of e4, then attack."
+      },
+      "x": {
+       "it": "Il Nero non trascuri la diagonale e8-h5.",
+       "en": "Black must watch the e8-h5 diagonal."
+      },
+      "h": {
+       "it": "Elias Stein la raccomandò già nel 1789.",
+       "en": "Elias Stein recommended it as early as 1789."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Le tre formazioni principali",
+     "en": "The three main set-ups"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La classica (Ilyin-Zhenevsky)",
+       "en": "The Classical (Ilyin-Zhenevsky)"
+      },
+      "line": "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8",
+      "side": "b",
+      "it": "Il Nero tiene flessibile il centro e porta la donna verso h5.",
+      "en": "Black keeps the centre flexible and brings the queen to h5.",
+      "w": {
+       "it": "c4, Nc3 e spazio al centro.",
+       "en": "c4, Nc3 and central space."
+      },
+      "b": {
+       "it": "...Be7, ...d6, ...Qe8 e ...e5.",
+       "en": "...Be7, ...d6, ...Qe8 and ...e5."
+      },
+      "x": {
+       "it": "Il Nero non forzi ...e5 senza preparazione.",
+       "en": "Do not force ...e5 unprepared."
+      },
+      "h": {
+       "it": "Il nome viene da Ilyin-Zhenevsky.",
+       "en": "Named after Ilyin-Zhenevsky."
+      }
+     },
+     {
+      "name": {
+       "it": "La Stonewall moderna",
+       "en": "The Modern Stonewall"
+      },
+      "line": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 c4 c6 O-O Bd6 b3 Qe7",
+      "side": "b",
+      "it": "Il muro d5-e6-f5 dà il controllo di e4.",
+      "en": "The d5-e6-f5 wall takes control of e4.",
+      "w": {
+       "it": "b3 e Ba3 per cambiare l'alfiere buono del Nero.",
+       "en": "b3 and Ba3 to trade Black's good bishop."
+      },
+      "b": {
+       "it": "...c6, ...Bd6, ...Qe7 e gioco sul re.",
+       "en": "...c6, ...Bd6, ...Qe7 and kingside play."
+      },
+      "x": {
+       "it": "L'alfiere campochiaro del Nero resta chiuso.",
+       "en": "Black's light-squared bishop can be shut in."
+      },
+      "h": {
+       "it": "Fu sviluppata negli anni Ottanta e Novanta; Carlsen l'ha usata con successo.",
+       "en": "Developed in the 1980s and 90s; Carlsen has used it with success."
+      }
+     },
+     {
+      "name": {
+       "it": "La Leningrado",
+       "en": "The Leningrad"
+      },
+      "line": "d4 f5 c4 Nf6 g3 g6 Bg2 Bg7 Nc3 O-O Nf3 d6 O-O Qe8",
+      "side": "b",
+      "it": "Il Nero fianchetta l'alfiere di re e prepara ...e5.",
+      "en": "Black fianchettoes and prepares ...e5.",
+      "w": {
+       "it": "Fianchetto e pressione sul centro.",
+       "en": "Fianchetto and central pressure."
+      },
+      "b": {
+       "it": "...g6, ...Bg7, ...d6 e ...Qe8.",
+       "en": "...g6, ...Bg7, ...d6 and ...Qe8."
+      },
+      "x": {
+       "it": "Attento alla casa e6.",
+       "en": "Watch the e6 square."
+      }
+     },
+     {
+      "name": {
+       "it": "La mossa di Alekhine (6...Ne4)",
+       "en": "Alekhine's move (6...Ne4)"
+      },
+      "line": "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 Ne4",
+      "side": "b",
+      "it": "Il cavallo occupa subito la casa chiave e4.",
+      "en": "The knight takes the key square e4 at once.",
+      "w": {
+       "it": "Caccia il cavallo e sviluppo.",
+       "en": "Chase the knight and develop."
+      },
+      "b": {
+       "it": "...Ne4 e scelta tardiva del pedone d.",
+       "en": "...Ne4, choosing the d-pawn set-up later."
+      },
+      "x": {
+       "it": "Il Nero valuti bene il cambio in e4.",
+       "en": "Weigh the exchange on e4 carefully."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Gambetti del Bianco",
+     "en": "White's gambits"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il gambetto di Staunton (2.e4)",
+       "en": "The Staunton Gambit (2.e4)"
+      },
+      "line": "d4 f5 e4 fxe4 Nc3 Nf6 Bg5 c6 f3 exf3 Nxf3 e6",
+      "side": "w",
+      "it": "Il Bianco sacrifica un pedone per lo sviluppo.",
+      "en": "White gives a pawn for development.",
+      "w": {
+       "it": "Nc3, Bg5 e f3.",
+       "en": "Nc3, Bg5 and f3."
+      },
+      "b": {
+       "it": "...c6, ...exf3 e ...e6.",
+       "en": "...c6, ...exf3 and ...e6."
+      },
+      "x": {
+       "it": "Il Nero non si distragga e completi lo sviluppo.",
+       "en": "Black should finish development."
+      },
+      "h": {
+       "it": "Porta il nome di Howard Staunton.",
+       "en": "Named after Howard Staunton."
+      }
+     },
+     {
+      "name": {
+       "it": "L'attacco di Korchnoi (2.h3)",
+       "en": "The Korchnoi Attack (2.h3)"
+      },
+      "line": "d4 f5 h3 Nf6 g4 fxg4 hxg4 Nxg4",
+      "side": "w",
+      "it": "Il Bianco vuole g4 per aprire il re nero.",
+      "en": "White wants g4 to open Black's king side.",
+      "w": {
+       "it": "h3, g4 e colonne aperte.",
+       "en": "h3, g4 and open files."
+      },
+      "b": {
+       "it": "Accettare il pedone e difendersi.",
+       "en": "Take the pawn and defend."
+      },
+      "x": {
+       "it": "Il Nero tenga d'occhio la colonna h.",
+       "en": "Black must watch the h-file."
+      },
+      "h": {
+       "it": "Ideata da Mayet nel 1839 e ripresa da Korchnoi nel 1979.",
+       "en": "Devised by Mayet in 1839, revived by Korchnoi in 1979."
+      }
+     },
+     {
+      "name": {
+       "it": "Il gambetto di Krejcik (2.g4)",
+       "en": "The Krejcik Gambit (2.g4)"
+      },
+      "line": "d4 f5 g4 fxg4 h3 g3 fxg3 d5",
+      "side": "w",
+      "it": "Un gambetto immediato molto rischioso per entrambi.",
+      "en": "An immediate gambit, risky for both sides.",
+      "w": {
+       "it": "Colonne aperte e iniziativa.",
+       "en": "Open files and initiative."
+      },
+      "b": {
+       "it": "...fxg4 e ...d5.",
+       "en": "...fxg4 and ...d5."
+      },
+      "x": {
+       "it": "Il Bianco non sottovaluti la debolezza del proprio re.",
+       "en": "White's own king is weakened."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Seconde mosse alternative",
+     "en": "Other second moves"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "L'attacco di Hopton (2.Bg5)",
+       "en": "The Hopton Attack (2.Bg5)"
+      },
+      "line": "d4 f5 Bg5 g6 Nc3 d5",
+      "side": "w",
+      "it": "L'alfiere esce subito e invita a ...h6.",
+      "en": "The bishop comes out early, inviting ...h6.",
+      "w": {
+       "it": "Nc3 e sviluppo.",
+       "en": "Nc3 and development."
+      },
+      "b": {
+       "it": "...g6 e ...d5.",
+       "en": "...g6 and ...d5."
+      },
+      "x": {
+       "it": "Non indebolirsi inutilmente per cacciare l'alfiere.",
+       "en": "Do not weaken yourself chasing the bishop."
+      }
+     },
+     {
+      "name": {
+       "it": "Il sistema di Raphael (2.Nc3)",
+       "en": "The Raphael Variation (2.Nc3)"
+      },
+      "line": "d4 f5 Nc3 d5 Bg5 c6 e3 Qb6",
+      "side": "w",
+      "it": "Il Bianco sviluppa per spingere presto e4.",
+      "en": "White develops to push e4 early.",
+      "w": {
+       "it": "Nc3, Bg5 ed e3.",
+       "en": "Nc3, Bg5 and e3."
+      },
+      "b": {
+       "it": "...d5, ...c6 e ...Qb6.",
+       "en": "...d5, ...c6 and ...Qb6."
+      },
+      "x": {
+       "it": "Il Nero non permetta e4 gratis.",
+       "en": "Do not allow e4 for free."
+      }
+     },
+     {
+      "name": {
+       "it": "Con Nf3 e Bf4",
+       "en": "With Nf3 and Bf4"
+      },
+      "line": "d4 f5 Nf3 Nf6 Bf4 e6 e3 Be7",
+      "side": "w",
+      "it": "Uno schema tranquillo di tipo Londra.",
+      "en": "A quiet set-up in the London style.",
+      "w": {
+       "it": "Nf3, Bf4 ed e3.",
+       "en": "Nf3, Bf4 and e3."
+      },
+      "b": {
+       "it": "...e6 e ...Be7.",
+       "en": "...e6 and ...Be7."
+      },
+      "x": {
+       "it": "Il Bianco non avrà grandi attacchi, ma la posizione è solida.",
+       "en": "White gets no big attack but stays solid."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Elias Stein, un alsaziano residente all'Aia, la raccomandò nel 1789.",
+    "en": "Elias Stein, an Alsatian living in The Hague, recommended it in 1789."
+   },
+   {
+    "it": "Tarrasch la respinse nel 1931, indicando il gambetto di Staunton come risposta.",
+    "en": "Tarrasch rejected it in 1931, pointing to the Staunton Gambit."
+   },
+   {
+    "it": "Nel mondiale del 1951 la giocarono sia Botvinnik sia Bronstein.",
+    "en": "Both Botvinnik and Bronstein played it in the 1951 World Championship."
+   },
+   {
+    "it": "Negli anni Ottanta e Novanta la Stonewall tornò di moda con Jusupov, Dolmatov, Short e Agdestein.",
+    "en": "In the 1980s and 90s the Stonewall revived with Yusupov, Dolmatov, Short and Agdestein."
+   },
+   {
+    "it": "Alekhine, Larsen, Morphy, Najdorf e Nakamura l'hanno usata con successo.",
+    "en": "Alekhine, Larsen, Morphy, Najdorf and Nakamura have used it with success."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dutch_Defence",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1951"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Bronstein – Botvinnik, mondiale 1951 (partita 12)",
+     "en": "Bronstein – Botvinnik, 1951 World Championship (game 12)"
+    },
+    "line": "d4 e6 c4 f5 e3 Nf6 Nc3 d5 Nh3 c6 Bd2 Bd6 Qc2 O-O O-O-O Qe7 f3 dxc4 e4 fxe4 Nxe4 b5 Nxd6 Qxd6 f4 Na6 Be2 c5 Bf3 Rb8 Bc3 Nb4 dxc5 Nxa2+ Kb1 Nxc3+ Qxc3 Qxc5 Rhe1 h6 Re5 Qc7 g4 Bb7 Bxb7 Rxb7 g5 Nd5 Rdxd5 exd5 Qd4 c3 b3 Qd7 Nf2 c2+ Kc1 hxg5 Rxg5 Qe6 Re5 Qd6 Kxc2 Rc7+ Kd2 Qc5 Qxc5 Rxc5 Nd3 Rc6 Rxd5 a6 h4 Rh6 h5 Rhf6 b4 Rf5 Rd6 R8f6",
+    "side": "b",
+    "it": "Botvinnik vince con il Nero una partita ricca di cambi e di tattica.",
+    "en": "Botvinnik wins with Black a game full of exchanges and tactics.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1951",
+    "notes": {
+     "4": [
+      "2...f5: l'Olandese per inversione di mosse.",
+      "2...f5: the Dutch by transposition."
+     ],
+     "15": [
+      "8.O-O-O: il Bianco arrocca lungo.",
+      "8.O-O-O: White castles long."
+     ],
+     "34": [
+      "17...Nxa2+: il Nero apre il re bianco.",
+      "17...Nxa2+: Black opens White's king."
+     ],
+     "80": [
+      "Il Bianco abbandona.",
+      "White resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Bronstein – Botvinnik, mondiale 1951 (partita 22)",
+     "en": "Bronstein – Botvinnik, 1951 World Championship (game 22)"
+    },
+    "line": "d4 e6 c4 f5 g3 Nf6 Bg2 Be7 Nc3 O-O e3 d5 Nge2 c6 b3 Ne4 O-O Nd7 Bb2 Ndf6 Qd3 g5 cxd5 exd5 f3 Nxc3 Bxc3 g4 fxg4 Nxg4 Bh3 Nh6 Nf4 Bd6 b4 a6 a4 Qe7 Rab1 b5 Bg2 Ng4 Bd2 Nf6 Rb2 Bd7 Ra1 Ne4 Be1 Rfe8 Qb3 Kh8 Rba2 Qf8 Nd3 Rab8 axb5 axb5 Ra7 Re7 Ne5 Be8 g4 fxg4 Bxe4 dxe4 Bh4 Rxe5 dxe5 Bxe5 Rf1 Qg8 Bg3 Bg7 Qxg8+",
+    "side": "w",
+    "it": "Bronstein attacca con brillantezza e vince.",
+    "en": "Bronstein attacks brilliantly and wins.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1951",
+    "notes": {
+     "4": [
+      "2...f5: di nuovo l'Olandese.",
+      "2...f5: the Dutch again."
+     ],
+     "63": [
+      "32.g4: il colpo sul lato di re.",
+      "32.g4: the kingside blow."
+     ],
+     "67": [
+      "34.Bh4: un alfiere micidiale.",
+      "34.Bh4: a killer bishop."
+     ],
+     "75": [
+      "38.Qxg8+: il Nero abbandona.",
+      "38.Qxg8+: Black resigns."
+     ]
+    }
+   }
+  ]
  }
 };
