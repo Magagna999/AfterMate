@@ -149,6 +149,8 @@ function close() {
   trainHome();
 }
 
+// dalla prima schermata: si va in Allenati e si apre la partita
+$('play-home').addEventListener('click', () => { document.querySelector('.tab[data-tab=train]').click(); $('play-open').click(); });
 $('play-open').addEventListener('click', open);
 $('play-back').addEventListener('click', close);
 document.querySelectorAll('#play-color button').forEach((b) => b.addEventListener('click', () => {

@@ -24,7 +24,7 @@
     <button class="tab" data-tab="scout" role="tab"><span data-icon="target"></span><span data-i18n="h.tabOpp">Avversario</span></button>
     <button class="tab" data-tab="progress" role="tab"><span data-icon="trend"></span><span data-i18n="h.tabProg">Progressi</span></button>
     <button class="tab" data-tab="train" role="tab"><span data-icon="bulb"></span><span data-i18n="h.tabTrain">Allenati</span></button>
-    <button class="tab" data-tab="openings" role="tab"><span data-icon="book"></span><span data-i18n="h.tabOpen">Aperture</span></button>
+    <button class="tab" data-tab="openings" role="tab"><span data-icon="book"></span><span data-i18n="h.tabOpen">Lezioni</span></button>
   </nav>
 </div>
 
@@ -45,6 +45,7 @@
     <div id="whatsnew" class="callout wn" hidden><span data-icon="info"></span><div><b data-i18n="wn.title"></b>
       <ul><li data-i18n="wn.1"></li><li data-i18n="wn.2"></li><li data-i18n="wn.3"></li></ul>
       <button id="wn-close" type="button" class="link"><span data-i18n="wn.close">Chiudi</span></button></div></div>
+    <button type="button" id="play-home" class="playhero"><img src="pieces/wn.svg" alt="" width="44" height="44"><span><b data-i18n="pl.open">Gioca contro il computer</b><small data-i18n="pl.sub">5 livelli, da principiante al massimo</small></span><span data-icon="next"></span></button>
     <div class="srcsw" role="group" data-i18n-aria="src.swAria" aria-label="Da dove prendere le partite">
       <button type="button" data-src="chess" class="on" aria-pressed="true">chess.com</button>
       <button type="button" data-src="lichess" aria-pressed="false">Lichess</button>
@@ -177,9 +178,11 @@
       <input id="op-q" type="search" autocomplete="off" spellcheck="false" placeholder="Cerca (es. Najdorf, B90)" data-i18n-ph="op.ph" aria-label="Cerca un'apertura" data-i18n-aria="op.search"></div>
     <div id="op-out" aria-live="polite"></div>
     </div>
+    <p class="soon"><span data-icon="bulb"></span><span data-i18n="st.soon">Nuove lezioni in preparazione.</span></p>
   </section>
 
   <section id="tab-train" hidden>
+    <button type="button" id="play-open" class="playhero"><img src="pieces/wn.svg" alt="" width="44" height="44"><span><b data-i18n="pl.open">Gioca contro il computer</b><small data-i18n="pl.sub">5 livelli, da principiante al massimo</small></span><span data-icon="next"></span></button>
     <div id="train-empty" class="empty">
       <span class="mwrap"><img class="mascot art" src="mascots/study.jpg" alt="" width="120" height="120"><span class="mbadge"><span data-icon="bulb"></span></span></span>
       <h2 data-i18n="tr.emptyT">Allenati sui tuoi errori</h2>
@@ -197,7 +200,6 @@
       </div>
       <button id="t-quit" class="link"><span data-i18n="tr.quit">Esci</span></button>
     </div>
-    <button type="button" id="play-open" class="btn block"><span data-i18n="pl.open">Gioca contro il computer</span></button>
     <div id="play" hidden>
       <button type="button" id="play-back" class="link"><span data-icon="prev"></span><span data-i18n="h.tabTrain">Allenati</span></button>
       <div id="play-setup" class="card">

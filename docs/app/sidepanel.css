@@ -790,3 +790,13 @@ details.opgrp>details.lineprev{margin:6px 8px}
 
 /* Partita contro il computer */
 #play-promo{justify-content:center;margin-top:10px}#play-moves{margin:10px 2px 0;max-height:4.6em;overflow:auto}#play-moves:empty{display:none}#play-open{margin-top:14px}#play .row{flex-wrap:wrap}
+
+/* Gioco contro il computer: riquadro in evidenza (prima schermata e cima di Allenati) */
+.playhero{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;text-align:left;font:inherit;color:var(--text);cursor:pointer;border:1px solid var(--accent);border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 24%,var(--surface)),var(--surface))}
+.playhero:hover{filter:brightness(1.08)}
+.playhero img{flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.playhero>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.playhero b{font-size:15px}
+.playhero small{color:var(--muted)}
+.playhero[hidden],#tab-game:has(#review:not([hidden])) .playhero{display:none}
+.soon{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 4px;padding:12px;border:1px dashed var(--border);border-radius:12px;color:var(--muted)}

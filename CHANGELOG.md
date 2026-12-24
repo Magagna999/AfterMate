@@ -12,6 +12,8 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Il gioco contro il computer è in evidenza nella prima schermata e in cima ad Allenati.
+- La scheda «Aperture» ora si chiama «Lezioni».
 - Nella ricerca avversario i messaggi di caricamento ora seguono la lingua scelta; il rapporto diagnostico è in inglese.
 - Le varianti (Chess960, Re della collina…) e le partite da posizioni su misura non vengono più analizzate né contate.
 - Corretti: «partita corrente» non trovata con un elenco vecchio; due analisi approfondite insieme; importando un backup tornano anche username e preferenze mancanti; se il motore non parte compare un errore; niente «0» al posto di un punteggio assente.

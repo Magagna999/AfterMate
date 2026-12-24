@@ -65,3 +65,11 @@ test('gioca contro il computer: con una partita di chess.com aperta il computer 
   await page.waitForFunction(() => document.querySelector('#play-moves').textContent.split(' ').length >= 3, null, { timeout: 60000 });
   assert.deepEqual(errors, []);
 }));
+
+test('gioca contro il computer: il riquadro della prima schermata apre la partita', T, () => withPanel(async ({ page, errors }) => {
+  await page.click('#play-home');
+  await page.waitForSelector('#play-setup', { state: 'visible' });
+  assert.equal(await page.isVisible('#tab-train'), true);
+  assert.equal(await page.isVisible('#play-open'), false);
+  assert.deepEqual(errors, []);
+}));
