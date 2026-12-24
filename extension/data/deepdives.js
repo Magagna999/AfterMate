@@ -11202,5 +11202,366 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Benoni Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Na6"
+   },
+   {
+    "white": false,
+    "line": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 Nf3 g6"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La struttura della Benoni moderna",
+       "en": "The Modern Benoni structure"
+      },
+      "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6",
+      "side": "b",
+      "it": "Il Nero accetta meno spazio in cambio di una maggioranza sul lato di donna e della diagonale g7.",
+      "en": "Black accepts less space for a queenside majority and the g7 diagonal.",
+      "w": {
+       "it": "Spazio e spinta e4-e5.",
+       "en": "Space and the e4-e5 push."
+      },
+      "b": {
+       "it": "...g6, ...Bg7, ...b5 e controgioco.",
+       "en": "...g6, ...Bg7, ...b5 and counterplay."
+      },
+      "x": {
+       "it": "Il Nero non lasci e5 senza reazione.",
+       "en": "Black must react to e5."
+      },
+      "h": {
+       "it": "«Ben-Oni» in ebraico significa «figlio del mio dolore».",
+       "en": "\"Ben-Oni\" is Hebrew for \"son of my sorrow\"."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Le linee principali",
+     "en": "The main lines"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea classica",
+       "en": "The Classical line"
+      },
+      "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Na6",
+      "side": "w",
+      "it": "Il Bianco sviluppa con calma e il Nero preme su e4.",
+      "en": "White develops calmly while Black presses e4.",
+      "w": {
+       "it": "e4, Be2, O-O e Nd2-c4.",
+       "en": "e4, Be2, O-O and Nd2-c4."
+      },
+      "b": {
+       "it": "...Re8, ...Na6-c7 e ...b5.",
+       "en": "...Re8, ...Na6-c7 and ...b5."
+      },
+      "x": {
+       "it": "Il Bianco badi a sostenere e4.",
+       "en": "White must keep e4 defended."
+      }
+     },
+     {
+      "name": {
+       "it": "Il sistema con g3",
+       "en": "The fianchetto system"
+      },
+      "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 Nf3 g6 g3 Bg7 Bg2 O-O O-O Re8",
+      "side": "w",
+      "it": "Una linea solida che protegge d5 e e4 dalla distanza.",
+      "en": "A solid line that controls the centre from afar.",
+      "w": {
+       "it": "g3, Bg2 e sviluppo.",
+       "en": "g3, Bg2 and development."
+      },
+      "b": {
+       "it": "...Re8 e gioco sul lato di donna.",
+       "en": "...Re8 and queenside play."
+      },
+      "x": {
+       "it": "Il Nero eviti di restare passivo.",
+       "en": "Black should not be passive."
+      }
+     },
+     {
+      "name": {
+       "it": "L'attacco Taimanov (7.f4 e 8.Bb5+)",
+       "en": "The Taimanov Attack (7.f4 and 8.Bb5+)"
+      },
+      "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 f4 Bg7 Bb5+ Nfd7",
+      "side": "w",
+      "it": "Un attacco diretto e molto pericoloso per il Nero.",
+      "en": "A direct attack that is very dangerous for Black.",
+      "w": {
+       "it": "f4, Bb5+ e poi e5.",
+       "en": "f4, Bb5+ and then e5."
+      },
+      "b": {
+       "it": "...Nfd7 per bloccare lo scacco.",
+       "en": "...Nfd7 to block the check."
+      },
+      "x": {
+       "it": "Il Nero conosca le mosse precise.",
+       "en": "Black needs precise moves here."
+      },
+      "h": {
+       "it": "Porta il nome di Mark Taimanov.",
+       "en": "Named after Mark Taimanov."
+      }
+     },
+     {
+      "name": {
+       "it": "Il sistema con h3 e Bd3",
+       "en": "The h3 and Bd3 system"
+      },
+      "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 h3 Bg7 Nf3 O-O Bd3 b5",
+      "side": "w",
+      "it": "Il Bianco evita ...Bg4 e sviluppa in modo armonico.",
+      "en": "White stops ...Bg4 and develops smoothly.",
+      "w": {
+       "it": "h3, Bd3 e O-O.",
+       "en": "h3, Bd3 and O-O."
+      },
+      "b": {
+       "it": "...b5 con controgioco sul lato di donna.",
+       "en": "...b5 with queenside counterplay."
+      },
+      "x": {
+       "it": "Il Bianco non permetta ...b4 senza preparazione.",
+       "en": "White should be ready for ...b4."
+      }
+     },
+     {
+      "name": {
+       "it": "La manovra con 7.Nd2",
+       "en": "The 7.Nd2 manoeuvre"
+      },
+      "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 Nf3 g6 Nd2 Bg7 e4 O-O",
+      "side": "w",
+      "it": "Il cavallo va in c4 a premere su d6.",
+      "en": "The knight goes to c4 to press d6.",
+      "w": {
+       "it": "Nd2, e4 e Nc4.",
+       "en": "Nd2, e4 and Nc4."
+      },
+      "b": {
+       "it": "...Bg7, ...O-O e gioco attivo.",
+       "en": "...Bg7, ...O-O and active play."
+      },
+      "x": {
+       "it": "Il Nero non lasci d6 senza difesa.",
+       "en": "Black must guard d6 well."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Il gambetto Benko",
+     "en": "The Benko Gambit"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Benko accettato",
+       "en": "The accepted Benko"
+      },
+      "line": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 Nf3 g6",
+      "side": "b",
+      "it": "Il Nero cede un pedone per colonne aperte e pressione duratura.",
+      "en": "Black gives a pawn for open files and lasting pressure.",
+      "w": {
+       "it": "Restituire con giudizio o tenere il pedone.",
+       "en": "Keep the pawn or return it wisely."
+      },
+      "b": {
+       "it": "...Bxa6, ...g6 e torri sulle colonne a e b.",
+       "en": "...Bxa6, ...g6 and rooks on a and b."
+      },
+      "x": {
+       "it": "Il Bianco non si faccia legare dalla pressione.",
+       "en": "White must not get tied down."
+      },
+      "h": {
+       "it": "È chiamato anche Gambetto del Volga.",
+       "en": "Also known as the Volga Gambit."
+      }
+     },
+     {
+      "name": {
+       "it": "Benko rifiutato con 4.Nf3",
+       "en": "Declining with 4.Nf3"
+      },
+      "line": "d4 Nf6 c4 c5 d5 b5 Nf3 g6 cxb5 a6",
+      "side": "w",
+      "it": "Il Bianco sviluppa senza cedere subito alla pressione.",
+      "en": "White develops without giving in to pressure.",
+      "w": {
+       "it": "Nf3 e sviluppo.",
+       "en": "Nf3 and development."
+      },
+      "b": {
+       "it": "...g6 e controgioco.",
+       "en": "...g6 and counterplay."
+      },
+      "x": {
+       "it": "Il Nero non ha fretta di recuperare il pedone.",
+       "en": "Black need not hurry to regain the pawn."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altre Benoni",
+     "en": "Other Benonis"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La Benoni Ceca",
+       "en": "The Czech Benoni"
+      },
+      "line": "d4 Nf6 c4 c5 d5 e5 Nc3 d6 e4 Be7",
+      "side": "b",
+      "it": "Più solida ma più passiva: molte manovre.",
+      "en": "Solid but more passive, with much manoeuvring.",
+      "w": {
+       "it": "e4, h3 e g4 per guadagnare spazio.",
+       "en": "e4, h3 and g4 for space."
+      },
+      "b": {
+       "it": "...d6, ...Be7 e rotture con ...b5 o ...f5.",
+       "en": "...d6, ...Be7 and breaks with ...b5 or ...f5."
+      },
+      "x": {
+       "it": "Il Nero non resti senza rottura.",
+       "en": "Black needs a pawn break."
+      },
+      "h": {
+       "it": "È detta anche Hromadka, da Karel Hromádka.",
+       "en": "Also called Hromadka, after Karel Hromádka."
+      }
+     },
+     {
+      "name": {
+       "it": "La Benoni antica",
+       "en": "The Old Benoni"
+      },
+      "line": "d4 c5 d5 e5 e4 d6",
+      "side": "b",
+      "it": "L'ordine senza c4: il Bianco ha più opzioni.",
+      "en": "The order without c4 gives White more options.",
+      "w": {
+       "it": "d5, e4 e sviluppo.",
+       "en": "d5, e4 and development."
+      },
+      "b": {
+       "it": "...e5 e ...d6.",
+       "en": "...e5 and ...d6."
+      },
+      "x": {
+       "it": "Non ha mai attirato molto i grandi maestri.",
+       "en": "It has never drawn much top-level interest."
+      },
+      "h": {
+       "it": "È detta anche difesa Blackburne.",
+       "en": "Sometimes called the Blackburne Defence."
+      }
+     },
+     {
+      "name": {
+       "it": "La «Benoni del serpente»",
+       "en": "The Snake Benoni"
+      },
+      "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 Bd6",
+      "side": "b",
+      "it": "L'alfiere va in d6 per poi spostarsi in c7.",
+      "en": "The bishop goes to d6, heading for c7.",
+      "w": {
+       "it": "e4 e sviluppo rapido.",
+       "en": "e4 and quick development."
+      },
+      "b": {
+       "it": "...Bd6-c7 e gioco sul centro.",
+       "en": "...Bd6-c7 and central play."
+      },
+      "x": {
+       "it": "È una linea insolita e rischiosa.",
+       "en": "An unusual and somewhat risky line."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Il nome viene dal libro di Aaron Reinganum «Ben-Oni», del 1825.",
+    "en": "The name comes from Aaron Reinganum's 1825 book \"Ben-Oni\"."
+   },
+   {
+    "it": "Saint Amant giocò 1...c5 contro Staunton nel 1843.",
+    "en": "Saint Amant played 1...c5 against Staunton in 1843."
+   },
+   {
+    "it": "Alekhine batté Bogoljubow con la Benoni antica nel 1934.",
+    "en": "Alekhine beat Bogoljubow with the Old Benoni in 1934."
+   },
+   {
+    "it": "Il nome passò poi a tutte le difese con un precoce ...c7-c5 contro 1.d4.",
+    "en": "The name came to cover early ...c7-c5 defences to 1.d4."
+   },
+   {
+    "it": "Nel mondiale del 1972 Fischer vinse la partita 3 con la Benoni moderna.",
+    "en": "In the 1972 World Championship Fischer won game 3 with the Modern Benoni."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Benoni_Defense",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1972"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Spassky – Fischer, mondiale 1972 (partita 3)",
+     "en": "Spassky – Fischer, 1972 World Championship (game 3)"
+    },
+    "line": "d4 Nf6 c4 e6 Nf3 c5 d5 exd5 cxd5 d6 Nc3 g6 Nd2 Nbd7 e4 Bg7 Be2 O-O O-O Re8 Qc2 Nh5 Bxh5 gxh5 Nc4 Ne5 Ne3 Qh4 Bd2 Ng4 Nxg4 hxg4 Bf4 Qf6 g3 Bd7 a4 b6 Rfe1 a6 Re2 b5 Rae1 Qg6 b3 Re7 Qd3 Rb8 axb5 axb5 b4 c4 Qd2 Rbe8 Re3 h5 R3e2 Kh7 Re3 Kg8 R3e2 Bxc3 Qxc3 Rxe4 Rxe4 Rxe4 Rxe4 Qxe4 Bh6 Qg6 Bc1 Qb1 Kf1 Bf5 Ke2 Qe4+ Qe3 Qc2+ Qd2 Qb3 Qd4 Bd3+",
+    "side": "b",
+    "it": "La svolta del match: Fischer vince con il Nero con la sorprendente 11...Nh5.",
+    "en": "The turning point of the match: Fischer wins with the surprising 11...Nh5.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1972",
+    "notes": {
+     "6": [
+      "3...c5: entra nella Benoni per inversione.",
+      "3...c5: reaching the Benoni by transposition."
+     ],
+     "22": [
+      "11...Nh5: la mossa che sorprese Spassky.",
+      "11...Nh5: the move that surprised Spassky."
+     ],
+     "82": [
+      "41...Bd3+: il Bianco abbandona.",
+      "41...Bd3+: White resigns."
+     ]
+    }
+   }
+  ]
  }
 };
