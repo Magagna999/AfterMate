@@ -12900,5 +12900,339 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Modern Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "e4 g6 d4 Bg7 Nc3 d6 f4 c6 Nf3 Bg4 Be3 Qb6 Qd2"
+   },
+   {
+    "white": false,
+    "line": "e4 g6 d4 Bg7 c4 d6 Nc3 Nc6 Be3 e5 d5 Nce7"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Lasciare il centro per poi colpirlo",
+       "en": "Let White have the centre, then hit it"
+      },
+      "line": "e4 g6 d4 Bg7",
+      "side": "b",
+      "it": "Il Nero concede il centro ideale e lo attacca con ...d6, ...c5 o ...e5.",
+      "en": "Black concedes the ideal centre and then attacks it with ...d6, ...c5 or ...e5.",
+      "w": {
+       "it": "Spazio con e4 e d4, spesso anche f4 o c4.",
+       "en": "Space with e4 and d4, often f4 or c4 too."
+      },
+      "b": {
+       "it": "...g6, ...Bg7 e rotture al momento giusto.",
+       "en": "...g6, ...Bg7 and well-timed breaks."
+      },
+      "x": {
+       "it": "Il Nero non resti senza controgioco.",
+       "en": "Black must not be left without counterplay."
+      },
+      "h": {
+       "it": "È detta anche difesa Robatsch ed è vicina alla Pirc.",
+       "en": "Also known as the Robatsch Defence, close to the Pirc."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Con 2.d4 Bg7",
+     "en": "With 2.d4 Bg7"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea standard (3.Nc3 d6 4.f4)",
+       "en": "The standard line (3.Nc3 d6 4.f4)"
+      },
+      "line": "e4 g6 d4 Bg7 Nc3 d6 f4 c6 Nf3 Bg4 Be3 Qb6 Qd2",
+      "side": "w",
+      "it": "Il Bianco prende spazio e il Nero preme su d4.",
+      "en": "White takes space and Black presses d4.",
+      "w": {
+       "it": "f4, Nf3, Be3 e O-O-O.",
+       "en": "f4, Nf3, Be3 and O-O-O."
+      },
+      "b": {
+       "it": "...c6, ...Bg4 e ...Qb6.",
+       "en": "...c6, ...Bg4 and ...Qb6."
+      },
+      "x": {
+       "it": "Il Nero non prenda b2 senza calcolare.",
+       "en": "Black should calculate before grabbing b2."
+      }
+     },
+     {
+      "name": {
+       "it": "Il sistema Averbakh (3.c4)",
+       "en": "The Averbakh System (3.c4)"
+      },
+      "line": "e4 g6 d4 Bg7 c4 d6 Nc3 Nc6 Be3 e5 d5 Nce7",
+      "side": "w",
+      "it": "Il Bianco costruisce un centro molto grande.",
+      "en": "White builds a very broad centre.",
+      "w": {
+       "it": "c4, Nc3, Be3 e d5.",
+       "en": "c4, Nc3, Be3 and d5."
+      },
+      "b": {
+       "it": "...Nc6, ...e5 e ...Nce7 seguito da ...f5.",
+       "en": "...Nc6, ...e5, ...Nce7 followed by ...f5."
+      },
+      "x": {
+       "it": "Il Nero non lasci d5 senza risposta.",
+       "en": "Black needs ...f5 to hit d5."
+      },
+      "h": {
+       "it": "Si può arrivare anche all'Est-Indiana.",
+       "en": "It can transpose into the King's Indian."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 3.Nf3",
+       "en": "The 3.Nf3 line"
+      },
+      "line": "e4 g6 d4 Bg7 Nf3 d6 Bc4 Nf6 Qe2 O-O O-O Bg4",
+      "side": "w",
+      "it": "Il Bianco sviluppa solido e tranquillo.",
+      "en": "White develops soundly and quietly.",
+      "w": {
+       "it": "Nf3, Bc4, Qe2 e O-O.",
+       "en": "Nf3, Bc4, Qe2 and O-O."
+      },
+      "b": {
+       "it": "...d6, ...Nf6 e ...Bg4.",
+       "en": "...d6, ...Nf6 and ...Bg4."
+      },
+      "x": {
+       "it": "Il Bianco non sovraccarichi il centro.",
+       "en": "White should not overextend."
+      }
+     },
+     {
+      "name": {
+       "it": "L'idea di Fischer (3.h4)",
+       "en": "Fischer's idea (3.h4)"
+      },
+      "line": "e4 g6 d4 Bg7 h4 d5 exd5 Nf6",
+      "side": "w",
+      "it": "Il Bianco vuole aprire la colonna h.",
+      "en": "White wants to open the h-file.",
+      "w": {
+       "it": "h4-h5 e hxg6.",
+       "en": "h4-h5 and hxg6."
+      },
+      "b": {
+       "it": "Reagire al centro con ...d5.",
+       "en": "React in the centre with ...d5."
+      },
+      "x": {
+       "it": "Il Nero eviti ...gxh5, che scopre il re.",
+       "en": "Black should avoid ...gxh5, which bares the king."
+      },
+      "h": {
+       "it": "La suggerì Fischer in un commento a una partita con Benko.",
+       "en": "Fischer suggested it in notes to a game with Benko."
+      }
+     },
+     {
+      "name": {
+       "it": "Il fianchetto con g3",
+       "en": "The g3 fianchetto"
+      },
+      "line": "e4 g6 d4 Bg7 Nc3 d6 g3 Nc6 Be3",
+      "side": "w",
+      "it": "Un sistema prudente che contiene il Nero.",
+      "en": "A careful system that restrains Black.",
+      "w": {
+       "it": "g3, Bg2 ed Be3.",
+       "en": "g3, Bg2 and Be3."
+      },
+      "b": {
+       "it": "...Nc6 per premere su d4.",
+       "en": "...Nc6 to press d4."
+      },
+      "x": {
+       "it": "Il Bianco badi a non lasciare d4 indifeso.",
+       "en": "White must keep d4 defended."
+      }
+     },
+     {
+      "name": {
+       "it": "La rottura 3...c5",
+       "en": "The 3...c5 break"
+      },
+      "line": "e4 g6 d4 Bg7 Nf3 c5 d5 d6 Nc3 Na6",
+      "side": "b",
+      "it": "Il Nero colpisce subito il centro come in una Benoni.",
+      "en": "Black hits the centre at once, Benoni style.",
+      "w": {
+       "it": "d5 e spazio.",
+       "en": "d5 and space."
+      },
+      "b": {
+       "it": "...c5, ...d6 e ...Na6-c7.",
+       "en": "...c5, ...d6 and ...Na6-c7."
+      },
+      "x": {
+       "it": "Il Nero non resti indietro nello sviluppo.",
+       "en": "Black should not lag in development."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Le risposte aggressive e insolite",
+     "en": "Aggressive and unusual replies"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il «Monkey's Bum» (3.Qf3)",
+       "en": "The Monkey's Bum (3.Qf3)"
+      },
+      "line": "e4 g6 Bc4 Bg7 Qf3 e6 d4 Bxd4 Ne2 Bg7 Nbc3",
+      "side": "b",
+      "it": "Un attacco ingenuo su f7: se il Nero lo conosce sta bene.",
+      "en": "A naive attack on f7: Black is fine if he knows it.",
+      "w": {
+       "it": "Bc4, Qf3 e d4.",
+       "en": "Bc4, Qf3 and d4."
+      },
+      "b": {
+       "it": "...e6, ...Bxd4 e sviluppo.",
+       "en": "...e6, ...Bxd4 and development."
+      },
+      "x": {
+       "it": "Il Nero non si faccia sorprendere dal matto su f7.",
+       "en": "Black must not allow the mate on f7."
+      },
+      "h": {
+       "it": "Il nome nacque negli anni Settanta a Leeds, con Nigel Povah.",
+       "en": "The name was coined at Leeds in the 1970s with Nigel Povah."
+      }
+     },
+     {
+      "name": {
+       "it": "La versione differita",
+       "en": "The deferred version"
+      },
+      "line": "e4 g6 d4 Bg7 Nc3 c6 Bc4 d6 Qf3 e6 Nge2 b5 Bb3 Nd7",
+      "side": "w",
+      "it": "La minaccia su f7 arriva dopo lo sviluppo in Nc3.",
+      "en": "The f7 threat comes after developing Nc3.",
+      "w": {
+       "it": "Nc3, Bc4 e Qf3.",
+       "en": "Nc3, Bc4 and Qf3."
+      },
+      "b": {
+       "it": "...e6, ...b5 e ...Nd7.",
+       "en": "...e6, ...b5 and ...Nd7."
+      },
+      "x": {
+       "it": "È molto più rispettata di quella immediata.",
+       "en": "It is far more respected than the immediate one."
+      },
+      "h": {
+       "it": "L'hanno usata Nunn, Rublevsky e Judit Polgár.",
+       "en": "Used by Nunn, Rublevsky and Judit Polgar."
+      }
+     },
+     {
+      "name": {
+       "it": "La difesa norvegese (2...Nf6)",
+       "en": "The Norwegian Defence (2...Nf6)"
+      },
+      "line": "e4 g6 d4 Nf6 e5 Nh5 g4 Ng7",
+      "side": "b",
+      "it": "Il cavallo invita il Bianco a cacciarlo verso h5.",
+      "en": "The knight invites White to chase it to h5.",
+      "w": {
+       "it": "e5, g4 e spazio.",
+       "en": "e5, g4 and space."
+      },
+      "b": {
+       "it": "...Nh5-g7 e poi ...d6.",
+       "en": "...Nh5-g7 and later ...d6."
+      },
+      "x": {
+       "it": "È un'apertura rischiosa, per chi ama posizioni insolite.",
+       "en": "A risky opening for fans of unusual positions."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "È nota anche come difesa Robatsch ed è stretta parente della Pirc.",
+    "en": "Also called the Robatsch Defence, a close relative of the Pirc."
+   },
+   {
+    "it": "La decima edizione di Modern Chess Openings (1965) le raggruppò come «Pirc-Robatsch».",
+    "en": "The 10th edition of Modern Chess Openings (1965) grouped them as Pirc-Robatsch."
+   },
+   {
+    "it": "È stata usata soprattutto dai grandi maestri britannici Nigel Davies e Colin McNab.",
+    "en": "British grandmasters Nigel Davies and Colin McNab have used it notably."
+   },
+   {
+    "it": "Alle Olimpiadi di Nizza del 1974 Suttles batté Kavalek con la Moderna.",
+    "en": "At the 1974 Nice Olympiad Suttles beat Kavalek with the Modern."
+   },
+   {
+    "it": "Magnus Carlsen giocò il gambetto norvegese contro Adams alle Olimpiadi del 2010.",
+    "en": "Carlsen played the Norwegian Gambit against Adams at the 2010 Olympiad."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Modern_Defense"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Kavalek – Suttles, Olimpiadi di Nizza 1974",
+     "en": "Kavalek – Suttles, Nice Olympiad 1974"
+    },
+    "line": "e4 g6 d4 d6 Nf3 Bg7 Be2 Nf6 Nc3 a6 a4 O-O O-O b6 Re1 Bb7 Bc4 e6 Bf4 Nbd7 Qd2 b5 axb5 axb5 Rxa8 Qxa8 Bxb5 Bxe4 Nxe4 Nxe4 Rxe4 Qxe4 Bxd7 Ra8 h4 Qb7 d5 e5 Bh6 Qxb2 h5 Ra1+ Kh2 Qb1 Bxg7 Qh1+ Kg3 Kxg7 Bh3 Qc1 h6+ Kf6 c4 Qxd2 Nxd2 Kg5 Ne4+ Kxh6 Bd7 f5 Nf6 Ra7 Bb5 g5 Ng8+ Kg7 Ne7 Kf6 Nc6 Ra3+ Kh2 h5 Nb8 h4 Na6 g4 Nxc7 Ra2 Kg1 g3 fxg3 hxg3 Kf1 e4",
+    "side": "b",
+    "it": "Suttles, specialista della Moderna, vince con il Nero dopo una combinazione profonda.",
+    "en": "Suttles, a Modern specialist, wins with Black after a deep combination.",
+    "source": "https://en.wikipedia.org/wiki/Modern_Defense",
+    "notes": {
+     "9": [
+      "5.Nc3: si entra in una Pirc per inversione.",
+      "5.Nc3: a Pirc by transposition."
+     ],
+     "22": [
+      "11...b5: l'inizio della combinazione.",
+      "11...b5: the start of the combination."
+     ],
+     "36": [
+      "18...Qb7: l'alfiere in d7 è quasi intrappolato.",
+      "18...Qb7: the d7 bishop is almost trapped."
+     ],
+     "84": [
+      "42...e4: il Bianco abbandona.",
+      "42...e4: White resigns."
+     ]
+    }
+   }
+  ]
  }
 };
