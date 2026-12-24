@@ -58,9 +58,9 @@ export { computeScout };
 
 export async function scout(user, onStatus = () => {}, me = null) {
   const u = lc(user);
-  onStatus('Scarico profilo e statistiche…');
+  onStatus(t('c.loadProfile'));
   const [profile, stats] = await Promise.all([get(`/player/${u}`), get(`/player/${u}/stats`).catch(() => ({}))]);
-  onStatus('Scarico le partite recenti…');
+  onStatus(t('c.loadGames'));
   let games = [], warning = null;
   try { games = await recentGames(u, { months: 3, max: 300 }); }
   catch (e) {

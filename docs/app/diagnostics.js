@@ -13,43 +13,43 @@ export async function runDiagnostics({ pageInfo, me }) {
   const out = [`AfterMate ${chrome.runtime.getManifest().version} · Chrome ${(navigator.userAgent.match(/Chrome\/([\d.]+)/) || [])[1] || '?'}`];
   const user = me || 'hikaru';
 
-  await t('Pagina attiva / content script', async () => {
+  await t('Active page / content script', async () => {
     const i = await pageInfo();
-    if (!i) throw new Error('nessuna scheda chess.com attiva');
-    return `url=${i.url ? new URL(i.url).pathname : '?'} gameId=${i.gameId || '–'} tipo=${i.gameType || '–'} giocatori=[${(i.players || []).join(', ')}] profilo=${i.profileUser || '–'}`;
+    if (!i) throw new Error('no active chess.com tab');
+    return `url=${i.url ? new URL(i.url).pathname : '?'} gameId=${i.gameId || '–'} type=${i.gameType || '–'} players=[${(i.players || []).join(', ')}] profile=${i.profileUser || '–'}`;
   }, out);
 
-  await t(`API profilo (${user})`, async () => {
+  await t(`Profile API (${user})`, async () => {
     const r = await fetch(`https://api.chess.com/pub/player/${user.toLowerCase()}`);
-    if (!r.ok) throw new ApiError(r.status, 'profilo');
+    if (!r.ok) throw new ApiError(r.status, 'profile');
     return 'ok';
   }, out);
 
-  await t(`API archivi (${user})`, async () => {
+  await t(`Archives API (${user})`, async () => {
     const a = await getArchives(user);
-    return `${a.length} mesi, ultimo ${a[a.length - 1] ? a[a.length - 1].split('/').slice(-2).join('/') : '–'}`;
+    return `${a.length} months, latest ${a[a.length - 1] ? a[a.length - 1].split('/').slice(-2).join('/') : '–'}`;
   }, out);
 
-  await t('Analisi automatica', async () => {
+  await t('Automatic analysis', async () => {
     const s = await chrome.storage.local.get(['auto']);
-    return s.auto === false ? 'disattivata' : 'attiva';
+    return s.auto === false ? 'off' : 'on';
   }, out);
 
-  await t('Motore Stockfish', async () => {
+  await t('Stockfish engine', async () => {
     const e = new Engine();
     try {
       const r = await e.analyze('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', 300);
-      return `profondità ${r[0] ? r[0].depth : '?'}, ${r.length} linee, mossa ${r[0] ? r[0].pv[0] : '?'}`;
+      return `depth ${r[0] ? r[0].depth : '?'}, ${r.length} lines, move ${r[0] ? r[0].pv[0] : '?'}`;
     } finally { e.destroy(); }
   }, out);
 
-  await t('Archivio locale', async () => {
+  await t('Local storage', async () => {
     const all = await chrome.storage.local.get(null);
     const keys = Object.keys(all);
-    return `${keys.filter((k) => k.startsWith('an:') && k !== 'an:index').length} analisi in cache, ${keys.filter((k) => k.startsWith('cc:') && k !== 'cc:index').length} mesi in cache, username ${all.me ? 'impostato' : 'non impostato'}`;
+    return `${keys.filter((k) => k.startsWith('an:') && k !== 'an:index').length} cached analyses, ${keys.filter((k) => k.startsWith('cc:') && k !== 'cc:index').length} cached months, username ${all.me ? 'set' : 'not set'}`;
   }, out);
 
   const errs = errLog();
-  out.push(errs.length ? `Errori ignorati (${errs.length}):\n  ` + errs.join('\n  ') : 'Errori ignorati: nessuno');
+  out.push(errs.length ? `Ignored errors (${errs.length}):\n  ` + errs.join('\n  ') : 'Ignored errors: none');
   return out.join('\n');
 }

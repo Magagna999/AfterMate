@@ -9,6 +9,8 @@ export const EN = {
   'w.failed': 'Check failed, retrying.',
   'w.already': 'This game has already been analyzed.',
   'w.watching': 'Watching the game: analysis starts on its own when it ends.',
+  'c.loadProfile': "Downloading profile and statistics…",
+  'c.loadGames': "Downloading recent games…",
   'c.rate': 'chess.com refused the games request (rate limit). Try again in a few minutes: profile and ratings are still valid.',
   'c.fail': 'Could not download recent games ({msg}).',
   'a.best': 'Excellent', 'a.good': 'Good', 'a.inacc': 'Inaccuracy', 'a.mistake': 'Mistake', 'a.blunder': 'Blunder', 'a.top': 'Best',

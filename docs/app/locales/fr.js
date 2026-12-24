@@ -9,6 +9,8 @@ export const FR = {
   'w.failed': 'Vérification échouée, je réessaie.',
   'w.already': 'Cette partie a déjà été analysée.',
   'w.watching': 'Je surveille la partie : l’analyse démarre toute seule à la fin.',
+  'c.loadProfile': "Téléchargement du profil et des statistiques…",
+  'c.loadGames': "Téléchargement des parties récentes…",
   'c.rate': 'chess.com a refusé la demande des parties (limite de fréquence). Réessaie dans quelques minutes : le profil et le classement restent valables.',
   'c.fail': 'Impossible de télécharger les parties récentes ({msg}).',
   'a.best': 'Excellent', 'a.good': 'Bon', 'a.inacc': 'Imprécision', 'a.mistake': 'Erreur', 'a.blunder': 'Gaffe', 'a.top': 'Meilleur',
