@@ -11897,5 +11897,369 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Semi-Slav Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 a6 e4 c5"
+   },
+   {
+    "white": false,
+    "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 h6 Bh4 dxc4 e4 g5 Bg3 b5"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il triangolo c6-d5-e6",
+       "en": "The c6-d5-e6 triangle"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6",
+      "side": "b",
+      "it": "Il Nero costruisce una struttura solida e prepara ...dxc4 seguito da ...b5.",
+      "en": "Black builds a sturdy structure and prepares ...dxc4 followed by ...b5.",
+      "w": {
+       "it": "5.Bg5 tagliente oppure 5.e3 tranquillo.",
+       "en": "Sharp 5.Bg5 or quiet 5.e3."
+      },
+      "b": {
+       "it": "...dxc4, ...b5 e la rottura ...c5.",
+       "en": "...dxc4, ...b5 and the ...c5 break."
+      },
+      "x": {
+       "it": "L'alfiere campochiaro del Nero va liberato con attenzione.",
+       "en": "Black's light bishop needs careful activation."
+      },
+      "h": {
+       "it": "Unisce elementi del Gambetto di donna rifiutato e della Slava.",
+       "en": "It mixes the Queen's Gambit Declined and the Slav."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Con 5.e3",
+     "en": "With 5.e3"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La variante di Merano",
+       "en": "The Meran"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 a6 e4 c5",
+      "side": "b",
+      "it": "Il Nero prende in c4 e avanza sul lato di donna per liberarsi con ...c5.",
+      "en": "Black takes c4, expands and frees itself with ...c5.",
+      "w": {
+       "it": "e4 per prendere il centro.",
+       "en": "e4 to seize the centre."
+      },
+      "b": {
+       "it": "...b5, ...a6 e ...c5.",
+       "en": "...b5, ...a6 and ...c5."
+      },
+      "x": {
+       "it": "Il Nero deve conoscere le linee forzate.",
+       "en": "Black needs to know the forced lines."
+      },
+      "h": {
+       "it": "Anand la usò con successo nel mondiale 2008 contro Kramnik.",
+       "en": "Anand used it successfully against Kramnik in 2008."
+      }
+     },
+     {
+      "name": {
+       "it": "Il sistema con 6.Qc2",
+       "en": "The 6.Qc2 system"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Qc2 Bd6 Bd3 O-O O-O dxc4 Bxc4",
+      "side": "w",
+      "it": "Una linea flessibile in cui il Bianco aspetta a sviluppare l'alfiere.",
+      "en": "A flexible line where White waits to develop the bishop.",
+      "w": {
+       "it": "Qc2, Bd3 e O-O.",
+       "en": "Qc2, Bd3 and O-O."
+      },
+      "b": {
+       "it": "...Bd6, ...O-O e ...dxc4.",
+       "en": "...Bd6, ...O-O and ...dxc4."
+      },
+      "x": {
+       "it": "Il Nero non lasci e4 al Bianco senza controllo.",
+       "en": "Black should not allow e4 freely."
+      }
+     },
+     {
+      "name": {
+       "it": "L'attacco con 7.g4",
+       "en": "The 7.g4 attack"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Qc2 Bd6 g4 Bb4 Bd2 Qe7 Rg1",
+      "side": "w",
+      "it": "Il Bianco attacca subito sul lato di re.",
+      "en": "White attacks on the king side at once.",
+      "w": {
+       "it": "g4, Bd2, Rg1 e arrocco lungo.",
+       "en": "g4, Bd2, Rg1 and castling long."
+      },
+      "b": {
+       "it": "...Bb4 e gioco al centro.",
+       "en": "...Bb4 and central play."
+      },
+      "x": {
+       "it": "Il Bianco deve coordinare bene i pezzi.",
+       "en": "White must coordinate well."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Con 5.Bg5",
+     "en": "With 5.Bg5"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La variante Botvinnik",
+       "en": "The Botvinnik Variation"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 dxc4 e4 b5 e5 h6 Bh4 g5 Nxg5 hxg5 Bxg5 Nbd7",
+      "side": "w",
+      "it": "Una delle linee più complicate e forzate: entrambi devono conoscerla.",
+      "en": "One of the most complex forcing lines, which both sides must know.",
+      "w": {
+       "it": "e4, e5 e sacrificio in g5.",
+       "en": "e4, e5 and a sacrifice on g5."
+      },
+      "b": {
+       "it": "...dxc4, ...b5, ...h6, ...g5.",
+       "en": "...dxc4, ...b5, ...h6 and ...g5."
+      },
+      "x": {
+       "it": "Una sola imprecisione può decidere la partita.",
+       "en": "One slip can decide the game."
+      },
+      "h": {
+       "it": "Porta il nome di Botvinnik.",
+       "en": "Named after Botvinnik."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di Mosca",
+       "en": "The Moscow Variation"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 h6 Bh4 dxc4 e4 g5 Bg3 b5",
+      "side": "b",
+      "it": "Il Nero usa ...h6 e ...g5 per cacciare l'alfiere.",
+      "en": "Black uses ...h6 and ...g5 to chase the bishop.",
+      "w": {
+       "it": "Bg3 e gioco al centro.",
+       "en": "Bg3 and central play."
+      },
+      "b": {
+       "it": "...h6, ...dxc4, ...g5 e ...b5.",
+       "en": "...h6, ...dxc4, ...g5 and ...b5."
+      },
+      "x": {
+       "it": "Il Nero indebolisce il lato di re: serve precisione.",
+       "en": "The king side weakens, so accuracy matters."
+      }
+     },
+     {
+      "name": {
+       "it": "L'anti-Meran con 6.Bxf6",
+       "en": "The Anti-Moscow (6.Bxf6)"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 h6 Bxf6 Qxf6 e3 Nd7 Bd3 dxc4 Bxc4 g6",
+      "side": "b",
+      "it": "Il Bianco rinuncia alla coppia degli alfieri per evitare le complicazioni.",
+      "en": "White gives up the bishop pair to avoid the complications.",
+      "w": {
+       "it": "e3, Bd3 e spazio.",
+       "en": "e3, Bd3 and space."
+      },
+      "b": {
+       "it": "...Qxf6, ...Nd7 e ...g6.",
+       "en": "...Qxf6, ...Nd7 and ...g6."
+      },
+      "x": {
+       "it": "Il Nero usi bene la coppia degli alfieri.",
+       "en": "Black should use the bishop pair."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Il triangolo e il cambio",
+     "en": "The triangle and the exchange"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il gambetto di Marshall (4.e4)",
+       "en": "The Marshall Gambit (4.e4)"
+      },
+      "line": "d4 d5 c4 c6 Nc3 e6 e4 dxe4 Nxe4 Bb4+ Bd2 Qxd4 Bxb4 Qxe4+ Be2",
+      "side": "w",
+      "it": "Il Bianco offre un pedone per sviluppo e iniziativa.",
+      "en": "White offers a pawn for development and initiative.",
+      "w": {
+       "it": "Bd2, Bxb4 e pressione.",
+       "en": "Bd2, Bxb4 and pressure."
+      },
+      "b": {
+       "it": "...dxe4, ...Bb4+ e ...Qxd4.",
+       "en": "...dxe4, ...Bb4+ and ...Qxd4."
+      },
+      "x": {
+       "it": "Il Nero non resti indietro nello sviluppo.",
+       "en": "Black must not fall behind in development."
+      },
+      "h": {
+       "it": "Fu giocata anche nel mondiale Carlsen–Anand 2013.",
+       "en": "It also appeared in Carlsen–Anand 2013."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante Noteboom",
+       "en": "The Noteboom Variation"
+      },
+      "line": "d4 d5 c4 c6 Nf3 e6 Nc3 dxc4 a4 Bb4 e3 b5 Bd2 a5 axb5 Bxc3 Bxc3 cxb5 b3 Bb7",
+      "side": "b",
+      "it": "Il Nero ottiene pedoni passati collegati sul lato di donna.",
+      "en": "Black gets connected queenside passed pawns.",
+      "w": {
+       "it": "Coppia degli alfieri e centro.",
+       "en": "Bishop pair and the centre."
+      },
+      "b": {
+       "it": "...dxc4, ...Bb4, ...b5 e ...a5.",
+       "en": "...dxc4, ...Bb4, ...b5 and ...a5."
+      },
+      "x": {
+       "it": "Entrambi devono giocare con decisione: la posizione è sbilanciata.",
+       "en": "Both must play energetically: it is unbalanced."
+      },
+      "h": {
+       "it": "Prende il nome da Daniël Noteboom.",
+       "en": "Named after Daniël Noteboom."
+      }
+     },
+     {
+      "name": {
+       "it": "Il cambio in d5",
+       "en": "The exchange on d5"
+      },
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 cxd5 exd5 Bg5 Be7 e3 Bf5",
+      "side": "w",
+      "it": "Il Bianco sviluppa in modo semplice contro una struttura Carlsbad.",
+      "en": "White develops simply against a Carlsbad structure.",
+      "w": {
+       "it": "cxd5, Bg5 ed e3.",
+       "en": "cxd5, Bg5 and e3."
+      },
+      "b": {
+       "it": "...Be7 e ...Bf5.",
+       "en": "...Be7 and ...Bf5."
+      },
+      "x": {
+       "it": "Il Nero non abbia paura: l'alfiere chiaro esce bene.",
+       "en": "Black's light bishop gets out nicely."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "La Semi-Slava unisce le idee del Gambetto di donna rifiutato e della Slava.",
+    "en": "It blends ideas of the Queen's Gambit Declined and the Slav."
+   },
+   {
+    "it": "Il nome viene dalla città di Merano, dove Grünfeld la usò con successo nel torneo del 1924.",
+    "en": "The name comes from Merano, where it was used successfully at the 1924 tournament."
+   },
+   {
+    "it": "Circa l'80% delle partite continua con 5.Bg5 o 5.e3.",
+    "en": "About 80% of games continue with 5.Bg5 or 5.e3."
+   },
+   {
+    "it": "Nel mondiale 2008 Anand vinse due volte con il Nero nella Meran contro Kramnik.",
+    "en": "In the 2008 match Anand won twice with Black in the Meran against Kramnik."
+   },
+   {
+    "it": "La Marshall comparve anche in Carlsen–Anand 2013.",
+    "en": "The Marshall also appeared in Carlsen–Anand 2013."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Semi-Slav_Defense",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_2008"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Kramnik – Anand, mondiale 2008 (partita 3)",
+     "en": "Kramnik – Anand, 2008 World Championship (game 3)"
+    },
+    "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 a6 e4 c5 e5 cxd4 Nxb5 axb5 exf6 gxf6 O-O Qb6 Qe2 Bb7 Bxb5 Bd6 Rd1 Rg8 g3 Rg4 Bf4 Bxf4 Nxd4 h5 Nxe6 fxe6 Rxd7 Kf8 Qd3 Rg7 Rxg7 Kxg7 gxf4 Rd8 Qe2 Kh6 Kf1 Rg8 a4 Bg2+ Ke1 Bh3 Ra3 Rg1+ Kd2 Qd4+ Kc2 Bg4 f3 Bf5+ Bd3 Bh3 a5 Rg2 a6 Rxe2+ Bxe2 Bf5+ Kb3 Qe3+ Ka2 Qxe2 a7 Qc4+ Ka1 Qf1+ Ka2 Bb1+",
+    "side": "b",
+    "it": "Anand vince con il Nero nella Merano in un finale di attacco.",
+    "en": "Anand wins with Black in the Meran with an attack.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2008",
+    "notes": {
+     "14": [
+      "7...b5: la Meran.",
+      "7...b5: the Meran."
+     ],
+     "22": [
+      "11...axb5: cambi e tensione.",
+      "11...axb5: exchanges and tension."
+     ],
+     "82": [
+      "41...Bb1+: il Bianco abbandona.",
+      "41...Bb1+: White resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Kramnik – Anand, mondiale 2008 (partita 5)",
+     "en": "Kramnik – Anand, 2008 World Championship (game 5)"
+    },
+    "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 a6 e4 c5 e5 cxd4 Nxb5 axb5 exf6 gxf6 O-O Qb6 Qe2 Bb7 Bxb5 Rg8 Bf4 Bd6 Bg3 f5 Rfc1 f4 Bh4 Be7 a4 Bxh4 Nxh4 Ke7 Ra3 Rac8 Rxc8 Rxc8 Ra1 Qc5 Qg4 Qe5 Nf3 Qf6 Re1 Rc5 b4 Rc3 Nxd4 Qxd4 Rd1 Nf6 Rxd4 Nxg4 Rd7+ Kf6 Rxb7 Rc1+ Bf1 Ne3 fxe3 fxe3",
+    "side": "b",
+    "it": "Anand ripete la stessa linea, con 15...Rg8, e vince di nuovo.",
+    "en": "Anand repeats the line with 15...Rg8 and wins again.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2008",
+    "notes": {
+     "30": [
+      "15...Rg8: la novità rispetto alla partita 3.",
+      "15...Rg8: the change from game 3."
+     ],
+     "68": [
+      "34...Ne3: il colpo decisivo.",
+      "34...Ne3: the decisive blow."
+     ],
+     "70": [
+      "35...fxe3: il Bianco abbandona.",
+      "35...fxe3: White resigns."
+     ]
+    }
+   }
+  ]
  }
 };
