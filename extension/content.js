@@ -1,5 +1,6 @@
 // Legge dalla pagina chess.com solo informazioni di contesto (ID partita, nomi giocatori).
 // Non legge né invia mosse: l'analisi con engine avviene solo su partite già terminate.
+const OVER = '[class*="game-over"], [data-cy*="game-over"], [class*="gameOver"]';
 function pageInfo() {
   const url = location.href;
   const m = location.pathname.match(/\/(?:game\/)?(live|daily)\/(?:game\/)?(\d+)/) ||
@@ -16,8 +17,11 @@ function pageInfo() {
     if (t && !names.includes(t)) names.push(t);
   });
   const profile = location.pathname.match(/^\/member\/([^/]+)/);
+  // Pagina di una partita non ancora finita: il computer di AfterMate non muove (fair play).
+  const inGame = /^\/(game|live|daily)\//.test(location.pathname) && !document.querySelector(OVER);
   return {
     url,
+    inGame,
     gameType: m ? m[1] : null,
     gameId: m ? m[2] : null,
     players: names.slice(0, 2),
@@ -36,7 +40,7 @@ chrome.runtime.onMessage.addListener((msg, _s, send) => {
   const check = () => {
     const id = idOf();
     if (!id || hinted === id) return;
-    if (document.querySelector('[class*="game-over"], [data-cy*="game-over"], [class*="gameOver"]')) {
+    if (document.querySelector(OVER)) {
       hinted = id;
       try { chrome.runtime.sendMessage({ type: 'gameOverHint', gameId: id }).catch(() => {}); } catch { /* estensione ricaricata */ }
     }

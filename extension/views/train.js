@@ -16,6 +16,8 @@ async function markPractice() {
 async function loadItems() { return cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']).filter((x) => isMine(x, me())); }
 let kind = '';   // filtro per tipo di esercizio ('' = tutti)
 export async function trainHome(msg = '') {
+  if (!$('play').hidden) return;   // si sta giocando contro il computer
+  $('play-open').hidden = false;
   const every = await loadItems();
   if (kind && !every.some((x) => kindOf(x) === kind)) kind = '';
   const all = kind ? every.filter((x) => kindOf(x) === kind) : every, due = pickDue(all, me(), Date.now(), 1000), today5 = pickDaily(all, me(), Date.now(), DAILY_GOAL);
@@ -45,7 +47,7 @@ export async function trainHome(msg = '') {
   out.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind; trainHome().then(() => out.querySelector('#t-kinds .on')?.focus()); }));
   const box = document.createElement('div'); out.append(box); manage(box, all, trainHome);
 }
-function trainStart(list, items) { S.T = { list, i: 0, ok: 0, items }; $('train-home').innerHTML = ''; $('train-play').hidden = false; trainShow(); }
+function trainStart(list, items) { $('play-open').hidden = true; S.T = { list, i: 0, ok: 0, items }; $('train-home').innerHTML = ''; $('train-play').hidden = false; trainShow(); }
 $('t-quit').addEventListener('click', () => { S.T = null; trainHome(); });
 const tFlip = () => !S.T.list[S.T.i].white;
 function trainShow() {
@@ -66,7 +68,7 @@ function tDraw(mark = {}) {
     const d = document.createElement('div'); d.className = (rr + ff) % 2 ? 'd' : 'l';
     if (sq === S.T.sel) d.classList.add('sel');
     d.dataset.sq = sq;
-    if (targets.includes(sq)) d.classList.add('dot');
+    if (targets.includes(sq)) d.classList.add('tgt');
     if (mark.ok === sq) d.classList.add('okmv'); if (mark.bad === sq) d.classList.add('badmv');
     if (f === 0) d.insertAdjacentHTML('beforeend', `<span class="co r">${8 - rr}</span>`);
     if (r === 7) d.insertAdjacentHTML('beforeend', `<span class="co f">${'abcdefgh'[ff]}</span>`);

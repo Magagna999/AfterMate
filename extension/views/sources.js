@@ -47,7 +47,7 @@ $('btn-lichess-revoke').addEventListener('click', async () => {
 });
 
 // Selettore della fonte: chess.com (predefinita) o Lichess. Si ricorda la scelta; cambiandola si svuota l’elenco per non mischiare le partite.
-const sw = document.querySelectorAll('.srcsw button');
+const sw = document.querySelectorAll('.srcsw button[data-src]');   // solo chess.com/Lichess: la stessa classe ha altri selettori
 function setSrc(src, clear) {
   const li = src === 'lichess';
   sw.forEach((b) => { const on = b.dataset.src === src; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
