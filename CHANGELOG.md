@@ -9,8 +9,10 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Sito: l’elenco delle aperture negli approfondimenti è compatto, richiudibile, in ordine alfabetico e con i nomi nella lingua della pagina.
+- Sito: indice in cima a ogni approfondimento; la sezione finale ora si chiama «Le mosse chiave dell’apertura».
 - Nuovi esercizi «Punisci l’errore»: 17 trappole di 11 aperture da giocare sul sito e da aggiungere ad Allenati.
-- Nuovi esercizi «Trova la mossa nelle partite»: 41 posizioni dalle partite modello di 21 aperture, sul sito (con spiegazione dopo la mossa) e nell’app (in Allenati).
+- Nuovi esercizi «Trova la mossa nelle partite»: 50 posizioni dalle partite modello di 29 aperture, sul sito (con spiegazione dopo la mossa) e nell’app (in Allenati).
 - Approfondimenti: ricontrollo generale col motore. Corrette una linea di Londra che lasciava un alfiere in presa, la linea di Londra con il pedone b2 avvelenato e due linee della Scandinava, più alcune frasi. Nelle partite modello la mossa non compare più due volte.
 - Approfondimenti: tre partite modello in più (Chigorin–Steinitz 1892, Steinitz–Zukertort e Zukertort–Steinitz 1886) e due varianti in più per Est di Donna, Catalana e Réti.
 - Approfondimenti: aggiunta la Difesa Bogo-Indiana (4.Bd2, 4.Nbd2 e altre linee, con Gukesh–Ding 2024).
