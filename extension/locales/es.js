@@ -379,6 +379,7 @@ export const ES = {
   'gm.src': "Fuente:",
   'tr.ctxGame': "Partida famosa: {opp} · jugada {m}",
   'op.puzBtn': 'Entrenar los puzles de esta apertura ({n})',
+  'op.findBtn': 'Encuentra la jugada en las partidas modelo ({n})',
   'op.puzDone': '{n} puzles añadidos a Entrenar.',
   'rv.exit': 'Fuera del libro: la teoría conocida llega hasta la jugada {m}. Después las {who} jugaron {mv}.',
   'rv.exitOpts': 'El libro conocía: {opts}.',

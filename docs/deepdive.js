@@ -61,7 +61,7 @@
       const move = pick + sq;
       if (move === d.uci[i]) advance(d.san.length - i > 1 ? '' : S.done);
       else if ((d.also || []).includes(move)) advance(S.also + ' ' + d.san[i]);
-      else { pick = null; draw(); say(S.wrong); }
+      else { pick = null; draw(); say(d.wrong || S.wrong); }
     });
     button('⏮', () => reset(false), S.start);
     button('◀', () => { stop(); trying = false; if (i > 0) i--; draw(); say(); }, S.prev);

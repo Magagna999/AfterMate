@@ -379,6 +379,7 @@ export const DE = {
   'gm.src': "Quelle:",
   'tr.ctxGame': "Berühmte Partie: {opp} · Zug {m}",
   'op.puzBtn': 'Die Rätsel dieser Eröffnung trainieren ({n})',
+  'op.findBtn': 'Finde den Zug in den Musterpartien ({n})',
   'op.puzDone': '{n} Rätsel zum Training hinzugefügt.',
   'rv.exit': 'Außerhalb der Theorie: Die bekannte Theorie reicht bis Zug {m}. Dann spielte {who} {mv}.',
   'rv.exitOpts': 'Die Theorie kannte: {opts}.',

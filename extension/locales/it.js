@@ -383,6 +383,7 @@ export const IT = {
   'gm.src': "Fonte:",
   'tr.ctxGame': "Partita celebre: {opp} · mossa {m}",
   'op.puzBtn': 'Allena i puzzle di questa apertura ({n})',
+  'op.findBtn': 'Trova la mossa nelle partite modello ({n})',
   'op.puzDone': '{n} puzzle aggiunti ad Allenati.',
   'rv.exit': 'Fuori dal libro: la teoria nota arriva alla mossa {m}. Poi il {who} ha giocato {mv}.',
   'rv.exitOpts': 'Il libro conosceva: {opts}.',

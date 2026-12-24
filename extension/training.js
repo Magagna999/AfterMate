@@ -94,6 +94,11 @@ export function puzzleItems(list, me, family, lang = 'it', now = Date.now(), not
   }));
 }
 
+// Esercizi «trova la mossa» dalle partite modello degli approfondimenti (data/findmove.js): la nota dice da quale partita vengono.
+export function findItems(list, models, me, family, lang = 'it', now = Date.now()) {
+  return puzzleItems(list.map((p) => ({ ...p, kind: `find${p.game}` })), me, family, lang, now, (p) => `${models[p.game].name[lang]}. ${p[lang]}`);
+}
+
 // Esercizi «trova la mossa» da una partita celebre (data/games.js): posizioni già verificate dal motore, spiegazione in `note`.
 export function gameItems(g, lang = 'it', now = Date.now()) {
   const who = (w) => (w ? g.white : g.black);
