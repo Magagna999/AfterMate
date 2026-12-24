@@ -31,6 +31,7 @@ extension/
   engine.js            wrapper UCI del worker Stockfish
   data/openings.js     database delle aperture (Lichess, CC0), generato da scripts/build-openings.mjs, caricato solo quando serve
   data/guides.js, lessons.js, puzzles.js   guide e lezioni (scritte a mano) e puzzle delle aperture (scripts/build-puzzles.cjs)
+  data/findmove.js                        «trova la mossa» dalle partite modello (posizioni verificate col motore)
   config.js, build.js  indirizzi del sito e delle donazioni; indicatore del pacchetto con motore completo
   lib/ engine/ pieces/ fonts/   codice e risorse di terzi (impronte SHA-256 in THIRD_PARTY_NOTICES.md)
   html.js              template h`…` che fa l'escape dei valori interpolati

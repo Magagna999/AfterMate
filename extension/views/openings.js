@@ -7,9 +7,9 @@ import { noteText } from '../movenote.js';
 import { needsContent, puzzleText } from '../studytext.js';
 import { t, getLang } from '../i18n.js';
 import { addLine, byColor, clean, hasLine, removeLine } from '../repertoire.js';
-import { lineItems, puzzleItems } from '../training.js';
+import { findItems, lineItems, puzzleItems } from '../training.js';
 
-let famous = [], deep = {}, whys = {}, ltr = {}, gtr = {}, guides = {}, lessons = {}, puzzles = {}, book = null, cur = null, focus = null, rep = [], fq = '';      // famiglia aperta e variante da evidenziare
+let famous = [], deep = {}, whys = {}, ltr = {}, gtr = {}, guides = {}, lessons = {}, puzzles = {}, finds = {}, book = null, cur = null, focus = null, rep = [], fq = '';      // famiglia aperta e variante da evidenziare
 const MAX_ROWS = 60;
 
 const loadRep = async () => { rep = clean((await chrome.storage.local.get('rep:lines'))['rep:lines']); };
@@ -104,7 +104,8 @@ function deepHtml(name) {
     <details class="whys story"><summary>${t('op.story')}</summary>${d.history.map((h) => `<p class="lsnote">${esc(h[lg])}</p>`).join('')}<p class="ev small">${t('op.storySrc')} ${d.sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Wikipedia</a>`).join(', ')} (CC BY-SA 4.0).</p></details>
     ${d.sections.map((s) => `<h5 class="lsh">${esc(s.name[lg])}</h5>${s.items.map(item).join('')}`).join('')}
     ${d.models.length ? `<h5 class="lsh">${t('op.models')}</h5>${d.models.map(model).join('')}` : ''}
-    <button type="button" class="btn block" data-deep="${esc(name)}"><span>${t('op.deepTrain')}</span></button></div>`;
+    <button type="button" class="btn block" data-deep="${esc(name)}"><span>${t('op.deepTrain')}</span></button>
+    ${finds[name] ? `<button type="button" class="btn block" data-find="${esc(name)}"><span>${t('op.findBtn', { n: finds[name].length })}</span></button>` : ''}</div>`;
 }
 function guideCard(name) {
   const g = guideFor(name); if (!g) return '';
@@ -154,6 +155,7 @@ function render() {
 const GI = { es: 0, de: 1, fr: 2 };
 async function loadData() {
   deep = (await import('../data/deepdives.js')).DEEPDIVES;
+  finds = (await import('../data/findmove.js')).FINDMOVE;
   whys = (await import('../data/deepnotes.js')).DEEPNOTES;
   [guides, lessons, puzzles] = await Promise.all([import('../data/guides.js').then((m) => { famous = m.FAMOUS; return m.GUIDES; }), import('../data/lessons.js').then((m) => m.LESSONS), import('../data/puzzles.js').then((m) => m.PUZZLES)]);
   if (needsContent(getLang())) [gtr, ltr] = await Promise.all([import('../data/guides-i18n.js').then((m) => m.GUIDES_TR), import('../data/lessons-i18n.js').then((m) => m.LESSONS_TR)]);
@@ -193,6 +195,14 @@ $('op-out').addEventListener('click', (e) => {
     const fam = pz.dataset.puz, lg = getLang();
     const items = puzzleItems(puzzles[fam] || [], me(), fam, lg, Date.now(), (p) => puzzleText(p, lessons[fam], ltr[fam], lg));
     saveItems(items).then((full) => { pz.querySelector('span').textContent = t('op.puzDone', { n: items.length }) + full; pz.disabled = true; });
+    return;
+  }
+  const fm = e.target.closest('[data-find]');
+  if (fm) {   // posizioni dalle partite modello: diventano esercizi in Allenati
+    if (!me()) { fm.querySelector('span').textContent = t('p.needMe'); return; }
+    const name = fm.dataset.find, lg = getLang() === 'it' ? 'it' : 'en';
+    const items = findItems(finds[name], deep[name].models, me(), name, lg);
+    saveItems(items).then((full) => { fm.querySelector('span').textContent = t('op.puzDone', { n: items.length }) + full; fm.disabled = true; });
     return;
   }
   const dp = e.target.closest('[data-deep]');

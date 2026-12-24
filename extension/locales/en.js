@@ -379,6 +379,7 @@ export const EN = {
   'gm.src': "Source:",
   'tr.ctxGame': "Famous game: {opp} · move {m}",
   'op.puzBtn': 'Train the puzzles of this opening ({n})',
+  'op.findBtn': 'Find the move in the model games ({n})',
   'op.puzDone': '{n} puzzles added to Train.',
   'rv.exit': 'Out of book: known theory goes up to move {m}. Then {who} played {mv}.',
   'rv.exitOpts': 'The book knew: {opts}.',

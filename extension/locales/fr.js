@@ -379,6 +379,7 @@ export const FR = {
   'gm.src': "Source :",
   'tr.ctxGame': "Partie célèbre : {opp} · coup {m}",
   'op.puzBtn': 'Travailler les problèmes de cette ouverture ({n})',
+  'op.findBtn': 'Trouvez le coup dans les parties modèles ({n})',
   'op.puzDone': '{n} problèmes ajoutés à l’entraînement.',
   'rv.exit': 'Hors théorie : la théorie connue va jusqu’au coup {m}. Ensuite les {who} ont joué {mv}.',
   'rv.exitOpts': 'La théorie connaissait : {opts}.',
