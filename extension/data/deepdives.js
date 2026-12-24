@@ -12591,5 +12591,314 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Réti Opening": {
+  "repertoire": [
+   {
+    "white": true,
+    "line": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5"
+   },
+   {
+    "white": true,
+    "line": "Nf3 d5 c4 d4 e3 Nc6 exd4 Nxd4 Nxd4 Qxd4 Nc3"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Attaccare il centro dal fianco",
+       "en": "Attacking the centre from the flank"
+      },
+      "line": "Nf3 d5 c4",
+      "side": "w",
+      "it": "Il Bianco non occupa subito il centro: lo attacca con c4 e con i fianchetti.",
+      "en": "White does not occupy the centre at once but attacks it with c4 and fianchettoes.",
+      "w": {
+       "it": "Nf3, c4, g3 e spesso b3; rotture a tempo giusto.",
+       "en": "Nf3, c4, g3 and often b3, with well-timed breaks."
+      },
+      "b": {
+       "it": "...d5 e scelta se tenere, spingere o prendere il pedone.",
+       "en": "...d5, then hold, push or take the pawn."
+      },
+      "x": {
+       "it": "Il Bianco non resti passivo: deve pur colpire il centro.",
+       "en": "White must eventually strike at the centre."
+      },
+      "h": {
+       "it": "Porta il nome di Richard Réti, alfiere dell'ipermodernismo.",
+       "en": "Named after Richard Réti, champion of hypermodernism."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Con 2...d4",
+     "en": "With 2...d4"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La spinta 3.b4",
+       "en": "The 3.b4 push"
+      },
+      "line": "Nf3 d5 c4 d4 b4 c5 e3 Nf6",
+      "side": "w",
+      "it": "Il Bianco attacca il centro avanzato dal lato di donna.",
+      "en": "White attacks the advanced centre from the queenside.",
+      "w": {
+       "it": "b4, e3 e poi Bb2.",
+       "en": "b4, e3 and then Bb2."
+      },
+      "b": {
+       "it": "...c5 per sostenere d4.",
+       "en": "...c5 to support d4."
+      },
+      "x": {
+       "it": "Il Nero calcoli bene prima di cambiare.",
+       "en": "Black should calculate before trading."
+      },
+      "h": {
+       "it": "Gioco simile a un Benko a colori invertiti.",
+       "en": "Resembles a reversed Benko Gambit."
+      }
+     },
+     {
+      "name": {
+       "it": "La risposta solida 3.e3",
+       "en": "The solid 3.e3"
+      },
+      "line": "Nf3 d5 c4 d4 e3 Nc6 exd4 Nxd4 Nxd4 Qxd4 Nc3",
+      "side": "w",
+      "it": "Il Bianco sfida d4 e apre il centro.",
+      "en": "White challenges d4 and opens the centre.",
+      "w": {
+       "it": "e3, exd4 e sviluppo con tempo.",
+       "en": "e3, exd4 and developing with tempo."
+      },
+      "b": {
+       "it": "...Nc6 per sostenere d4.",
+       "en": "...Nc6 to support d4."
+      },
+      "x": {
+       "it": "Il Nero non lasci la donna troppo esposta.",
+       "en": "Black's queen should not be too exposed."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 3.g3",
+       "en": "With 3.g3"
+      },
+      "line": "Nf3 d5 c4 d4 g3 Nc6 Bg2 e5 d3 Nf6 O-O",
+      "side": "b",
+      "it": "Il Nero costruisce un centro forte con ...e5.",
+      "en": "Black builds a big centre with ...e5.",
+      "w": {
+       "it": "g3, Bg2 e d3, poi rotture con b4 o e3.",
+       "en": "g3, Bg2, d3, then b4 or e3 breaks."
+      },
+      "b": {
+       "it": "...Nc6, ...e5 e ...Nf6.",
+       "en": "...Nc6, ...e5 and ...Nf6."
+      },
+      "x": {
+       "it": "Il Nero sostenga il centro con attenzione.",
+       "en": "Black must keep supporting the centre."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Con 2...dxc4",
+     "en": "With 2...dxc4"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Il recupero con 3.e3",
+       "en": "Regaining with 3.e3"
+      },
+      "line": "Nf3 d5 c4 dxc4 e3 Be6 Na3 Nf6 Nxc4 g6",
+      "side": "w",
+      "it": "Il Nero prende il pedone e il Bianco lo riprende con un piccolo vantaggio.",
+      "en": "Black takes the pawn; White regains it with a small edge.",
+      "w": {
+       "it": "e3, Na3 e Nxc4.",
+       "en": "e3, Na3 and Nxc4."
+      },
+      "b": {
+       "it": "...Be6 e ...g6.",
+       "en": "...Be6 and ...g6."
+      },
+      "x": {
+       "it": "Il Nero non cerchi di tenere il pedone a tutti i costi.",
+       "en": "Black should not cling to the pawn."
+      }
+     },
+     {
+      "name": {
+       "it": "Il recupero con 3.Qa4+",
+       "en": "Regaining with 3.Qa4+"
+      },
+      "line": "Nf3 d5 c4 dxc4 Qa4+ Nd7 Qxc4 Ngf6 g3 a6",
+      "side": "w",
+      "it": "Lo scacco riprende il pedone senza compromessi.",
+      "en": "The check wins the pawn back cleanly.",
+      "w": {
+       "it": "Qa4+, Qxc4 e g3.",
+       "en": "Qa4+, Qxc4 and g3."
+      },
+      "b": {
+       "it": "...Nd7, ...Ngf6 e ...a6.",
+       "en": "...Nd7, ...Ngf6 and ...a6."
+      },
+      "x": {
+       "it": "La donna bianca potrebbe essere cacciata da ...b5.",
+       "en": "White's queen can be chased by ...b5."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Con 2...e6 o 2...c6",
+     "en": "With 2...e6 or 2...c6"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La Neo-Catalana",
+       "en": "The Neo-Catalan"
+      },
+      "line": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5",
+      "side": "w",
+      "it": "Con ...e6 e g3 si arriva a schemi catalani senza d4 immediato.",
+      "en": "With ...e6 and g3 you get Catalan-like positions without an early d4.",
+      "w": {
+       "it": "g3, Bg2, O-O e b3.",
+       "en": "g3, Bg2, O-O and b3."
+      },
+      "b": {
+       "it": "...Be7, ...O-O e ...c5.",
+       "en": "...Be7, ...O-O and ...c5."
+      },
+      "x": {
+       "it": "Il Nero non resti passivo: ...c5 è la rottura tipica.",
+       "en": "...c5 is the typical break."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 2...c6 e il doppio fianchetto",
+       "en": "2...c6 and double fianchetto"
+      },
+      "line": "Nf3 d5 c4 c6 b3 Nf6 g3 Bf5 Bg2 e6 O-O Be7 Bb2 O-O",
+      "side": "w",
+      "it": "Il Bianco fa due fianchetti e aspetta il momento della rottura.",
+      "en": "White makes two fianchettoes and waits to break.",
+      "w": {
+       "it": "b3, g3, Bg2, Bb2 e poi d3 o d4.",
+       "en": "b3, g3, Bg2, Bb2, then d3 or d4."
+      },
+      "b": {
+       "it": "...Bf5, ...e6 e ...Be7.",
+       "en": "...Bf5, ...e6 and ...Be7."
+      },
+      "x": {
+       "it": "L'alfiere del Nero esca prima di chiudere con ...e6.",
+       "en": "Black's bishop should get out before ...e6."
+      }
+     },
+     {
+      "name": {
+       "it": "Il «sistema Réti» senza c4",
+       "en": "The Réti system without c4"
+      },
+      "line": "Nf3 d5 g3 Nf6 Bg2 c6 O-O Bg4 b3 Nbd7 Bb2 e6",
+      "side": "w",
+      "it": "Il Bianco si sviluppa con due fianchetti e valuta poi il centro.",
+      "en": "White develops with two fianchettoes and decides on the centre later.",
+      "w": {
+       "it": "g3, Bg2, O-O, b3 e Bb2.",
+       "en": "g3, Bg2, O-O, b3 and Bb2."
+      },
+      "b": {
+       "it": "...c6, ...Bg4, ...Nbd7 e ...e6.",
+       "en": "...c6, ...Bg4, ...Nbd7 and ...e6."
+      },
+      "x": {
+       "it": "Il Nero non abbia fretta di aprire la posizione.",
+       "en": "Black need not rush to open the position."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Secondo Réti, l'apertura entrò nella pratica dei maestri all'inizio del 1923.",
+    "en": "According to Réti, the opening entered master play in early 1923."
+   },
+   {
+    "it": "Il colpo più famoso fu la vittoria di Réti su Capablanca a New York nel 1924.",
+    "en": "Its most famous success was Réti's win over Capablanca at New York 1924."
+   },
+   {
+    "it": "Hans Kmoch chiamò «sistema Réti» l'attacco di Réti contro Rubinstein a Karlovy Vary nel 1923.",
+    "en": "Kmoch named the Réti System after Réti–Rubinstein, Karlovy Vary 1923."
+   },
+   {
+    "it": "Tartakower disse di 1.Nf3: apertura del passato divenuta, verso il 1923, apertura del futuro.",
+    "en": "Tartakower said 1.Nf3 went from an opening of the past to that of the future."
+   },
+   {
+    "it": "Nel mondiale 2024 Gukesh vinse la partita 11 contro Ding con la Réti.",
+    "en": "In the 2024 World Championship Gukesh won game 11 against Ding with it."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/R%C3%A9ti_Opening",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_2024"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Gukesh – Ding, mondiale 2024 (partita 11)",
+     "en": "Gukesh – Ding, 2024 World Championship (game 11)"
+    },
+    "line": "Nf3 d5 c4 d4 b4 c5 e3 Nf6 a3 Bg4 exd4 cxd4 h3 Bxf3 Qxf3 Qc7 d3 a5 b5 Nbd7 g3 Nc5 Bg2 Nfd7 O-O Ne5 Qf4 Rd8 Rd1 g6 a4 h5 b6 Qd6 Ba3 Bh6 Bxc5 Qxc5 Qe4 Nc6 Na3 Rd7 Nc2 Qxb6 Rab1 Qc7 Rb5 O-O Na1 Rb8 Nb3 e6 Nc5 Re7 Rdb1 Qc8 Qxc6",
+    "side": "w",
+    "it": "Gukesh vince con la Réti una partita cruciale del match.",
+    "en": "Gukesh wins a crucial game of the match with the Réti.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2024",
+    "notes": {
+     "3": [
+      "2.c4: la Réti.",
+      "2.c4: the Réti."
+     ],
+     "5": [
+      "3.b4: l'attacco sul lato di donna.",
+      "3.b4: the queenside thrust."
+     ],
+     "37": [
+      "19.Bxc5: il Bianco elimina il cavallo.",
+      "19.Bxc5: White removes the knight."
+     ],
+     "57": [
+      "29.Qxc6: il Nero abbandona.",
+      "29.Qxc6: Black resigns."
+     ]
+    }
+   }
+  ]
  }
 };
