@@ -13234,5 +13234,358 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Bogo-Indian Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Nc3 Bxc3 Bxc3 Ne4 Rc1 O-O Bg2 d6 d5 Nd8 dxe6 Nxe6"
+   },
+   {
+    "white": false,
+    "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Be7 g3 d5 Bg2 O-O O-O c6"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Un cugino solido della Nimzo",
+       "en": "A solid cousin of the Nimzo"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+",
+      "side": "b",
+      "it": "Il Nero dà scacco per scambiare l'alfiere o disturbare lo sviluppo.",
+      "en": "Black checks to trade the bishop or to disrupt White's development.",
+      "w": {
+       "it": "4.Bd2 o 4.Nbd2, poi g3 o e3.",
+       "en": "4.Bd2 or 4.Nbd2, then g3 or e3."
+      },
+      "b": {
+       "it": "...Qe7, ...Nc6 e poi ...d6 con ...e5.",
+       "en": "...Qe7, ...Nc6, then ...d6 and ...e5."
+      },
+      "x": {
+       "it": "Il Nero non cambi l'alfiere senza un piano.",
+       "en": "Black should not swap without a plan."
+      },
+      "h": {
+       "it": "Il nome è un'abbreviazione di Bogoljubow.",
+       "en": "The name shortens that of Bogoljubow."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Con 4.Bd2",
+     "en": "With 4.Bd2"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea con 4...Qe7 e 6.Nc3",
+       "en": "4...Qe7 and 6.Nc3"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Nc3 Bxc3 Bxc3 Ne4 Rc1 O-O Bg2 d6 d5 Nd8 dxe6 Nxe6",
+      "side": "b",
+      "it": "La scelta più giocata: il Nero cambia in c3 e salta in e4.",
+      "en": "The most played choice: Black trades on c3 and jumps to e4.",
+      "w": {
+       "it": "g3, Nc3, Rc1 e d5.",
+       "en": "g3, Nc3, Rc1 and d5."
+      },
+      "b": {
+       "it": "...Qe7, ...Nc6, ...Ne4, ...d6 e ...Nd8.",
+       "en": "...Qe7, ...Nc6, ...Ne4, ...d6 and ...Nd8."
+      },
+      "x": {
+       "it": "Il Nero deve saper ricollocare il cavallo dopo d5.",
+       "en": "Black needs to know where the knight goes after d5."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 6.Bg2",
+       "en": "The 6.Bg2 line"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O a5 e4 e5 d5 Nb8",
+      "side": "b",
+      "it": "Il Nero cambia l'alfiere e poi prepara ...e5.",
+      "en": "Black trades the bishop and prepares ...e5.",
+      "w": {
+       "it": "Nbxd2, e4 e d5.",
+       "en": "Nbxd2, e4 and d5."
+      },
+      "b": {
+       "it": "...Bxd2+, ...d6, ...a5 e ...e5.",
+       "en": "...Bxd2+, ...d6, ...a5 and ...e5."
+      },
+      "x": {
+       "it": "La posizione è pari ma richiede pazienza.",
+       "en": "The position is equal but needs patience."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante con 4...a5",
+       "en": "The 4...a5 line"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 a5 g3 d5",
+      "side": "b",
+      "it": "Il Nero guadagna spazio al costo di qualche debolezza.",
+      "en": "Black gains space at the price of some weakness.",
+      "w": {
+       "it": "g3 e sfruttare b5.",
+       "en": "g3 and use the b5 square."
+      },
+      "b": {
+       "it": "...a5 e ...d5.",
+       "en": "...a5 and ...d5."
+      },
+      "x": {
+       "it": "Il Nero badi alle case indebolite.",
+       "en": "Black should watch the weakened squares."
+      },
+      "h": {
+       "it": "La provò David Bronstein.",
+       "en": "Tried by David Bronstein."
+      }
+     },
+     {
+      "name": {
+       "it": "Il cambio 4...Bxd2+",
+       "en": "The exchange 4...Bxd2+"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O g3 d5",
+      "side": "b",
+      "it": "La scelta più semplice, spesso usata per pattare.",
+      "en": "The simplest choice, often used to draw.",
+      "w": {
+       "it": "Qxd2 e gioco tranquillo.",
+       "en": "Qxd2 and quiet play."
+      },
+      "b": {
+       "it": "...O-O e ...d5.",
+       "en": "...O-O and ...d5."
+      },
+      "x": {
+       "it": "Il Bianco ha poco se il Nero è attento.",
+       "en": "White gets little if Black is careful."
+      },
+      "h": {
+       "it": "La usava spesso Ulf Andersson.",
+       "en": "Ulf Andersson often used it."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 4...c5",
+       "en": "The 4...c5 line"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 c5 Bxb4 cxb4 g3 O-O Bg2 d6",
+      "side": "b",
+      "it": "Il Nero accetta i pedoni doppiati per togliere c3 al cavallo.",
+      "en": "Black accepts doubled pawns to deny the knight c3.",
+      "w": {
+       "it": "a3 per cambiare il pedone b4.",
+       "en": "a3 to get rid of the b4 pawn."
+      },
+      "b": {
+       "it": "...c5, ...cxb4 e ...d6.",
+       "en": "...c5, ...cxb4 and ...d6."
+      },
+      "x": {
+       "it": "Il pedone b4 può essere forte o debole: va sostenuto.",
+       "en": "The b4 pawn may be strong or weak."
+      }
+     },
+     {
+      "name": {
+       "it": "La ritirata 4...Be7",
+       "en": "The 4...Be7 retreat"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Be7 g3 d5 Bg2 O-O O-O c6",
+      "side": "b",
+      "it": "Il Nero guadagna il fatto che l'alfiere bianco stia male in d2.",
+      "en": "Black gains from White's bishop being misplaced on d2.",
+      "w": {
+       "it": "g3, Bg2 e spazio.",
+       "en": "g3, Bg2 and space."
+      },
+      "b": {
+       "it": "...d5, ...O-O e ...c6.",
+       "en": "...d5, ...O-O and ...c6."
+      },
+      "x": {
+       "it": "La linea è solida ma un po' passiva.",
+       "en": "Solid but somewhat passive."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Con 4.Nbd2 e altre mosse",
+     "en": "4.Nbd2 and other moves"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "4.Nbd2 con 4...b6",
+       "en": "4.Nbd2 with 4...b6"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 b6 a3 Bxd2+ Bxd2 Bb7",
+      "side": "w",
+      "it": "Il Bianco punta a ottenere la coppia degli alfieri.",
+      "en": "White aims for the bishop pair.",
+      "w": {
+       "it": "a3 e Bxd2.",
+       "en": "a3 and Bxd2."
+      },
+      "b": {
+       "it": "...b6 e ...Bb7.",
+       "en": "...b6 and ...Bb7."
+      },
+      "x": {
+       "it": "Il cavallo in d2 blocca per un po' l'alfiere.",
+       "en": "The knight on d2 blocks the bishop for a while."
+      }
+     },
+     {
+      "name": {
+       "it": "4.Nbd2 con 4...O-O",
+       "en": "4.Nbd2 with 4...O-O"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5",
+      "side": "w",
+      "it": "Il Bianco caccia l'alfiere e occupa il centro.",
+      "en": "White chases the bishop and takes the centre.",
+      "w": {
+       "it": "a3, e4 e sviluppo.",
+       "en": "a3, e4 and development."
+      },
+      "b": {
+       "it": "...Be7 e ...d5 contro e4.",
+       "en": "...Be7 and ...d5 against e4."
+      },
+      "x": {
+       "it": "Il Nero non lasci il centro libero al Bianco.",
+       "en": "Black should not leave White the centre."
+      }
+     },
+     {
+      "name": {
+       "it": "Il rientro nella Nimzo (4.Nc3)",
+       "en": "Transposing to the Nimzo (4.Nc3)"
+      },
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Nc3 b6",
+      "side": "w",
+      "it": "Con 4.Nc3 si entra nella variante Kasparov della Nimzo-Indiana.",
+      "en": "With 4.Nc3 you reach the Kasparov Variation of the Nimzo-Indian.",
+      "w": {
+       "it": "Nc3 e gioco centrale.",
+       "en": "Nc3 and central play."
+      },
+      "b": {
+       "it": "...b6 o ...c5.",
+       "en": "...b6 or ...c5."
+      },
+      "x": {
+       "it": "Conviene conoscere anche la Nimzo.",
+       "en": "It pays to know the Nimzo too."
+      }
+     },
+     {
+      "name": {
+       "it": "L'ordine di Keres (1...e6)",
+       "en": "The Keres order (1...e6)"
+      },
+      "line": "d4 e6 c4 Bb4+ Bd2 a5",
+      "side": "b",
+      "it": "Il Nero arriva a posizioni simili senza ...Nf6.",
+      "en": "Black reaches similar positions without ...Nf6.",
+      "w": {
+       "it": "Bd2 e sviluppo.",
+       "en": "Bd2 and development."
+      },
+      "b": {
+       "it": "...Bb4+ e ...a5.",
+       "en": "...Bb4+ and ...a5."
+      },
+      "x": {
+       "it": "Il Nero ha più flessibilità sul cavallo di re.",
+       "en": "Black keeps the king's knight flexible."
+      },
+      "h": {
+       "it": "Porta il nome di Paul Keres.",
+       "en": "Named after Paul Keres."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Porta il nome del maestro Efim Bogoljubow, che si ritiene l'abbia ideata e giocata negli anni Venti.",
+    "en": "Named after Efim Bogoljubow, believed to have devised and played it in the 1920s."
+   },
+   {
+    "it": "L'hanno adottata Nimzowitsch, Keres, Petrosian, Larsen, Smyslov, Korchnoi, Andersson e Adams.",
+    "en": "Nimzowitsch, Keres, Petrosian, Larsen, Smyslov, Korchnoi, Andersson and Adams adopted it."
+   },
+   {
+    "it": "È giocata circa la metà delle volte rispetto all'Est di Donna.",
+    "en": "It is played about half as often as the Queen's Indian."
+   },
+   {
+    "it": "Il codice ECO è E11.",
+    "en": "Its ECO code is E11."
+   },
+   {
+    "it": "Nel mondiale 2024 una struttura Bogo comparve nella partita 9 per inversione di mosse.",
+    "en": "In 2024 a Bogo set-up arose by transposition in game 9 of the World Championship."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bogo-Indian_Defence",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_2024"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Gukesh – Ding, mondiale 2024 (partita 9)",
+     "en": "Gukesh – Ding, 2024 World Championship (game 9)"
+    },
+    "line": "d4 Nf6 c4 e6 g3 Bb4+ Bd2 Be7 Bg2 d5 Nf3 O-O O-O c6 Qc2 Nbd7 Rd1 b6 Bc3 Bb7 Nbd2 Qc7 Rac1 Rfd8 b4 c5 bxc5 bxc5 Qb2 Nb6 Ba5 dxc4 Nxc4 Bxf3 Bxb6 axb6 Bxf3 Ra6 Qb5 Rxa2 Nxb6 Qa7 Qb1 Rb8 dxc5 Ra6 Qb5 Bxc5 Qxc5 Qxb6 Qxb6 Raxb6 Rc6 Rxc6 Bxc6 g5 Kg2 Rb2 Kf1 Kg7 h3 h5 Ra1 Rc2 Bb5 Rc5 Bd3 Nd7 f4 gxf4 gxf4 Rc3 Kf2 Nc5 Ke3 Nxd3 exd3 Rc2 Kf3 Rd2 Ra3 Kg6 Rb3 f6 Ra3 Kf5 Ra5+ e5 fxe5 Rxd3+ Ke2 Rxh3 exf6+ Kxf6 Kf2 h4 Kg2 Rg3+ Kh2 Kg6 Rb5 Rg5 Rxg5+ Kxg5 Kh3 Kf6 Kxh4",
+    "side": "b",
+    "it": "Si arriva a una Bogo per inversione di mosse: Ding tiene e la partita finisce patta.",
+    "en": "A Bogo reached by transposition: Ding holds and the game is drawn.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_2024",
+    "notes": {
+     "6": [
+      "3...Bb4+: lo scacco Bogo.",
+      "3...Bb4+: the Bogo check."
+     ],
+     "8": [
+      "4...Be7: la ritirata.",
+      "4...Be7: the retreat."
+     ],
+     "40": [
+      "20...Rxa2: il Nero prende un pedone.",
+      "20...Rxa2: Black takes a pawn."
+     ],
+     "107": [
+      "54.Kxh4: patta.",
+      "54.Kxh4: drawn."
+     ]
+    }
+   }
+  ]
  }
 };
