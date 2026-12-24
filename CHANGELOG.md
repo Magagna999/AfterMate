@@ -9,6 +9,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Approfondimenti: aggiunta l’Apertura Catalana (aperta, chiusa, 4...Bb4+ e altre linee, con due partite Anand–Topalov 2010).
 - Approfondimenti: aggiunta la Difesa Semi-Slava (Meran, Botvinnik, Mosca, Noteboom e altre linee, con due partite Kramnik–Anand 2008).
 - Approfondimenti: aggiunta la Difesa Est di Donna (4...Ba6, classica, Petrosian e altre linee, con due partite del mondiale 1986).
 - Approfondimenti: aggiunta la Difesa Benoni (classica, Taimanov, Benko e altre Benoni, con Spassky–Fischer 1972).
