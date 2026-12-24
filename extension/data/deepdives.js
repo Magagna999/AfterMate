@@ -10414,5 +10414,399 @@ export const DEEPDIVES = {
     }
    }
   ]
+ },
+ "Alekhine Defense": {
+  "repertoire": [
+   {
+    "white": false,
+    "line": "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6 Nc3 O-O"
+   },
+   {
+    "white": false,
+    "line": "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6 Nc3 g6 Be3 Bg7 Rc1 O-O"
+   }
+  ],
+  "sections": [
+   {
+    "name": {
+     "it": "Le idee di fondo",
+     "en": "The basic ideas"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "Provocare il centro",
+       "en": "Provoke the centre"
+      },
+      "line": "e4 Nf6",
+      "side": "b",
+      "it": "Il Nero invita il Bianco a costruire un grande centro per poi demolirlo: è la scuola ipermoderna.",
+      "en": "Black invites White to build a big centre and then attacks it: the hypermodern spirit.",
+      "w": {
+       "it": "Spazio, ma attento a non sovraestendersi.",
+       "en": "Space, without overextending."
+      },
+      "b": {
+       "it": "...d6 e pressione sul centro.",
+       "en": "...d6 and pressure on the centre."
+      },
+      "x": {
+       "it": "Il Nero non giochi passivo: il centro lo schiaccerebbe.",
+       "en": "Black must not be passive or the centre will crush him."
+      },
+      "h": {
+       "it": "Prende il nome da Alekhine, che la introdusse a Budapest nel 1921.",
+       "en": "Named after Alekhine, who introduced it at Budapest 1921."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Le linee principali (3.d4)",
+     "en": "The main lines (3.d4)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "L'attacco dei quattro pedoni",
+       "en": "The Four Pawns Attack"
+      },
+      "line": "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Nc6 Be3 Bf5 Nc3 e6 Nf3 Be7",
+      "side": "w",
+      "it": "Il Bianco prende più spazio possibile e il Nero cerca di colpirlo.",
+      "en": "White grabs maximum space and Black tries to hit it.",
+      "w": {
+       "it": "f4, Nc3 e Nf3; minaccia d5.",
+       "en": "f4, Nc3 and Nf3, threatening d5."
+      },
+      "b": {
+       "it": "...Nc6, ...Bf5, ...Be7 e ...f6.",
+       "en": "...Nc6, ...Bf5, ...Be7 and ...f6."
+      },
+      "x": {
+       "it": "Il Bianco non avanzi troppo presto: il centro diventa bersaglio.",
+       "en": "White must not push too early."
+      },
+      "h": {
+       "it": "È la linea più ambiziosa del Bianco.",
+       "en": "White's most ambitious line."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante di cambio",
+       "en": "The Exchange Variation"
+      },
+      "line": "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6 Nc3 g6 Be3 Bg7 Rc1 O-O",
+      "side": "w",
+      "it": "Il Bianco mantiene un piccolo vantaggio con un centro semiaperto.",
+      "en": "White keeps a small edge with a half-open centre.",
+      "w": {
+       "it": "Nc3, Be3 e Rc1.",
+       "en": "Nc3, Be3 and Rc1."
+      },
+      "b": {
+       "it": "...g6, ...Bg7 e poi ...Bg4.",
+       "en": "...g6, ...Bg7 and later ...Bg4."
+      },
+      "x": {
+       "it": "Il Nero usi il centro semiaperto.",
+       "en": "Black should use the half-open centre."
+      }
+     },
+     {
+      "name": {
+       "it": "La variante moderna (4.Nf3 Bg4)",
+       "en": "The Modern Variation (4.Nf3 Bg4)"
+      },
+      "line": "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6 Nc3 O-O",
+      "side": "b",
+      "it": "Il Bianco sviluppa solido, il Nero inchioda.",
+      "en": "White develops solidly, Black pins.",
+      "w": {
+       "it": "Be2, O-O e c4.",
+       "en": "Be2, O-O and c4."
+      },
+      "b": {
+       "it": "...Bg4, ...e6, ...Be7 e ...O-O.",
+       "en": "...Bg4, ...e6, ...Be7 and ...O-O."
+      },
+      "x": {
+       "it": "Il Bianco non forzi: la posizione richiede pazienza.",
+       "en": "White should not force it: be patient."
+      },
+      "h": {
+       "it": "Fu giocata da Fischer contro Spassky nel 1972.",
+       "en": "Fischer played it against Spassky in 1972."
+      }
+     },
+     {
+      "name": {
+       "it": "La moderna con 4...g6",
+       "en": "The Modern with 4...g6"
+      },
+      "line": "e4 Nf6 e5 Nd5 d4 d6 Nf3 g6 Bc4 Nb6 Bb3 Bg7",
+      "side": "b",
+      "it": "Il Nero fianchetta l'alfiere di re.",
+      "en": "Black fianchettoes the king's bishop.",
+      "w": {
+       "it": "Bc4 e Bb3.",
+       "en": "Bc4 and Bb3."
+      },
+      "b": {
+       "it": "...g6, ...Bg7 e ...Nb6.",
+       "en": "...g6, ...Bg7 and ...Nb6."
+      },
+      "x": {
+       "it": "Il Nero preparerà controgioco con ...a5.",
+       "en": "Black often follows with ...a5."
+      },
+      "h": {
+       "it": "È legata al nome di Lev Alburt.",
+       "en": "Linked with Lev Alburt."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 4...dxe5",
+       "en": "The 4...dxe5 line"
+      },
+      "line": "e4 Nf6 e5 Nd5 d4 d6 Nf3 dxe5 Nxe5 g6 Bc4 c6 O-O Bg7",
+      "side": "b",
+      "it": "Il Nero cambia subito e poi fianchetta.",
+      "en": "Black trades at once and then fianchettoes.",
+      "w": {
+       "it": "Nxe5 e Bc4.",
+       "en": "Nxe5 and Bc4."
+      },
+      "b": {
+       "it": "...g6, ...c6 e ...Bg7.",
+       "en": "...g6, ...c6 and ...Bg7."
+      },
+      "x": {
+       "it": "Il Nero controlli f7.",
+       "en": "Black should watch f7."
+      }
+     },
+     {
+      "name": {
+       "it": "Con 4...dxe5 5.Nxe5 c6",
+       "en": "4...dxe5 5.Nxe5 c6"
+      },
+      "line": "e4 Nf6 e5 Nd5 d4 d6 Nf3 dxe5 Nxe5 c6 Be2 Nd7 Nf3 g6",
+      "side": "b",
+      "it": "Un sistema solido che rimanda lo sviluppo dell'alfiere.",
+      "en": "A solid system that delays the bishop.",
+      "w": {
+       "it": "Be2 e sviluppo.",
+       "en": "Be2 and development."
+      },
+      "b": {
+       "it": "...Nd7 e ...g6.",
+       "en": "...Nd7 and ...g6."
+      },
+      "x": {
+       "it": "Il Nero non resti indietro nello sviluppo.",
+       "en": "Black should not fall behind in development."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Altre terze mosse",
+     "en": "Other third moves"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "L'inseguimento (3.c4 e 4.c5)",
+       "en": "The chase (3.c4 and 4.c5)"
+      },
+      "line": "e4 Nf6 e5 Nd5 c4 Nb6 c5 Nd5 Nc3 e6 Bc4 Nc6",
+      "side": "w",
+      "it": "Il Bianco caccia il cavallo e guadagna spazio.",
+      "en": "White chases the knight, gaining space.",
+      "w": {
+       "it": "c5, Nc3 e Bc4.",
+       "en": "c5, Nc3 and Bc4."
+      },
+      "b": {
+       "it": "...e6 e ...Nc6.",
+       "en": "...e6 and ...Nc6."
+      },
+      "x": {
+       "it": "Il Bianco non lasci d5 senza controllo.",
+       "en": "White must keep an eye on d5."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con 4.Bc4",
+       "en": "The 4.Bc4 line"
+      },
+      "line": "e4 Nf6 e5 Nd5 d4 d6 Bc4 Nb6 Bb3 dxe5 dxe5 Nc6 Nf3 Bf5",
+      "side": "w",
+      "it": "Sviluppo diretto contro d5 e f7.",
+      "en": "Direct development against d5 and f7.",
+      "w": {
+       "it": "Bc4, Bb3 e Nf3.",
+       "en": "Bc4, Bb3 and Nf3."
+      },
+      "b": {
+       "it": "...dxe5, ...Nc6 e ...Bf5.",
+       "en": "...dxe5, ...Nc6 and ...Bf5."
+      },
+      "x": {
+       "it": "Il Nero stia attento al pedone e6.",
+       "en": "Black should watch the e6 square."
+      }
+     }
+    ]
+   },
+   {
+    "name": {
+     "it": "Senza 2.e5 (2.Nc3)",
+     "en": "Without 2.e5 (2.Nc3)"
+    },
+    "items": [
+     {
+      "name": {
+       "it": "La linea con 3.e5",
+       "en": "The 3.e5 line"
+      },
+      "line": "e4 Nf6 Nc3 d5 e5 Nfd7 d4 c5 dxc5 e6",
+      "side": "b",
+      "it": "Il Bianco avanza lo stesso dopo aver difeso e4.",
+      "en": "White advances after defending e4.",
+      "w": {
+       "it": "e5 e d4.",
+       "en": "e5 and d4."
+      },
+      "b": {
+       "it": "...Nfd7 e ...c5.",
+       "en": "...Nfd7 and ...c5."
+      },
+      "x": {
+       "it": "Il Nero non lasci il cavallo bloccato.",
+       "en": "Black should free the d7 knight."
+      }
+     },
+     {
+      "name": {
+       "it": "La linea con i cambi (3.exd5)",
+       "en": "The exchange line (3.exd5)"
+      },
+      "line": "e4 Nf6 Nc3 d5 exd5 Nxd5 Nf3 Nxc3 dxc3 Qxd1+ Kxd1",
+      "side": "b",
+      "it": "Cambi precoci che portano a un finale equilibrato.",
+      "en": "Early trades leading to a balanced ending.",
+      "w": {
+       "it": "Sviluppo e re al centro.",
+       "en": "Development with the king in the centre."
+      },
+      "b": {
+       "it": "...Nxc3 e ...Qxd1+.",
+       "en": "...Nxc3 and ...Qxd1+."
+      },
+      "x": {
+       "it": "Il Bianco ha poco con questa linea.",
+       "en": "White gets little from this line."
+      }
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "it": "Alekhine la introdusse nel torneo di Budapest del 1921, contro Steiner e Sämisch.",
+    "en": "Alekhine introduced it at Budapest 1921 against Steiner and Sämisch."
+   },
+   {
+    "it": "Gli autori di Modern Chess Openings la giudicarono «bizzarra» nel 1925.",
+    "en": "In 1925 the Modern Chess Openings editors called it bizarre."
+   },
+   {
+    "it": "Fischer la usò due volte contro Spassky nel mondiale del 1972.",
+    "en": "Fischer used it twice against Spassky in the 1972 World Championship."
+   },
+   {
+    "it": "Korchnoi la tenne nel repertorio e Alburt la giocò quasi solo a livello di grande maestro.",
+    "en": "Korchnoi kept it in his repertoire and Alburt played it almost exclusively."
+   },
+   {
+    "it": "Oggi è rara ai vertici, anche se Carlsen la usò per battere Topalov a Linares nel 2008.",
+    "en": "Rare at the top today, though Carlsen beat Topalov with it at Linares 2008."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Alekhine%27s_Defence",
+   "https://en.wikipedia.org/wiki/World_Chess_Championship_1972"
+  ],
+  "models": [
+   {
+    "name": {
+     "it": "Spassky – Fischer, mondiale 1972 (partita 13)",
+     "en": "Spassky – Fischer, 1972 World Championship (game 13)"
+    },
+    "line": "e4 Nf6 e5 Nd5 d4 d6 Nf3 g6 Bc4 Nb6 Bb3 Bg7 Nbd2 O-O h3 a5 a4 dxe5 dxe5 Na6 O-O Nc5 Qe2 Qe8 Ne4 Nbxa4 Bxa4 Nxa4 Re1 Nb6 Bd2 a4 Bg5 h6 Bh4 Bf5 g4 Be6 Nd4 Bc4 Qd2 Qd7 Rad1 Rfe8 f4 Bd5 Nc5 Qc8 Qc3 e6 Kh2 Nd7 Nd3 c5 Nb5 Qc6 Nd6 Qxd6 exd6 Bxc3 bxc3 f6 g5 hxg5 fxg5 f5 Bg3 Kf7 Ne5+ Nxe5 Bxe5 b5 Rf1 Rh8 Bf6 a3 Rf4 a2 c4 Bxc4 d7 Bd5 Kg3 Ra3+ c3 Rha8 Rh4 e5 Rh7+ Ke6 Re7+ Kd6 Rxe5 Rxc3+ Kf2 Rc2+ Ke1 Kxd7 Rexd5+ Kc6 Rd6+ Kb7 Rd7+ Ka6 R7d2 Rxd2 Kxd2 b4 h4 Kb5 h5 c4 Ra1 gxh5 g6 h4 g7 h3 Be7 Rg8 Bf8 h2 Kc2 Kc6 Rd1 b3+ Kc3 h1=Q Rxh1 Kd5 Kb2 f4 Rd1+ Ke4 Rc1 Kd3 Rd1+ Ke2 Rc1 f3 Bc5 Rxg7 Rxc4 Rd7 Re4+ Kf1 Bd4 f2",
+    "side": "b",
+    "it": "Un finale straordinario: Fischer vince con il Nero con una torre contro un muro di pedoni.",
+    "en": "An extraordinary ending in which Fischer wins with Black.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1972",
+    "notes": {
+     "8": [
+      "4...g6: il fianchetto di Alburt.",
+      "4...g6: Alburt's fianchetto."
+     ],
+     "26": [
+      "13...Nbxa4: Fischer prende il pedone a4.",
+      "13...Nbxa4: Fischer grabs the a4 pawn."
+     ],
+     "59": [
+      "30.exd6: il pedone avanzato.",
+      "30.exd6: the advanced pawn."
+     ],
+     "69": [
+      "35.Ne5+: la partita entra nel finale.",
+      "35.Ne5+: heading for the ending."
+     ],
+     "148": [
+      "Il Bianco abbandona.",
+      "White resigns."
+     ]
+    }
+   },
+   {
+    "name": {
+     "it": "Spassky – Fischer, mondiale 1972 (partita 19)",
+     "en": "Spassky – Fischer, 1972 World Championship (game 19)"
+    },
+    "line": "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 h3 Bh5 c4 Nb6 Nc3 O-O Be3 d5 c5 Bxf3 Bxf3 Nc4 b3 Nxe3 fxe3 b6 e4 c6 b4 bxc5 bxc5 Qa5 Nxd5 Bg5 Bh5 cxd5 Bxf7+ Rxf7 Rxf7 Qd2 Qxd2 Bxd2 Raf1 Nc6 exd5 exd5 Rd7 Be3+ Kh1 Bxd4 e6 Be5 Rxd5 Re8 Re1 Rxe6 Rd6 Kf7 Rxc6 Rxc6 Rxe5 Kf6 Rd5 Ke6 Rh5 h6 Kh2 Ra6 c6 Rxc6 Ra5 a6 Kg3 Kf6 Kf3 Rc3+ Kf2 Rc2+",
+    "side": "b",
+    "it": "Sacrifici da entrambe le parti e un finale pari: patta.",
+    "en": "Sacrifices on both sides and an equal ending: a draw.",
+    "source": "https://en.wikipedia.org/wiki/World_Chess_Championship_1972",
+    "notes": {
+     "8": [
+      "4...Bg4: la variante moderna.",
+      "4...Bg4: the Modern Variation."
+     ],
+     "36": [
+      "18...Bg5: la mossa che complica tutto.",
+      "18...Bg5: a move that complicates."
+     ],
+     "39": [
+      "20.Bxf7+: il sacrificio.",
+      "20.Bxf7+: the sacrifice."
+     ],
+     "80": [
+      "40...Rc2+: patta.",
+      "40...Rc2+: drawn."
+     ]
+    }
+   }
+  ]
  }
 };
