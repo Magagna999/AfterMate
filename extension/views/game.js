@@ -118,6 +118,7 @@ export async function analyzeGame(g) {
   const movetime = +$('speed').value;
   const ckey = `an:${gameIdOf(g) || g.url}:${movetime}:v2${useFull() ? 'f' : ''}`;
   const cached = (await chrome.storage.local.get(ckey))[ckey];
+  if (my !== S.run) return;   // nel frattempo è stata aperta un'altra partita
   S.R.finalMate = finalMate; S.R.finalTurn = rep.turn();
   if (Array.isArray(cached) && cached.length === fens.length) {
     S.R.an = cached;
@@ -183,8 +184,7 @@ $('btn-deep').addEventListener('click', async () => {
   btn.disabled = true; $('deep-label').textContent = t('p.deepRun');
   try {
     const r = await S.engine.analyze(S.R.fens[i], 6000);
-    if (run !== S.run) return;
-    (S.R.deep = S.R.deep || {})[i] = r;
+    if (run === S.run) (S.R.deep = S.R.deep || {})[i] = r;
   } catch (e) { logErr('analisi approfondita', e); }
   $('deep-label').textContent = t('p.deep'); updateDeep(); showBest();
 });

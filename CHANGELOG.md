@@ -9,6 +9,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Tattica: il nome dell'esercizio non mostra più la mossa da trovare (elenco e Allenati, anche per gli esercizi già salvati).
 - Gli esercizi aggiunti da partite celebri, matti, finali e tattica non comparivano in Allenati a chi aveva inserito il proprio username. Ora valgono per qualsiasi utente (anche quelli già salvati).
 ### Modificato
+- Corretti: «Approfondisci questa posizione» bloccato cambiando partita; due partite aperte in rapida successione potevano mescolarsi; la scheda Aperture non riprovava dopo un caricamento fallito (e ora carica i dati in parallelo).
 - Sito: l’elenco delle aperture negli approfondimenti è compatto, richiudibile, in ordine alfabetico e con i nomi nella lingua della pagina.
 - Sito: indice in cima a ogni approfondimento; la sezione finale ora si chiama «Le mosse chiave dell’apertura».
 - Nuovi esercizi «Punisci l’errore»: 17 trappole di 11 aperture da giocare sul sito e da aggiungere ad Allenati.
