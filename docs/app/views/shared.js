@@ -13,7 +13,7 @@ export const $ = (id) => document.getElementById(id);
 export const errText = (e) => { const k = errKey(e); return k ? t(k) : t('p.error', { msg: (e && e.message) || e }); };
 export const pct = (x) => Math.round(x * 100) + '%';
 // Formato di date e numeri nella lingua dell'interfaccia.
-export const localeTag = () => ({ it: 'it-IT', es: 'es-ES', de: 'de-DE', fr: 'fr-FR' })[getLang()] || 'en-GB';
+export const localeTag = () => ({ it: 'it-IT', es: 'es-ES', de: 'de-DE', fr: 'fr-FR', pt: 'pt-BR' })[getLang()] || 'en-GB';
 export const date = (ts) => (ts ? new Date(ts * 1000).toLocaleDateString(localeTag()) : '–');
 export const kv = (k, v) => `<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`;
 export const resName = (r) => { const k = 'res.' + r, v = t(k); return v === k ? r : v; };

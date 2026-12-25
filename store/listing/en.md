@@ -29,7 +29,7 @@ AfterMate adds a side panel to Chrome to help you improve at chess: review your 
 
 **Openings**
 • Open Lichess database included (3,865 openings and variations), works offline
-• Search by name or ECO code, position preview, short guides for 30 main openings with level and main line (in 5 languages)
+• Search by name or ECO code, position preview, short guides for 30 main openings with level and main line (in 6 languages)
 • Lessons for 30 openings: key moves with a board, traps, what to do when your opponent deviates; in the review, where the game leaves theory
 • Deep dives on the Italian Game, the Ruy Lopez, the Sicilian, the Caro-Kann, the Queen's Gambit, the French, the London System, the King's Indian, the Scandinavian, the Scotch, the Slav, the Nimzo-Indian, the Grünfeld, the English, the King's Gambit, the Pirc, the Vienna Game, the Bishop's Opening, the Petrov, the Philidor, the Four Knights, the Alekhine, the Dutch, the Benoni, the Queen's Indian, the Semi-Slav, the Catalan, the Réti, the Modern and the Bogo-Indian: plans for both sides, mistakes to avoid and the reason for every move (in English and Italian)
 • Puzzles for every opening (key moves and tactical shots), trained with spaced review
@@ -52,6 +52,6 @@ AfterMate adds a side panel to Chrome to help you improve at chess: review your 
 **Privacy**
 Everything runs in your browser. No account, no analytics, no personal data collected or sold. The extension only contacts the public chess.com API and, only if you ask, lichess.org.
 
-Interface in Italian, English, Spanish, German and French.
+Interface in Italian, English, Spanish, German, French and Portuguese.
 
 Independent project, not affiliated with Chess.com or Lichess. Open source (GPL-3.0). Opening guides are general advice.

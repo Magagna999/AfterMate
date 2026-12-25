@@ -113,7 +113,7 @@ export function gameItems(g, lang = 'it', now = Date.now()) {
       id: `game-${g.id}-${q.ply}`, kind: 'line', me: '', fen: q.fen, white, good: q.good.slice(), bestSan: q.san, ev: '', played: '', playedSan: '', loss: 0, ply: q.ply - 1,
       tactic: null, missedMate: false, t: Math.floor(now / 1000), opp: `${g.white} – ${g.black}${g.year ? ` (${g.year})` : ''}`, box: 0, due: 0,
       book: true, game: true, puzzle: 'game',
-      note: ({ it: `Nella partita ${who(white)} gioca qui ${q.san}.`, es: `En la partida ${who(white)} juega aquí ${q.san}.`, de: `In der Partie spielt ${who(white)} hier ${q.san}.`, fr: `Dans la partie, ${who(white)} joue ici ${q.san}.` })[lang] || `In the game ${who(white)} plays ${q.san} here.`,
+      note: ({ it: `Nella partita ${who(white)} gioca qui ${q.san}.`, es: `En la partida ${who(white)} juega aquí ${q.san}.`, de: `In der Partie spielt ${who(white)} hier ${q.san}.`, fr: `Dans la partie, ${who(white)} joue ici ${q.san}.`, pt: `Na partida, ${who(white)} joga ${q.san} aqui.` })[lang] || `In the game ${who(white)} plays ${q.san} here.`,
     };
   });
 }

@@ -1,4 +1,4 @@
-// Genera le immagini promozionali del Chrome Web Store (riquadro piccolo 440×280, grande 1400×560) nelle 5 lingue.
+// Genera le immagini promozionali del Chrome Web Store (riquadro piccolo 440×280, grande 1400×560) nelle 6 lingue.
 //   node scripts/promo-tiles.cjs      → store/promo/<lingua>-small.png e <lingua>-marquee.png
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
@@ -10,6 +10,7 @@ const T = {
   es: ['Analiza. Estudia. Mejora.', 'Stockfish y scouting para chess.com y Lichess', 'Solo partidas terminadas · todo en local'],
   de: ['Analysieren. Studieren. Verbessern.', 'Stockfish und Scouting für chess.com und Lichess', 'Nur beendete Partien · alles lokal'],
   fr: ['Analyse. Étudie. Progresse.', 'Stockfish et scouting pour chess.com et Lichess', 'Parties terminées uniquement · tout en local'],
+  pt: ['Analise. Estude. Evolua.', 'Stockfish e scouting para chess.com e Lichess', 'Só partidas encerradas · tudo no dispositivo'],
 };
 const img = (n) => 'file://' + path.join(root, 'docs/pdf/img', n);
 const shotImg = (l, n) => 'file://' + path.join(root, 'store/promo/src', `${l}-${n}.png`);   // ritagli del pannello nella lingua (vedi store-screenshots.cjs, file p-*.png)

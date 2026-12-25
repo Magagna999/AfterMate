@@ -43,7 +43,7 @@ test('detectLang', () => {
   assert.equal(detectLang(null, 'it-IT'), 'it');
   assert.equal(detectLang(null, 'en-US'), 'en');
   assert.equal(detectLang('it', 'en-US'), 'it');
-  assert.equal(detectLang('xx', 'fr'), 'fr'); assert.equal(detectLang(null, 'de-AT'), 'de'); assert.equal(detectLang(null, 'ja-JP'), 'en');
+  assert.equal(detectLang('xx', 'fr'), 'fr'); assert.equal(detectLang(null, 'de-AT'), 'de'); assert.equal(detectLang(null, 'pt-BR'), 'pt'); assert.equal(detectLang(null, 'pt-PT'), 'pt'); assert.equal(detectLang(null, 'ja-JP'), 'en');
 });
 
 test('«Novità» cita la versione corrente del manifest (da aggiornare a ogni release)', () => {

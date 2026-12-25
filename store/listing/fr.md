@@ -29,7 +29,7 @@ AfterMate ajoute un panneau latéral à Chrome pour progresser aux échecs : rev
 
 **Ouvertures**
 • Base de données ouverte de Lichess incluse (3865 ouvertures et variantes), même hors ligne
-• Recherche par nom ou code ECO, aperçu de la position, guides courts pour 30 ouvertures principales avec niveau et ligne principale (en 5 langues)
+• Recherche par nom ou code ECO, aperçu de la position, guides courts pour 30 ouvertures principales avec niveau et ligne principale (en 6 langues)
 • Leçons pour 30 ouvertures : coups clés avec échiquier, pièges, que faire si l’adversaire dévie ; dans la revue, où la partie quitte la théorie
 • Approfondissements sur la partie italienne, la partie espagnole, la Sicilienne, la Caro-Kann, le gambit dame, la Française, le système de Londres, l'est-indienne, la scandinave, l'écossaise, la slave, la nimzo-indienne, la Grünfeld, l'anglaise, le gambit du roi, la Pirc, la viennoise, l'ouverture du fou, la Petrov, la Philidor, les quatre cavaliers, la Alekhine, la Hollandaise, la Benoni, l'Ouest-Indienne, la Semi-Slave, la Catalane, la Réti, la Moderne et la Bogo-Indienne : plans des deux camps, erreurs à éviter et la raison de chaque coup (en anglais et en italien)
 • Problèmes pour chaque ouverture (coups clés et coups tactiques), avec révision espacée
@@ -52,6 +52,6 @@ AfterMate ajoute un panneau latéral à Chrome pour progresser aux échecs : rev
 **Confidentialité**
 Tout fonctionne dans votre navigateur. Pas de compte, pas d'analytique, aucune donnée personnelle collectée ni vendue. L'extension ne contacte que l'API publique de chess.com et, uniquement si vous le demandez, lichess.org.
 
-Interface en italien, anglais, espagnol, allemand et français.
+Interface en italien, anglais, espagnol, allemand, français et portugais.
 
 Projet indépendant, non affilié à Chess.com ni à Lichess. Open source (GPL-3.0). Les guides d'ouvertures sont des conseils généraux.
