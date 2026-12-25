@@ -29,7 +29,7 @@ AfterMate añade un panel lateral a Chrome para mejorar en ajedrez: revisas tus 
 
 **Aperturas**
 • Base de datos abierta de Lichess incluida (3865 aperturas y variantes), también sin conexión
-• Búsqueda por nombre o código ECO, vista previa de la posición, guías breves de 30 aperturas con nivel y línea principal (en 5 idiomas)
+• Búsqueda por nombre o código ECO, vista previa de la posición, guías breves de 30 aperturas con nivel y línea principal (en 6 idiomas)
 • Lecciones de 30 aperturas: jugadas clave con tablero, trampas, qué hacer si el rival se desvía; en la revisión, dónde la partida sale de la teoría
 • Profundizaciones sobre la Italiana, la Española, la Siciliana, la Caro-Kann, el Gambito de Dama, la Francesa, el Sistema Londres, la India de Rey, la Escandinava, la Escocesa, la Eslava, la Nimzoindia, la Grünfeld, la Inglesa, el Gambito de Rey, la Pirc, la Vienesa, la Apertura de Alfil, la Petrov, la Philidor, los Cuatro Caballos, la Alekhine, la Holandesa, la Benoni, la India de Dama, la Semieslava, la Catalana, la Réti, la Moderna y la Bogo-India: planes de ambos bandos, errores a evitar y el porqué de cada jugada (en inglés e italiano)
 • Puzles de cada apertura (jugadas clave y golpes tácticos), con repaso espaciado
@@ -52,6 +52,6 @@ AfterMate añade un panel lateral a Chrome para mejorar en ajedrez: revisas tus 
 **Privacidad**
 Todo funciona en tu navegador. Sin cuenta, sin analítica, sin datos personales recogidos ni vendidos. La extensión solo contacta con la API pública de chess.com y, solo si lo pides, con lichess.org.
 
-Interfaz en italiano, inglés, español, alemán y francés.
+Interfaz en italiano, inglés, español, alemán, francés y portugués.
 
 Proyecto independiente, no afiliado a Chess.com ni a Lichess. Código abierto (GPL-3.0). Las guías de aperturas son consejos generales.

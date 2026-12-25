@@ -72,9 +72,28 @@ import { puzzleText } from '../extension/studytext.js';
 test('puzzle: ogni spiegazione ha la traduzione es/de/fr (ripresa dalla lezione)', () => {
   for (const [fam, list] of Object.entries(PUZZLES)) for (const p of list) {
     assert.ok([...LESSONS[fam].steps, ...(LESSONS[fam].traps || [])].some((s) => s.it === p.it && s.en === p.en), `${fam} ${p.ply}: testo diverso dalla lezione (rigenera o allinea i puzzle)`);
-    for (const lang of ['es', 'de', 'fr']) {
+    for (const lang of ['es', 'de', 'fr', 'pt']) {
       const x = puzzleText(p, LESSONS[fam], LESSONS_TR[fam], lang);
       assert.ok(x && x !== p.en, `${fam} ${p.ply} ${lang}: senza traduzione`);
     }
+  }
+});
+
+import { PT_TEXT } from '../extension/data/pt-text.js';
+import { MOTIFS } from '../extension/data/motifs.js';
+import { STRATEGY } from '../extension/data/strategy.js';
+test('portoghese: ogni testo di studio inglese ha la traduzione, con le stesse mosse', () => {
+  const en = [];
+  for (const g of Object.values(GUIDES)) en.push(...g.en);
+  for (const l of Object.values(LESSONS)) { en.push(...l.steps.map((s) => s.en)); for (const x of [...(l.traps || []), ...(l.dev || [])]) en.push(x.name.en, x.en); }
+  for (const list of Object.values(PUZZLES)) en.push(...list.map((p) => p.en));
+  for (const g of GAMES) en.push(g.why.en, g.event.en);
+  en.push(...MATES.map((m) => m.en));
+  for (const x of [...ENDGAMES, ...TACTICS, ...MOTIFS, ...STRATEGY]) en.push(x.name.en, x.en);
+  const moves = (s) => (s.match(/\b[KQRBN][a-h1-8]?x?[a-h][1-8]|\bO-O(?:-O)?|\b[a-h]x[a-h][1-8]/g) || []);
+  for (const s of en) {
+    assert.ok(PT_TEXT[s], `manca: ${s}`);
+    for (const mv of moves(s)) assert.ok(PT_TEXT[s].includes(mv), `${mv} manca in: ${PT_TEXT[s]}`);
+    assert.equal(pick({ en: s }, undefined, 'pt'), PT_TEXT[s]);
   }
 });

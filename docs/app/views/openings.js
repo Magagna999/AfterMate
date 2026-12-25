@@ -4,7 +4,7 @@ import { $, me, saveItems } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { loadBook, groupRows, norm } from '../openings.js';
 import { noteText } from '../movenote.js';
-import { needsContent, puzzleText } from '../studytext.js';
+import { needsContent, pick, puzzleText } from '../studytext.js';
 import { t, getLang } from '../i18n.js';
 import { addLine, byColor, clean, hasLine, removeLine } from '../repertoire.js';
 import { findItems, lineItems, puzzleItems, trapItems } from '../training.js';
@@ -81,8 +81,8 @@ function lessonHtml(name, g) {
   const l = lessonFor(name); if (!l) return '';
   const lg = getLang(), std = lg === 'it' || lg === 'en', T = ltr[name] || {}, flip = g.side === 'b', sans = l.line.split(' ');
   // it/en dal dato; es/de/fr dalla traduzione (stesso ordine), con ripiego sull'inglese
-  const tx = (x, i, kind, field) => (std ? (field === 'n' ? x.name[lg] : x[lg]) : (T[kind]?.[i]?.[field]?.[GI[lg]] || (field === 'n' ? x.name.en : x.en)));
-  const stx = (s, i) => (std ? s[lg] : (T.s?.[i]?.[GI[lg]] || s.en));
+  const tx = (x, i, kind, field) => (std ? (field === 'n' ? x.name[lg] : x[lg]) : pick(field === 'n' ? x.name : x, T[kind]?.[i]?.[field], lg));
+  const stx = (s, i) => (std ? s[lg] : pick(s, T.s?.[i], lg));
   const item = (line, fl, title, chip, body) => `<details class="lineprev lesson" data-line="${esc(line)}" data-flip="${fl ? 1 : 0}"><summary><span class="opn">${esc(title)}</span>${chip ? `<span class="ev">${esc(chip)}</span>` : ''}</summary><div class="mini"></div><p class="lsnote">${esc(body)}</p></details>`;
   const label = (ply) => `${Math.ceil(ply / 2)}${ply % 2 ? '.' : '...'}${sans[ply - 1]}`;
   const sec = (k, list) => (list.length ? `<h5 class="lsh">${t(k)}</h5>${list.join('')}` : '');
@@ -109,7 +109,7 @@ function deepHtml(name) {
 }
 function guideCard(name) {
   const g = guideFor(name); if (!g) return '';
-  const lg = getLang(), [idea, plan, watch] = lg === 'it' || lg === 'en' ? g[lg] : (gtr[name]?.[GI[lg]] || g.en);
+  const lg = getLang(), [idea, plan, watch] = lg === 'it' || lg === 'en' ? g[lg] : g.en.map((en, k) => pick({ en }, gtr[name]?.map((v) => v[k]), lg));
   const item = (ic, k, txt) => `<li>${icon(ic, 16)}<div><b>${t(k)}</b><br>${esc(txt)}</div></li>`;
   const chips = [t(g.side === 'w' ? 'op.sideW' : 'op.sideB'), t(LEVEL[g.level - 1]), t(STYLE[g.style])].map((x) => `<span class="gchip">${esc(x)}</span>`).join('');
   const lesson = lessonHtml(name, g) + puzzleBtn(name);
@@ -152,7 +152,6 @@ function render() {
     + `<p class="ev small">${t('op.src')}</p>`;
 }
 
-const GI = { es: 0, de: 1, fr: 2 };
 let loaded = false;
 async function loadData() {
   const data = (f) => import(`../data/${f}.js`);

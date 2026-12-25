@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "AfterMate – Análise e scouting de xadrez"
+  },
+  "extDescription": {
+    "message": "Análise pós-partida com Stockfish e scouting do adversário no chess.com e no Lichess. Sem ajuda durante a partida."
+  }
+}

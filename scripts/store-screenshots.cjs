@@ -1,5 +1,5 @@
 // Genera gli screenshot 1280x800 per il Chrome Web Store con dati di esempio (richiede `playwright`).
-// Lingua con LOC (it-IT predefinita, en-US, es-ES, de-DE, fr-FR): l'italiano va in store/screenshots/, le altre in store/screenshots/<lingua>/.
+// Lingua con LOC (it-IT predefinita, en-US, es-ES, de-DE, fr-FR, pt-BR): l'italiano va in store/screenshots/, le altre in store/screenshots/<lingua>/.
 const { chromium } = require('playwright');
 const path = require('path');
 const dir = path.resolve(__dirname, '../extension'), lang = (process.env.LOC || 'it').slice(0, 2), outDir = path.resolve(__dirname, '../store/screenshots', lang === 'it' ? '' : lang);
@@ -34,6 +34,7 @@ const CAPS = {
   es: [['Las mejores jugadas, en orden', 'Análisis con Stockfish 19 de tus partidas terminadas: flechas, evaluación y variantes.'], ['Estudia a tu rival', 'Perfil, rating, forma reciente y consejos automáticos con datos públicos.'], ['Plan de preparación', 'Qué jugar contra él, qué esperar y cómo usar su reloj.'], ['Aperturas con guías', 'Base de datos de Lichess incluida, variantes con vista previa y «Aprender esta línea».'], ['Mide tu progreso', 'Precisión en el tiempo, fase en la que pierdes más puntos y aperturas por mejorar.']],
   de: [['Die besten Züge, der Reihe nach', 'Stockfish-19-Analyse deiner beendeten Partien: Pfeile, Bewertung und Varianten.'], ['Studiere deinen Gegner', 'Profil, Wertung, aktuelle Form und automatische Tipps aus öffentlichen Daten.'], ['Vorbereitungsplan', 'Was du gegen ihn spielst, was dich erwartet und wie du seine Uhr nutzt.'], ['Eröffnungen mit Leitfäden', 'Lichess-Datenbank enthalten, Varianten mit Vorschau und „Diese Variante lernen“.'], ['Miss deinen Fortschritt', 'Genauigkeit im Zeitverlauf, Phase mit den meisten Punktverlusten und Eröffnungen zum Verbessern.']],
   fr: [['Les meilleurs coups, dans l’ordre', 'Analyse Stockfish 19 de tes parties terminées : flèches, évaluation et variantes.'], ['Étudie ton adversaire', 'Profil, classement, forme récente et conseils automatiques à partir de données publiques.'], ['Plan de préparation', 'Quoi jouer contre lui, à quoi s’attendre et comment utiliser sa pendule.'], ['Ouvertures avec guides', 'Base Lichess incluse, variantes avec aperçu et « Apprendre cette ligne ».'], ['Mesure tes progrès', 'Précision dans le temps, phase où tu perds le plus de points et ouvertures à améliorer.']],
+  pt: [['Os melhores lances, em ordem', 'Análise com Stockfish 19 das suas partidas encerradas: setas, avaliação e variantes.'], ['Estude seu adversário', 'Perfil, rating, fase recente e dicas automáticas a partir de dados públicos.'], ['Plano de preparação', 'O que jogar contra ele, o que esperar e como usar o relógio dele.'], ['Aberturas com guias', 'Banco do Lichess incluído, variantes com prévia e “Aprender esta linha”.'], ['Meça seu progresso', 'Precisão ao longo do tempo, fase em que você perde mais pontos e aberturas a corrigir.']],
 };
 const CAPT = CAPS[(process.env.LOC || 'it').slice(0, 2)] || CAPS.it;
 // Didascalie per le schermate delle sezioni di studio: [partite celebri, matti/finali/tattica]
@@ -43,6 +44,7 @@ const CAPS2 = {
   es: [['Partidas famosas, jugada a jugada', '18 partidas históricas por nivel, con evaluación del motor y momentos críticos.'], ['Mates, finales y táctica', 'Patrones para reconocer y ejercicios «encuentra la jugada», por dificultad.']],
   de: [['Berühmte Partien, Zug für Zug', '18 historische Partien nach Stufe, mit Engine-Bewertung und kritischen Momenten.'], ['Matts, Endspiele und Taktik', 'Muster zum Erkennen und „Finde den Zug“-Übungen, nach Schwierigkeit geordnet.']],
   fr: [['Parties célèbres, coup par coup', '18 parties historiques par niveau, avec évaluation du moteur et moments critiques.'], ['Mats, finales et tactique', 'Schémas à reconnaître et exercices « trouve le coup », classés par difficulté.']],
+  pt: [['Partidas famosas, lance a lance', '18 partidas históricas por nível, com avaliação do motor e momentos críticos.'], ['Mates, finais e tática', 'Padrões para reconhecer e exercícios “ache o lance”, por dificuldade.']],
 };
 const CAPT2 = CAPS2[(process.env.LOC || 'it').slice(0, 2)] || CAPS2.it;
 const CAP = (t, s) => `<div style="position:fixed;left:60px;top:300px;width:560px;font:700 44px/1.15 system-ui;color:#fff">${t}<div style="font:400 22px/1.4 system-ui;color:#b8bcf0;margin-top:18px">${s}</div></div>`;

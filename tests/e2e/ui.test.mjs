@@ -8,7 +8,7 @@ const T = { timeout: 150000 };
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const AFTER_E4 = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
 
-for (const scheme of ['dark', 'light']) for (const lang of ['it', 'en', 'es', 'de', 'fr']) {
+for (const scheme of ['dark', 'light']) for (const lang of ['it', 'en', 'es', 'de', 'fr', 'pt']) {
   test(`smoke ${scheme}/${lang}: schede, traduzioni e nessun errore`, T, () => withPanel(async ({ page, errors, reload }) => {
     await setStore(page, { lang }); await reload();
     for (const tab of ['game', 'scout', 'progress', 'train']) { await page.click(`[data-tab=${tab}]`); assert.equal(await page.isVisible(`#tab-${tab}`), true, tab); }
@@ -328,7 +328,7 @@ test('aperture: ricerca, anteprima, impara e link dall\'avversario', T, () => wi
 }));
 
 test('barra delle schede: il nome della scheda attiva non è mai troncato (tutte le lingue)', T, async () => {
-  for (const lang of ['it', 'en', 'es', 'de', 'fr']) {
+  for (const lang of ['it', 'en', 'es', 'de', 'fr', 'pt']) {
     await withPanel(async ({ page, errors }) => {
       await page.evaluate((l) => chrome.storage.local.set({ lang: l }), lang); await page.reload(); await page.waitForSelector('body[data-ready]', { state: 'attached' });
       for (const tab of ['game', 'scout', 'progress', 'train', 'openings']) {
@@ -472,7 +472,7 @@ test('Anki: esporta gli esercizi in un file importabile', T, () => withPanel(asy
   assert.deepEqual(errors, []);
 }));
 
-for (const lang of ['it', 'en', 'es', 'de', 'fr']) test(`nessuno scorrimento orizzontale a pannello stretto (${lang})`, T, () => withPanel(async ({ page, reload, errors }) => {
+for (const lang of ['it', 'en', 'es', 'de', 'fr', 'pt']) test(`nessuno scorrimento orizzontale a pannello stretto (${lang})`, T, () => withPanel(async ({ page, reload, errors }) => {
   await page.setViewportSize({ width: 340, height: 800 });
   const base = { me: 'giulia', ev: '+0.30', loss: 14, ply: 10, opp: 'marco', t: 1, box: 0, due: 0, tactic: null, missedMate: false };
   await setStore(page, { lang, me: 'Giulia', 'rep:lines': [{ id: 'w:e4 e5 Nf3 Nc6 Bc4', line: 'e4 e5 Nf3 Nc6 Bc4', name: 'Italian Game', eco: 'C50', white: true }],
@@ -809,8 +809,8 @@ test('mediogioco: diagrammi anche senza re, case evidenziate, esercizio in Allen
 test('revisione: i contatori usano il singolare per 1 e il plurale per più', T, () => withPanel(async ({ page, errors }) => {
   const chips = await page.evaluate(async () => {
     const { t, setLang } = await import(chrome.runtime.getURL('i18n.js'));
-    return ['it', 'en', 'es', 'de', 'fr'].map((l) => { setLang(l); return [t('p.blunderOne'), t('p.blunderShort'), t('p.mistakeOne'), t('p.mistakeShort')].join('|'); });
+    return ['it', 'en', 'es', 'de', 'fr', 'pt'].map((l) => { setLang(l); return [t('p.blunderOne'), t('p.blunderShort'), t('p.mistakeOne'), t('p.mistakeShort')].join('|'); });
   });
-  assert.deepEqual(chips, ['svista|sviste|errore|errori', 'blunder|blunders|mistake|mistakes', 'metedura|meteduras|error|errores', 'Patzer|Patzer|Fehler|Fehler', 'gaffe|gaffes|erreur|erreurs']);
+  assert.deepEqual(chips, ['svista|sviste|errore|errori', 'blunder|blunders|mistake|mistakes', 'metedura|meteduras|error|errores', 'Patzer|Patzer|Fehler|Fehler', 'gaffe|gaffes|erreur|erreurs', 'erro grave|erros graves|erro|erros']);
   assert.deepEqual(errors, []);
 }));

@@ -8,6 +8,7 @@ In ordine consigliato. «Io» = lo può fare Claude; «Tu» = serve una persona.
 - Corretto: gli esercizi di studio non comparivano in Allenati a chi aveva uno username.
 - Gestione di Allenati: filtro per tipo, rimozione con «Annulla».
 - Spiegazioni dei puzzle nelle 5 lingue.
+- Interfaccia e testi di studio anche in portoghese (Brasile).
 - Mediogioco: 22 lezioni.
 - Screenshot dello store nelle 5 lingue.
 - Link Buy Me a Coffee attivo (Impostazioni, README, sito, informativa).

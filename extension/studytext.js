@@ -1,9 +1,11 @@
-// Testi dei contenuti di studio (partite, matti, finali, tattica): italiano e inglese stanno nei dati generati, spagnolo/tedesco/francese in data/content-i18n.js.
+// Testi dei contenuti di studio (partite, matti, finali, tattica): italiano e inglese stanno nei dati generati, spagnolo/tedesco/francese in data/content-i18n.js, portoghese in data/pt-text.js.
 // Se manca la traduzione si ripiega sull'inglese. Logica pura (niente DOM).
+import { PT_TEXT } from './data/pt-text.js';
 const IDX = { es: 0, de: 1, fr: 2 };
 /** @param {{it:string,en:string}} base  @param {string[]|undefined} tr [es,de,fr]  @param {string} lang */
 export function pick(base, tr, lang) {
   if (lang === 'it' || lang === 'en') return base[lang];
+  if (lang === 'pt') return PT_TEXT[base.en] || base.en;
   const i = IDX[lang];
   return (i !== undefined && tr && tr[i]) || base.en;
 }

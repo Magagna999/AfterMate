@@ -36,7 +36,7 @@ AfterMate aggiunge un pannello laterale a Chrome per migliorare agli scacchi: an
 
 **Aperture**
 • Database aperto di Lichess incluso (3865 aperture e varianti), anche senza connessione
-• Ricerca per nome o codice ECO, anteprima della posizione, guide brevi per 30 aperture principali, con livello e linea principale (nelle 5 lingue)
+• Ricerca per nome o codice ECO, anteprima della posizione, guide brevi per 30 aperture principali, con livello e linea principale (nelle 6 lingue)
 • Lezioni per 30 aperture: mosse chiave con scacchiera, trappole, cosa fare se l'avversario devia; nella revisione, dove la partita esce dalla teoria
 • Approfondimenti su Italiana, Spagnola, Siciliana, Caro-Kann, Gambetto di Donna, Francese, Sistema di Londra, Est-Indiana, Scandinava, Scozzese, Slava, Nimzo-Indiana, Grünfeld, Inglese, Gambetto di Re, Pirc, Viennese, Apertura d'Alfiere, Petrov, Philidor, Quattro Cavalli, Alekhine, Olandese, Benoni, Est di Donna, Semi-Slava, Catalana, Réti, Moderna e Bogo-Indiana: piani dei due colori, errori da evitare e il perché di ogni mossa (in italiano e inglese), più esercizi «trova la mossa» da partite storiche
 • Puzzle per ogni apertura (mosse chiave e colpi tattici), da allenare con ripasso a intervalli crescenti
@@ -59,7 +59,7 @@ AfterMate aggiunge un pannello laterale a Chrome per migliorare agli scacchi: an
 **Privacy**
 Tutto gira nel tuo browser. Nessun account, nessuna analitica, nessun dato personale raccolto o venduto. L'estensione contatta solo le API pubbliche di chess.com e, solo se lo chiedi tu, lichess.org.
 
-Interfaccia in italiano, inglese, spagnolo, tedesco e francese.
+Interfaccia in italiano, inglese, spagnolo, tedesco, francese e portoghese (Brasile).
 
 Progetto indipendente, non affiliato a Chess.com né a Lichess. Open source (GPL-3.0). Le guide sulle aperture sono consigli generali.
 
@@ -88,7 +88,7 @@ Risposte consigliate: controllale con le domande che mostra il pannello al momen
 Giochi (o Strumenti)
 
 ## Lingue
-Interfaccia e scheda in italiano, inglese, spagnolo, tedesco e francese (`_locales/`). Guide e lezioni sulle aperture sono nelle 5 lingue, puzzle compresi.
+Interfaccia e scheda in italiano, inglese, spagnolo, tedesco, francese e portoghese (`_locales/`). Guide e lezioni sulle aperture sono nelle 6 lingue, puzzle compresi.
 
 ## Note per la revisione (campo facoltativo)
 Il motore è usato solo su partite terminate (verificato dall'archivio di chess.com o dallo stato della partita su Lichess). Nessun codice remoto, nessuna analitica. Il solo permesso facoltativo (lichess.org) è chiesto al clic dell'utente.

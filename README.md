@@ -4,7 +4,7 @@
 
 Estensione Chrome (Manifest V3, pannello laterale) per **migliorare agli scacchi su chess.com**: analizza le tue partite
 **già terminate** con Stockfish, studia l'avversario dai dati pubblici, misura i tuoi progressi e ti fa allenare sui tuoi errori. Puoi anche giocare contro il computer.
-Tutto gira nel browser, senza server né account. Interfaccia in **italiano, inglese, spagnolo, tedesco e francese**.
+Tutto gira nel browser, senza server né account. Interfaccia in **italiano, inglese, spagnolo, tedesco, francese e portoghese (Brasile)**.
 
 ![Analisi partita](store/screenshots/1-analisi.png)
 
@@ -55,7 +55,7 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
 ### Scheda «Lezioni»
 - Il database aperto di Lichess (CC0) è **dentro l'estensione**: 3865 aperture e varianti, 149 famiglie, anche senza connessione.
 - Cerca per nome o codice ECO (es. «Najdorf», «B90»), scorri le varianti, guarda la posizione su una scacchiera e premi **Impara con il Bianco / il Nero**: ogni tua mossa della linea diventa un esercizio in Allenati.
-- Per 30 aperture principali (Italiana, Spagnola, Siciliana, Francese, Caro-Kann, Gambetto di Donna, Londra, Indiana di Re…) c'è una **guida breve**: l'idea, il piano di gioco e cosa evitare (nelle 5 lingue).
+- Per 30 aperture principali (Italiana, Spagnola, Siciliana, Francese, Caro-Kann, Gambetto di Donna, Londra, Indiana di Re…) c'è una **guida breve**: l'idea, il piano di gioco e cosa evitare (nelle 6 lingue).
 - **Partite celebri** (selettore in alto): 18 partite storiche per livello, da rigiocare mossa per mossa con grafico della valutazione, momenti critici e «Allena le mosse del vincitore». **Matti**: 27 schemi di matto con esercizio «matto in 1». **Finali**: 44 finali (classici e di torri), con verdetto controllato sulle tablebase di Lichess.. **Mediogioco**: 22 lezioni su debolezze dei pedoni, colonne, avamposti e strutture tipiche, con le case evidenziate. **Tattica**: 56 posizioni verificate con Stockfish: forchette, inchiodature e infilate dal database dei puzzle di Lichess (CC0), scoperte, esche, interferenza e mulino da Wikipedia. Mosse e posizioni da Wikipedia (CC BY-SA 4.0), testi nostri, livelli stimati. I testi di questi contenuti sono in italiano, inglese, spagnolo, tedesco e francese (traduzioni non riviste da madrelingua); anche le guide brevi e le lezioni delle 30 aperture (mosse chiave, trappole, deviazioni) sono tradotte in spagnolo, tedesco e francese (stesse cautele); anche le spiegazioni dei puzzle.
 ![Partite celebri](store/screenshots/8-partite.png)
 ![Matti, finali e tattica](store/screenshots/9-studio.png)
@@ -143,7 +143,7 @@ npm test                              # 250 test automatici veloci (logica pura,
 npm install && npx playwright install chromium
 npm run test:e2e                      # test end-to-end in Chromium con l'estensione caricata e chess.com simulato
 npm run pack                          # dist/aftermate-<versione>.zip per il Chrome Web Store
-node scripts/store-screenshots.cjs    # rigenera gli screenshot 1280×800 (dati di esempio; LOC=en-US, es-ES, de-DE, fr-FR per le altre lingue)
+node scripts/store-screenshots.cjs    # rigenera gli screenshot 1280×800 (dati di esempio; LOC=en-US, es-ES, de-DE, fr-FR, pt-BR per le altre lingue)
 node scripts/build-pdf.cjs            # rigenera i PDF di docs/ dai sorgenti in docs/pdf/
 ```
 Struttura di `extension/`:
