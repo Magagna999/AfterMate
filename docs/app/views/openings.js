@@ -174,6 +174,7 @@ export async function openOpening(name) {
   const row = book.lookup(name), fam = row && book.familyOf(row);
   $('op-q').value = '';
   cur = fam ? fam.name : null; focus = row ? row.name : null;
+  document.querySelector('#study-sw [data-study="openings"]').click();   // anche se era aperta un'altra sezione di studio
   document.querySelector('.tab[data-tab="openings"]').click();
 }
 

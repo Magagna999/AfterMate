@@ -62,7 +62,7 @@ export async function scout(user, onStatus = () => {}, me = null) {
   const [profile, stats] = await Promise.all([get(`/player/${u}`), get(`/player/${u}/stats`).catch(() => ({}))]);
   onStatus(t('c.loadGames'));
   let games = [], warning = null;
-  try { games = await recentGames(u, { months: 3, max: 300 }); }
+  try { games = (await recentGames(u, { months: 3, max: 300 })).filter(isStandard); }   // niente posizioni su misura
   catch (e) {
     warning = e.status === 403 || e.status === 429
       ? t('c.rate')

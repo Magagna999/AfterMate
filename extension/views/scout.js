@@ -18,7 +18,7 @@ $('btn-detect').addEventListener('click', async () => {
 });
 const doScout = async () => {
   const u = $('opp').value.trim().replace(/^@/, '');
-  if (!u) return;
+  if (!u || $('btn-scout').disabled) return;   // Invio ripetuto: una ricerca alla volta
   $('scout-out').innerHTML = '<div class="skel" style="height:90px;margin-bottom:10px"></div><div class="skel" style="height:140px;margin-bottom:10px"></div><div class="skel" style="height:140px"></div>';
   $('scout-empty').hidden = true;
   $('btn-scout').disabled = true;

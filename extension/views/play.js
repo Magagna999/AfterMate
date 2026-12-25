@@ -108,8 +108,7 @@ async function reply() {
     G.sans = chess.history();
     save();
   } catch (e) {
-    logErr('partita col computer', e);
-    if (my === run) { failed = true; engine?.destroy(); engine = null; }
+    if (my === run) { logErr('partita col computer', e); failed = true; engine?.destroy(); engine = null; }
   } finally {
     if (my === run) { busy = false; draw(); }
   }
