@@ -62,3 +62,7 @@ test('i valori salvati rovinati diventano vuoti, le voci incomplete sono scartat
   assert.deepEqual(mergeBackup({ 'tr:items': 'rotto', 'st:records': { a: 1 }, 'tr:days': [1] }, { records: [], items: [], days: {}, rep: [] }),
     { 'st:records': [], 'tr:items': [], 'tr:days': {}, 'rep:lines': [] });
 });
+
+test('tra le impostazioni c’è anche il segnale di fine analisi', () => {
+  assert.equal(parseBackup(JSON.stringify(buildBackup({ notify: false }, '1'))).settings.notify, false);
+});

@@ -100,11 +100,11 @@ export const classify = (i) => classifyImpl(S.R, i);
 
 export async function analyzeGame(g) {
   if (!isStandard(g)) { setStatus($('game-status'), t('src.liVariant'), true); return; }
+  const chess = new Chess();
+  try { chess.loadPgn(g.pgn); } catch (e) { setStatus($('game-status'), t('p.badPgn'), true); return; }   // prima di toccare la revisione aperta
   const my = ++S.run;
   if (S.engine) S.engine.destroy();
   S.engine = new Engine(useFull());
-  const chess = new Chess();
-  try { chess.loadPgn(g.pgn); } catch (e) { setStatus($('game-status'), t('p.badPgn'), true); return; }
   const hist = chess.history({ verbose: true });
   const rep = new Chess();
   const fens = [rep.fen()], sans = [];
@@ -134,8 +134,9 @@ export async function analyzeGame(g) {
   }
   try { await runEngine(my, fens, finalOver, movetime, ckey); }
   catch (err) {   // il motore non parte o si blocca (es. poca memoria): si dice, invece di restare «in corso»
+    if (my !== S.run) return;   // motore chiuso perché si è passati ad altro
     logErr('motore', err);
-    if (my === S.run) { backToList(); setStatus($('game-status'), errText(err), true); }
+    backToList(); setStatus($('game-status'), errText(err), true);
   }
 }
 
@@ -198,7 +199,7 @@ $('btn-deep').addEventListener('click', async () => {
   try {
     const r = await S.engine.analyze(S.R.fens[i], 6000);
     if (run === S.run) (S.R.deep = S.R.deep || {})[i] = r;
-  } catch (e) { logErr('analisi approfondita', e); }
+  } catch (e) { if (run === S.run) logErr('analisi approfondita', e); }
   deepRunning = false;
   $('deep-label').textContent = t('p.deep'); updateDeep(); showBest();
 });

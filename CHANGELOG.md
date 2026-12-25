@@ -23,6 +23,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - Documentazione, guide PDF, sito, schede dello store e informativa privacy aggiornate per la partita contro il computer; il pacchetto ora include la licenza GPL-3.0 e le note sulle licenze di terze parti.
 - Corretto: nella scacchiera di Allenati le case di destinazione erano disegnate male (restringevano la casa).
 - Corretti: «Approfondisci questa posizione» bloccato cambiando partita; due partite aperte in rapida successione potevano mescolarsi; la scheda Aperture non riprovava dopo un caricamento fallito (e ora carica i dati in parallelo).
+- Corretti: «Approfondisci questa posizione» restava spento se si usciva dalla partita durante il calcolo; il link alla guida dell’apertura non si vedeva se era aperta un’altra sezione di studio; premendo più volte Invio partivano più ricerche dell’avversario; in Allenati ora si sceglie il pezzo della promozione (prima sempre la donna); le partite da posizioni su misura non entrano più nella ricerca avversario; il backup ricorda anche il segnale di fine analisi.
 - Sito: l’elenco delle aperture negli approfondimenti è compatto, richiudibile, in ordine alfabetico e con i nomi nella lingua della pagina.
 - Sito: indice in cima a ogni approfondimento; la sezione finale ora si chiama «Le mosse chiave dell’apertura».
 - Nuovi esercizi «Punisci l’errore»: 17 trappole di 11 aperture da giocare sul sito e da aggiungere ad Allenati.

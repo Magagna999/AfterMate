@@ -4,7 +4,7 @@ import { clean, MAX_LINES } from './repertoire.js';
 import { cleanDays, cleanItems, cleanRecords, okItem, okRecord } from './sanitize.js';
 
 const FORMAT = 'chessking-backup';
-const SETTINGS = ['me', 'lang', 'board', 'speed', 'auto', 'engine'];
+const SETTINGS = ['me', 'lang', 'board', 'speed', 'auto', 'notify', 'engine'];
 
 export function buildBackup(store, version, now = Date.now()) {
   const settings = {};

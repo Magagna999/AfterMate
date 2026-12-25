@@ -53,7 +53,7 @@ function trainStart(list, items) { $('play-open').hidden = true; S.T = { list, i
 $('t-quit').addEventListener('click', () => { S.T = null; trainHome(); });
 const tFlip = () => !S.T.list[S.T.i].white;
 function trainShow() {
-  const it = S.T.list[S.T.i]; S.T.item = it; S.T.sel = null; S.T.done = false;
+  const it = S.T.list[S.T.i]; S.T.item = it; S.T.sel = null; S.T.done = false; S.T.promo = null; $('t-promo').hidden = true;
   $('tbar').style.width = (S.T.i / S.T.list.length) * 100 + '%';
   $('tdot').className = 'dotc ' + (it.white ? 'w' : 'b');
   $('tfind').textContent = t(it.white ? 'tr.findW' : 'tr.findB');
@@ -86,11 +86,13 @@ function tDraw(mark = {}) {
 async function tClick(sq) {
   if (!S.T || S.T.done) return;
   S.T.focus = sq;
+  if (S.T.promo) { S.T.promo = null; S.T.sel = null; $('t-promo').hidden = true; tDraw(); return; }   // un tocco sulla scacchiera annulla la scelta del pezzo
   const it = S.T.item, c = new Chess(it.fen), p = c.get(sq);
   const mine = it.white ? 'w' : 'b';
   if (S.T.sel && S.T.sel !== sq) {
     const mv = c.moves({ square: S.T.sel, verbose: true }).find((m) => m.to === sq);
-    if (mv) { return tAnswer(mv.from + mv.to + (mv.promotion ? 'q' : '')); }
+    if (mv && mv.promotion) { S.T.promo = mv.from + mv.to; $('t-promo').hidden = false; $('t-promo').querySelector('button').focus(); return; }
+    if (mv) return tAnswer(mv.from + mv.to);
   }
   S.T.sel = p && p.color === mine ? sq : null;
   tDraw();
@@ -114,13 +116,19 @@ async function tAnswer(uci) {
 }
 $('t-show').addEventListener('click', () => {
   if (!S.T || S.T.done) return;
-  const it = S.T.item; S.T.done = true;
+  const it = S.T.item; S.T.done = true; S.T.promo = null; $('t-promo').hidden = true;
   const b = it.good[0]; $('tarrows').innerHTML = arrow(b.slice(0, 2), b.slice(2, 4), 'var(--arrow-1)', tFlip(), 0.2);
   const f = $('tfeed'); f.hidden = false; f.className = 'tfeed no';
   f.innerHTML = `${icon('info', 16)} ${esc(it.bestSan)}<small>${esc(it.kind === 'line' ? t('tr.lineNo', { best: it.bestSan }) : t('tr.noSub', { best: it.bestSan, ev: it.ev, played: it.playedSan, loss: Math.round(it.loss) }))}</small>${it.note ? `<small class="tnote">${esc(it.note)}</small>` : ''}`;
   $('t-show').hidden = true; $('t-next').hidden = false;
   $('t-next').firstElementChild.textContent = S.T.i + 1 >= S.T.list.length ? t('tr.again') : t('tr.next');
   chrome.storage.local.get('tr:items').then((r) => chrome.storage.local.set({ 'tr:items': cleanItems(r['tr:items']).map((x) => (x.id === it.id && x.me === it.me ? grade(it, false) : x)) })).then(markPractice);
+});
+$('t-promo').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-promo]');
+  if (!b || !S.T || !S.T.promo) return;
+  const uci = S.T.promo + b.dataset.promo; S.T.promo = null; $('t-promo').hidden = true;
+  tAnswer(uci);
 });
 $('t-next').addEventListener('click', () => {
   if (S.T.i + 1 >= S.T.list.length) {

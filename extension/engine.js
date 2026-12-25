@@ -8,9 +8,10 @@ export class Engine {
     this.w = new Worker(chrome.runtime.getURL(full ? 'engine/stockfish-19-single.js' : 'engine/stockfish-19-lite-single.js'));
     this.listeners = new Set();
     this.w.onmessage = (e) => this.listeners.forEach((l) => l(String(e.data)));
-    this.failed = new Promise((_, reject) => { this.w.onerror = () => reject(new Error('Stockfish non disponibile')); });
+    this.failed = new Promise((_, reject) => { this._fail = reject; this.w.onerror = () => reject(new Error('Stockfish non disponibile')); });
     this.failed.catch(() => {});
     this.ready = this._init();
+    this.ready.catch(() => {});
   }
   send(c) { this.w.postMessage(c); }
   _wait(pred) {
@@ -63,5 +64,6 @@ export class Engine {
     return this._wait((l) => (l.startsWith('bestmove') ? l.split(' ')[1] : undefined));
   }
   stop() { this.send('stop'); }
-  destroy() { this.w.terminate(); }
+  // Chi stava aspettando una risposta riceve un errore: un Worker terminato non risponde più e l'attesa non finirebbe mai.
+  destroy() { this.w.terminate(); this.listeners.clear(); this._fail(new Error('motore chiuso')); }
 }
