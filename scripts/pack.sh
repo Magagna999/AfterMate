@@ -13,4 +13,4 @@ sed -i 's/HAS_FULL = true/HAS_FULL = false/' "$stage/build.js"
 rm -f "$out"
 (cd "$stage" && zip -qr "$OLDPWD/$out" . -x "*.DS_Store")
 echo "Creato $out ($(du -h "$out" | cut -f1))"
-unzip -l "$out" | tail -n +4 | head -40
+unzip -l "$out" | sed -n '4,43p'   # sed legge tutto: con head lo script usciva con 141 (pipefail)
