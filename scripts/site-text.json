@@ -87,7 +87,7 @@
      ],
      [
       "Gioca contro il computer",
-      "cinque livelli, da circa 600 a oltre 2500 Elo indicativi, senza suggerimenti mentre giochi"
+      "cinque avversari da battere, da circa 600 a oltre 2500 Elo indicativi, senza suggerimenti mentre giochi"
      ]
     ]
    ]
@@ -146,7 +146,26 @@
    "Aperture",
    "Schermate"
   ],
-  "web": "Usala sul telefono"
+  "web": "Usala sul telefono",
+  "play": [
+   "Gioca e vinci",
+   "Cinque avversari da battere",
+   "Ognuno ha il suo carattere, il suo livello e la sua scacchiera. Se vinci, pezzi e scacchiera diventano tuoi.",
+   [
+    [
+     "Pallino e Bit",
+     "per chi comincia: un pedone distratto e un robottino in pixel"
+    ],
+    [
+     "Dama Ametista e Messer Granito",
+     "per chi vuole salire di livello"
+    ],
+    [
+     "Maestro Ottone",
+     "il gufo quasi imbattibile"
+    ]
+   ]
+  ]
  },
  "en": {
   "pill": "Chrome extension · free · open source",
@@ -236,7 +255,7 @@
      ],
      [
       "Play the computer",
-      "five levels, from about 600 to over 2500 indicative Elo, with no hints while you play"
+      "five opponents to beat, from about 600 to over 2500 indicative Elo, with no hints while you play"
      ]
     ]
    ]
@@ -295,6 +314,25 @@
    "Openings",
    "Screenshots"
   ],
-  "web": "Use it on your phone"
+  "web": "Use it on your phone",
+  "play": [
+   "Play and win",
+   "Five opponents to beat",
+   "Each has a character, a level and a board of its own. Win, and the pieces and board are yours.",
+   [
+    [
+     "Pallino and Bit",
+     "for beginners: an absent-minded pawn and a little pixel robot"
+    ],
+    [
+     "Lady Amethyst and Sir Granite",
+     "for those moving up"
+    ],
+    [
+     "Master Brass",
+     "the almost unbeatable owl"
+    ]
+   ]
+  ]
  }
 }
