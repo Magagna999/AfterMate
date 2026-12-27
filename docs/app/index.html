@@ -53,7 +53,7 @@
     <div id="whatsnew" class="callout wn" hidden><span data-icon="info"></span><div><b data-i18n="wn.title"></b>
       <ul><li data-i18n="wn.1"></li><li data-i18n="wn.2"></li><li data-i18n="wn.3"></li></ul>
       <button id="wn-close" type="button" class="link"><span data-i18n="wn.close">Chiudi</span></button></div></div>
-    <button type="button" id="play-home" class="playhero"><img src="pieces/wn.svg" alt="" width="44" height="44"><span><b data-i18n="pl.open">Gioca contro il computer</b><small data-i18n="pl.sub">5 livelli, da principiante al massimo</small></span><span data-icon="next"></span></button>
+    <button type="button" id="play-home" class="playhero"><img src="pieces/wn.svg" alt="" width="44" height="44"><span><b data-i18n="pl.open">Gioca contro il computer</b><small data-i18n="pl.sub">Batti i 5 avversari e vinci pezzi e scacchiere</small></span><span data-icon="next"></span></button>
     <div class="srcsw" role="group" data-i18n-aria="src.swAria" aria-label="Da dove prendere le partite">
       <button type="button" data-src="chess" class="on" aria-pressed="true">chess.com</button>
       <button type="button" data-src="lichess" aria-pressed="false">Lichess</button>
@@ -190,7 +190,7 @@
   </section>
 
   <section id="tab-train" hidden>
-    <button type="button" id="play-open" class="playhero"><img src="pieces/wn.svg" alt="" width="44" height="44"><span><b data-i18n="pl.open">Gioca contro il computer</b><small data-i18n="pl.sub">5 livelli, da principiante al massimo</small></span><span data-icon="next"></span></button>
+    <button type="button" id="play-open" class="playhero"><img src="pieces/wn.svg" alt="" width="44" height="44"><span><b data-i18n="pl.open">Gioca contro il computer</b><small data-i18n="pl.sub">Batti i 5 avversari e vinci pezzi e scacchiere</small></span><span data-icon="next"></span></button>
     <div id="train-empty" class="empty">
       <span class="mwrap"><img class="mascot art" src="mascots/study.jpg" alt="" width="120" height="120"><span class="mbadge"><span data-icon="bulb"></span></span></span>
       <h2 data-i18n="tr.emptyT">Allenati sui tuoi errori</h2>
@@ -221,12 +221,13 @@
           <button type="button" data-color="b" aria-pressed="false" data-i18n="p.black">Nero</button>
           <button type="button" data-color="r" aria-pressed="false" data-i18n="pl.random">A caso</button>
         </div>
-        <label class="fld"><span data-i18n="pl.level">Livello</span><select id="play-level"></select></label>
+        <div id="play-foes" role="group" data-i18n-aria="pl.foe" aria-label="Scegli l’avversario"></div>
         <p class="muted small" data-i18n="pl.eloNote"></p>
         <p class="muted small" data-i18n="pl.note"></p>
         <button type="button" id="play-start" class="btn primary block"><span data-i18n="pl.start">Inizia la partita</span></button>
       </div>
       <div id="play-game" hidden>
+        <div id="play-foe"></div>
         <div id="play-status" class="status" role="status"></div>
         <div class="boardcard">
           <div id="pboardbox"><div id="pboard"></div></div>
@@ -236,6 +237,7 @@
           </div>
           <p id="play-moves" class="opmoves"></p>
         </div>
+        <div id="play-prize" class="card" role="status" hidden><p></p><button type="button" id="play-use" class="btn primary block"><span data-i18n="pl.use">Usali subito</span></button></div>
         <button type="button" id="play-retry" class="btn block" hidden><span data-i18n="pl.retry">Riprova</span></button>
         <button type="button" id="play-analyze" class="btn primary block" hidden><span data-i18n="pl.analyze">Analizza la partita</span></button>
         <div class="row"><button type="button" id="play-undo" class="btn"><span data-i18n="pl.undo">Annulla mossa</span></button>
@@ -249,8 +251,9 @@
     <h2 class="sec" data-i18n="st.title">Impostazioni</h2>
     <div class="card setcard">
       <div class="setrow"><span data-i18n="st.lang">Lingua</span><select id="lang"  aria-label="Language" title="Language / Lingua"><option value="it">IT</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option><option value="fr">FR</option><option value="pt">PT</option></select></div>
-      <div class="setrow"><span data-i18n="st.board">Scacchiera</span><div class="themes" id="themes" role="group" aria-label="Board theme"><button data-b="green" title="Green"></button><button data-b="brown" title="Brown"></button><button data-b="blue" title="Blue"></button><button data-b="slate" title="Slate"></button></div></div>
+      <div class="setrow"><span data-i18n="st.board">Scacchiera</span><div class="themes" id="themes" role="group" aria-label="Board theme"><button data-b="green" title="Green"></button><button data-b="brown" title="Brown"></button><button data-b="blue" title="Blue"></button><button data-b="slate" title="Slate"></button><button data-b="meadow"></button><button data-b="screen"></button><button data-b="amethyst"></button><button data-b="granite"></button><button data-b="night"></button></div></div>
       <div class="setrow"><span data-i18n="st.pieces">Pezzi</span><select id="pieces" aria-label="Pezzi" data-i18n-aria="st.pieces"><option value="classic" data-i18n="st.pzClassic">Classici</option><option value="stone" data-i18n="st.pzStone">Di pietra</option><option value="modern" data-i18n="st.pzModern">Moderni</option><option value="royal" data-i18n="st.pzRoyal">Reali</option><option value="pixel" data-i18n="st.pzPixel">Pixel</option><option value="geo" data-i18n="st.pzGeo">Geometrici</option><option value="funny" data-i18n="st.pzFunny">Buffi</option></select></div>
+      <p class="muted small" data-i18n="lk.hint"></p>
       <div class="setrow"><label class="select" title="Tempo di analisi per posizione" data-i18n-title="h.speedT"><span data-i18n="h.speed">Velocità</span>
         <select id="speed"><option value="250" data-i18n="h.fast">Veloce</option><option value="450" selected data-i18n="h.normal">Normale</option><option value="1000" data-i18n="h.deep">Profonda</option></select>
       </label></div>

@@ -9,7 +9,7 @@ const sans = async (page) => (await getStore(page, 'play:game')).sans;
 test('gioca contro il computer: il motore risponde, si annulla, si abbandona e si analizza', T, () => withPanel(async ({ page, errors, reload }) => {
   await page.click('.tab[data-tab="train"]');
   await page.click('#play-open');
-  await page.selectOption('#play-level', '3');
+  await page.click('#play-foes [data-level="3"]');
   await page.click('#play-start');
   await page.click(sq('e2')); await page.click(sq('e4'));
   await page.waitForFunction(() => document.querySelector('#play-moves').textContent.split(' ').length >= 3, null, { timeout: 60000 });

@@ -75,7 +75,7 @@ Ogni tua svista o errore diventa un **esercizio**: stessa posizione, trova la mo
 subito se sbagli). In cima alla scheda trovi la **serie di giorni di allenamento** e l'obiettivo giornaliero (5 esercizi).
 
 ### Gioca contro il computer (prima schermata o scheda Allenati)
-Colore a scelta (o a caso), cinque livelli, **annulla mossa**, **abbandona** e, a partita finita, **analizzala** come le altre. La partita resta salvata se chiudi il pannello. Durante il gioco non ci sono suggerimenti né valutazioni, e il computer non muove se nella scheda attiva c'è una partita di chess.com non finita. Le partite col computer non entrano nelle statistiche dei Progressi.
+Colore a scelta (o a caso), cinque avversari (uno per livello) da battere per sbloccare serie di pezzi e scacchiere, **annulla mossa**, **abbandona** e, a partita finita, **analizzala** come le altre. La partita resta salvata se chiudi il pannello. Durante il gioco non ci sono suggerimenti né valutazioni, e il computer non muove se nella scheda attiva c'è una partita di chess.com non finita. Le partite col computer non entrano nelle statistiche dei Progressi.
 
 | Livello | Elo indicativo | Come è ottenuto |
 |---|---|---|

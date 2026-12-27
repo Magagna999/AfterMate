@@ -8,6 +8,7 @@ Il progetto è distribuito con licenza **GPL-3.0-or-later** (vedi `LICENSE`), co
 | chess.js 1.4.0 (Jeff Hlywa) | `extension/lib/` | BSD-2-Clause |
 | Pezzi «di pietra», disegni dell’autore del progetto | `extension/pieces/stone/` | GPL-3.0 (con il progetto) |
 | Pezzi «moderni», «reali», «pixel», «geometrici» e «buffi», disegni originali fatti per il progetto | `extension/pieces/{modern,royal,pixel,geo,funny}/` | GPL-3.0 (con il progetto) |
+| Avatar degli avversari e caselle delle scacchiere-premio, disegni originali fatti per il progetto | `extension/avatars/`, `extension/boards/` | GPL-3.0 (con il progetto) |
 | Pezzi "cburnett" (Colin M. L. Burnett), via *chessground* | `extension/pieces/` | GPL-2.0+ / GPL-3.0 |
 | Space Grotesk (The Space Grotesk Project Authors), font dei titoli | `extension/fonts/` | SIL OFL 1.1 |
 

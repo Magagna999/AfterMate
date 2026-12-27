@@ -6,6 +6,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 ### Aggiunto
 - **Pezzi «di pietra»**: una seconda serie di pezzi, disegnati dall’autore del progetto, da scegliere in Impostazioni.
 - **Altre cinque serie di pezzi:** moderni, reali, pixel, geometrici e buffi, sempre in Impostazioni.
+- **Cinque avversari da battere:** Pallino, Bit, Dama Ametista, Messer Granito e Maestro Ottone, con avatar e scacchiera decorata. Vincendo per scacco matto, senza annullare mosse, si sbloccano serie di pezzi e scacchiere.
 - **Avviso di nuova versione** nella web app, con il pulsante «Ricarica».
 - **Memoria piena**: il pannello libera le copie temporanee (partite scaricate e analisi fatte) e, se non basta, avvisa invece di perdere la modifica in silenzio.
 - **Portoghese (Brasile)**: interfaccia, guide e lezioni di apertura, partite celebri, matti, finali, tattica, mediogioco, nome e descrizione nello store. Traduzione non rivista da madrelingua; gli approfondimenti lunghi restano in italiano e inglese.

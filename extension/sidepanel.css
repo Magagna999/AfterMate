@@ -807,3 +807,46 @@ details.opgrp>details.lineprev{margin:6px 8px}
 /* Pezzi di pietra: un contorno sottile li stacca dalle case (chiari su chiaro, scuri su scuro) anche quando la scacchiera è piccola */
 img[src*="pieces/stone/w"]{filter:drop-shadow(0 0 .7px #14100c) drop-shadow(0 0 .7px #14100c) brightness(1.1) contrast(1.08)!important}
 img[src*="pieces/stone/b"]{filter:drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .5px rgba(255,255,255,.8))!important}
+
+/* Scacchiere-premio: caselle decorate e cornice. #pboard[data-look] = l’aspetto dell’avversario in partita */
+:root[data-board=meadow],#pboard[data-look=meadow]{--sq-l:#eef5d3;--sq-d:#8cc56a;--sq-hl:#ffe066}
+:root[data-board=meadow] :is(#board,#tboard,.mini) .l,#pboard[data-look=meadow] .l{background-image:url(boards/meadow-l.svg);background-size:100% 100%}
+:root[data-board=meadow] :is(#board,#tboard,.mini) .d,#pboard[data-look=meadow] .d{background-image:url(boards/meadow-d.svg);background-size:100% 100%}
+:root[data-board=meadow] :is(#board,#tboard,.mini),#pboard[data-look=meadow]{box-shadow:0 0 0 4px #5d8a3c,0 12px 30px rgba(0,0,0,.45)}
+#themes button[data-b=meadow]{background:url(boards/meadow-d.svg) 0 0/100% 100%;position:relative}
+:root[data-board=screen],#pboard[data-look=screen]{--sq-l:#c8d6a4;--sq-d:#5f7a52;--sq-hl:#e8e45a}
+:root[data-board=screen] :is(#board,#tboard,.mini) .l,#pboard[data-look=screen] .l{background-image:url(boards/screen-l.svg);background-size:100% 100%}
+:root[data-board=screen] :is(#board,#tboard,.mini) .d,#pboard[data-look=screen] .d{background-image:url(boards/screen-d.svg);background-size:100% 100%}
+:root[data-board=screen] :is(#board,#tboard,.mini),#pboard[data-look=screen]{box-shadow:0 0 0 4px #243021,0 12px 30px rgba(0,0,0,.45)}
+#themes button[data-b=screen]{background:url(boards/screen-d.svg) 0 0/100% 100%;position:relative}
+:root[data-board=amethyst],#pboard[data-look=amethyst]{--sq-l:#eadfff;--sq-d:#8f78c9;--sq-hl:#ffd36b}
+:root[data-board=amethyst] :is(#board,#tboard,.mini) .l,#pboard[data-look=amethyst] .l{background-image:url(boards/amethyst-l.svg);background-size:100% 100%}
+:root[data-board=amethyst] :is(#board,#tboard,.mini) .d,#pboard[data-look=amethyst] .d{background-image:url(boards/amethyst-d.svg);background-size:100% 100%}
+:root[data-board=amethyst] :is(#board,#tboard,.mini),#pboard[data-look=amethyst]{box-shadow:0 0 0 4px #d8b04a,0 12px 30px rgba(0,0,0,.45)}
+#themes button[data-b=amethyst]{background:url(boards/amethyst-d.svg) 0 0/100% 100%;position:relative}
+:root[data-board=granite],#pboard[data-look=granite]{--sq-l:#d9c9a8;--sq-d:#86705a;--sq-hl:#f0c14b}
+:root[data-board=granite] :is(#board,#tboard,.mini) .l,#pboard[data-look=granite] .l{background-image:url(boards/granite-l.svg);background-size:100% 100%}
+:root[data-board=granite] :is(#board,#tboard,.mini) .d,#pboard[data-look=granite] .d{background-image:url(boards/granite-d.svg);background-size:100% 100%}
+:root[data-board=granite] :is(#board,#tboard,.mini),#pboard[data-look=granite]{box-shadow:0 0 0 4px #4a3d31,0 12px 30px rgba(0,0,0,.45)}
+#themes button[data-b=granite]{background:url(boards/granite-d.svg) 0 0/100% 100%;position:relative}
+:root[data-board=night],#pboard[data-look=night]{--sq-l:#f0d58c;--sq-d:#2f3568;--sq-hl:#ff9f5a}
+:root[data-board=night] :is(#board,#tboard,.mini) .l,#pboard[data-look=night] .l{background-image:url(boards/night-l.svg);background-size:100% 100%}
+:root[data-board=night] :is(#board,#tboard,.mini) .d,#pboard[data-look=night] .d{background-image:url(boards/night-d.svg);background-size:100% 100%}
+:root[data-board=night] :is(#board,#tboard,.mini),#pboard[data-look=night]{box-shadow:0 0 0 4px #c99f3d,0 12px 30px rgba(0,0,0,.45)}
+#themes button[data-b=night]{background:url(boards/night-d.svg) 0 0/100% 100%;position:relative}
+:root[data-board=meadow] :is(#board,#tboard,.mini) .d:nth-child(11n+3),#pboard[data-look=meadow] .d:nth-child(11n+3){background-image:url(boards/meadow-f.svg)}
+:root[data-board=night] :is(#board,#tboard,.mini) .d:nth-child(13n+3),#pboard[data-look=night] .d:nth-child(13n+3){background-image:url(boards/night-f.svg)}
+.hl,.okmv,.badmv{background-image:none!important}
+:root[data-board=screen] :is(#board,#tboard,.mini),#pboard[data-look=screen]{border-radius:0;image-rendering:pixelated}
+#themes{flex-wrap:wrap;justify-content:flex-end}
+#themes button.locked{opacity:.55;cursor:default}
+#themes button.locked::after{content:"🔒";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px}
+#play-foes{display:grid;gap:8px;margin:10px 0}
+.foe{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--text);cursor:pointer;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:9px 10px}
+.foe.on{border-color:var(--accent-2);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent-2) 55%,transparent)}
+.foe img,#play-foe img{flex:none;border-radius:50%;border:2px solid #ffcc3d}
+.foe span,#play-foe span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.foe small,#play-foe small{color:var(--muted);font-weight:400}
+.foe .prize{color:var(--text)}
+#play-foe{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+#themes{max-width:165px}

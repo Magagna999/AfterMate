@@ -80,6 +80,7 @@ $('file-import').addEventListener('change', async (e) => {
     // Impostazioni del backup: solo quelle che qui mancano (su un dispositivo nuovo servono, prima di tutto lo username).
     const have = await chrome.storage.local.get(Object.keys(b.settings));
     const add = Object.fromEntries(Object.entries(b.settings).filter(([k, v]) => v !== '' && (have[k] === undefined || have[k] === '')));
+    if (b.settings.beaten > (have.beaten || 0)) add.beaten = b.settings.beaten;   // gli avversari battuti non si perdono
     await chrome.storage.local.set(add);
     if (add.me) { $('me').value = add.me; $('me').dispatchEvent(new Event('input')); $('me').dispatchEvent(new Event('change')); }
     setStatus($('data-status'), t('pr.importOk', { r: b.records.length, i: b.items.length }));
