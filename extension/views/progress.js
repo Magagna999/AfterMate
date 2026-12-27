@@ -7,6 +7,7 @@ import { h, raw } from '../html.js';
 import { findPatterns } from '../patterns.js';
 import { t } from '../i18n.js';
 import { logErr } from '../errlog.js';
+import { safeSet } from '../store.js';
 import { cleanRecords } from '../sanitize.js';
 import { buildBackup, mergeBackup, parseBackup } from '../backup.js';
 
@@ -19,7 +20,7 @@ export async function recordProgress() {
     const rec = { ...gameRecord(S.R, S.R.cl, gameIdOf(S.R.g) || S.R.g.url), me: m };
     const all = cleanRecords((await chrome.storage.local.get('st:records'))['st:records']);
     const next = [rec, ...all.filter((x) => !(x.id === rec.id && x.me === m))].sort((a, b) => b.t - a.t).slice(0, 400);
-    await chrome.storage.local.set({ 'st:records': next });
+    await safeSet({ 'st:records': next });
     const items = makeItems(S.R, S.R.cl, gameIdOf(S.R.g) || S.R.g.url, m);
     const gone = new Set((await chrome.storage.local.get('tr:removed'))['tr:removed'] || []), fresh = items.filter((x) => !gone.has(x.id));
     if (fresh.length) await saveItems(fresh);
@@ -75,7 +76,7 @@ $('file-import').addEventListener('change', async (e) => {
   try {
     const b = parseBackup(await f.text());
     const cur = await chrome.storage.local.get(['st:records', 'tr:items', 'tr:days', 'rep:lines']);
-    await chrome.storage.local.set(mergeBackup(cur, b));
+    await safeSet(mergeBackup(cur, b));
     // Impostazioni del backup: solo quelle che qui mancano (su un dispositivo nuovo servono, prima di tutto lo username).
     const have = await chrome.storage.local.get(Object.keys(b.settings));
     const add = Object.fromEntries(Object.entries(b.settings).filter(([k, v]) => v !== '' && (have[k] === undefined || have[k] === '')));

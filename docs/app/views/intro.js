@@ -15,6 +15,19 @@ export async function initIntro() {
   }
   $('link-privacy').href = $('ob-privacy').href = privacyUrl(getLang());
   if (supportUrl()) { $('link-support').href = supportUrl(); $('link-support').hidden = false; }   // donazione volontaria: nessuna funzione dipende da essa
+  const notice = (key, label, action) => {
+    $('app-alert-text').textContent = t(key); $('app-alert').hidden = false;
+    const b = $('app-alert-btn'); b.hidden = !label;
+    if (label) { b.textContent = t(label); b.onclick = action; }
+  };
+  globalThis.addEventListener('aftermate:storage-full', () => notice('err.storage'));
+  // Web app: quando il service worker di una versione nuova prende il posto di quello in uso, si propone di ricaricare.
+  const sw = globalThis.AFTERMATE_WEB && navigator.serviceWorker;
+  if (sw && sw.controller) {   // al primo avvio non c'è nulla da aggiornare
+    sw.addEventListener('controllerchange', () => notice('web.update', 'web.reload', () => location.reload()));
+    // un'app installata può restare aperta per giorni: si controlla ogni volta che torna in primo piano
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) sw.getRegistration().then((r) => r?.update()).catch(() => {}); });
+  }
   const ob = $('onboard');
   const markSeen = () => chrome.storage.local.set({ onboarded: true, seenVersion: VER });
   // Con la guida aperta il resto della pagina non è raggiungibile (né col mouse né con Tab)

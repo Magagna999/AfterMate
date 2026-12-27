@@ -4,6 +4,7 @@ import { $, me, saveItems } from './shared.js';
 import { esc, icon } from '../ui.js';
 import { loadBook, groupRows, norm } from '../openings.js';
 import { noteText } from '../movenote.js';
+import { safeSet } from '../store.js';
 import { needsContent, pick, puzzleText } from '../studytext.js';
 import { t, getLang } from '../i18n.js';
 import { addLine, byColor, clean, hasLine, removeLine } from '../repertoire.js';
@@ -13,7 +14,7 @@ let famous = [], deep = {}, whys = {}, ltr = {}, gtr = {}, guides = {}, lessons 
 const MAX_ROWS = 60;
 
 const loadRep = async () => { rep = clean((await chrome.storage.local.get('rep:lines'))['rep:lines']); };
-const saveRep = () => chrome.storage.local.set({ 'rep:lines': rep });
+const saveRep = () => safeSet({ 'rep:lines': rep });
 const moves = (sans) => sans.map((s, i) => (i % 2 ? s : `${i / 2 + 1}.${s}`)).join(' ');
 
 function rowView(r, open, label = r.short || r.name) {

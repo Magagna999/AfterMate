@@ -13,9 +13,10 @@ const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../do
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 
 test('web app: avvio, analisi di una partita, computer, dati conservati e uso senza rete', { timeout: 240000 }, async () => {
+  let release = '';   // cambiandolo si simula la pubblicazione di una versione nuova
   const server = createServer(async (req, res) => {
     let p = new URL(req.url, 'http://x').pathname.replace(/^\/AfterMate\/app\//, '') || 'index.html';
-    try { const data = await readFile(path.join(APP, path.normalize(p))); res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'text/plain' }); res.end(data); }
+    try { let data = await readFile(path.join(APP, path.normalize(p))); if (p === 'sw.js') data += release; res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'text/plain' }); res.end(data); }
     catch { res.writeHead(404); res.end(); }
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -39,6 +40,15 @@ test('web app: avvio, analisi di una partita, computer, dati conservati e uso se
     await page.waitForFunction(() => document.querySelector('#play-moves').textContent.split(' ').length >= 3, null, { timeout: 60000 });
     const width = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     assert.ok(width[0] <= width[1], 'niente scorrimento laterale: ' + width);
+    // versione nuova: compare l'avviso con «Ricarica»
+    await page.reload(); await page.waitForSelector('body[data-ready]', { state: 'attached' });
+    assert.equal(await page.isVisible('#app-alert'), false);
+    release = '\n// versione nuova';
+    await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r.update()));
+    await page.waitForSelector('#app-alert', { state: 'visible', timeout: 60000 });
+    await page.click('#app-alert-btn');
+    await page.waitForSelector('body[data-ready]', { state: 'attached' });
+    assert.equal(await page.isVisible('#app-alert'), false);
     // senza rete: la pagina si apre dalla cache e ha ancora username e partita
     await page.evaluate(() => navigator.serviceWorker.ready);
     await ctx.setOffline(true);

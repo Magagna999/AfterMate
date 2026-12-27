@@ -61,3 +61,11 @@ test('Allenati: nelle promozioni si sceglie il pezzo', T, () => withPanel(async 
   assert.equal(await page.isVisible('#t-promo'), false);
   assert.deepEqual(errors, []);
 }));
+
+test('memoria piena: compare l’avviso nel pannello', T, () => withPanel(async ({ page, errors }) => {
+  assert.equal(await page.isVisible('#app-alert'), false);
+  await page.evaluate(() => dispatchEvent(new Event('aftermate:storage-full')));
+  assert.match(await page.innerText('#app-alert'), /Memoria piena/);
+  assert.equal(await page.isVisible('#app-alert-btn'), false);
+  assert.deepEqual(errors, []);
+}));
