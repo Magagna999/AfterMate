@@ -59,7 +59,8 @@ All code is in the package (no remote code) and network requests use HTTPS only.
 
 ## Other features
 - **Icon badge:** at the end of an analysis, if you are not looking at the panel, the icon shows a “✓”. It is only a local mark (no system notification, no extra permission) and can be turned off.
-- **Clipboard and Lichess:** “Open on Lichess” copies the annotated PGN to the clipboard only when you press it and opens `lichess.org/paste` in a new tab: you paste the text yourself. The share image is created locally and downloaded to your device.
+- **Clipboard and Lichess:** “Open on Lichess” copies the annotated PGN to the clipboard only when you press it and opens `lichess.org/paste` in a new tab: you paste the text yourself. The share image is created locally and saved to your device; “Share” hands it to your device’s share menu and you choose where to send it.
+- **Picking up where you left off (web app):** the browser on your device also keeps the last open screen, the game under review and the latest loaded games; “Delete all data” removes these too.
 - **Pasted PGN:** everything stays local, nothing is sent.
 
 ## Changes to this policy

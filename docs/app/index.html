@@ -74,7 +74,6 @@
       <p class="muted" data-i18n="src.liNote"></p>
     </div>
     <div id="watch" class="watch" hidden><i></i><span id="watch-text"></span></div>
-    <div class="callout"><span data-icon="info"></span><p data-i18n-html="h.callout">Il motore analizza solo partite <b>già terminate</b>: nessun aiuto durante le partite in corso.</p></div>
     <details class="diag" id="more-src"><summary><span data-icon="download"></span><span data-i18n="src.h">Altre fonti</span></summary>
       <label class="fld"><span data-i18n="src.pgnLabel">Incolla un PGN (solo partite terminate)</span>
         <textarea id="pgn-in" rows="5" spellcheck="false" placeholder="[White &quot;…&quot;] 1. e4 e5 …" aria-label="PGN"></textarea></label>
@@ -88,11 +87,11 @@
       <p data-i18n="h.emptyP">Inserisci il tuo username e scegli una partita terminata: otterrai le mosse migliori, gli errori e le tattiche.</p>
     </div>
 
+    <div class="callout"><span data-icon="info"></span><p data-i18n-html="h.callout">Il motore analizza solo partite <b>già terminate</b>: nessun aiuto durante le partite in corso.</p></div>
     <div id="review" hidden>
       <button id="btn-back" class="link"><span data-icon="prev"></span><span data-i18n="h.all">Tutte le partite</span></button>
       <button id="peek" class="peek" hidden aria-live="off"><span id="peek-ply"></span><span id="peek-best"></span><b id="peek-ev"></b></button>
       <div id="review-head" class="players"></div>
-      <div id="rv-opening" class="rvopen"></div>
       <div class="progress" id="progress"><div class="track"><div id="bar"></div></div><span id="prog-label"></span><button id="btn-cancel" class="link" data-i18n="p.cancel">Annulla</button></div>
       <div id="acc" class="acc"></div>
       <div id="graph" class="graph card" role="button" tabindex="0" aria-label="Clicca sul grafico per saltare a una posizione" data-i18n-aria="h.graph"></div>
@@ -120,15 +119,17 @@
       <button id="btn-deep" class="btn block" disabled><span data-icon="target"></span><span id="deep-label" data-i18n="p.deep">Approfondisci questa posizione</span></button>
 
 
+      <h3 class="sec" data-i18n="h.errors">Errori principali</h3>
+      <ul id="mistakes" class="mlist"></ul>
+      <div id="brilliants"></div>
+      <div id="rv-opening" class="rvopen"></div>
       <h3 class="sec" data-i18n="h.notation">Notazione</h3>
       <div id="moves" class="moves card"></div>
 
-      <div id="timecard"></div>
-      <div id="brilliants"></div>
-      <h3 class="sec" data-i18n="h.errors">Errori principali</h3>
-      <ul id="mistakes" class="mlist"></ul>
 
+      <div id="timecard"></div>
       <div class="actions">
+      <button id="btn-social" class="btn primary block" disabled hidden><span data-icon="link"></span><span data-i18n="sh.share">Condividi</span></button>
       <button id="btn-share" class="btn act" disabled><span data-icon="link"></span><span data-i18n="sh.btn">Immagine da condividere</span></button>
       <button id="btn-lichess" class="btn act" disabled><span data-icon="link"></span><span data-i18n="li.btn">Apri su Lichess</span></button>
       <button id="btn-pgn" class="btn act" disabled><span data-icon="download"></span><span data-i18n="h.pgn">Esporta PGN annotato</span></button>

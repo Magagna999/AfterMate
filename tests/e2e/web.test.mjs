@@ -24,6 +24,8 @@ test('web app: avvio, analisi di una partita, computer, dati conservati e uso se
   try {
     const ctx = await browser.newContext({ ...devices['Pixel 7'], locale: 'it-IT' });
     await mockApi(ctx);
+    // il menu di condivisione del telefono non esiste nel browser di prova: se ne registra la chiamata
+    await ctx.addInitScript(() => { navigator.canShare = () => true; navigator.share = async (d) => { window.shared = d.files.map((f) => `${f.name} ${f.type} ${f.size > 10000}`); }; });
     const page = await ctx.newPage(); const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
@@ -35,6 +37,19 @@ test('web app: avvio, analisi di una partita, computer, dati conservati e uso se
     await page.fill('#me', 'Marco'); await page.dispatchEvent('#me', 'change');
     await page.click('#btn-refresh'); await page.click('#game-list li:nth-child(1)');
     await page.waitForSelector('#progress.done', { state: 'attached', timeout: 120000 });
+    assert.equal(await page.isVisible('#btn-refresh'), false, 'con una partita aperta i comandi della home sono nascosti');
+    await page.click('#btn-social');
+    await page.waitForFunction(() => window.shared);
+    assert.match((await page.evaluate(() => window.shared))[0], /^aftermate_.+\.png image\/png true$/);
+    // ricaricando si torna sulla partita, alla stessa mossa
+    await page.click('#next'); await page.click('#next'); await page.waitForTimeout(900);
+    const move = await page.textContent('#ply-label');
+    await page.reload(); await page.waitForSelector('body[data-ready]', { state: 'attached' });
+    await page.waitForSelector('#progress.done', { state: 'attached', timeout: 30000 });
+    assert.equal(await page.isVisible('#review'), true);
+    assert.equal(await page.textContent('#ply-label'), move);
+    await page.click('#btn-back');
+    assert.ok(await page.locator('#game-list li').count() > 0, 'l’elenco è rimasto');
     await page.click('.tab[data-tab="train"]'); await page.click('#play-open'); await page.click('#play-start');
     await page.click('#pboard [data-sq="e2"]'); await page.click('#pboard [data-sq="e4"]');
     await page.waitForFunction(() => document.querySelector('#play-moves').textContent.split(' ').length >= 3, null, { timeout: 60000 });
@@ -55,7 +70,7 @@ test('web app: avvio, analisi di una partita, computer, dati conservati e uso se
     await page.reload();
     await page.waitForSelector('body[data-ready]', { state: 'attached' });
     assert.equal(await page.inputValue('#me'), 'Marco');
-    await page.click('.tab[data-tab="train"]'); await page.click('#play-open');
+    await page.waitForSelector('#play-game', { state: 'visible' });   // si riapre sulla partita contro il computer
     await page.waitForFunction(() => /e4/.test(document.querySelector('#play-moves').textContent), null, { timeout: 15000 });
     assert.deepEqual(errors, []);
   } finally {

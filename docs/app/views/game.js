@@ -114,7 +114,7 @@ export async function analyzeGame(g) {
   const white = isWhite(g);
   S.R = { g, fens, sans, hist, an: [], cur: 0, white };
   $('game-empty').hidden = true; $('game-list').hidden = true;
-  $('review').hidden = false; setStatus($('game-status'), ''); $('btn-pgn').disabled = true; $('btn-share').disabled = true; $('btn-lichess').disabled = true;
+  $('review').hidden = false; setStatus($('game-status'), ''); $('btn-pgn').disabled = true; $('btn-share').disabled = true; $('btn-social').disabled = true; $('btn-lichess').disabled = true;
   $('progress').classList.remove('done'); $('bar').style.width = '0%'; $('prog-label').textContent = t('p.running');
   renderHead(); $('acc').innerHTML = ''; $('best').innerHTML = ''; $('mistakes').innerHTML = ''; $('brilliants').innerHTML = '';
   $('review').scrollIntoView({ block: 'start' });
@@ -129,7 +129,7 @@ export async function analyzeGame(g) {
     S.R.an = cached;
     $('bar').style.width = '100%';
     $('progress').classList.add('done');
-    summarize(); drawGraph(); render(); recordProgress();
+    summarize(); drawGraph(); render(); recordProgress(); prepareShare();
     return;
   }
   try { await runEngine(my, fens, finalOver, movetime, ckey); }
@@ -167,20 +167,40 @@ async function runEngine(my, fens, finalOver, movetime, ckey) {
   $('progress').classList.add('done');
   notifyDone();
   $('acc').classList.remove('pop'); void $('acc').offsetWidth; $('acc').classList.add('pop');   // piccolo segnale visivo di analisi completata
-  summarize(); drawGraph(); render(); recordProgress();
+  summarize(); drawGraph(); render(); recordProgress(); prepareShare();
 }
 
 function backToList() { $('review').hidden = true; $('game-list').hidden = false; $('game-empty').hidden = S.games.length > 0; if (S.engine) { S.engine.destroy(); S.engine = null; } S.run++; }
 
-$('btn-share').addEventListener('click', async () => {
-  if (!S.R || !S.R.cl) return;
+// Immagine di riepilogo: si prepara appena l'analisi è pronta, così «Condividi» può aprire subito il menu del telefono
+// (Safari lo consente solo se non passa tempo tra il tocco e l'apertura).
+const canShareFiles = !!navigator.canShare && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] });
+$('btn-social').hidden = !canShareFiles;
+const shareName = (R) => `aftermate_${R.g.white.username}_vs_${R.g.black.username}.png`;
+async function shareFile(R) {
   const L = { locale: localeTag(), acc: t('sh.acc'), blunder: t('sh.blunder'), mistake: t('sh.mistake'), inacc: t('sh.inacc'), brill: t('sh.brill'), footer: t('sh.footer') };
-  const blob = await renderShareBlob(shareData(S.R, S.R.cl), L, 'icons/logo.png');
+  return new File([await renderShareBlob(shareData(R, R.cl), L, 'icons/logo.png')], shareName(R), { type: 'image/png' });
+}
+async function prepareShare() {
+  const R = S.R;
+  try { R.share = await shareFile(R); } catch (e) { logErr('immagine', e); }
+}
+function download(file) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `aftermate_${S.R.g.white.username}_vs_${S.R.g.black.username}.png`;
+  a.href = URL.createObjectURL(file);
+  a.download = file.name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+$('btn-share').addEventListener('click', async () => {
+  if (!S.R || !S.R.cl) return;
+  download(S.R.share || await shareFile(S.R));
+});
+$('btn-social').addEventListener('click', async () => {
+  if (!S.R || !S.R.cl) return;
+  const file = S.R.share || await shareFile(S.R);
+  try { await navigator.share({ files: [file] }); }
+  catch (e) { if (e.name !== 'AbortError') { logErr('condivisione', e); download(file); } }   // menu non disponibile: si salva l'immagine
 });
 $('btn-lichess').addEventListener('click', async () => {
   if (!S.R || !S.R.cl) return;

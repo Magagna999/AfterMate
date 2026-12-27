@@ -82,7 +82,7 @@ export function summarize() {
   };
   const box = (name, c, v, par) => `<div class="accbox">${ring(v, { size: 60 })}<div><small><span class="dot ${c}"></span>${esc(name)}</small><div class="chips">${counts(par)}</div></div></div>`;
   $('acc').innerHTML = box(S.R.g.white.username, 'w', ac.w, 0) + box(S.R.g.black.username, 'b', ac.b, 1);
-  $('btn-pgn').disabled = false; $('btn-share').disabled = false; $('btn-lichess').disabled = false;
+  $('btn-pgn').disabled = false; $('btn-share').disabled = false; $('btn-social').disabled = false; $('btn-lichess').disabled = false;
   renderTime();
 
   const br = S.R.cl.map((c, i) => ({ c, i })).filter((x) => x.c && x.c.tactic && x.c.tactic.type === 'brilliant');
@@ -103,7 +103,7 @@ export function summarize() {
     li.className = c.cls === 'blunder' ? 'blunder' : c.tactic && c.cls !== 'mistake' ? 'tac' : '';
     li.innerHTML = `<div class="top"><b>${Math.floor(i / 2) + 1}${i % 2 ? '...' : '.'} ${esc(S.R.sans[i])}</b><span class="tag t-${c.cls}">${c.label}</span>${c.missedMate ? '<span class="tag t-blunder">' + t('p.missedMate') + '</span>' : ''}${tacticTag(c)}<span class="loss">−${c.loss.toFixed(0)}%</span></div>
       <div class="sub">${t('p.bestLbl')} <b>${esc(sanOf(i, S.R.an[i][0].pv[0]))}</b>${c.tactic ? ' · ' + esc(TACTIC_TXT[c.tactic.type](c.tactic)) : ''}</div>`;
-    clickable(li, () => { S.R.cur = i; render(); });
+    clickable(li, () => { S.R.cur = i; render(); document.querySelector('.boardcard').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
     ul.appendChild(li);
   });
 }

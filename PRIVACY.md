@@ -59,7 +59,8 @@ Tutto il codice è nel pacchetto (nessun codice remoto) e le richieste di rete u
 
 ## Altre funzioni
 - **Segno sull’icona:** a fine analisi, se non guardi il pannello, l’icona mostra un «✓». È solo un segno locale (nessuna notifica di sistema, nessun permesso in più) e si può disattivare.
-- **Appunti e Lichess:** «Apri su Lichess» copia il PGN annotato negli appunti solo quando lo premi e apre `lichess.org/paste` in una nuova scheda: sei tu a incollare il testo. L’immagine da condividere è creata localmente e scaricata sul tuo dispositivo.
+- **Appunti e Lichess:** «Apri su Lichess» copia il PGN annotato negli appunti solo quando lo premi e apre `lichess.org/paste` in una nuova scheda: sei tu a incollare il testo. L’immagine da condividere è creata localmente e salvata sul tuo dispositivo; «Condividi» la passa al menu di condivisione del dispositivo e sei tu a scegliere dove inviarla.
+- **Riprendere da dove eri (web app):** nel browser del dispositivo restano anche l’ultima schermata aperta, la partita in revisione e le ultime partite caricate; «Elimina tutti i dati» cancella anche queste.
 - **PGN incollato:** resta tutto in locale, nulla viene inviato.
 
 ## Modifiche a questa informativa

@@ -20,6 +20,7 @@ import { showEndings } from './views/endings.js';
 import { showTactics } from './views/tactics.js';
 import { showStrategy } from './views/strategy.js';
 import { initLooks } from './views/looks.js';
+import { initResume } from './views/resume.js';
 
 
 // Lingua: scelta salvata, altrimenti quella del browser (italiano → it, altrimenti en).
@@ -56,7 +57,7 @@ let lastTab = 'game';
 document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { lastTab = b.dataset.tab; showTab(lastTab); }));
 $('btn-settings').addEventListener('click', () => showTab($('tab-settings').hidden ? 'settings' : lastTab));
 const paintMe = () => { $('me-avatar').innerHTML = $('me').value.trim() ? avatar($('me').value.trim(), 28) : ''; };
-chrome.storage.local.get(['me', 'speed', 'auto', 'notify']).then(async ({ me, speed, auto: a, notify }) => {
+const prefs = chrome.storage.local.get(['me', 'speed', 'auto', 'notify']).then(async ({ me, speed, auto: a, notify }) => {
   if (notify === false) $('notify').checked = false;
   if (me) $('me').value = me; if (speed) $('speed').value = speed; if (a === false) $('auto').checked = false;
   paintMe(); auto.reset();
@@ -105,4 +106,5 @@ $('btn-copy').addEventListener('click', async () => {
 });
 
 await initIntro();
+if (globalThis.AFTERMATE_WEB) { await prefs; await initResume(); }
 document.body.dataset.ready = '1';   // il pannello è pronto: tutti i gestori sono collegati (usato dai test)
