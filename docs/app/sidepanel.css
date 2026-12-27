@@ -866,3 +866,17 @@ body:has(#tab-train:not([hidden]) #play:not([hidden]) #play-game:not([hidden])) 
 #play-prize p{margin:0 0 6px}
 /* Scelta dell'avversario: «Inizia la partita» resta sempre in vista, appena sopra la barra delle schede */
 #play-setup>#play-start{position:sticky;bottom:86px;z-index:25;margin-top:8px}
+
+/* Con una partita aperta restano solo i comandi della revisione */
+#tab-game:has(#review:not([hidden]))>:not(#review,#game-status,#app-alert){display:none}
+body:has(#tab-game:not([hidden]) #review:not([hidden])) .app-header .account{display:none}
+#review .mood{margin-bottom:4px}
+#review .mood img{width:44px;height:44px;border-radius:12px}
+#review .players{margin-top:8px;padding:10px}
+#review .pl .avatar{width:32px;height:32px}
+.actions>#btn-social{grid-column:1/-1}
+.actions>#btn-social[hidden]{display:none}
+.boardcard{scroll-margin-top:8px}
+#tab-scout .searchbar{margin-bottom:12px}
+#study-sw{display:grid;grid-template-columns:repeat(3,1fr)}
+#tab-game .toolbar>#btn-refresh{flex:1}
