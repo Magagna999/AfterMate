@@ -864,3 +864,5 @@ body:has(#tab-train:not([hidden]) #play:not([hidden]) #play-game:not([hidden])) 
 #play-game>.btn.block{margin:6px 0 0}
 #play-prize{margin:6px 0 0;padding:8px 10px}
 #play-prize p{margin:0 0 6px}
+/* Scelta dell'avversario: «Inizia la partita» resta sempre in vista, appena sopra la barra delle schede */
+#play-setup>#play-start{position:sticky;bottom:86px;z-index:25;margin-top:8px}

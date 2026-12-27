@@ -156,3 +156,21 @@ test('in partita contro il computer la pagina non scorre: scacchiera e comandi s
   assert.equal(await page.locator('.tabbar').isVisible(), true);
   assert.deepEqual(errors, []);
 }));
+
+test('scelta dell’avversario: «Inizia la partita» è sempre in vista sopra la barra delle schede', T, () => withPanel(async ({ page, errors, reload }) => {
+  for (const [width, height] of [[360, 640], [390, 664], [440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await reload();
+    await page.click('.tab[data-tab=train]'); await page.click('#play-open');
+    await page.waitForTimeout(700);
+    for (const level of [1, 3]) {
+      await page.click(`#play-foes [data-level="${level}"]`);
+      const ok = await page.evaluate(() => {
+        const b = document.querySelector('#play-start').getBoundingClientRect(), bar = document.querySelector('.tabbar').getBoundingClientRect();
+        return { inside: b.top >= 0 && b.bottom <= bar.top, onTop: !!document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)?.closest('#play-start') };
+      });
+      assert.deepEqual(ok, { inside: true, onTop: true }, `${width}x${height} livello ${level}`);
+    }
+  }
+  assert.deepEqual(errors, []);
+}));
