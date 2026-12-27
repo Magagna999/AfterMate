@@ -228,7 +228,7 @@ export const FR = {
   'pr.lineAcc': '{n} parties · {a}% préc. · {p} points',
   'pr.openH': 'Ouvertures à corriger',
   'pr.openNone': 'Il faut au moins 3 parties avec la même ouverture.',
-  'st.title': 'Réglages', 'st.lang': 'Langue', 'st.board': 'Échiquier',
+  'st.title': 'Réglages', 'st.lang': 'Langue', 'st.board': 'Échiquier', 'st.pieces': 'Pièces', 'st.pzClassic': 'Classiques', 'st.pzStone': 'En pierre',
   'pr.export': 'Exporter les données', 'pr.import': 'Importer les données', 'pr.importOk': '{r} parties et {i} exercices importés.', 'pr.importBad': 'Fichier invalide : ce n’est pas une sauvegarde AfterMate.',
   'pr.reset': 'Réinitialiser les statistiques',
   'pr.resetAsk': 'Supprimer toutes les statistiques enregistrées ?',

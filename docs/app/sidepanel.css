@@ -804,3 +804,6 @@ details.opgrp>details.lineprev{margin:6px 8px}
 .appalert{position:sticky;top:6px;z-index:30;align-items:center;justify-content:space-between;font-size:13px}
 .appalert[hidden]{display:none}
 .appalert .btn{flex:none}
+/* Pezzi di pietra: un contorno sottile li stacca dalle case (chiari su chiaro, scuri su scuro) anche quando la scacchiera è piccola */
+img[src*="pieces/stone/w"]{filter:drop-shadow(0 0 .7px #14100c) drop-shadow(0 0 .7px #14100c) brightness(1.1) contrast(1.08)!important}
+img[src*="pieces/stone/b"]{filter:drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .5px rgba(255,255,255,.8))!important}
