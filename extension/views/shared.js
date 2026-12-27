@@ -62,13 +62,13 @@ export function clickable(el, fn) {
 // Due serie di pezzi: quella classica (SVG) e quella «di pietra» (immagini). La scelta sta in <html data-pieces>.
 // Serie di pezzi oltre a quella classica (i file stanno in pieces/<serie>/).
 const PIECE_SETS = { stone: 'webp', modern: 'svg', royal: 'svg', pixel: 'svg', geo: 'svg', funny: 'svg' };
-export const pieceSrc = (p) => {
-  const set = document.documentElement.dataset.pieces;
+export const pieceSrc = (p, set = document.documentElement.dataset.pieces) => {
   return Object.hasOwn(PIECE_SETS, set) ? `pieces/${set}/${p.color}${p.type}.${PIECE_SETS[set]}` : `pieces/${p.color}${p.type}.svg`;
 };
 export function setPieces(kind) {
   document.documentElement.dataset.pieces = Object.hasOwn(PIECE_SETS, kind) ? kind : 'classic';
-  document.querySelectorAll('img[src^="pieces/"]').forEach((im) => { const m = im.getAttribute('src').match(/([wb])([kqrbnp])\.(?:svg|webp)$/); if (m) im.setAttribute('src', pieceSrc({ color: m[1], type: m[2] })); });
+  document.querySelectorAll('img[src^="pieces/"]').forEach((im) => { if (im.closest('#pboard')) return;   // lì comandano i pezzi dell'avversario
+ const m = im.getAttribute('src').match(/([wb])([kqrbnp])\.(?:svg|webp)$/); if (m) im.setAttribute('src', pieceSrc({ color: m[1], type: m[2] })); });
 }
 // Dopo aver ridisegnato un elenco/dettaglio, rimette il focus (da tastiera) su un elemento utile: altrimenti sparisce insieme al contenuto sostituito.
 export const focusIn = (outId, sel) => { const el = document.getElementById(outId)?.querySelector(sel); if (el) el.focus({ preventScroll: true }); };
@@ -109,5 +109,5 @@ export function boardHtml(fen, hl, id = '') {
   }
   return `<div class="mini big"${id ? ` id="${id}"` : ''} role="img" aria-label="${t('bd.aria')}">${h}</div>`;
 }
-export const pieceImg = (p) => { const im = document.createElement('img'); im.src = pieceSrc(p); im.alt = ''; return im; };
+export const pieceImg = (p, set) => { const im = document.createElement('img'); im.src = pieceSrc(p, set); im.alt = ''; return im; };
 export const uciMove = (u) => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });

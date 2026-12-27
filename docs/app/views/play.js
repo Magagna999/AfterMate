@@ -5,7 +5,9 @@ import { esc } from '../ui.js';
 import { Chess } from '../lib/chess.js';
 import { Engine } from '../engine.js';
 import { gameFromPgn } from '../pgn.js';
-import { LEVELS, levelOf, outcome, randomMove, toPgn } from '../play.js';
+import { levelOf, outcome, randomMove, toPgn } from '../play.js';
+import { OPPONENTS, beatenOf, opponentOf } from '../opponents.js';
+import { refreshLooks } from './looks.js';
 import { t } from '../i18n.js';
 import { logErr } from '../errlog.js';
 import { safeSet } from '../store.js';
@@ -13,8 +15,8 @@ import { analyzeGame } from './game.js';
 import { trainHome } from './train.js';
 
 const KEY = 'play:game';
-const LEVEL_KEYS = ['pl.l1', 'pl.l2', 'pl.l3', 'pl.l4', 'pl.l5'];
-let G = null;          // { sans, color, level, resigned }
+let G = null;          // { sans, color, level, resigned, ranked, undone, won: [livelli appena vinti] }
+let beaten = 0, level = 2;   // avversario più forte battuto; livello scelto nella preparazione
 let chess = new Chess();
 let engine = null, sel = null, promo = null, busy = false, blocked = false, failed = false, run = 0, kb = null;
 
@@ -41,9 +43,33 @@ function statusText() {
   return t(chess.inCheck() ? 'pl.check' : 'pl.yourTurn');
 }
 
+const foeName = (o) => t(`op.${o.id}`);
+const prizeText = (o) => (o.prize.pieces ? t('pl.prizeBoth', { pieces: t(`st.pz${PZ[o.prize.pieces]}`), board: t(`lk.${o.prize.board}`) }) : t('pl.prizeBoard', { board: t(`lk.${o.prize.board}`) }));
+const PZ = { funny: 'Funny', pixel: 'Pixel', royal: 'Royal', stone: 'Stone' };
+
+// Vittoria con scacco matto, senza mosse annullate: si sbloccano i premi fino a quel livello.
+function claim(o) {
+  if (!G.ranked || G.undone || o.reason !== 'mate' || (o.result === '1-0') !== (G.color === 'w') || G.level <= beaten) return;
+  G.won = OPPONENTS.filter((x) => x.level > beaten && x.level <= G.level).map((x) => x.level);
+  beaten = G.level;
+  save();
+  safeSet({ beaten }).then(refreshLooks);
+}
+
+function drawFoe() {
+  const o = opponentOf(G.level);
+  $('play-foe').innerHTML = `<img src="avatars/${o.id}.svg" alt="" width="44" height="44"><span><b>${esc(foeName(o))}</b><small>${esc(t('pl.elo', { elo: levelOf(G.level).rating }))}${G.undone && o.level > beaten ? ` · ${esc(t('pl.noPrize'))}` : ''}</small></span>`;
+  const won = G.won || [];
+  $('play-prize').hidden = !won.length;
+  if (won.length) $('play-prize').querySelector('p').textContent = `🏆 ${t('pl.unlocked')} ${won.map((l) => prizeText(opponentOf(l))).join(' · ')}`;
+}
+
 function draw() {
   const bd = $('pboard'), flip = G.color === 'b', rows = chess.board(), o = over();
-  const last = chess.history({ verbose: true }).at(-1);
+  const last = chess.history({ verbose: true }).at(-1), foe = opponentOf(G.level);
+  if (o) claim(o);
+  drawFoe();
+  bd.dataset.look = foe.board;
   const targets = sel ? chess.moves({ square: sel, verbose: true }).map((m) => m.to) : [];
   bd.innerHTML = '';
   for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
@@ -56,7 +82,7 @@ function draw() {
     if (targets.includes(sq)) d.classList.add('tgt');
     if (f === 0) d.insertAdjacentHTML('beforeend', `<span class="co r">${8 - rr}</span>`);
     if (r === 7) d.insertAdjacentHTML('beforeend', `<span class="co f">${'abcdefgh'[ff]}</span>`);
-    if (p) d.appendChild(pieceImg(p));
+    if (p) d.appendChild(pieceImg(p, foe.pieces));
     d.addEventListener('click', () => click(sq));
     d.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); kb = sq; click(sq); } });
     bd.appendChild(d);
@@ -127,17 +153,22 @@ function showGame() {
   draw(); reply();
 }
 
+function drawSetup() {
+  $('play-foes').innerHTML = OPPONENTS.map((o) => `<button type="button" class="foe${o.level === level ? ' on' : ''}" aria-pressed="${o.level === level}" data-level="${o.level}"><img src="avatars/${o.id}.svg" alt="" width="52" height="52"><span><b>${esc(foeName(o))} <small>${esc(t('pl.elo', { elo: levelOf(o.level).rating }))}</small></b><small>${esc(t(`op.${o.id}.d`))}</small><small class="prize">${beaten >= o.level ? `✓ ${esc(t('pl.beaten'))}` : '🔒'} ${esc(prizeText(o))}</small></span></button>`).join('');
+}
+
 function showSetup() {
   cancel();
   $('play-setup').hidden = false; $('play-game').hidden = true;
-  $('play-level').innerHTML = LEVELS.map((l) => `<option value="${l.id}">${esc(t(LEVEL_KEYS[l.id - 1], { elo: l.rating }))}</option>`).join('');
-  $('play-level').value = String(G?.level || 2);
+  level = G?.level || 2;
+  drawSetup();
 }
 
 async function open() {
   for (const id of ['train-empty', 'train-home', 'train-play', 'play-open']) $(id).hidden = true;
   $('play').hidden = false;
-  const saved = (await chrome.storage.local.get(KEY))[KEY];
+  const store = await chrome.storage.local.get([KEY, 'beaten']), saved = store[KEY];
+  beaten = beatenOf(store.beaten);
   G = saved && Array.isArray(saved.sans) && /^[wb]$/.test(saved.color) ? saved : null;
   if (G) { try { replay(G.sans); } catch { G = null; } }
   if (G) showGame(); else showSetup();
@@ -159,7 +190,7 @@ document.querySelectorAll('#play-color button').forEach((b) => b.addEventListene
 $('play-start').addEventListener('click', () => {
   const pick = document.querySelector('#play-color button.on').dataset.color;
   cancel();
-  G = { sans: [], color: pick === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : pick, level: +$('play-level').value, resigned: null };
+  G = { sans: [], color: pick === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : pick, level, resigned: null, ranked: true };
   save(); showGame();
 });
 $('play-undo').addEventListener('click', () => {
@@ -167,11 +198,25 @@ $('play-undo').addEventListener('click', () => {
   cancel();
   // si torna all'ultima posizione in cui toccava a te
   do chess.undo(); while (chess.history().length && !myTurn());
-  G.sans = chess.history(); G.resigned = null;
+  G.sans = chess.history(); G.resigned = null; G.undone = true; G.won = null;
   save(); draw(); reply();
 });
 $('play-resign').addEventListener('click', () => { if (!G || over()) return; cancel(); G.resigned = G.color; save(); draw(); });
 $('play-new').addEventListener('click', showSetup);
+$('play-foes').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-level]');
+  if (!b) return;
+  level = +b.dataset.level; drawSetup();
+  $('play-foes').querySelector(`[data-level="${level}"]`).focus({ preventScroll: true });
+});
+$('play-use').addEventListener('click', async () => {
+  const { prize } = opponentOf(G.won.at(-1));
+  const all = G.won.map((l) => opponentOf(l).prize);
+  const pieces = prize.pieces || all.findLast((p) => p.pieces)?.pieces;
+  await safeSet({ board: prize.board, ...(pieces ? { pieces } : {}) });
+  await refreshLooks();
+  G.won = null; save(); drawFoe();
+});
 $('play-retry').addEventListener('click', reply);
 $('play-promo').addEventListener('click', (e) => {
   const b = e.target.closest('[data-promo]');
@@ -180,7 +225,7 @@ $('play-promo').addEventListener('click', (e) => {
 $('play-analyze').addEventListener('click', () => {
   const o = over();
   if (!o) return;
-  const game = gameFromPgn(toPgn(G.sans, { color: G.color, you: me() || t('pl.you'), cpu: t('pl.cpu'), result: o.result }));
+  const game = gameFromPgn(toPgn(G.sans, { color: G.color, you: me() || t('pl.you'), cpu: foeName(opponentOf(G.level)), result: o.result }));
   game.meColor = G.color === 'w' ? 'white' : 'black';
   game.noStats = true;   // le partite col computer non entrano nei progressi
   document.querySelector('.tab[data-tab="game"]').click();

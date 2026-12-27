@@ -6,7 +6,7 @@ import { HAS_FULL } from './build.js';
 import { t, setLang, getLang, detectLang, applyI18n } from './i18n.js';
 import { icon, avatar } from './ui.js';
 import { analyzeGame } from './views/game.js';
-import { $, me, pageInfo, setPieces } from './views/shared.js';
+import { $, me, pageInfo } from './views/shared.js';
 import { renderProgress } from './views/progress.js';
 import { trainHome } from './views/train.js';
 import './views/play.js';
@@ -19,6 +19,7 @@ import { showMates } from './views/mates.js';
 import { showEndings } from './views/endings.js';
 import { showTactics } from './views/tactics.js';
 import { showStrategy } from './views/strategy.js';
+import { initLooks } from './views/looks.js';
 
 
 // Lingua: scelta salvata, altrimenti quella del browser (italiano → it, altrimenti en).
@@ -26,14 +27,8 @@ setLang(detectLang((await chrome.storage.local.get('lang')).lang, navigator.lang
 applyI18n(); $('lang').value = getLang();
 // Le schede inattive mostrano solo l'icona: il nome compare al passaggio del mouse.
 document.querySelectorAll('.tab').forEach((b) => { b.title = b.textContent.trim(); });
-// Tema scacchiera
-const setBoard = (b) => { document.documentElement.dataset.board = b; document.querySelectorAll('#themes button').forEach((x) => x.classList.toggle('on', x.dataset.b === b)); };
-setBoard((await chrome.storage.local.get('board')).board || 'green');
-document.querySelectorAll('#themes button').forEach((x) => x.addEventListener('click', () => { setBoard(x.dataset.b); chrome.storage.local.set({ board: x.dataset.b }); }));
-// Serie dei pezzi
-const pieces = (await chrome.storage.local.get('pieces')).pieces;
-setPieces(pieces); $('pieces').value = document.documentElement.dataset.pieces;
-$('pieces').addEventListener('change', () => { setPieces($('pieces').value); chrome.storage.local.set({ pieces: $('pieces').value }); });
+// Scacchiera e pezzi
+await initLooks();
 $('lang').addEventListener('change', async () => { await chrome.storage.local.set({ lang: $('lang').value }); location.reload(); });
 
 // ---------- Icone, logo, tab ----------

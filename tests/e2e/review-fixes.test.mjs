@@ -70,36 +70,61 @@ test('memoria piena: compare l’avviso nel pannello', T, () => withPanel(async 
   assert.deepEqual(errors, []);
 }));
 
-test('pezzi di pietra: si scelgono in Impostazioni, cambiano le scacchiere già disegnate e restano', T, () => withPanel(async ({ page, errors, reload }) => {
-  await page.click('.tab[data-tab=train]'); await page.click('#play-open'); await page.click('#play-start');
-  const src = () => page.getAttribute('#pboard [data-sq=e1] img', 'src');
-  assert.equal(await src(), 'pieces/wk.svg');
+test('pezzi di pietra: vinti, si scelgono in Impostazioni e restano; in partita comandano quelli dell’avversario', T, () => withPanel(async ({ page, errors, reload }) => {
+  await setStore(page, { beaten: 4 }); await reload();
+  await page.click('.tab[data-tab=train]');
+  const hero = () => page.getAttribute('#play-open img', 'src');
+  assert.equal(await hero(), 'pieces/wn.svg');
   await page.click('#btn-settings'); await page.selectOption('#pieces', 'stone');
-  assert.equal(await src(), 'pieces/stone/wk.webp');
+  assert.equal(await hero(), 'pieces/stone/wn.webp');
   await reload();
   assert.equal(await page.inputValue('#pieces'), 'stone');
-  await page.click('.tab[data-tab=train]'); await page.click('#play-open');
-  await page.waitForSelector('#pboard img');
-  // tutte le immagini dei pezzi si caricano davvero
-  await page.waitForFunction(() => [...document.querySelectorAll('#pboard img')].every((i) => i.complete && i.naturalWidth > 0));
+  await page.click('.tab[data-tab=train]'); await page.click('#play-open'); await page.click('#play-start');
+  assert.equal(await page.getAttribute('#pboard [data-sq=e1] img', 'src'), 'pieces/pixel/wk.svg');
+  assert.equal(await page.getAttribute('#pboard', 'data-look'), 'screen');
   assert.equal(await getStore(page, 'pieces'), 'stone');
   assert.deepEqual(errors, []);
 }));
 
-test('ogni serie di pezzi ha tutte le immagini e si carica', T, () => withPanel(async ({ page, errors }) => {
-  await page.click('.tab[data-tab=train]'); await page.click('#play-open'); await page.click('#play-start');
+test('ogni serie di pezzi ha tutte le immagini e si carica', T, () => withPanel(async ({ page, errors, reload }) => {
+  await setStore(page, { beaten: 5 }); await reload();
   await page.click('#btn-settings');
   const sets = await page.$$eval('#pieces option', (o) => o.map((x) => x.value));
   assert.equal(sets.length, 7);
   for (const set of sets) {
     await page.selectOption('#pieces', set);
     const bad = await page.evaluate(async () => {
-      const src = document.querySelector('#pboard [data-sq=e1] img').getAttribute('src');
-      const all = ['w', 'b'].flatMap((c) => [...'kqrbnp'].map((t) => src.replace(/wk(\.\w+)$/, `${c}${t}$1`)));
+      const src = document.querySelector('#play-open img').getAttribute('src');
+      const all = ['w', 'b'].flatMap((c) => [...'kqrbnp'].map((t) => src.replace(/wn(\.\w+)$/, `${c}${t}$1`)));
       const res = await Promise.all(all.map((u) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(null); i.onerror = () => ok(u); i.src = u; })));
       return res.filter(Boolean);
     });
     assert.deepEqual(bad, [], set);
   }
+  assert.deepEqual(errors, []);
+}));
+
+test('avversari: i premi sono bloccati finché non vinci; lo scacco matto li sblocca, la mossa annullata no', T, () => withPanel(async ({ page, errors, reload }) => {
+  await page.click('#btn-settings');
+  assert.equal(await page.locator('#themes button[data-b=meadow]').isDisabled(), true);
+  assert.equal(await page.$eval('#pieces option[value=funny]', (o) => o.disabled), true);
+  // matto del barbiere pronto: manca solo Dxf7
+  const almost = { sans: 'e4 e5 Bc4 Nc6 Qh5 Nf6'.split(' '), color: 'w', level: 1, resigned: null, ranked: true };
+  const mate = async (game) => {
+    await setStore(page, { 'play:game': game }); await reload();
+    await page.click('.tab[data-tab=train]'); await page.click('#play-open');
+    await page.click('#pboard [data-sq=h5]'); await page.click('#pboard [data-sq=f7]');
+  };
+  await mate({ ...almost, undone: true });
+  assert.equal(await page.locator('#play-prize').isVisible(), false);
+  assert.equal(await getStore(page, 'beaten'), undefined);
+  await mate(almost);
+  await page.waitForSelector('#play-prize:not([hidden])');
+  assert.equal(await getStore(page, 'beaten'), 1);
+  await page.click('#play-use');
+  await page.waitForFunction(() => document.documentElement.dataset.board === 'meadow' && document.documentElement.dataset.pieces === 'funny');
+  await page.click('#btn-settings');
+  assert.equal(await page.locator('#themes button[data-b=meadow]').isDisabled(), false);
+  assert.equal(await page.locator('#themes button[data-b=screen]').isDisabled(), true);
   assert.deepEqual(errors, []);
 }));
