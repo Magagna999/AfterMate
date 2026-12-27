@@ -19,6 +19,8 @@ In ordine consigliato. «Io» = lo può fare Claude; «Tu» = serve una persona.
 - Revisione finale di documenti, informativa, schede dello store e contenuto del pacchetto (licenza inclusa).
 
 - Web app per telefono (`/app/`).
+- Avviso di nuova versione nella web app e gestione della memoria piena.
+- Dipendenze aggiornate (ESLint, Playwright, TypeScript, azioni di GitHub).
 
 ## 1. Prima di pubblicare
 1. **Prova su chess.com e Lichess veri** (Tu): finora solo dati simulati. Compresa la partita contro il computer con una partita di chess.com aperta (non deve muovere) e con una finita (deve muovere). Io correggo quello che trovi.

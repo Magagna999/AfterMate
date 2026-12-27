@@ -800,3 +800,7 @@ details.opgrp>details.lineprev{margin:6px 8px}
 .playhero small{color:var(--muted)}
 .playhero[hidden],#tab-game:has(#review:not([hidden])) .playhero{display:none}
 .soon{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 4px;padding:12px;border:1px dashed var(--border);border-radius:12px;color:var(--muted)}
+/* Avvisi di tutto il pannello (memoria piena, nuova versione della web app) */
+.appalert{position:sticky;top:6px;z-index:30;align-items:center;justify-content:space-between;font-size:13px}
+.appalert[hidden]{display:none}
+.appalert .btn{flex:none}

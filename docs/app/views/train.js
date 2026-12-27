@@ -4,6 +4,7 @@ import { esc, icon } from '../ui.js';
 import { DAILY_GOAL, addPractice, dayKey, grade, isCorrect, pickDaily, pickDue, sanFor, streak, isMine, kindOf, KINDS } from '../training.js';
 import { t } from '../i18n.js';
 import { ankiTsv } from '../anki.js';
+import { safeSet } from '../store.js';
 import { cleanDays, cleanItems } from '../sanitize.js';
 import { canUndo, ctxText, manage } from './manage.js';
 
@@ -11,7 +12,7 @@ import { canUndo, ctxText, manage } from './manage.js';
 const loadDays = async () => cleanDays(cleanDays((await chrome.storage.local.get('tr:days'))['tr:days'])[me().toLowerCase()]);
 async function markPractice() {
   const all = cleanDays((await chrome.storage.local.get('tr:days'))['tr:days']), m = me().toLowerCase();
-  await chrome.storage.local.set({ 'tr:days': { ...all, [m]: addPractice(cleanDays(all[m]), Date.now()) } });
+  await safeSet({ 'tr:days': { ...all, [m]: addPractice(cleanDays(all[m]), Date.now()) } });
 }
 async function loadItems() { return cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']).filter((x) => isMine(x, me())); }
 let kind = '';   // filtro per tipo di esercizio ('' = tutti)
@@ -111,7 +112,7 @@ async function tAnswer(uci) {
   $('t-next').firstElementChild.textContent = S.T.i + 1 >= S.T.list.length ? t('tr.again') : t('tr.next');
   const upd = grade(it, ok);
   const all = cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']).map((x) => (x.id === upd.id && x.me === upd.me ? upd : x));
-  await chrome.storage.local.set({ 'tr:items': all });
+  await safeSet({ 'tr:items': all });
   await markPractice();
 }
 $('t-show').addEventListener('click', () => {
@@ -122,7 +123,7 @@ $('t-show').addEventListener('click', () => {
   f.innerHTML = `${icon('info', 16)} ${esc(it.bestSan)}<small>${esc(it.kind === 'line' ? t('tr.lineNo', { best: it.bestSan }) : t('tr.noSub', { best: it.bestSan, ev: it.ev, played: it.playedSan, loss: Math.round(it.loss) }))}</small>${it.note ? `<small class="tnote">${esc(it.note)}</small>` : ''}`;
   $('t-show').hidden = true; $('t-next').hidden = false;
   $('t-next').firstElementChild.textContent = S.T.i + 1 >= S.T.list.length ? t('tr.again') : t('tr.next');
-  chrome.storage.local.get('tr:items').then((r) => chrome.storage.local.set({ 'tr:items': cleanItems(r['tr:items']).map((x) => (x.id === it.id && x.me === it.me ? grade(it, false) : x)) })).then(markPractice);
+  chrome.storage.local.get('tr:items').then((r) => safeSet({ 'tr:items': cleanItems(r['tr:items']).map((x) => (x.id === it.id && x.me === it.me ? grade(it, false) : x)) })).then(markPractice);
 });
 $('t-promo').addEventListener('click', (e) => {
   const b = e.target.closest('[data-promo]');

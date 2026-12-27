@@ -4,6 +4,7 @@ import { t } from '../i18n.js';
 import { norm } from '../openings.js';
 import { addRemoved, hideMove, kindOf } from '../training.js';
 import { cleanItems } from '../sanitize.js';
+import { safeSet } from '../store.js';
 
 const PAGE = 30;
 export const ctxText = (it) => t(it.strategy ? 'tr.ctxStr' : it.drill ? 'tr.ctxTac' : it.ending ? 'tr.ctxEnd' : it.mate ? 'tr.ctxMate' : it.game ? 'tr.ctxGame' : it.book ? 'tr.ctxBook' : 'tr.ctx', { opp: it.drill ? hideMove(it.opp, it.bestSan) : it.opp, m: Math.floor(it.ply / 2) + 1 });
@@ -18,13 +19,13 @@ async function read() {
 }
 async function remove(list) {
   const { items, removed } = await read();
-  await chrome.storage.local.set({ 'tr:items': items.filter((x) => !list.some((y) => same(x, y))), 'tr:removed': addRemoved(removed, list.map((x) => x.id)) });
+  await safeSet({ 'tr:items': items.filter((x) => !list.some((y) => same(x, y))), 'tr:removed': addRemoved(removed, list.map((x) => x.id)) });
   undo = list;
 }
 async function restore() {
   if (!undo) return;
   const { items, removed } = await read(), ids = new Set(undo.map((x) => x.id));
-  await chrome.storage.local.set({ 'tr:items': [...items, ...undo.filter((y) => !items.some((x) => same(x, y)))].sort((a, b) => b.t - a.t), 'tr:removed': removed.filter((id) => !ids.has(id)) });
+  await safeSet({ 'tr:items': [...items, ...undo.filter((y) => !items.some((x) => same(x, y)))].sort((a, b) => b.t - a.t), 'tr:removed': removed.filter((id) => !ids.has(id)) });
   undo = null;
 }
 

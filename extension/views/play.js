@@ -8,6 +8,7 @@ import { gameFromPgn } from '../pgn.js';
 import { LEVELS, levelOf, outcome, randomMove, toPgn } from '../play.js';
 import { t } from '../i18n.js';
 import { logErr } from '../errlog.js';
+import { safeSet } from '../store.js';
 import { analyzeGame } from './game.js';
 import { trainHome } from './train.js';
 
@@ -17,7 +18,7 @@ let G = null;          // { sans, color, level, resigned }
 let chess = new Chess();
 let engine = null, sel = null, promo = null, busy = false, blocked = false, failed = false, run = 0, kb = null;
 
-const save = () => chrome.storage.local.set({ [KEY]: G });
+const save = () => safeSet({ [KEY]: G });
 const myTurn = () => chess.turn() === G.color;
 const over = () => outcome(chess, G.resigned);
 

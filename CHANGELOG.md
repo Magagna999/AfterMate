@@ -4,6 +4,8 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 
 ## [1.1.0] – dicembre 2026
 ### Aggiunto
+- **Avviso di nuova versione** nella web app, con il pulsante «Ricarica».
+- **Memoria piena**: il pannello libera le copie temporanee (partite scaricate e analisi fatte) e, se non basta, avvisa invece di perdere la modifica in silenzio.
 - **Portoghese (Brasile)**: interfaccia, guide e lezioni di apertura, partite celebri, matti, finali, tattica, mediogioco, nome e descrizione nello store. Traduzione non rivista da madrelingua; gli approfondimenti lunghi restano in italiano e inglese.
 - **Web app per telefono** (installabile da Chrome su Android, funziona anche senza rete): stesse schede dell’estensione, salvo le funzioni legate alla scheda di chess.com.
 - **Gioca contro il computer** (scheda Allenati): cinque livelli da circa 600 a oltre 2500 Elo indicativi, colore a scelta, annulla mossa, abbandona, partita salvata e analisi a fine partita. Nessun suggerimento durante il gioco; il computer non muove se nella scheda attiva c’è una partita di chess.com non finita.

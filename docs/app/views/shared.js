@@ -7,6 +7,7 @@ import { parseLichessId } from '../lichess.js';
 import { mergeItems } from '../training.js';
 import { cleanItems } from '../sanitize.js';
 import { norm } from '../openings.js';
+import { safeSet } from '../store.js';
 
 export const S = { games: [], engine: null, run: 0, R: null, T: null };   // partita aperta (R), motore, elenco, sessione di allenamento (T)
 export const $ = (id) => document.getElementById(id);
@@ -69,7 +70,7 @@ export const levelChips = (attr, cur, allKey) => `<div class="gchips">${[[0, all
 export async function saveItems(fresh) {
   const old = cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']);
   const next = mergeItems(old, fresh);
-  await chrome.storage.local.set({ 'tr:items': next });
+  await safeSet({ 'tr:items': next });
   const removed = new Set([...old, ...fresh].map((x) => x.id)).size - next.length;
   return removed > 0 ? ` ${t('tr.full', { n: removed })}` : '';
 }
