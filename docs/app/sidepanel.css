@@ -895,3 +895,10 @@ body:has(:is(#tab-train:not([hidden]) #train-play:not([hidden]),#tab-openings:no
 #train-play>#t-quit{display:block;margin:0 0 6px}
 .stage,.ministage{border-radius:14px}
 #tab-openings :is(#op-back,#gm-back,#mt-back,#eg-back,#tc-back,#sg-back){border-radius:0 0 12px 12px;padding-left:6px}
+/* iPhone: con la barra di Safari lo spazio visibile è meno di «vh»; «svh» misura quello sempre visibile */
+@supports (height:1svh){
+.stage>.mini.big{width:min(100%,max(200px,46svh))}
+#gm-out .stage>.mini.big{width:min(100%,max(200px,calc(46svh - 40px)))}
+.ministage>.mini{width:min(100%,max(180px,38svh))}
+#train-play #tboardbox{width:min(100%,max(240px,calc(100svh - 340px)))}
+}
