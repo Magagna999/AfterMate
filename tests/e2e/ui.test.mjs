@@ -482,7 +482,7 @@ for (const lang of ['it', 'en', 'es', 'de', 'fr', 'pt']) test(`nessuno scorrimen
   await wide('partita'); await page.click('.srcsw [data-src=lichess]'); await wide('lichess');
   for (const tab of ['scout', 'progress', 'train', 'openings']) { await page.click(`[data-tab=${tab}]`); await page.waitForTimeout(300); await wide(tab); }
   await page.click('.opfam[data-fam="Italian Game"]'); await wide('guida apertura');
-  await page.click('[data-tab=openings]'); await page.click('#op-back').catch(() => {});
+  await page.click('#op-back');
   const raw = async (where) => assert.deepEqual(await page.evaluate(() => (document.body.innerText.match(/\b(?:op|gm|mt|eg|tc|st|tr|rv|pt|pp|pc|pr|rep|wn|ob|src|bd)\.[A-Za-z][A-Za-z0-9]*\b/g) || [])), [], `${lang}: chiave non tradotta in ${where}`);
   await page.click('[data-fam="Sicilian Defense"]'); await page.waitForSelector('details.opgrp'); await wide('famiglia raggruppata'); await raw('famiglia');
   await page.click('#op-back');
@@ -579,11 +579,11 @@ test('puzzle di un’apertura: diventano esercizi di Allenati con la spiegazione
   await page.click('[data-puz]'); await page.waitForFunction(() => /puzzle aggiunti/.test(document.querySelector('[data-puz]').textContent));
   const items = (await getStore(page, 'tr:items')).filter((x) => x.puzzle);
   assert.ok(items.length >= 5 && items.some((x) => x.puzzle === 'tactic'));
-  await page.click('[data-tab=train]'); await page.click('#t-start');
+  await page.click('#op-back'); await page.click('[data-tab=train]'); await page.click('#t-start');
   await page.waitForSelector('#tboard [data-sq]'); await page.click('#t-show');
   assert.ok((await page.textContent('#tfeed')).length > 60);                                  // soluzione + spiegazione della lezione
   assert.equal(await page.locator('#tfeed .tnote').count(), 1);
-  await page.click('[data-tab=openings]'); await page.click('#op-back');                       // senza username: avviso, nessun errore
+  await page.click('#t-quit'); await page.click('[data-tab=openings]');                        // senza username: avviso, nessun errore
   assert.deepEqual(errors, []);
 }));
 
@@ -732,7 +732,7 @@ test('studio: ricerca negli elenchi; l’esercizio aggiunto si vede in Allenati 
   await page.click('[data-study=tactics]'); await page.click('#tc-out [data-tac]'); await page.click('#tc-train');
   await page.waitForFunction(() => /2000/.test(document.querySelector('#tc-msg').textContent));
   assert.equal((await getStore(page, 'tr:items')).length, 2000);
-  await page.click('[data-tab=train]');
+  await page.click('#tc-back'); await page.click('[data-tab=train]');
   await page.waitForSelector('#t-start');
   assert.deepEqual(errors, []);
 }));
@@ -801,7 +801,7 @@ test('mediogioco: diagrammi anche senza re, case evidenziate, esercizio in Allen
   await page.fill('#sg-out .studyq', 'sfondamento'); await page.locator('#sg-out .gcard:visible').first().click();
   await page.click('#sg-show'); await page.click('#sg-train');
   await page.waitForFunction(() => document.querySelector('#sg-msg').textContent.length > 0);
-  await page.click('[data-tab=train]'); await page.waitForSelector('#t-start');
+  await page.click('#sg-back'); await page.click('[data-tab=train]'); await page.waitForSelector('#t-start');
   await page.click('#t-start'); assert.match(await page.textContent('#tctx'), /Mediogioco/);
   assert.deepEqual(errors, []);
 }));

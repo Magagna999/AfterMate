@@ -28,8 +28,8 @@ function detailHtml(m) {
   return `<button type="button" class="link" id="mt-back">${icon('prev', 14)}<span>${t('mt.back')}</span></button>
     <h3 class="oph">${esc(m.name)}</h3>
     <div class="gchips"><span class="gchip">${esc(t(LV[m.level - 1]))}</span></div>
-    <div class="card"><p>${esc(txt(m))}</p></div>
-    ${tabs}${boardHtml(b.fen, b.hl)}${sol}${train}
+    ${tabs}<div class="stage">${boardHtml(b.fen, b.hl)}</div>${sol}
+    <div class="card"><p>${esc(txt(m))}</p></div>${train}
     <p class="ev small">${t('mt.src')} <a href="${esc(m.source)}" target="_blank" rel="noopener noreferrer">Wikipedia</a> (CC BY-SA 4.0).</p>`;
 }
 function render() { $('mt-out').innerHTML = cur ? detailHtml(cur) : listHtml(); applySearch('mt-out'); }

@@ -23,8 +23,8 @@ function detailHtml(e) {
   return `<button type="button" class="link" id="eg-back">${icon('prev', 14)}<span>${t('eg.back')}</span></button>
     <h3 class="oph">${esc(title(e))}</h3>
     <div class="gchips"><span class="gchip">${esc(t(LV[e.level - 1]))}</span><span class="gchip">${esc(turn)}</span><span class="gchip">${esc(v)}</span></div>
-    <div class="card"><p>${esc(txt(e))}</p></div>
-    ${boardHtml(e.fen, hl)}${e.puzzle ? `<p class="ev">${t('eg.find')}</p>` : ''}${sol}${train}
+    <div class="stage">${boardHtml(e.fen, hl)}</div>${e.puzzle ? `<p class="ev">${t('eg.find')}</p>` : ''}${sol}
+    <div class="card"><p>${esc(txt(e))}</p></div>${train}
     <p class="ev small">${t('mt.src')} <a href="${esc(e.source)}" target="_blank" rel="noopener noreferrer">Wikipedia</a> (CC BY-SA 4.0).</p>`;
 }
 function render() { $('eg-out').innerHTML = cur ? detailHtml(cur) : listHtml(); applySearch('eg-out'); }

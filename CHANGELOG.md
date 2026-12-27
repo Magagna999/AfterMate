@@ -10,6 +10,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - **Partita a tutto schermo:** contro il computer spariscono intestazione e schede, e la scacchiera si adatta: scacchiera e comandi stanno in una schermata senza scorrere. Nella scelta dell’avversario il tasto «Inizia la partita» resta sempre in vista.
 - **Revisione più ordinata:** con una partita aperta restano solo i suoi comandi; gli errori principali vengono prima della notazione e toccandone uno si torna alla scacchiera.
 - **La web app riprende da dove eri:** scheda, partita in revisione, elenco delle partite e avversario studiato.
+- **Lezioni e allenamenti a fuoco:** con una lezione o un esercizio aperto restano scacchiera, spiegazione e comandi; la scacchiera resta ferma mentre scorri il testo.
 - **Condividi:** a fine analisi il riepilogo si invia alle app del telefono.
 - **Avviso di nuova versione** nella web app, con il pulsante «Ricarica».
 - **Memoria piena**: il pannello libera le copie temporanee (partite scaricate e analisi fatte) e, se non basta, avvisa invece di perdere la modifica in silenzio.
