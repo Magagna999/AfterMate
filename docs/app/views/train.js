@@ -50,7 +50,7 @@ export async function trainHome(msg = '') {
   out.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind; trainHome().then(() => out.querySelector('#t-kinds .on')?.focus()); }));
   const box = document.createElement('div'); out.append(box); manage(box, all, trainHome);
 }
-function trainStart(list, items) { $('play-open').hidden = true; S.T = { list, i: 0, ok: 0, items }; $('train-home').innerHTML = ''; $('train-play').hidden = false; trainShow(); }
+function trainStart(list, items) { $('play-open').hidden = true; S.T = { list, i: 0, ok: 0, items }; $('train-home').innerHTML = ''; $('train-play').hidden = false; trainShow(); window.scrollTo(0, 0); }
 $('t-quit').addEventListener('click', () => { S.T = null; trainHome(); });
 const tFlip = () => !S.T.list[S.T.i].white;
 function trainShow() {

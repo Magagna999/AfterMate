@@ -22,7 +22,7 @@ function rowView(r, open, label = r.short || r.name) {
   const save = (white) => `<button type="button" class="link repsave" data-rep-save data-white="${white ? 1 : 0}" data-rl="${esc(line)}" data-name="${esc(r.name)}" data-eco="${esc(r.eco || '')}" aria-pressed="${hasLine(rep, white, line)}"><span>${t(white ? 'rep.w' : 'rep.b')}</span></button>`;
   const btn = (white) => `<button type="button" class="link learn" data-learn="${esc(line)}" data-white="${white ? 1 : 0}" data-opp="${esc(r.name)}" data-book="1">${icon('target', 14)}<span>${t(white ? 'op.learnW' : 'op.learnB')}</span></button>`;
   return `<details class="lineprev"${open ? ' open' : ''} data-line="${esc(line)}" data-flip="0" data-row="${esc(r.name)}"><summary><span class="opn">${esc(label)}</span><span class="ev">${esc(r.eco)}</span></summary>
-    <div class="mini"></div><code class="opmoves">${esc(moves(r.sans))}</code><div class="learnrow">${btn(true)}${btn(false)}</div>
+    <div class="ministage"><div class="mini"></div></div><code class="opmoves">${esc(moves(r.sans))}</code><div class="learnrow">${btn(true)}${btn(false)}</div>
     <div class="learnrow reprow"><span class="ev">${t('rep.save')}</span>${save(true)}${save(false)}</div></details>`;
 }
 
@@ -40,7 +40,7 @@ function groupView(g, q) {
 // Repertorio personale: le linee salvate (per colore) con anteprima, rimozione e «Allena tutto».
 function repRow(x) {
   return `<details class="lineprev" data-line="${esc(x.line)}" data-flip="${x.white ? 0 : 1}"><summary><span class="opn">${esc(x.name)}</span><span class="ev">${esc(x.eco)}</span></summary>
-    <div class="mini"></div><code class="opmoves">${esc(moves(x.line.split(/\s+/)))}</code><div class="learnrow"><button type="button" class="link" data-rep-del="${esc(x.id)}">${t('rep.del')}</button></div></details>`;
+    <div class="ministage"><div class="mini"></div></div><code class="opmoves">${esc(moves(x.line.split(/\s+/)))}</code><div class="learnrow"><button type="button" class="link" data-rep-del="${esc(x.id)}">${t('rep.del')}</button></div></details>`;
 }
 function repCard() {
   if (!rep.length) return `<p class="ev small">${t('rep.hint')}</p>`;
@@ -84,7 +84,7 @@ function lessonHtml(name, g) {
   // it/en dal dato; es/de/fr dalla traduzione (stesso ordine), con ripiego sull'inglese
   const tx = (x, i, kind, field) => (std ? (field === 'n' ? x.name[lg] : x[lg]) : pick(field === 'n' ? x.name : x, T[kind]?.[i]?.[field], lg));
   const stx = (s, i) => (std ? s[lg] : pick(s, T.s?.[i], lg));
-  const item = (line, fl, title, chip, body) => `<details class="lineprev lesson" data-line="${esc(line)}" data-flip="${fl ? 1 : 0}"><summary><span class="opn">${esc(title)}</span>${chip ? `<span class="ev">${esc(chip)}</span>` : ''}</summary><div class="mini"></div><p class="lsnote">${esc(body)}</p></details>`;
+  const item = (line, fl, title, chip, body) => `<details class="lineprev lesson" data-line="${esc(line)}" data-flip="${fl ? 1 : 0}"><summary><span class="opn">${esc(title)}</span>${chip ? `<span class="ev">${esc(chip)}</span>` : ''}</summary><div class="ministage"><div class="mini"></div></div><p class="lsnote">${esc(body)}</p></details>`;
   const label = (ply) => `${Math.ceil(ply / 2)}${ply % 2 ? '.' : '...'}${sans[ply - 1]}`;
   const sec = (k, list) => (list.length ? `<h5 class="lsh">${t(k)}</h5>${list.join('')}` : '');
   return sec('op.lsMoves', l.steps.map((s, i) => item(sans.slice(0, s.ply).join(' '), flip, label(s.ply), '', stx(s, i))))
@@ -98,9 +98,9 @@ function deepHtml(name) {
   const plans = (x) => [['h', 'op.history'], ['w', 'op.planW'], ['b', 'op.planB'], ['x', 'op.gWatch']].map(([k, label]) => (x[k] ? `<p class="lsnote"><b>${t(label)}.</b> ${esc(x[k][lg])}</p>` : '')).join('');
   // Il perché di ogni mossa (data/deepnotes.js), richiudibile.
   const why = (x) => { const m = x.line.split(' '); return `<details class="whys"><summary>${t('op.whys')}</summary><ul>${m.map((san, i) => { const n = whys[name]?.[m.slice(0, i + 1).join(' ')]; return n ? `<li><b>${Math.floor(i / 2) + 1}${i % 2 ? '...' : '.'}${esc(san)}</b> ${esc(n[lg === 'it' ? 0 : 1])}</li>` : ''; }).join('')}</ul></details>`; };
-  const item = (x) => `<details class="lineprev lesson" data-line="${esc(x.line)}" data-flip="${x.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(x.name[lg])}</span></summary><div class="mini"></div><p class="lsnote">${esc(x[lg])}</p>${plans(x)}${why(x)}</details>`;
+  const item = (x) => `<details class="lineprev lesson" data-line="${esc(x.line)}" data-flip="${x.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(x.name[lg])}</span></summary><div class="ministage"><div class="mini"></div></div><p class="lsnote">${esc(x[lg])}</p>${plans(x)}${why(x)}</details>`;
   // Partite modello: stessa anteprima delle varianti, con commenti solo nei momenti chiave.
-  const model = (g) => { const m = g.line.split(' '); return `<details class="lineprev lesson model" data-line="${esc(g.line)}" data-flip="${g.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(g.name[lg])}</span></summary><div class="mini"></div><p class="lsnote">${esc(g[lg])}</p><ul class="moments">${Object.entries(g.notes).map(([p, n]) => `<li><button type="button" class="link" data-ply="${p}" aria-pressed="false">${Math.ceil(p / 2)}${p % 2 ? '.' : '...'}${esc(m[p - 1])}</button> ${esc(noteText(n[lg === 'it' ? 0 : 1], +p))}</li>`).join('')}</ul><p class="ev small">${t('gm.src')} <a href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">Wikipedia</a> (CC BY-SA 4.0).</p></details>`; };
+  const model = (g) => { const m = g.line.split(' '); return `<details class="lineprev lesson model" data-line="${esc(g.line)}" data-flip="${g.side === 'b' ? 1 : 0}"><summary><span class="opn">${esc(g.name[lg])}</span></summary><div class="ministage"><div class="mini"></div></div><p class="lsnote">${esc(g[lg])}</p><ul class="moments">${Object.entries(g.notes).map(([p, n]) => `<li><button type="button" class="link" data-ply="${p}" aria-pressed="false">${Math.ceil(p / 2)}${p % 2 ? '.' : '...'}${esc(m[p - 1])}</button> ${esc(noteText(n[lg === 'it' ? 0 : 1], +p))}</li>`).join('')}</ul><p class="ev small">${t('gm.src')} <a href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">Wikipedia</a> (CC BY-SA 4.0).</p></details>`; };
   return `<div class="card"><h4>${icon('book', 14)}${t('op.deepTitle')}</h4>
     <details class="whys story"><summary>${t('op.story')}</summary>${d.history.map((h) => `<p class="lsnote">${esc(h[lg])}</p>`).join('')}<p class="ev small">${t('op.storySrc')} ${d.sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Wikipedia</a>`).join(', ')} (CC BY-SA 4.0).</p></details>
     ${d.sections.map((s) => `<h5 class="lsh">${esc(s.name[lg])}</h5>${s.items.map(item).join('')}`).join('')}

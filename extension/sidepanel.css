@@ -880,3 +880,18 @@ body:has(#tab-game:not([hidden]) #review:not([hidden])) .app-header .account{dis
 #tab-scout .searchbar{margin-bottom:12px}
 #study-sw{display:grid;grid-template-columns:repeat(3,1fr)}
 #tab-game .toolbar>#btn-refresh{flex:1}
+
+/* Lezioni e allenamenti: con una lezione o un esercizio aperto restano solo scacchiera, spiegazione e comandi */
+body:has(:is(#tab-train:not([hidden]) #train-play:not([hidden]),#tab-openings:not([hidden]) :is(#study-openings,#study-games,#study-mates,#study-endings,#study-tactics,#study-strategy):not([hidden]) :is(#op-back,#gm-back,#mt-back,#eg-back,#tc-back,#sg-back))) :is(.app-header,.tabbar,#study-sw,#tab-openings .soon,#study-openings>.searchbar),body:has(:is(#tab-train:not([hidden]) #train-play:not([hidden]),#tab-openings:not([hidden]) :is(#study-openings,#study-games,#study-mates,#study-endings,#study-tactics,#study-strategy):not([hidden]) :is(#op-back,#gm-back,#mt-back,#eg-back,#tc-back,#sg-back)))::after{display:none}
+body:has(:is(#tab-train:not([hidden]) #train-play:not([hidden]),#tab-openings:not([hidden]) :is(#study-openings,#study-games,#study-mates,#study-endings,#study-tactics,#study-strategy):not([hidden]) :is(#op-back,#gm-back,#mt-back,#eg-back,#tc-back,#sg-back))) main{padding:8px 10px 20px}
+#tab-openings :is(#op-back,#gm-back,#mt-back,#eg-back,#tc-back,#sg-back){position:sticky;top:0;z-index:16;display:flex;width:100%;height:34px;margin:0;background:var(--bg)}
+.stage{position:sticky;top:34px;z-index:15;background:var(--bg);padding:6px 0;margin:0 -2px}
+.stage>.mini.big{width:min(100%,max(200px,46vh));margin-top:0}
+.stage>.controls{margin-top:6px}
+#gm-out .stage>.mini.big{width:min(100%,max(200px,calc(46vh - 40px)))}
+.ministage{position:sticky;top:34px;z-index:5;background:var(--bg);border-radius:10px;padding:6px 0;margin-top:6px}
+.ministage>.mini{width:min(100%,max(180px,38vh));margin-top:0;margin-bottom:0}
+#train-play #tboardbox{width:min(100%,max(240px,calc(100vh - 340px)))}
+#train-play>#t-quit{display:block;margin:0 0 6px}
+.stage,.ministage{border-radius:14px}
+#tab-openings :is(#op-back,#gm-back,#mt-back,#eg-back,#tc-back,#sg-back){border-radius:0 0 12px 12px;padding-left:6px}

@@ -23,7 +23,7 @@ function detailHtml(x) {
   return `<button type="button" class="link" id="tc-back">${icon('prev', 14)}<span>${t('mt.back')}</span></button>
     <h3 class="oph">${esc(shown ? nm(x) : t('tc.' + x.motif))}</h3>
     <div class="gchips"><span class="gchip">${esc(t(LV[x.level - 1]))}</span><span class="gchip">${esc(t(x.fen.split(' ')[1] === 'w' ? 'eg.turnW' : 'eg.turnB'))}</span></div>
-    ${boardHtml(x.fen, hl)}<p class="ev">${t('eg.find')}</p>${sol}
+    <div class="stage">${boardHtml(x.fen, hl)}</div><p class="ev">${t('eg.find')}</p>${sol}
     <button type="button" class="btn block" id="tc-train"><span>${t('tc.train')}</span></button><p class="ev small" id="tc-msg" role="status"></p>
     <p class="ev small">${t('mt.src')} <a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${lichess ? 'Lichess' : 'Wikipedia'}</a> (${lichess ? 'CC0' : 'CC BY-SA 4.0'}).</p>`;
 }

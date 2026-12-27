@@ -174,3 +174,29 @@ test('scelta dell’avversario: «Inizia la partita» è sempre in vista sopra l
   }
   assert.deepEqual(errors, []);
 }));
+
+test('lezioni e allenamenti: con una voce aperta restano scacchiera e spiegazione, la scacchiera non scorre via', T, () => withPanel(async ({ page, errors, reload }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await reload();
+  const chrome_ = async () => [await page.locator('.tabbar').isVisible(), await page.locator('.app-header').isVisible()];
+  await page.click('.tab[data-tab=openings]');
+  for (const [study, card, back] of [['endings', '[data-end]', '#eg-back'], ['mates', '[data-mate]', '#mt-back'], ['tactics', '[data-tac]', '#tc-back'], ['strategy', '[data-str]', '#sg-back'], ['games', '[data-game]', '#gm-back']]) {
+    await page.click(`#study-sw [data-study=${study}]`);
+    await page.click(`#study-${study} ${card} >> nth=0`);
+    await page.waitForSelector(back);
+    assert.deepEqual(await chrome_(), [false, false], study);
+    await page.evaluate(() => window.scrollTo(0, 99999)); await page.waitForTimeout(200);
+    const where = await page.evaluate((id) => { const b = document.querySelector(`#study-${id} .stage .mini`).getBoundingClientRect(), o = document.querySelector(`#study-${id} .stage`).parentElement.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, h: innerHeight, end: o.bottom }; }, study);
+    assert.ok(where.bottom <= where.h && (where.top >= 30 || where.end < where.h), `${study}: ${JSON.stringify(where)}`);
+    await page.click(back);
+    assert.deepEqual(await chrome_(), [true, true], study + ' dopo «indietro»');
+  }
+  await page.click('#study-sw [data-study=openings]');
+  await page.click('#op-out [data-fam="Italian Game"]');
+  assert.deepEqual(await chrome_(), [false, false], 'apertura');
+  await page.locator('#op-out details.lesson summary').first().click();
+  assert.equal(await page.locator('#op-out details.lesson[open] .ministage .mini').first().isVisible(), true);
+  await page.click('#op-back');
+  assert.deepEqual(await chrome_(), [true, true]);
+  assert.deepEqual(errors, []);
+}));

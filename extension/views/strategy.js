@@ -22,9 +22,9 @@ function detailHtml(x) {
   return `<button type="button" class="link" id="sg-back">${icon('prev', 14)}<span>${t('sg.back')}</span></button>
     <h3 class="oph">${esc(nm(x))}</h3>
     <div class="gchips"><span class="gchip">${esc(t(LV[x.level - 1]))}</span>${x.puzzle ? `<span class="gchip">${esc(turn(x))}</span>` : ''}</div>
-    <div class="card"><p>${esc(tx(x))}</p></div>
-    ${boardHtml(x.fen, mv || x.squares)}<p class="ev small">${t(mv ? 'sg.move' : 'sg.marked')}</p>
-    ${x.puzzle ? `<p class="ev">${t('eg.find')}</p>` : ''}${sol}${train}
+    <div class="stage">${boardHtml(x.fen, mv || x.squares)}</div><p class="ev small">${t(mv ? 'sg.move' : 'sg.marked')}</p>
+    ${x.puzzle ? `<p class="ev">${t('eg.find')}</p>` : ''}${sol}
+    <div class="card"><p>${esc(tx(x))}</p></div>${train}
     <p class="ev small">${t('mt.src')} <a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">Wikipedia</a> (CC BY-SA 4.0).</p>`;
 }
 function render() { $('sg-out').innerHTML = cur ? detailHtml(cur) : listHtml(); applySearch('sg-out'); }

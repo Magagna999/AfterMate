@@ -35,11 +35,11 @@ function detailHtml(g) {
     <h3 class="oph">${esc(g.white)} – ${esc(g.black)}</h3>
     <div class="gchips"><span class="gchip">${esc(resTxt(g.result))}</span><span class="gchip">${esc(t(LV[g.level - 1]))}</span><span class="gchip">${g.year || '?'}</span></div>
     <p class="ev">${esc(evt)}${g.eco ? ` · ${esc(g.eco)} ${esc(g.opening)}` : ''}</p>
-    <div class="card"><h4>${icon('bulb', 14)}${t('gm.why')}</h4><p>${esc(why)}</p></div>
-    ${boardNow('gm-board')}
+    <div class="stage">${boardNow('gm-board')}
     <div class="controls"><button type="button" class="icon-btn" data-go="first" aria-label="${esc(t('h.first'))}">${icon('first', 18)}</button><button type="button" class="icon-btn" data-go="prev" aria-label="${esc(t('h.prev'))}">${icon('prev', 18)}</button>
-      <span id="gm-lab">${ply ? esc(label(g, ply)) : '–'}</span><button type="button" class="icon-btn" data-go="next" aria-label="${esc(t('h.next'))}">${icon('next', 18)}</button><button type="button" class="icon-btn" data-go="last" aria-label="${esc(t('h.last'))}">${icon('last', 18)}</button></div>
+      <span id="gm-lab">${ply ? esc(label(g, ply)) : '–'}</span><button type="button" class="icon-btn" data-go="next" aria-label="${esc(t('h.next'))}">${icon('next', 18)}</button><button type="button" class="icon-btn" data-go="last" aria-label="${esc(t('h.last'))}">${icon('last', 18)}</button></div></div>
     <p class="ev gmev" id="gm-ev">${esc(t('gm.eval'))}: <b>${fmt(e)}</b></p>
+    <div class="card"><h4>${icon('bulb', 14)}${t('gm.why')}</h4><p>${esc(why)}</p></div>
     <div class="card gmgraph">${sparkArea(ev.map((x) => Math.max(-5, Math.min(5, x))), { id: 'gmg' })}</div>
     ${moments ? `<h5 class="lsh">${t('gm.moments')}</h5><div class="gmoms">${moments}</div>` : ''}
     ${trainBtn}
