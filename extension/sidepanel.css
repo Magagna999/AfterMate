@@ -850,3 +850,17 @@ img[src*="pieces/stone/b"]{filter:drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .5p
 .foe .prize{color:var(--text)}
 #play-foe{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
 #themes{max-width:165px}
+
+/* Partita contro il computer in corso: spariscono intestazione e schede, restano scacchiera e comandi (senza scorrere) */
+body:has(#tab-train:not([hidden]) #play:not([hidden]) #play-game:not([hidden])){overscroll-behavior:none}
+body:has(#tab-train:not([hidden]) #play:not([hidden]) #play-game:not([hidden])) :is(.app-header,.tabbar),body:has(#tab-train:not([hidden]) #play:not([hidden]) #play-game:not([hidden]))::after{display:none}
+body:has(#tab-train:not([hidden]) #play:not([hidden]) #play-game:not([hidden])) main{padding:8px 10px 8px}
+#play-game #pboardbox{width:100%}
+#play-game .boardcard{padding:8px;margin:6px 0}
+#play-game #play-foe{margin:2px 0 4px}
+#play-game #play-moves{white-space:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px 0 0}
+#play-game>.row{flex-wrap:nowrap;gap:6px;margin:6px 0 0}
+#play-game>.row>.btn{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px}
+#play-game>.btn.block{margin:6px 0 0}
+#play-prize{margin:6px 0 0;padding:8px 10px}
+#play-prize p{margin:0 0 6px}

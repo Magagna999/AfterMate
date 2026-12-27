@@ -123,8 +123,36 @@ test('avversari: i premi sono bloccati finché non vinci; lo scacco matto li sbl
   assert.equal(await getStore(page, 'beaten'), 1);
   await page.click('#play-use');
   await page.waitForFunction(() => document.documentElement.dataset.board === 'meadow' && document.documentElement.dataset.pieces === 'funny');
+  await page.click('#play-back');   // in partita l'intestazione è nascosta: si esce e si va in Impostazioni
   await page.click('#btn-settings');
   assert.equal(await page.locator('#themes button[data-b=meadow]').isDisabled(), false);
   assert.equal(await page.locator('#themes button[data-b=screen]').isDisabled(), true);
+  assert.deepEqual(errors, []);
+}));
+
+test('in partita contro il computer la pagina non scorre: scacchiera e comandi stanno in una schermata', T, () => withPanel(async ({ page, errors, reload }) => {
+  const fits = () => page.evaluate(() => {
+    const low = Math.max(...[...document.querySelectorAll('#play-game button')].filter((b) => b.getClientRects().length).map((b) => b.getBoundingClientRect().bottom));
+    return { scroll: document.documentElement.scrollHeight - innerHeight, wide: document.documentElement.scrollWidth - innerWidth, low: low - innerHeight, board: document.querySelector('#pboard').getBoundingClientRect().width };
+  });
+  const check = async (what) => { const f = await fits(); assert.ok(f.scroll <= 0 && f.wide <= 0 && f.low <= 0 && f.board >= 220, `${what}: ${JSON.stringify(f)}`); };
+  for (const [width, height] of [[360, 640], [412, 780], [440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await reload();
+    await page.click('.tab[data-tab=train]'); await page.click('#play-open');
+    if (await page.locator('#play-start').isVisible()) await page.click('#play-start');
+    await page.waitForSelector('#pboard img'); await page.waitForTimeout(700);
+    assert.equal(await page.locator('.tabbar').isVisible(), false);
+    await check(`${width}x${height} in partita`);
+  }
+  // matto appena dato: anche il premio e «Analizza» stanno nella schermata
+  await page.setViewportSize({ width: 412, height: 780 });
+  await setStore(page, { 'play:game': { sans: 'e4 e5 Bc4 Nc6 Qh5 Nf6'.split(' '), color: 'w', level: 1, resigned: null, ranked: true } }); await reload();
+  await page.click('.tab[data-tab=train]'); await page.click('#play-open');
+  await page.click('#pboard [data-sq=h5]'); await page.click('#pboard [data-sq=f7]');
+  await page.waitForSelector('#play-prize:not([hidden])'); await page.waitForTimeout(700);
+  await check('partita vinta');
+  await page.click('#play-back');
+  assert.equal(await page.locator('.tabbar').isVisible(), true);
   assert.deepEqual(errors, []);
 }));

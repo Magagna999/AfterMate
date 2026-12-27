@@ -95,7 +95,20 @@ function draw() {
   $('play-undo').disabled = G.sans.length < (G.color === 'w' ? 1 : 2) || !!G.resigned;
   $('play-resign').hidden = !!o;
   $('play-analyze').hidden = !o || !G.sans.length;
+  $('play-moves').scrollLeft = $('play-moves').scrollWidth;
+  fit();
 }
+
+// In partita tutto sta in una schermata: la scacchiera prende lo spazio che resta, così la pagina non scorre.
+function fit() {
+  const box = $('pboardbox');
+  box.style.width = '';
+  if (!box.getClientRects().length) return;   // partita non a schermo
+  window.scrollTo(0, 0);
+  const rest = $('play').getBoundingClientRect().bottom - box.offsetHeight + parseFloat(getComputedStyle($('play').closest('main')).paddingBottom);
+  box.style.width = `${Math.floor(Math.max(220, Math.min(box.offsetWidth, window.innerHeight - rest)))}px`;
+}
+window.addEventListener('resize', fit);
 
 function click(sq) {
   if (busy || over() || !myTurn()) return;
@@ -215,7 +228,7 @@ $('play-use').addEventListener('click', async () => {
   const pieces = prize.pieces || all.findLast((p) => p.pieces)?.pieces;
   await safeSet({ board: prize.board, ...(pieces ? { pieces } : {}) });
   await refreshLooks();
-  G.won = null; save(); drawFoe();
+  G.won = null; save(); drawFoe(); fit();
 });
 $('play-retry').addEventListener('click', reply);
 $('play-promo').addEventListener('click', (e) => {
