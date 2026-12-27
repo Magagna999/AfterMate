@@ -6,6 +6,7 @@ Il progetto è distribuito con licenza **GPL-3.0-or-later** (vedi `LICENSE`), co
 | --- | --- | --- |
 | Stockfish (motore) – build WebAssembly di *stockfish.js* (Nathan Rugg / Stockfish developers) | `extension/engine/` | GPL-3.0 |
 | chess.js 1.4.0 (Jeff Hlywa) | `extension/lib/` | BSD-2-Clause |
+| Pezzi «di pietra», disegni dell’autore del progetto | `extension/pieces/stone/` | GPL-3.0 (con il progetto) |
 | Pezzi "cburnett" (Colin M. L. Burnett), via *chessground* | `extension/pieces/` | GPL-2.0+ / GPL-3.0 |
 | Space Grotesk (The Space Grotesk Project Authors), font dei titoli | `extension/fonts/` | SIL OFL 1.1 |
 

@@ -69,3 +69,19 @@ test('memoria piena: compare l’avviso nel pannello', T, () => withPanel(async 
   assert.equal(await page.isVisible('#app-alert-btn'), false);
   assert.deepEqual(errors, []);
 }));
+
+test('pezzi di pietra: si scelgono in Impostazioni, cambiano le scacchiere già disegnate e restano', T, () => withPanel(async ({ page, errors, reload }) => {
+  await page.click('.tab[data-tab=train]'); await page.click('#play-open'); await page.click('#play-start');
+  const src = () => page.getAttribute('#pboard [data-sq=e1] img', 'src');
+  assert.equal(await src(), 'pieces/wk.svg');
+  await page.click('#btn-settings'); await page.selectOption('#pieces', 'stone');
+  assert.equal(await src(), 'pieces/stone/wk.webp');
+  await reload();
+  assert.equal(await page.inputValue('#pieces'), 'stone');
+  await page.click('.tab[data-tab=train]'); await page.click('#play-open');
+  await page.waitForSelector('#pboard img');
+  // tutte le immagini dei pezzi si caricano davvero
+  await page.waitForFunction(() => [...document.querySelectorAll('#pboard img')].every((i) => i.complete && i.naturalWidth > 0));
+  assert.equal(await getStore(page, 'pieces'), 'stone');
+  assert.deepEqual(errors, []);
+}));

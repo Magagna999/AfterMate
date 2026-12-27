@@ -228,7 +228,7 @@ export const DE = {
   'pr.lineAcc': '{n} Partien · {a}% Gen. · {p} Punkte',
   'pr.openH': 'Eröffnungen zum Verbessern',
   'pr.openNone': 'Es braucht mindestens 3 Partien mit derselben Eröffnung.',
-  'st.title': 'Einstellungen', 'st.lang': 'Sprache', 'st.board': 'Brett',
+  'st.title': 'Einstellungen', 'st.lang': 'Sprache', 'st.board': 'Brett', 'st.pieces': 'Figuren', 'st.pzClassic': 'Klassisch', 'st.pzStone': 'Stein',
   'pr.export': 'Daten exportieren', 'pr.import': 'Daten importieren', 'pr.importOk': '{r} Partien und {i} Übungen importiert.', 'pr.importBad': 'Ungültige Datei: kein AfterMate-Backup.',
   'pr.reset': 'Statistik zurücksetzen',
   'pr.resetAsk': 'Alle gespeicherten Statistiken löschen?',

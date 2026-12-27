@@ -228,7 +228,7 @@ export const PT = {
   'pr.lineAcc': '{n} partidas · {a}% prec. · {p} pts',
   'pr.openH': 'Aberturas a corrigir',
   'pr.openNone': 'São necessárias pelo menos 3 partidas com a mesma abertura.',
-  'st.title': 'Configurações', 'st.lang': 'Idioma', 'st.board': 'Tabuleiro',
+  'st.title': 'Configurações', 'st.lang': 'Idioma', 'st.board': 'Tabuleiro', 'st.pieces': 'Peças', 'st.pzClassic': 'Clássicas', 'st.pzStone': 'De pedra',
   'pr.export': 'Exportar dados', 'pr.import': 'Importar dados', 'pr.importOk': '{r} partidas e {i} exercícios importados.', 'pr.importBad': 'Arquivo inválido: não é um backup do AfterMate.',
   'pr.reset': 'Zerar estatísticas',
   'pr.resetAsk': 'Apagar todas as estatísticas salvas?',

@@ -1,6 +1,6 @@
 import { lichessGame } from '../lichess.js';
 import { lruPut } from '../lru.js';
-import { $, S, isWhite, errText, clickable, date, me, outcomeOf, pageInfo, resName, setStatus, useFull, localeTag } from './shared.js';
+import { $, S, isWhite, errText, clickable, date, me, outcomeOf, pageInfo, resName, setStatus, useFull, localeTag, pieceSrc } from './shared.js';
 import { TC_ICON, esc, icon } from '../ui.js';
 import { Chess } from '../lib/chess.js';
 import { Engine } from '../engine.js';
@@ -39,7 +39,7 @@ export function paintList() {
     const o = outcomeOf(mine.result);
     const li = document.createElement('li');
     li.style.animationDelay = i * 25 + 'ms';
-    li.innerHTML = `<span class="chip ${white ? 'w' : 'b'}"><img src="pieces/${white ? 'w' : 'b'}k.svg" width="22" height="22" alt="${t(white ? 'p.white' : 'p.black')}"></span>
+    li.innerHTML = `<span class="chip ${white ? 'w' : 'b'}"><img src="${pieceSrc({ color: white ? 'w' : 'b', type: 'k' })}" width="22" height="22" alt="${t(white ? 'p.white' : 'p.black')}"></span>
       <div class="mid"><b>${esc(opp.username)} ${opp.rating ? ` <span class="ev">(${opp.rating})</span>` : ''}</b><span>${icon(TC_ICON[g.time_class] || 'clock', 12)} ${esc(g.time_class)} · ${date(g.end_time)} · ${esc(resName(mine.result))}</span></div>
       <span class="res ${o}">${t('p.' + o)}</span>`;
     clickable(li, () => analyzeGame(g));
