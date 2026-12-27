@@ -60,14 +60,15 @@ export function clickable(el, fn) {
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e); } });
 }
 // Due serie di pezzi: quella classica (SVG) e quella «di pietra» (immagini). La scelta sta in <html data-pieces>.
-export const pieceSrc = (p) => (document.documentElement.dataset.pieces === 'stone' ? `pieces/stone/${p.color}${p.type}.webp` : `pieces/${p.color}${p.type}.svg`);
-/** Cambia serie e aggiorna anche le scacchiere già disegnate. */
+// Serie di pezzi oltre a quella classica (i file stanno in pieces/<serie>/).
+const PIECE_SETS = { stone: 'webp', modern: 'svg', royal: 'svg', pixel: 'svg', geo: 'svg', funny: 'svg' };
+export const pieceSrc = (p) => {
+  const set = document.documentElement.dataset.pieces;
+  return Object.hasOwn(PIECE_SETS, set) ? `pieces/${set}/${p.color}${p.type}.${PIECE_SETS[set]}` : `pieces/${p.color}${p.type}.svg`;
+};
 export function setPieces(kind) {
-  document.documentElement.dataset.pieces = kind === 'stone' ? 'stone' : 'classic';
-  document.querySelectorAll('img[src^="pieces/"]').forEach((/** @type {HTMLImageElement} */ im) => {
-    const m = im.getAttribute('src').match(/([wb])([kqrbnp])\.(?:svg|webp)$/);
-    if (m) im.setAttribute('src', pieceSrc({ color: m[1], type: m[2] }));
-  });
+  document.documentElement.dataset.pieces = Object.hasOwn(PIECE_SETS, kind) ? kind : 'classic';
+  document.querySelectorAll('img[src^="pieces/"]').forEach((im) => { const m = im.getAttribute('src').match(/([wb])([kqrbnp])\.(?:svg|webp)$/); if (m) im.setAttribute('src', pieceSrc({ color: m[1], type: m[2] })); });
 }
 // Dopo aver ridisegnato un elenco/dettaglio, rimette il focus (da tastiera) su un elemento utile: altrimenti sparisce insieme al contenuto sostituito.
 export const focusIn = (outId, sel) => { const el = document.getElementById(outId)?.querySelector(sel); if (el) el.focus({ preventScroll: true }); };

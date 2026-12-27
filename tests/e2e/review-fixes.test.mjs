@@ -85,3 +85,21 @@ test('pezzi di pietra: si scelgono in Impostazioni, cambiano le scacchiere già 
   assert.equal(await getStore(page, 'pieces'), 'stone');
   assert.deepEqual(errors, []);
 }));
+
+test('ogni serie di pezzi ha tutte le immagini e si carica', T, () => withPanel(async ({ page, errors }) => {
+  await page.click('.tab[data-tab=train]'); await page.click('#play-open'); await page.click('#play-start');
+  await page.click('#btn-settings');
+  const sets = await page.$$eval('#pieces option', (o) => o.map((x) => x.value));
+  assert.equal(sets.length, 7);
+  for (const set of sets) {
+    await page.selectOption('#pieces', set);
+    const bad = await page.evaluate(async () => {
+      const src = document.querySelector('#pboard [data-sq=e1] img').getAttribute('src');
+      const all = ['w', 'b'].flatMap((c) => [...'kqrbnp'].map((t) => src.replace(/wk(\.\w+)$/, `${c}${t}$1`)));
+      const res = await Promise.all(all.map((u) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(null); i.onerror = () => ok(u); i.src = u; })));
+      return res.filter(Boolean);
+    });
+    assert.deepEqual(bad, [], set);
+  }
+  assert.deepEqual(errors, []);
+}));

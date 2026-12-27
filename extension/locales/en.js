@@ -228,7 +228,7 @@ export const EN = {
   'pr.lineAcc': '{n} games · {a}% acc. · {p} pts',
   'pr.openH': 'Openings to fix',
   'pr.openNone': 'Needs at least 3 games with the same opening.',
-  'st.title': 'Settings', 'st.lang': 'Language', 'st.board': 'Board', 'st.pieces': 'Pieces', 'st.pzClassic': 'Classic', 'st.pzStone': 'Stone',
+  'st.title': 'Settings', 'st.lang': 'Language', 'st.board': 'Board', 'st.pieces': 'Pieces', 'st.pzClassic': 'Classic', 'st.pzStone': 'Stone', 'st.pzModern': 'Modern', 'st.pzRoyal': 'Royal', 'st.pzPixel': 'Pixel', 'st.pzGeo': 'Geometric', 'st.pzFunny': 'Funny',
   'pr.export': 'Export data', 'pr.import': 'Import data', 'pr.importOk': 'Imported {r} games and {i} exercises.', 'pr.importBad': 'Invalid file: not a AfterMate backup.',
   'pr.reset': 'Reset statistics',
   'pr.resetAsk': 'Delete all saved statistics?',
