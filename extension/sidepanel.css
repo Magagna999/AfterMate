@@ -879,7 +879,8 @@ body:has(#tab-game:not([hidden]) #review:not([hidden])) .app-header .account{dis
 .boardcard{scroll-margin-top:8px}
 #tab-scout .searchbar{margin-bottom:12px}
 #study-sw{display:grid;grid-template-columns:repeat(3,1fr)}
-#tab-game .toolbar>#btn-refresh{flex:1}
+#tab-game .toolbar{flex-wrap:wrap}
+#tab-game .toolbar>#btn-refresh{flex:1 0 auto}
 
 /* Lezioni e allenamenti: con una lezione o un esercizio aperto restano solo scacchiera, spiegazione e comandi */
 body:has(:is(#tab-train:not([hidden]) #train-play:not([hidden]),#tab-openings:not([hidden]) :is(#study-openings,#study-games,#study-mates,#study-endings,#study-tactics,#study-strategy):not([hidden]) :is(#op-back,#gm-back,#mt-back,#eg-back,#tc-back,#sg-back))) :is(.app-header,.tabbar,#study-sw,#tab-openings .soon,#study-openings>.searchbar),body:has(:is(#tab-train:not([hidden]) #train-play:not([hidden]),#tab-openings:not([hidden]) :is(#study-openings,#study-games,#study-mates,#study-endings,#study-tactics,#study-strategy):not([hidden]) :is(#op-back,#gm-back,#mt-back,#eg-back,#tc-back,#sg-back)))::after{display:none}

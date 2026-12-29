@@ -1,4 +1,4 @@
-// Schermate del gioco contro il computer (e delle altre viste che mostrano il suo riquadro) per la guida e per il sito.
+// Schermate per la guida all'uso (tutte) e per il sito (gioco contro il computer e fonti).
 //   node scripts/play-screenshots.mjs
 import { mkdirSync, copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -58,4 +58,53 @@ for (const lang of ['it', 'en']) {
     if (errors.length) throw new Error(errors.join('\n'));
   }, { lang });
 }
+// Le altre pagine della guida (in italiano): revisione, avversario, progressi, allenamento e lezioni.
+await withPanel(async ({ page, errors, reload }) => {
+  await page.setViewportSize({ width: 440, height: 800 });
+  const shot = async (n) => {
+    await page.waitForFunction(() => [...document.images].every((i) => !i.getClientRects().length || (i.complete && i.naturalWidth)));
+    await page.waitForTimeout(1300); await page.mouse.move(0, 0);
+    await page.screenshot({ path: path.join(GUIDE, n) });
+  };
+  const top = (sel, gap = 8) => page.evaluate(([s, g]) => { document.querySelector(s).scrollIntoView({ block: 'start' }); window.scrollBy(0, -g); }, [sel, gap]);
+  const up = () => page.evaluate(() => window.scrollTo(0, 0));
+  const tab = async (name) => { await reload(); await page.click(`.tab[data-tab=${name}]`); };
+  await shot('01-benvenuto.png');
+  await page.click('#ob-go');
+  await setStore(page, { me: 'Giulia', onboarded: true, seenVersion: await page.evaluate(() => chrome.runtime.getManifest().version) }); await reload();
+  await page.click('#btn-refresh'); await page.waitForSelector('#game-list li'); await page.click('#game-list li:nth-child(1)');
+  await page.waitForFunction(() => /\b([6-9]|1\d)\/\d+/.test(document.querySelector('#prog-label').textContent)); await up();
+  await page.screenshot({ path: path.join(GUIDE, '04-in-corso.png') });
+  await page.waitForFunction(() => document.querySelector('#progress').classList.contains('done'), null, { timeout: 150000 });
+  await page.waitForFunction(() => chrome.storage.local.get('tr:items').then((r) => (r['tr:items'] || []).length > 0), null, { timeout: 90000 });
+  await up(); await shot('05-revisione.png');
+  await page.locator('#moves .mv').nth(10).click();
+  await top('#acc'); await shot('06-scacchiera.png');
+  await top('#best', 60); await shot('07-mosse-migliori.png');
+  await page.evaluate(() => window.scrollTo(0, 99999)); await shot('08-errori.png');
+
+  await tab('scout'); await page.fill('#opp', 'Marco'); await page.click('#btn-scout'); await page.waitForSelector('.lineprev'); await up(); await shot('10-avversario.png');
+  await page.click('.lineprev summary >> nth=0'); await top('.lineprev', 190); await shot('11-piano.png');
+
+  const accs = [64, 61, 70, 66, 72, 69, 75, 71, 78, 74, 80], ops = ['Italian Game', 'Sicilian Defense', 'French Defense', 'Queens Gambit'];
+  const recs = accs.map((a, i) => ({ id: 'demo' + i, me: 'giulia', t: 1760000000 + i * 86400, white: i % 2 === 0, tc: i % 3 ? 'blitz' : 'rapid', opp: 'x', score: a > 68 ? 1 : i % 4 === 0 ? 0.5 : 0, result: 'win', acc: a, moves: 32, opening: ops[i % 4], eg: i % 3 === 2 ? null : { type: i % 2 ? 'rook' : 'pawn', ply: 60, loss: 2.5 + (i % 4), n: 12 },
+    ph: { opening: 1.2 + (i % 3) * 0.3, middle: 5.5 - i * 0.2, end: 3 + (i % 2) }, k: { blunder: i % 3 === 0 ? 1 : 0, mistake: 1 + (i % 2), inacc: 2, brill: i % 5 === 0 ? 1 : 0 } }));
+  await page.evaluate(async (r) => { const { 'st:records': old = [] } = await chrome.storage.local.get('st:records'); await chrome.storage.local.set({ 'st:records': [...old, ...r] }); }, recs);
+  await tab('progress'); await page.waitForSelector('#prog-out .card'); await up(); await shot('12-progressi.png');
+
+  await tab('train'); await page.click('#t-start'); await page.waitForSelector('#tboard img'); await up(); await shot('14-esercizio.png');
+  await page.click('#t-show'); await shot('15-soluzione.png');
+
+  const study = async (sw) => { await tab('openings'); await page.click(`[data-study=${sw}]`); };
+  await tab('openings'); await page.waitForSelector('.opfam'); await up(); await shot('16-aperture.png');
+  await page.click('.opfam[data-fam="Italian Game"]'); await page.waitForSelector('#op-out .tips'); await up(); await shot('17-guida-apertura.png');
+  await tab('openings'); await page.click('.opfam[data-fam="Sicilian Defense"]'); await page.waitForSelector('details.opgrp'); await page.fill('#op-fq', 'najdorf'); await page.waitForTimeout(400);
+  await page.evaluate(() => { document.querySelector('details.opgrp').open = true; }); await top('#op-fq', 44); await shot('19-varianti-gruppi.png');
+  await study('games'); await page.click('[data-game="evergreen"]'); await page.click('#gm-moves [data-ply="43"]'); await up(); await shot('20-partite.png');
+  await study('mates'); await page.click('[data-mate="smothered"]'); await page.click('[data-mode=find]'); await page.click('#mt-show'); await up(); await shot('21-matti.png');
+  await study('endings'); await page.click('[data-end="philidor-w"]'); await page.click('#eg-show'); await up(); await shot('22-finali.png');
+  await study('tactics'); await page.click('[data-tac="decoy-rf8"]'); await page.click('#tc-show'); await up(); await shot('23-tattica.png');
+  await study('strategy'); await page.locator('[data-str]', { hasText: 'Ivanchuk' }).click(); await up(); await shot('24-mediogioco.png');
+  if (errors.length) throw new Error(errors.join('\n'));
+}, { onboard: true });
 console.log('Schermate rigenerate.');

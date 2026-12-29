@@ -13,6 +13,7 @@ export function detectLang(stored, navLang) {
   return LANGS[l] ? l : 'en';
 }
 export function t(key, vars) {
+  if (vars && vars.n === 1 && IT[key + '.1'] !== undefined) key += '.1';   // singolare
   let s = LANGS[lang][key];
   if (s === undefined) s = IT[key];
   if (s === undefined) return key;

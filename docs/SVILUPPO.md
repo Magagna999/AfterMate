@@ -163,7 +163,7 @@ Non verificato: Lichess reale (partite e confronto) e traduzioni da parte di mad
 
 ## Fase 14 – Avvio guidato, sito e release
 - **Primo avvio** (`views/intro.js`): guida in 3 passi una sola volta (`onboarded` in `chrome.storage.local`), riquadro «Novità» a ogni nuova versione (`seenVersion`), link «Segnala un problema» (apre le Issues di GitHub in una scheda nuova, nessun permesso) e «Rivedi la guida». Con la guida aperta il resto della pagina è `inert`. I test e2e partono a primo avvio concluso (`withPanel({ onboard: true })` per provarlo).
-- **A ogni release**: aggiornare i testi `wn.*` (un test controlla che `wn.title` citi la versione del manifest), rigenerare gli screenshot (`scripts/store-screenshots.cjs`, per lingua con `LOC`), il PDF e `docs/img`. Le schermate del gioco contro il computer (guida e sito) si rifanno con `node scripts/play-screenshots.mjs`.
+- **A ogni release**: aggiornare i testi `wn.*` (un test controlla che `wn.title` citi la versione del manifest), rigenerare gli screenshot (`scripts/store-screenshots.cjs`, per lingua con `LOC`), il PDF e `docs/img`. Le schermate della guida e quelle del gioco contro il computer sul sito si rifanno con `node scripts/play-screenshots.mjs`.
 - **Sito** (`docs/index.html`, `docs/en.html`, GitHub Pages sulla cartella `/docs`): nessuna risorsa esterna (lo controlla `tests/site.test.mjs`).
 - **Release automatica** (`.github/workflows/release.yml`): un tag `vX.Y.Z` uguale alla versione del manifest crea il pacchetto e lo allega a una release su GitHub. Non provata su GitHub: verificare alla prima release.
 - **Schede dello store** nelle 5 lingue in `store/LISTING.md` (italiano) e `store/listing/` (traduzioni non riviste da madrelingua).
