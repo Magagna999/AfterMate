@@ -53,7 +53,7 @@ test('analisi completa: precisione, mosse migliori, PGN, immagine e statistiche'
   // statistiche ed esercizi registrati
   await page.waitForFunction(async () => ((await chrome.storage.local.get('st:records'))['st:records'] || []).length === 1);
   await page.click('[data-tab=progress]'); await page.waitForSelector('#prog-out .card');
-  assert.match(await page.innerText('#prog-out'), /1 partite? analizzat/i);
+  assert.match(await page.innerText('#prog-out'), /1 partita analizzata/i);
   assert.ok(((await getStore(page, 'tr:items')) || []).length >= 1, 'esercizi creati dagli errori');
   assert.deepEqual(errors, []);
 }));

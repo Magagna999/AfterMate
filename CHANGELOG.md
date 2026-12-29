@@ -12,6 +12,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - **La web app riprende da dove eri:** scheda, partita in revisione, elenco delle partite e avversario studiato.
 - **Lezioni e allenamenti a fuoco:** con una lezione o un esercizio aperto restano scacchiera, spiegazione e comandi; la scacchiera resta ferma mentre scorri il testo.
 - **Condividi:** a fine analisi il riepilogo si invia alle app del telefono.
+- **Ritocchi:** «Le mie partite» di nuovo su una riga; «1 partita analizzata» al singolare; immagini di guida, sito e store aggiornate all’aspetto attuale.
 - **Avviso di nuova versione** nella web app, con il pulsante «Ricarica».
 - **Memoria piena**: il pannello libera le copie temporanee (partite scaricate e analisi fatte) e, se non basta, avvisa invece di perdere la modifica in silenzio.
 - **Portoghese (Brasile)**: interfaccia, guide e lezioni di apertura, partite celebri, matti, finali, tattica, mediogioco, nome e descrizione nello store. Traduzione non rivista da madrelingua; gli approfondimenti lunghi restano in italiano e inglese.
