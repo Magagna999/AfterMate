@@ -178,7 +178,7 @@ function showSetup() {
 }
 
 async function open() {
-  for (const id of ['train-empty', 'train-home', 'train-play', 'play-open']) $(id).hidden = true;
+  for (const id of ['train-empty', 'train-home', 'train-play', 'play-open', 'co-open']) $(id).hidden = true;
   $('play').hidden = false;
   const store = await chrome.storage.local.get([KEY, 'beaten']), saved = store[KEY];
   beaten = beatenOf(store.beaten);
