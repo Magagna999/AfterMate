@@ -17,10 +17,10 @@ async function markPractice() {
 async function loadItems() { return cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']).filter((x) => isMine(x, me())); }
 let kind = '';   // filtro per tipo di esercizio ('' = tutti)
 export async function trainHome(msg = '') {
-  if (!$('play').hidden) return;   // si sta giocando contro il computer
-  $('play-open').hidden = false;
+  if (!$('play').hidden || !$('coords').hidden) return;   // si sta giocando contro il computer o con le coordinate
+  $('play-open').hidden = false; $('co-open').hidden = false;
   const every = await loadItems();
-  if (!$('play').hidden) return;
+  if (!$('play').hidden || !$('coords').hidden) return;
   if (kind && !every.some((x) => kindOf(x) === kind)) kind = '';
   const all = kind ? every.filter((x) => kindOf(x) === kind) : every, due = pickDue(all, me(), Date.now(), 1000), today5 = pickDaily(all, me(), Date.now(), DAILY_GOAL);
   $('train-empty').hidden = every.length > 0; $('train-play').hidden = true;
@@ -34,7 +34,7 @@ export async function trainHome(msg = '') {
   const chips = present.length > 1 ? `<div class="gchips" id="t-kinds">${['', ...present].map((k) => `<button type="button" class="gchip gf${kind === k ? ' on' : ''}" data-kind="${k}" aria-pressed="${kind === k}">${t(k ? 'tr.k.' + k : 'tr.k.all')} (${k ? every.filter((x) => kindOf(x) === k).length : every.length})</button>`).join('')}</div>` : '';
   const learned = all.filter((x) => x.box >= 3).length;
   const days = await loadDays(), st = streak(days), today = days[dayKey(Date.now())] || 0;
-  if (!$('play').hidden) return;   // la partita col computer è stata aperta mentre si leggeva l'archivio
+  if (!$('play').hidden || !$('coords').hidden) return;   // il gioco è stato aperto mentre si leggeva l'archivio
   const goal = `<div class="goal"><div class="goalhead"><b>${icon('flame', 16)} ${t(st === 0 ? 'tr.streak0' : st === 1 ? 'tr.streak1' : 'tr.streak', { n: st })}</b><span>${t('tr.today', { n: Math.min(today, DAILY_GOAL), g: DAILY_GOAL })}</span></div><div class="gbar"><i style="width:${Math.min(100, Math.round((today / DAILY_GOAL) * 100))}%"></i></div></div>`;
   out.innerHTML = (msg ? `<div class="callout">${icon('info', 18)}<p>${esc(msg)}</p></div>` : '') + goal + chips + `<div class="tstats"><div class="tile"><b>${due.length}</b><span>${t('tr.due')}</span></div><div class="tile"><b>${all.length}</b><span>${t('tr.total')}</span></div><div class="tile"><b>${learned}</b><span>${t('tr.mastered')}</span></div></div>`
     + (due.length ? `<button id="t-start" class="btn primary block"><span>${t('tr.start')}</span></button>` : `<div class="callout study"><img src="mascots/study-s.jpg" alt="" width="56" height="56"><p>${t('tr.none')}</p></div>`);
@@ -50,7 +50,7 @@ export async function trainHome(msg = '') {
   out.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind; trainHome().then(() => out.querySelector('#t-kinds .on')?.focus()); }));
   const box = document.createElement('div'); out.append(box); manage(box, all, trainHome);
 }
-function trainStart(list, items) { $('play-open').hidden = true; S.T = { list, i: 0, ok: 0, items }; $('train-home').innerHTML = ''; $('train-play').hidden = false; trainShow(); window.scrollTo(0, 0); }
+function trainStart(list, items) { $('play-open').hidden = true; $('co-open').hidden = true; S.T = { list, i: 0, ok: 0, items }; $('train-home').innerHTML = ''; $('train-play').hidden = false; trainShow(); window.scrollTo(0, 0); }
 $('t-quit').addEventListener('click', () => { S.T = null; trainHome(); });
 const tFlip = () => !S.T.list[S.T.i].white;
 function trainShow() {

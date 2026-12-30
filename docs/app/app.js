@@ -10,6 +10,7 @@ import { $, me, pageInfo } from './views/shared.js';
 import { renderProgress } from './views/progress.js';
 import { trainHome } from './views/train.js';
 import './views/play.js';
+import { stopCoords } from './views/coords.js';
 import './views/scout.js';
 import './views/sources.js';
 import { initIntro } from './views/intro.js';
@@ -35,6 +36,7 @@ $('lang').addEventListener('change', async () => { await chrome.storage.local.se
 // ---------- Icone, logo, tab ----------
 document.querySelectorAll('[data-icon]').forEach((el) => { el.outerHTML = icon(el.dataset.icon, 18); });
 function showTab(name) {
+  stopCoords();
   document.querySelectorAll('.tab').forEach((x) => { const on = x.dataset.tab === name; x.classList.toggle('active', on); x.setAttribute('aria-selected', on); });
   $('tab-game').hidden = name !== 'game';
   $('tab-scout').hidden = name !== 'scout';

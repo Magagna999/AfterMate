@@ -185,6 +185,7 @@
 
   <section id="tab-train" hidden>
     <button type="button" id="play-open" class="playhero"><img src="pieces/wn.svg" alt="" width="44" height="44"><span><b data-i18n="pl.open">Gioca contro il computer</b><small data-i18n="pl.sub">Batti i 5 avversari e vinci pezzi e scacchiere</small></span><span data-icon="next"></span></button>
+    <button type="button" id="co-open" class="playhero"><span class="coico" aria-hidden="true">h3</span><span><b data-i18n="co.open">Pratica le coordinate</b><small data-i18n="co.sub">Tocca la casa giusta in 3 secondi: hai 3 vite</small></span><span data-icon="next"></span></button>
     <div id="train-empty" class="empty">
       <span class="mwrap"><img class="mascot art" src="mascots/study.jpg" alt="" width="120" height="120"><span class="mbadge"><span data-icon="bulb"></span></span></span>
       <h2 data-i18n="tr.emptyT">Allenati sui tuoi errori</h2>
@@ -204,6 +205,34 @@
         </div>
         <div id="tfeed" class="tfeed" hidden></div>
         <div class="trow"><button id="t-show" class="btn"><span data-i18n="tr.show">Mostra la soluzione</span></button><button id="t-next" class="btn primary" hidden><span data-i18n="tr.next">Prossimo</span></button></div>
+      </div>
+    </div>
+    <div id="coords" hidden>
+      <button type="button" id="co-back" class="link"><span data-icon="prev"></span><span data-i18n="h.tabTrain">Allenati</span></button>
+      <div id="co-setup" class="card">
+        <h2 class="sec" data-i18n="co.open">Pratica le coordinate</h2>
+        <p data-i18n="co.intro">Compare una casa, per esempio h3: toccala sulla scacchiera. Hai 3 secondi per ogni scelta e 3 vite.</p>
+        <div class="srcsw" id="co-color" role="group" data-i18n-aria="co.view" aria-label="Punto di vista">
+          <button type="button" data-color="w" class="on" aria-pressed="true" data-i18n="p.white">Bianco</button>
+          <button type="button" data-color="b" aria-pressed="false" data-i18n="p.black">Nero</button>
+          <button type="button" data-color="r" aria-pressed="false" data-i18n="pl.random">A caso</button>
+        </div>
+        <p id="co-best" class="muted small"></p>
+        <button type="button" id="co-start" class="btn primary block"><span data-i18n="co.start">Inizia</span></button>
+      </div>
+      <div id="co-game" hidden>
+        <div class="cohead"><span id="co-lives" role="img"></span><span id="co-view" class="muted"></span><span><span data-i18n="co.points">Punti</span> <b id="co-score">0</b></span></div>
+        <div id="co-play">
+          <div id="co-target" role="status"></div>
+          <div class="tbar"><i id="co-time"></i></div>
+        </div>
+        <div id="co-over" class="card" role="status" hidden>
+          <h2 id="co-result"></h2>
+          <p id="co-record" data-i18n="co.newBest" hidden>Nuovo record!</p>
+          <button type="button" id="co-again" class="btn primary block"><span data-i18n="co.again">Rigioca</span></button>
+        </div>
+        <div id="co-board" class="mini big"></div>
+        <p id="co-msg" role="status"></p>
       </div>
     </div>
     <div id="play" hidden>

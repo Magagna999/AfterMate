@@ -903,3 +903,22 @@ body:has(:is(#tab-train:not([hidden]) #train-play:not([hidden]),#tab-openings:no
 .ministage>.mini{width:min(100%,max(180px,38svh))}
 #train-play #tboardbox{width:min(100%,max(240px,calc(100svh - 340px)))}
 }
+
+/* Pratica delle coordinate */
+.coico{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--bg);font-weight:800;font-size:18px;flex:none}
+#co-open{margin-top:8px}
+body:has(#tab-train:not([hidden]) #co-game:not([hidden])){overscroll-behavior:none}
+body:has(#tab-train:not([hidden]) #coords:not([hidden]) #co-game:not([hidden])) :is(.app-header,.tabbar),body:has(#tab-train:not([hidden]) #coords:not([hidden]) #co-game:not([hidden]))::after{display:none}
+body:has(#tab-train:not([hidden]) #coords:not([hidden]) #co-game:not([hidden])) main{padding:8px 10px}
+.cohead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px}
+#co-lives{color:var(--c-blunder);font-size:24px;letter-spacing:2px}
+#co-target{font-size:56px;font-weight:800;text-align:center;line-height:1.2}
+#co-time{width:100%}
+@keyframes co-time{to{width:0}}
+#co-over{text-align:center}
+#co-board.mini.big{width:min(100%,max(240px,calc(100vh - 250px)));margin-top:8px;touch-action:manipulation}
+@supports (height:1svh){#co-board.mini.big{width:min(100%,max(240px,calc(100svh - 250px)))}}
+#co-board>button{border:0;border-radius:0;padding:0;margin:0;min-width:0;min-height:0;box-shadow:none;transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#co-board>button.ok{box-shadow:inset 0 0 0 99px rgba(46,190,90,.85)}
+#co-board>button.ko{box-shadow:inset 0 0 0 99px rgba(225,60,60,.85)}
+#co-msg{text-align:center;min-height:1.4em;margin:6px 0 0;font-weight:700}
