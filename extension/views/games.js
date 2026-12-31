@@ -49,7 +49,8 @@ const gamesOf = (id) => all.filter((g) => g.p === id).sort(byYear);
 function playersHtml() {
   const one = (p) => { const n = gamesOf(p.id).length; return n ? `<button type="button" class="opfam gcard" data-player="${esc(p.id)}"><b>${esc(p.name)}</b><span class="ev">${t('gm.count', { n })}</span></button>` : ''; };
   const champs = data.PLAYERS.filter((p) => p.champ).sort((a, b) => a.champ - b.champ), rest = data.PLAYERS.filter((p) => !p.champ);
-  return `<h5 class="lsh">${t('gm.champions')}</h5><div class="opfams">${champs.map(one).join('')}</div><h5 class="lsh">${t('gm.others')}</h5><div class="opfams">${rest.map(one).join('')}</div>`;
+  return `<h5 class="lsh">${t('gm.champions')}</h5><div class="opfams">${champs.map(one).join('')}</div><h5 class="lsh">${t('gm.others')}</h5><div class="opfams">${rest.map(one).join('')}</div>
+    <h5 class="lsh">${t('gm.noPlayer')}</h5><div class="opfams">${all.filter((g) => !g.p).map(card).join('')}</div>`;
 }
 function listHtml() {
   const body = mode === 'players' ? playersHtml() : `${levelChips('data-gl', lvl, 'gm.all')}<div class="opfams">${all.filter((g) => !lvl || g.level === lvl).sort(byYear).map(card).join('')}</div>`;

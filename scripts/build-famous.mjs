@@ -28,7 +28,7 @@ const FULL = {
   'Bruzon,L': 'Lazaro Bruzon', 'Ibragimov,I': 'Ildar Ibragimov', 'Jakovenko,D': 'Dmitry Jakovenko', 'Tomashevsky,E': 'Evgeny Tomashevsky', 'Muzychuk,M': 'Mariya Muzychuk', 'Stefanova,A': 'Antoaneta Stefanova', 'Ushenina,A': 'Anna Ushenina',
   'Novikov,I': 'Igor Novikov', 'Motylev,A': 'Alexander Motylev', 'Inarkiev,E': 'Ernesto Inarkiev', 'Vitiugov,N': 'Nikita Vitiugov', 'Alekseev,Evgeny': 'Evgeny Alekseev', 'Andreikin,D': 'Dmitry Andreikin', 'Bacrot,E': 'Etienne Bacrot',
   'Onischuk,Al': 'Alexander Onischuk', 'Akobian,V': 'Varuzhan Akobian', 'Harikrishna,P': 'Pentala Harikrishna', 'Sasikiran,K': 'Krishnan Sasikiran', 'McShane,L': 'Luke McShane', 'Koneru,H': 'Humpy Koneru', 'Nielsen,PH': 'Peter Heine Nielsen',
-  'Li Chao2': 'Li Chao', 'Kortschnoj, Viktor': 'Viktor Korchnoi', 'Jussupow, Artur': 'Artur Yusupov', 'Janowsky, Dawid Markelowicz': 'Dawid Janowski', 'Kasparov, Gary': 'Garry Kasparov', 'Judit Polgár': 'Judit Polgar',
+  'Li Chao2': 'Li Chao', 'Gelfand,B': 'Boris Gelfand', 'Morozevich,A': 'Alexander Morozevich', 'Topalov,V': 'Veselin Topalov', 'Gukesh D': 'Dommaraju Gukesh', 'Gukesh, Dommaraju': 'Dommaraju Gukesh', 'Kortschnoj, Viktor': 'Viktor Korchnoi', 'Jussupow, Artur': 'Artur Yusupov', 'Janowsky, Dawid Markelowicz': 'Dawid Janowski', 'Kasparov, Gary': 'Garry Kasparov', 'Judit Polgár': 'Judit Polgar',
   'Philidor, Francois Andre Dani': 'Francois-Andre Philidor', 'Capablanca, Jose Raul': 'Jose Raul Capablanca', 'Ding, Liren': 'Ding Liren', 'Deep Blue (IBM)': 'Deep Blue', 'Louis de La Bourdonnais': 'Louis de La Bourdonnais',
 };
 const nice = (raw) => {
@@ -41,6 +41,13 @@ const ALIAS = { Polgar: 'Judit Polgar', Korchnoi: 'Viktor Korchnoi', Janowski: '
 const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const book = createBook(OPENINGS);
+// nome inglese dell'apertura: se la riga riconosciuta dalle mosse ha un'altra sigla (trasposizioni), si prende la famiglia della sigla indicata
+const openingEn = (sans, eco) => {
+  const row = book.identify(sans);
+  if (row && row.eco === eco) return row.name;
+  const same = OPENINGS.filter((r) => r[0] === eco).sort((a, b) => a[2].split(' ').length - b[2].split(' ').length)[0];
+  return same ? same[1].split(':')[0] : row?.name || '';
+};
 const list = [], folders = [];
 for (const d of readdirSync(src)) {
   if (d === 'PGN' || !statSync(path.join(src, d)).isDirectory()) continue;
@@ -116,9 +123,9 @@ list.forEach((g, i) => {
   });
   const id = 'f' + String(g.n).padStart(3, '0'), chunk = Math.floor(i / 25);
   const wiki = wikiByKey.get(wikiKey(sans.join(' '))); if (wiki) used.add(wiki);
-  const white = nice(fm.bianco), black = nice(fm.nero), row = book.identify(sans);
+  const white = nice(fm.bianco), black = nice(fm.nero);
   index.push({ id, p: slug(g.folder), white, black, wp: byKey.get(nameKey(white)) || '', bp: byKey.get(nameKey(black)) || '', year: +fm.anno || null, event: fm.evento, site: fm.luogo, result: fm.risultato,
-    opIt: fm.apertura, opEn: row ? row.name : '', eco: fm.eco, level: sans.length <= 50 ? 1 : sans.length <= 90 ? 2 : 3, plies: sans.length, chunk, ...(wiki ? { wiki } : {}) });
+    opIt: fm.apertura, opEn: openingEn(sans, fm.eco), eco: fm.eco, level: sans.length <= 50 ? 1 : sans.length <= 90 ? 2 : 3, plies: sans.length, chunk, ...(wiki ? { wiki } : {}) });
   (chunks[chunk] ||= {})[id] = { context: g.context, lessons: g.lessons, moves: sans.join(' '), comments: g.comments, evals: ev, moments,
     quiz: quiz.sort((a, b) => b.gap - a.gap).slice(0, 4).sort((a, b) => a.ply - b.ply).map(({ gap, ...q }) => q) };
 });

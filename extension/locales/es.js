@@ -412,6 +412,7 @@ export const ES = {
   'gm.players': 'Por jugador',
   'gm.allGames': 'Todas las partidas',
   'gm.champions': 'Campeones del mundo',
+  'gm.noPlayer': 'Otras partidas',
   'gm.others': 'Otros protagonistas',
   'gm.champ': 'Campeón del mundo',
   'gm.count': '{n} partidas',

@@ -739,10 +739,10 @@ test('tattica: livelli, soluzione ed esercizio in Allenati', T, () => withPanel(
 
 test('studio: ricerca negli elenchi; l’esercizio aggiunto si vede in Allenati anche con lo username; avviso se è pieno', T, () => withPanel(async ({ page, errors }) => {
   await page.fill('#me', 'Giulia'); await page.dispatchEvent('#me', 'change');
-  await page.click('[data-tab=openings]'); await page.click('[data-study=games]'); await page.waitForSelector('.gcard');
+  await page.click('[data-tab=openings]'); await page.click('[data-study=games]'); await page.click('[data-gmode=all]'); await page.waitForSelector('[data-game]');
   const q = page.locator('#gm-out .studyq');
-  await q.fill('kasparov 1999');   // Topalov e «il Mondo»
-  assert.equal(await page.locator('#gm-out .gcard:visible').count(), 2);
+  await q.fill('kasparov 1999');   // contro Topalov, Sokolov e «il Mondo»
+  assert.equal(await page.locator('#gm-out .gcard:visible').count(), 3);
   await q.fill('zzzz');
   assert.equal(await page.locator('#gm-out .gcard:visible').count(), 0);
   assert.ok(await page.locator('#gm-out .noq').isVisible());
