@@ -282,7 +282,7 @@ $('play-undo').addEventListener('click', () => {
   G.sans = chess.history(); G.resigned = null; G.undone = true; G.won = null; note = ''; G.quiz = null; G.nextQuiz = Math.max(G.nextQuiz, G.sans.length + 2);
   save(); draw(); reply();
 });
-$('play-resign').addEventListener('click', () => { if (!G || over()) return; cancel(); G.resigned = G.color; save(); draw(); });
+$('play-resign').addEventListener('click', () => { if (!G || over()) return; cancel(); G.resigned = G.color; G.quiz = null; save(); draw(); });
 $('play-new').addEventListener('click', showSetup);
 $('play-foes').addEventListener('click', (e) => {
   const b = e.target.closest('[data-level]');

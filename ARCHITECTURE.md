@@ -27,6 +27,10 @@ extension/
     games.js, mates.js, endings.js, tactics.js, strategy.js   Partite celebri, Matti, Finali, Tattica e Mediogioco (dati in data/games.js, mates.js, endgames.js, tactics.js, motifs.js, strategy.js, generati da scripts/build-*.mjs; traduzioni es/de/fr in data/content-i18n.js, guides-i18n.js e lessons-i18n.js, scelta della lingua in studytext.js)
     scout.js, progress.js, train.js   avversario, progressi, allenamento
     manage.js            «Gestisci esercizi»: cerca, rimuovi, annulla
+    play.js              partita contro il computer, con la modalità memoria e le domande
+    coords.js            pratica delle coordinate
+    looks.js             serie di pezzi e scacchiere (anche quelle da sbloccare)
+    resume.js            web app: riprende da dove eri dopo un ricaricamento
   analysis.js …        MODULI PURI (niente DOM, dipendenze passate per parametro): si testano con node:test
   engine.js            wrapper UCI del worker Stockfish
   data/openings.js     database delle aperture (Lichess, CC0), generato da scripts/build-openings.mjs, caricato solo quando serve
@@ -36,7 +40,8 @@ extension/
   config.js, build.js  indirizzi del sito e delle donazioni; indicatore del pacchetto con motore completo
   lib/ engine/ pieces/ fonts/   codice e risorse di terzi (impronte SHA-256 in THIRD_PARTY_NOTICES.md)
   html.js              template h`…` che fa l'escape dei valori interpolati
-  locales/             it, en, es, de, fr (+ index.js che le registra)
+  locales/             it, en, es, de, fr, pt (+ index.js che le registra)
+web/                   quello che serve in più alla web app (finti chrome.*, service worker); scripts/build-web.mjs la genera in docs/app/
 tests/                 test veloci (node:test) e tests/e2e (Chromium con l'estensione caricata)
 scripts/               sito (build-site.mjs, testi in site-text.json), pacchetto per lo store, scarico del motore completo, schermate (per lingua), informativa, PDF
 docs/                  sito pubblico per GitHub Pages (index.html, en.html), informativa privacy, PDF; senza risorse esterne
@@ -65,6 +70,7 @@ store/                 testi della scheda (italiano in LISTING.md, traduzioni in
 | `sanitize.js` | lettura prudente dei dati salvati: un valore rovinato non blocca il pannello |
 | `lru.js` | cache a rotazione con limite di elementi e di byte |
 | `share.js` | dati e disegno dell'immagine da condividere |
+| `play.js`, `opponents.js` | livelli, esito e PGN della partita col computer; avversari e premi |
 | `ui.js` | componenti grafici come stringhe HTML/SVG (icone, anelli, grafici) |
 | `studytext.js` | sceglie la lingua dei testi di studio |
 
@@ -77,7 +83,11 @@ Le viste importano i moduli puri, mai il contrario.
 | `st:records` | una riga compatta per partita analizzata (progressi) |
 | `tr:items`, `tr:days`, `tr:removed` | esercizi con la scatola di ripasso (max 2000); esercizi svolti per giorno; rimossi a mano |
 | `an:*` | analisi in cache (al massimo 15, le più vecchie escono) |
-| `cc:*`, `cc:index` | mesi di archivio chess.com in cache (al massimo 24) |
+| `cc:*`, `cc:index` | mesi di archivio chess.com in cache (al massimo 12) |
+| `play:game`, `beaten`, `pieces` | partita col computer in corso; avversario più forte battuto; serie di pezzi scelta |
+| `co:best` | record delle coordinate, per Bianco e per Nero |
+| `rep:lines` | repertorio salvato |
+| `ui:last` | solo web app: dove eri rimasto |
 
 ## Regole da non rompere
 1. **Fair play**: il motore parte solo se la partita è nell'archivio delle partite finite.

@@ -13,3 +13,5 @@ export const cleanRecords = (v) => (Array.isArray(v) ? v.filter(okRecord) : []);
 export const cleanItems = (v) => (Array.isArray(v) ? v.filter(okItem) : []);
 /** Giorni di allenamento: { utente: { 'AAAA-MM-GG': n } }. */
 export const cleanDays = (v) => (isObj(v) ? v : {});
+/** Record delle coordinate, uno per lato; un valore rovinato vale 0. */
+export const cleanBest = (v) => ({ w: Number.isInteger(v?.w) && v.w > 0 ? v.w : 0, b: Number.isInteger(v?.b) && v.b > 0 ? v.b : 0 });

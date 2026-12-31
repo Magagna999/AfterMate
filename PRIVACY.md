@@ -1,6 +1,6 @@
 # Informativa sulla privacy – AfterMate
 
-**Ultimo aggiornamento:** 24 dicembre 2026
+**Ultimo aggiornamento:** 31 dicembre 2026
 
 **In breve:** AfterMate gira interamente sul tuo dispositivo. Lo sviluppatore **non riceve, non raccoglie e non vende alcun dato personale**: niente account, niente server, niente analitica, niente pubblicità. I dati che l’estensione salva restano nel tuo browser e li controlli tu.
 
@@ -14,7 +14,8 @@ Salvati solo nel `chrome.storage.local` del tuo browser, mai inviati a nessun se
 - **Username chess.com** (e, se lo usi, Lichess) che scrivi, e le **preferenze** (lingua, velocità, motore, tema della scacchiera, selettore della fonte, stato della guida iniziale e della versione già vista);
 - **analisi già calcolate** e **mesi di partite scaricati** (cache a rotazione: al massimo 15 analisi e 12 mesi, entro pochi MB);
 - **statistiche delle tue partite analizzate** (precisione, errori, aperture, finali), **esercizi di allenamento** e serie di giorni, **repertorio** salvato;
-- la **partita contro il computer** in corso o appena finita (mosse, colore e livello): se ne tiene una sola, quella nuova sostituisce la precedente.
+- il **record della pratica delle coordinate** (un numero per il Bianco e uno per il Nero);
+- la **partita contro il computer** in corso o appena finita (mosse, colore, livello e modalità): se ne tiene una sola, quella nuova sostituisce la precedente.
 
 **Conservazione:** fino a quando li cancelli tu (vedi «I tuoi diritti») o rimuovi l’estensione; le cache si svuotano da sole oltre i limiti indicati.
 
@@ -48,7 +49,7 @@ Nessuna. Statistiche, valutazioni e consigli sono calcoli locali a scopo informa
 
 ## I tuoi diritti e come esercitarli
 Non avendo i tuoi dati, lo sviluppatore non può accedervi, modificarli o cancellarli per te: puoi farlo da solo, subito, nell’estensione.
-- **Accesso e portabilità:** «Esporta dati» (scheda Progressi) salva statistiche, esercizi, repertorio e impostazioni in un file JSON sul tuo dispositivo; «Importa dati» lo rilegge. Il file non viene inviato a nessuno.
+- **Accesso e portabilità:** «Esporta dati» (scheda Progressi) salva statistiche, esercizi, repertorio, record e impostazioni in un file JSON sul tuo dispositivo; «Importa dati» lo rilegge. Il file non viene inviato a nessuno.
 - **Cancellazione:** «Elimina tutti i dati» (Impostazioni) cancella tutto ciò che AfterMate ha salvato e revoca il permesso Lichess; «Azzera statistiche» (scheda Progressi) cancella solo le statistiche; rimuovere l’estensione o i dati del sito dalle impostazioni di Chrome cancella tutto.
 - **Rettifica e opposizione:** i dati sono quelli che hai scritto tu e li modifichi direttamente.
 - **Verso chess.com, Lichess e GitHub:** esercita i diritti presso di loro, secondo le loro informative.

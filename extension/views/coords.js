@@ -3,12 +3,12 @@
 import { $ } from './shared.js';
 import { t } from '../i18n.js';
 import { safeSet } from '../store.js';
+import { cleanBest } from '../sanitize.js';
 
 const SECONDS = 3, LIVES = 3, FILES = 'abcdefgh';
 let side = 'w', G = null, timer = 0;
 
-const okBest = (v) => ({ w: Number.isInteger(v?.w) && v.w > 0 ? v.w : 0, b: Number.isInteger(v?.b) && v.b > 0 ? v.b : 0 });
-const loadBest = async () => okBest((await chrome.storage.local.get('co:best'))['co:best']);
+const loadBest = async () => cleanBest((await chrome.storage.local.get('co:best'))['co:best']);
 export const coordsOpen = () => !$('coords').hidden;
 
 async function showBest() {

@@ -1,6 +1,6 @@
 # Privacy policy – AfterMate
 
-**Last updated:** 24 December 2026
+**Last updated:** 31 December 2026
 
 **In short:** AfterMate runs entirely on your device. The developer **does not receive, collect or sell any personal data**: no accounts, no servers, no analytics, no ads. The data the extension saves stays in your browser and you control it.
 
@@ -14,7 +14,8 @@ Saved only in your browser’s `chrome.storage.local`, never sent to any server 
 - the **chess.com username** (and, if you use it, Lichess) you type, and your **preferences** (language, speed, engine, board theme, game source selector, state of the quick start and of the version already seen);
 - **analyses already computed** and **downloaded months of games** (rotating cache: at most 15 analyses and 12 months, within a few MB);
 - **statistics of the games you analyzed** (accuracy, mistakes, openings, endgames), **training exercises** and day streaks, and your saved **repertoire**;
-- the current or just finished **game against the computer** (moves, colour and level): only one is kept, and a new one replaces it.
+- your **best score in coordinate practice** (one number for White and one for Black);
+- the current or just finished **game against the computer** (moves, colour, level and mode): only one is kept, and a new one replaces it.
 
 **Retention:** until you delete them (see “Your rights”) or remove the extension; caches empty themselves beyond the limits above.
 
@@ -48,7 +49,7 @@ None. Statistics, evaluations and tips are local calculations for information an
 
 ## Your rights and how to exercise them
 Since the developer does not hold your data, the developer cannot access, change or delete it for you: you can do it yourself, right away, in the extension.
-- **Access and portability:** “Export data” (Progress tab) saves statistics, exercises, repertoire and settings to a JSON file on your device; “Import data” reads it back. The file is not sent to anyone.
+- **Access and portability:** “Export data” (Progress tab) saves statistics, exercises, repertoire, best scores and settings to a JSON file on your device; “Import data” reads it back. The file is not sent to anyone.
 - **Erasure:** “Delete all data” (Settings) deletes everything AfterMate saved and revokes the Lichess permission; “Reset statistics” (Progress tab) deletes only the statistics; removing the extension or the site data in Chrome settings deletes everything.
 - **Rectification and objection:** the data is what you typed and you edit it directly.
 - **Towards chess.com, Lichess and GitHub:** exercise your rights with them, under their notices.
