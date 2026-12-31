@@ -41,7 +41,7 @@ AfterMate aggiunge un pannello laterale a Chrome per migliorare agli scacchi: an
 • Approfondimenti su Italiana, Spagnola, Siciliana, Caro-Kann, Gambetto di Donna, Francese, Sistema di Londra, Est-Indiana, Scandinava, Scozzese, Slava, Nimzo-Indiana, Grünfeld, Inglese, Gambetto di Re, Pirc, Viennese, Apertura d'Alfiere, Petrov, Philidor, Quattro Cavalli, Alekhine, Olandese, Benoni, Est di Donna, Semi-Slava, Catalana, Réti, Moderna e Bogo-Indiana: piani dei due colori, errori da evitare e il perché di ogni mossa (in italiano e inglese), più esercizi «trova la mossa» da partite storiche
 • Puzzle per ogni apertura (mosse chiave e colpi tattici), da allenare con ripasso a intervalli crescenti
 • «Impara questa linea»: la linea diventa esercizi di ripasso
-• Partite celebri (18), schemi di matto (27), finali classici, tattica e mediogioco, divisi per livello, con esercizi; mosse e posizioni da Wikipedia (CC BY-SA 4.0) e dai puzzle di Lichess (CC0)
+• 300 partite celebri commentate mossa per mossa (in italiano), divise per giocatore, anche da giocare in modo guidato; schemi di matto (27), finali classici, tattica e mediogioco, divisi per livello, con esercizi; mosse e posizioni da Wikipedia (CC BY-SA 4.0) e dai puzzle di Lichess (CC0)
 • «Il mio repertorio»: salva le linee che giochi (Bianco o Nero) e allenale tutte insieme
 
 **Progressi e allenamento**

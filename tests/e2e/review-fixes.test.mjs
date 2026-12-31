@@ -182,6 +182,7 @@ test('lezioni e allenamenti: con una voce aperta restano scacchiera e spiegazion
   await page.click('.tab[data-tab=openings]');
   for (const [study, card, back] of [['endings', '[data-end]', '#eg-back'], ['mates', '[data-mate]', '#mt-back'], ['tactics', '[data-tac]', '#tc-back'], ['strategy', '[data-str]', '#sg-back'], ['games', '[data-game]', '#gm-back']]) {
     await page.click(`#study-sw [data-study=${study}]`);
+    if (study === 'games') await page.click('[data-gmode=all]');
     await page.click(`#study-${study} ${card} >> nth=0`);
     await page.waitForSelector(back);
     assert.deepEqual(await chrome_(), [false, false], study);

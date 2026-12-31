@@ -4,6 +4,8 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 
 ## [1.1.0] – dicembre 2026
 ### Aggiunto
+- **300 partite commentate** in «Partite celebri»: una spiegazione a ogni mossa, contesto e lezioni, divise per protagonista (campioni del mondo in ordine di titolo, poi gli altri) o tutte insieme per livello, con ricerca. Commenti in italiano.
+- **Partita guidata:** scegli il colore e rigiochi la partita trovando tu le mosse; l’avversario risponde come nella partita vera, con il commento di ogni mossa e un aiuto se serve.
 - **Pezzi «di pietra»**: una seconda serie di pezzi, disegnati dall’autore del progetto, da scegliere in Impostazioni.
 - **Altre cinque serie di pezzi:** moderni, reali, pixel, geometrici e buffi, sempre in Impostazioni.
 - **Cinque avversari da battere:** Pallino, Bit, Dama Ametista, Messer Granito e Maestro Ottone, con avatar e scacchiera decorata. Vincendo per scacco matto, senza annullare mosse, si sbloccano serie di pezzi e scacchiere.

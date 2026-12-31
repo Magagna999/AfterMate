@@ -504,7 +504,9 @@ for (const lang of ['it', 'en', 'es', 'de', 'fr', 'pt']) test(`nessuno scorrimen
   await page.click('[data-fam="Sicilian Defense"]'); await page.waitForSelector('details.opgrp'); await wide('famiglia raggruppata'); await raw('famiglia');
   await page.click('#op-back');
   for (const [sw, card, name] of [['games', '.gcard', 'partite'], ['mates', '[data-mate="backrank"]', 'matti'], ['endings', '[data-end="philidor-w"]', 'finali'], ['tactics', '[data-tac]', 'tattica']]) {
-    await page.click(`[data-study=${sw}]`); await page.waitForSelector(card); await wide(name + ' (elenco)'); await raw(name + ' (elenco)');
+    await page.click(`[data-study=${sw}]`);
+    if (sw === 'games') { await page.waitForSelector('[data-player]'); await wide('giocatori'); await raw('giocatori'); await page.click('[data-gmode=all]'); }
+    await page.waitForSelector(card); await wide(name + ' (elenco)'); await raw(name + ' (elenco)');
     await page.locator(card).first().click(); await page.waitForTimeout(250); await wide(name + ' (dettaglio)'); await raw(name + ' (dettaglio)');
     await page.click(`#${{ games: 'gm', mates: 'mt', endings: 'eg', tactics: 'tc' }[sw]}-back`);
   }
@@ -647,7 +649,8 @@ test('Lichess: analisi da link — permesso solo al clic, partita in corso rifiu
 test('partite celebri: filtro per livello, viewer, esercizi in Allenati', T, () => withPanel(async ({ page, errors }) => {
   await page.click('[data-tab=openings]');
   await page.click('[data-study=games]');
-  await page.waitForSelector('.gcard');
+  await page.click('[data-gmode=all]');
+  await page.waitForSelector('[data-game]');
   const all = await page.locator('.gcard').count();
   assert.ok(all >= 10);
   await page.click('[data-gl="1"]');
@@ -829,5 +832,31 @@ test('revisione: i contatori usano il singolare per 1 e il plurale per più', T,
     return ['it', 'en', 'es', 'de', 'fr', 'pt'].map((l) => { setLang(l); return [t('p.blunderOne'), t('p.blunderShort'), t('p.mistakeOne'), t('p.mistakeShort')].join('|'); });
   });
   assert.deepEqual(chips, ['svista|sviste|errore|errori', 'blunder|blunders|mistake|mistakes', 'metedura|meteduras|error|errores', 'Patzer|Patzer|Fehler|Fehler', 'gaffe|gaffes|erreur|erreurs', 'erro grave|erros graves|erro|erros']);
+  assert.deepEqual(errors, []);
+}));
+
+test('partite celebri: divise per giocatore, commento a ogni mossa e partita guidata', T, () => withPanel(async ({ page, errors }) => {
+  await page.click('[data-tab=openings]');
+  await page.click('[data-study=games]');
+  await page.click('[data-player=fischer]');
+  await page.click('[data-game] >> nth=0');
+  await page.waitForSelector('#gm-com');
+  await page.click('[data-go=next]');
+  assert.match(await page.textContent('#gm-com'), /^1\./);
+  const moves = await page.locator('#gm-moves .gmv').allTextContents();
+  await page.click('#gm-play'); await page.click('[data-side=w]');
+  const squares = async () => page.locator('#gm-gboard [data-sq]').evaluateAll((l) => l.map((b) => b.dataset.sq));
+  assert.equal((await squares())[0], 'a8');
+  await page.click('#gm-hint'); await page.click('#gm-hint');   // prima il pezzo, poi la mossa
+  await page.waitForSelector('#gm-next');
+  assert.ok((await page.textContent('#tab-openings .gmcom')).includes(moves[0]));
+  await page.click('#gm-next');
+  await page.waitForSelector('#gm-hint');
+  await page.click('#gm-back'); await page.click('#gm-play'); await page.click('[data-side=b]');
+  assert.equal((await squares())[0], 'h1', 'col Nero la scacchiera è girata');
+  await page.click('#gm-next');
+  await page.waitForSelector('#gm-hint');
+  await page.click('#gm-back'); await page.click('#gm-back'); await page.waitForSelector('[data-game]');
+  await page.click('#gm-up'); await page.waitForSelector('[data-player]');
   assert.deepEqual(errors, []);
 }));

@@ -232,6 +232,9 @@ Misure fatte prima di cambiare (pannello su Chromium, dati simulati): avvio fino
 - `scripts/build-games.mjs` aggiunge apertura/ECO (database interno), valutazioni di Stockfish (300 ms a posizione), momenti critici e posizioni «trova la mossa» (mossa del vincitore unica, ≥ 80 cp sulla seconda) e scrive `extension/data/games.js`.
 - UI in `extension/views/games.js` (selettore Aperture | Partite celebri, filtro per livello, viewer con frecce ← →). Esercizi: `gameItems` in `training.js`.
 - Limiti: 17 partite; livello stimato dalla lunghezza; i testi «perché è famosa» sono sintesi nostre dalle voci di Wikipedia, non riviste da un giocatore forte.
+- **Raccolta commentata (300 partite):** `node scripts/build-famous.mjs <cartella>` legge un file Markdown per partita, verifica le mosse, applica `scripts/famous-fixes.mjs` (commenti che erano scivolati sulla mossa vicina), analizza ogni posizione (200 ms) e scrive `data/famous/index.js` più file da 25 partite, caricati solo all’apertura. Le partite di Wikipedia presenti anche nella raccolta compaiono una volta sola.
+- **Partita guidata:** in `views/games.js`; chi gioca trova le mosse della partita (le mosse legali diverse sono rifiutate senza muovere il pezzo), l’altro lato avanza con «Continua».
+- Limiti: i commenti sono stati controllati solo con verifiche automatiche (catture, scacchi, pezzo e casa citati), non riletti uno per uno da un giocatore forte.
 
 ## Fase 22 – Schemi di matto
 - `scripts/mates-lib.mjs` legge i diagrammi di «Checkmate pattern» (Wikipedia): se manca il re bianco lo aggiunge in una casa che non cambia il matto; verifica che sia scacco matto e cerca, «spostando indietro» un pezzo, una posizione precedente in cui il matto in 1 è unico.
