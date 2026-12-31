@@ -74,8 +74,13 @@ Ogni tua svista o errore diventa un **esercizio**: stessa posizione, trova la mo
 (sono accettate la migliore e le alternative quasi equivalenti). Ripasso a intervalli crescenti (1, 3, 7, 14, 30 giorni;
 subito se sbagli). In cima alla scheda trovi la **serie di giorni di allenamento** e l'obiettivo giornaliero (5 esercizi).
 
+### Pratica le coordinate (scheda Allenati)
+Compare il nome di una casa e va toccata sulla scacchiera senza lettere né numeri: 3 secondi per scelta, 3 vite, vista del Bianco, del Nero o a caso. Il record resta sul dispositivo, separato per lato.
+
 ### Gioca contro il computer (prima schermata o scheda Allenati)
 Colore a scelta (o a caso), cinque avversari (uno per livello) da battere per sbloccare serie di pezzi e scacchiere, **annulla mossa**, **abbandona** e, a partita finita, **analizzala** come le altre. La partita resta salvata se chiudi il pannello. Durante il gioco non ci sono suggerimenti né valutazioni, e il computer non muove se nella scheda attiva c'è una partita di chess.com non finita. Le partite col computer non entrano nelle statistiche dei Progressi.
+
+**Modalità memoria:** sotto il colore si sceglie tra pezzi normali, **tutti uguali** (dischetti) o **invisibili**. Niente pallini delle mosse, resta scritta solo l'ultima mossa, tre sbirciate di 3 secondi a partita; ogni tanto arriva una domanda («Dove si trova la regina nera?») e una risposta giusta rende una sbirciata. A fine partita i pezzi ricompaiono e la vittoria vale per i premi.
 
 | Livello | Elo indicativo | Come è ottenuto |
 |---|---|---|

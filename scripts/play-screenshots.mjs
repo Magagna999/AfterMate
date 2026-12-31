@@ -49,6 +49,11 @@ for (const lang of ['it', 'en']) {
       await guide(file);
       if (level === 2) await site('app-sfida');
     }
+    // modalità memoria con una domanda in corso, e pratica delle coordinate
+    await setStore(page, { 'play:game': { ...game(3, 'e4 e5 Nf3 Nc6'), mode: 'same', peeks: 1, quiz: { type: 'n', color: 'b' }, nextQuiz: 4 } }); await play();
+    await site('app-memoria');
+    await train(); await page.click('#co-open'); await page.click('#co-start');
+    await page.screenshot({ path: path.join(SITE, `${lang === 'en' ? 'en-' : ''}app-coordinate.png`) });   // subito: il tempo scorre
     // una vittoria: matto del barbiere, con il premio appena sbloccato
     await setStore(page, { 'play:game': game(2, 'e4 e5 Bc4 Nc6 Qh5 Nf6'), beaten: 1 }); await play();
     await page.click('#pboard [data-sq=h5]'); await page.click('#pboard [data-sq=f7]');

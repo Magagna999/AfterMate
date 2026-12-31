@@ -88,6 +88,10 @@
      [
       "Gioca contro il computer",
       "cinque avversari da battere, da circa 600 a oltre 2500 Elo indicativi, senza suggerimenti mentre giochi"
+     ],
+     [
+      "Coordinate",
+      "compare una casa e la tocchi: 3 secondi e 3 vite, dal lato del Bianco o del Nero"
      ]
     ]
    ]
@@ -163,6 +167,10 @@
     [
      "Maestro Ottone",
      "il gufo quasi imbattibile"
+    ],
+    [
+     "Modalità memoria",
+     "pezzi tutti uguali o invisibili, con domande a sorpresa: «Dove si trova la regina nera?»"
     ]
    ]
   ]
@@ -256,6 +264,10 @@
      [
       "Play the computer",
       "five opponents to beat, from about 600 to over 2500 indicative Elo, with no hints while you play"
+     ],
+     [
+      "Coordinates",
+      "a square appears and you tap it: 3 seconds and 3 lives, from White’s or Black’s side"
      ]
     ]
    ]
@@ -331,6 +343,10 @@
     [
      "Master Brass",
      "the almost unbeatable owl"
+    ],
+    [
+     "Memory mode",
+     "identical or invisible pieces, with surprise questions: “Where is the black queen?”"
     ]
    ]
   ]

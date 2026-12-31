@@ -40,11 +40,13 @@ O AfterMate adiciona um painel lateral ao Chrome para você evoluir no xadrez: r
 **Progresso e treino**
 • Precisão ao longo do tempo, fase em que você perde mais pontos, erros recorrentes e aberturas a corrigir
 • Seus erros graves viram exercícios com revisão espaçada, meta diária e sequência
+• Treino de coordenadas: toque na casa em 3 segundos, com 3 vidas, do lado das brancas ou das pretas
 • Exportação e importação dos seus dados num arquivo no seu dispositivo; exportação dos exercícios para o Anki
 
 **Jogue contra o computador**
 • Cinco níveis (Elo indicativo de cerca de 600 a mais de 2500), com a cor que quiser: volte um lance, abandone e analise a partida no fim
 • Nenhuma ajuda nem avaliação durante a partida
+• Modo memória: peças iguais ou invisíveis, três espiadas e perguntas surpresa sobre onde está uma peça
 
 **Outras fontes (opcionais)**
 • Seletor chess.com | Lichess na aba Partida (usuário do Lichess, lista das suas partidas, link de uma partida) e PGN colado: só partidas encerradas; a permissão para o lichess.org só é pedida quando você usa a função
