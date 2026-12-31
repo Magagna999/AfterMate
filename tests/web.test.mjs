@@ -16,7 +16,7 @@ test('web app: lo shim viene prima dell’app, tutto è in cache e la rete è li
   assert.ok(html.indexOf('src="shim.js"') < html.indexOf('src="app.js"'));
   assert.match(html, /connect-src 'self' https:\/\/api\.chess\.com https:\/\/lichess\.org"/);
   const sw = String(built.get('sw.js'));
-  for (const f of built.keys()) if (f !== 'sw.js') assert.ok(sw.includes(`"${f}"`), f);
+  for (const f of built.keys()) if (f !== 'sw.js') assert.ok(sw.includes(`"${f}?v=`), f);
   assert.doesNotMatch(sw, /__HASH__|__FILES__/);
   assert.ok(!built.has('manifest.json') && !built.has('content.js'));
   for (const i of JSON.parse(String(built.get('manifest.webmanifest'))).icons) assert.ok(built.has(i.src), i.src);

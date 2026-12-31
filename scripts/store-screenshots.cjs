@@ -120,7 +120,7 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
 
   // Partite celebri: la Sempreverde, alla mossa 22 (il Bianco sacrifica la donna)
   const study = async (sw) => { await open(); await page.click('[data-tab=openings]'); await page.click(`[data-study=${sw}]`); };
-  await study('games'); await page.waitForSelector('.gcard'); await page.click('[data-game="evergreen"]');
+  await study('games'); await page.click('[data-gmode=all]'); await page.click('[data-game="evergreen"]');
   await page.waitForSelector('#gm-moves'); await page.click('#gm-moves [data-ply="43"]');
   await page.evaluate(() => { document.getElementById('gm-out').querySelector('h3').scrollIntoView({ block: 'start' }); window.scrollBy(0, 30); });
   await cap(...CAPT2[0]); await page.waitForTimeout(600); await shot('8-partite.png'); await panel('partite.png');

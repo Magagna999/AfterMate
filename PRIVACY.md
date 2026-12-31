@@ -14,6 +14,7 @@ Salvati solo nel `chrome.storage.local` del tuo browser, mai inviati a nessun se
 - **Username chess.com** (e, se lo usi, Lichess) che scrivi, e le **preferenze** (lingua, velocità, motore, tema della scacchiera, selettore della fonte, stato della guida iniziale e della versione già vista);
 - **analisi già calcolate** e **mesi di partite scaricati** (cache a rotazione: al massimo 15 analisi e 12 mesi, entro pochi MB);
 - **statistiche delle tue partite analizzate** (precisione, errori, aperture, finali), **esercizi di allenamento** e serie di giorni, **repertorio** salvato;
+- l’**avanzamento delle partite guidate** (a che mossa sei arrivato e quante ne hai trovate);
 - il **record della pratica delle coordinate** (un numero per il Bianco e uno per il Nero);
 - la **partita contro il computer** in corso o appena finita (mosse, colore, livello e modalità): se ne tiene una sola, quella nuova sostituisce la precedente.
 

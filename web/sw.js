@@ -1,8 +1,14 @@
 // Web app: tutto in cache al primo avvio, così funziona anche senza rete (tranne il download delle partite).
 const CACHE = 'aftermate-__HASH__';
 const FILES = __FILES__;
+// Ogni voce porta l'impronta del contenuto (?v=…): aggiornando, ciò che non è cambiato si copia dalla cache precedente
+// e si scaricano solo i file nuovi.
+const add = async (c, f) => {
+  const url = new URL(f, self.location).href, old = await caches.match(url);
+  return old ? c.put(url, old) : c.add(new Request(url, { cache: 'reload' }));
+};
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => add(c, f)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('aftermate-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

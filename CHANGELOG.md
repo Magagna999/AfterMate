@@ -4,6 +4,10 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 
 ## [1.1.0] – dicembre 2026
 ### Aggiunto
+- **Più spazio sullo schermo:** intestazione su una riga (logo, username, impostazioni) e nome sotto ogni icona della barra in basso.
+- **Partite più comode:** giocatori su due colonne, ricerca che trova subito le singole partite, partita guidata con avanzamento salvato («Riprendi»), punteggio migliore e barra di avanzamento; la casa sbagliata si illumina.
+- Nomi degli schemi di matto in italiano; titoli uguali in Tattica numerati.
+- Web app: agli aggiornamenti si scaricano solo i file cambiati.
 - **300 partite commentate** in «Partite celebri»: una spiegazione a ogni mossa, contesto e lezioni, divise per protagonista (campioni del mondo in ordine di titolo, poi gli altri) o tutte insieme per livello, con ricerca. Commenti in italiano.
 - **Partita guidata:** scegli il colore e rigiochi la partita trovando tu le mosse; l’avversario risponde come nella partita vera, con il commento di ogni mossa e un aiuto se serve.
 - **Pezzi «di pietra»**: una seconda serie di pezzi, disegnati dall’autore del progetto, da scegliere in Impostazioni.

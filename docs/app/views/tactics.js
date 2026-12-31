@@ -12,8 +12,13 @@ const LV = ['op.lv1', 'op.lv2', 'op.lv3'];
 const nm = (x) => pick(x.name, trOf(x)?.name, getLang());
 const tx = (x) => pick(x, trOf(x)?.text, getLang());
 
+// titoli uguali (stesso motivo, posizioni diverse): si numerano
+function title(x) {
+  const own = hideMove(nm(x), x.san), same = list.filter((y) => hideMove(nm(y), y.san) === own);
+  return same.length > 1 ? `${own} ${same.indexOf(x) + 1}` : own;
+}
 function listHtml() {
-  const items = list.filter((x) => !lvl || x.level === lvl).map((x) => `<button type="button" class="opfam gcard" data-tac="${esc(x.id)}"><b>${esc(hideMove(nm(x), x.san))}</b><span class="ev">${esc(t('tc.' + x.motif))} · ${esc(t(x.fen.split(' ')[1] === 'w' ? 'eg.turnW' : 'eg.turnB'))} · ${esc(t(LV[x.level - 1]))}</span></button>`).join('');
+  const items = list.filter((x) => !lvl || x.level === lvl).map((x) => `<button type="button" class="opfam gcard" data-tac="${esc(x.id)}"><b>${esc(title(x))}</b><span class="ev">${esc(t('tc.' + x.motif))} · ${esc(t(x.fen.split(' ')[1] === 'w' ? 'eg.turnW' : 'eg.turnB'))} · ${esc(t(LV[x.level - 1]))}</span></button>`).join('');
   return `<p class="ev">${t('tc.intro')}</p>${levelChips('data-tl', lvl, 'tr.k.all')}${searchBox('tc-out')}<div class="opfams">${items}</div><p class="ev small">${t('tc.srcNote')}</p>`;
 }
 function detailHtml(x) {

@@ -93,7 +93,10 @@ export function applySearch(outId) {
   if (!none) return;
   const words = norm(queries[outId] || '').split(' ').filter(Boolean);
   let shown = 0;
-  out.querySelectorAll('.gcard').forEach((c) => { const hay = norm(`${c.textContent} ${c.dataset.k || ''}`); c.hidden = !words.every((w) => hay.includes(w)); if (!c.hidden) shown++; });
+  // elenchi con due viste: [data-idle] senza ricerca, [data-found] durante la ricerca
+  out.querySelectorAll('[data-idle]').forEach((e) => { e.hidden = words.length > 0; });
+  out.querySelectorAll('[data-found]').forEach((e) => { e.hidden = !words.length; });
+  out.querySelectorAll('.gcard').forEach((c) => { const hay = norm(`${c.textContent} ${c.dataset.k || ''}`); c.hidden = !words.every((w) => hay.includes(w)); if (!c.hidden && !c.closest('div[hidden]')) shown++; });
   none.hidden = shown > 0;
 }
 document.addEventListener('input', (e) => { const q = e.target.dataset?.q; if (q) { queries[q] = e.target.value; applySearch(q); } });
