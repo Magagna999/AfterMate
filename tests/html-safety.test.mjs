@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const files = ['ui.js', 'app.js', ...readdirSync('extension/views').map((f) => 'views/' + f)];
-const UNTRUSTED = /\b(username|name|title|country|status|message|msg|warning|tp|url|opening|eco)\b/;
+const UNTRUSTED = /\b(username|name|title|country|status|message|msg|warning|tp|url|opening|eco|rating|time_class)\b/;
 const SAFE_WRAPPER = /^\s*(esc|avatar|t|icon|kv|pct|date|col)\(/;
 
 const exprs = (line) => {

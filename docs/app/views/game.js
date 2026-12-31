@@ -40,7 +40,7 @@ export function paintList() {
     const li = document.createElement('li');
     li.style.animationDelay = i * 25 + 'ms';
     li.innerHTML = `<span class="chip ${white ? 'w' : 'b'}"><img src="${pieceSrc({ color: white ? 'w' : 'b', type: 'k' })}" width="22" height="22" alt="${t(white ? 'p.white' : 'p.black')}"></span>
-      <div class="mid"><b>${esc(opp.username)} ${opp.rating ? ` <span class="ev">(${opp.rating})</span>` : ''}</b><span>${icon(TC_ICON[g.time_class] || 'clock', 12)} ${esc(g.time_class)} · ${date(g.end_time)} · ${esc(resName(mine.result))}</span></div>
+      <div class="mid"><b>${esc(opp.username)} ${opp.rating ? ` <span class="ev">(${esc(opp.rating)})</span>` : ''}</b><span>${icon(TC_ICON[g.time_class] || 'clock', 12)} ${esc(g.time_class)} · ${date(g.end_time)} · ${esc(resName(mine.result))}</span></div>
       <span class="res ${o}">${t('p.' + o)}</span>`;
     clickable(li, () => analyzeGame(g));
     ul.appendChild(li);
