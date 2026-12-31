@@ -64,12 +64,16 @@ for (const lang of ['it', 'en']) {
   }, { lang });
 }
 // Le altre pagine della guida (in italiano): revisione, avversario, progressi, allenamento e lezioni.
-await withPanel(async ({ page, errors, reload }) => {
+// Alcune di queste servono anche al sito (italiano e inglese).
+const ALSO = { '06-scacchiera.png': 'app-analisi', '07-mosse-migliori.png': 'app-partita-2', '10-avversario.png': 'app-avversario', '12-progressi.png': 'app-progressi', '16-aperture.png': 'app-aperture',
+  '19-varianti-gruppi.png': 'app-gruppi', '20-partite.png': 'app-partite', '21-matti.png': 'app-matti', '22-finali.png': 'app-finali', '23-tattica.png': 'app-studio' };
+for (const lang of ['it', 'en']) await withPanel(async ({ page, errors, reload }) => {
   await page.setViewportSize({ width: 440, height: 800 });
   const shot = async (n) => {
     await page.waitForFunction(() => [...document.images].every((i) => !i.getClientRects().length || (i.complete && i.naturalWidth)));
     await page.waitForTimeout(1300); await page.mouse.move(0, 0);
-    await page.screenshot({ path: path.join(GUIDE, n) });
+    if (lang === 'it') await page.screenshot({ path: path.join(GUIDE, n) });
+    if (ALSO[n]) await page.screenshot({ path: path.join(SITE, `${lang === 'en' ? 'en-' : ''}${ALSO[n]}.png`) });
   };
   const top = (sel, gap = 8) => page.evaluate(([s, g]) => { document.querySelector(s).scrollIntoView({ block: 'start' }); window.scrollBy(0, -g); }, [sel, gap]);
   const up = () => page.evaluate(() => window.scrollTo(0, 0));
@@ -79,7 +83,7 @@ await withPanel(async ({ page, errors, reload }) => {
   await setStore(page, { me: 'Giulia', onboarded: true, seenVersion: await page.evaluate(() => chrome.runtime.getManifest().version) }); await reload();
   await page.click('#btn-refresh'); await page.waitForSelector('#game-list li'); await page.click('#game-list li:nth-child(1)');
   await page.waitForFunction(() => /\b([6-9]|1\d)\/\d+/.test(document.querySelector('#prog-label').textContent)); await up();
-  await page.screenshot({ path: path.join(GUIDE, '04-in-corso.png') });
+  if (lang === 'it') await page.screenshot({ path: path.join(GUIDE, '04-in-corso.png') });
   await page.waitForFunction(() => document.querySelector('#progress').classList.contains('done'), null, { timeout: 150000 });
   await page.waitForFunction(() => chrome.storage.local.get('tr:items').then((r) => (r['tr:items'] || []).length > 0), null, { timeout: 90000 });
   await up(); await shot('05-revisione.png');
@@ -105,11 +109,11 @@ await withPanel(async ({ page, errors, reload }) => {
   await page.click('.opfam[data-fam="Italian Game"]'); await page.waitForSelector('#op-out .tips'); await up(); await shot('17-guida-apertura.png');
   await tab('openings'); await page.click('.opfam[data-fam="Sicilian Defense"]'); await page.waitForSelector('details.opgrp'); await page.fill('#op-fq', 'najdorf'); await page.waitForTimeout(400);
   await page.evaluate(() => { document.querySelector('details.opgrp').open = true; }); await top('#op-fq', 44); await shot('19-varianti-gruppi.png');
-  await study('games'); await page.click('[data-game="evergreen"]'); await page.click('#gm-moves [data-ply="43"]'); await up(); await shot('20-partite.png');
+  await study('games'); await page.click('[data-gmode=all]'); await page.click('[data-game="evergreen"]'); await page.click('#gm-moves [data-ply="43"]'); await up(); await shot('20-partite.png');
   await study('mates'); await page.click('[data-mate="smothered"]'); await page.click('[data-mode=find]'); await page.click('#mt-show'); await up(); await shot('21-matti.png');
   await study('endings'); await page.click('[data-end="philidor-w"]'); await page.click('#eg-show'); await up(); await shot('22-finali.png');
   await study('tactics'); await page.click('[data-tac="decoy-rf8"]'); await page.click('#tc-show'); await up(); await shot('23-tattica.png');
   await study('strategy'); await page.locator('[data-str]', { hasText: 'Ivanchuk' }).click(); await up(); await shot('24-mediogioco.png');
   if (errors.length) throw new Error(errors.join('\n'));
-}, { onboard: true });
+}, { onboard: true, lang });
 console.log('Schermate rigenerate.');

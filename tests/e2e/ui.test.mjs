@@ -860,3 +860,22 @@ test('partite celebri: divise per giocatore, commento a ogni mossa e partita gui
   await page.click('#gm-up'); await page.waitForSelector('[data-player]');
   assert.deepEqual(errors, []);
 }));
+
+test('partita guidata: si riprende dopo aver ricaricato; la ricerca tra i giocatori trova le partite', T, () => withPanel(async ({ page, errors, reload }) => {
+  const open = async () => { await page.click('[data-tab=openings]'); await page.click('[data-study=games]'); await page.waitForSelector('[data-player]'); };
+  await open();
+  assert.equal(await page.locator('[data-resume]').count(), 0);
+  await page.fill('#gm-out .studyq', 'kasparov 1999');
+  assert.equal(await page.locator('#gm-out .gcard:visible').count(), 3);
+  await page.fill('#gm-out .studyq', '');
+  await page.click('[data-player=fischer]'); await page.click('[data-game] >> nth=0');
+  await page.click('#gm-play'); await page.click('[data-side=w]');
+  await page.click('#gm-hint'); await page.click('#gm-hint'); await page.click('#gm-next');
+  await page.waitForSelector('#gm-hint');
+  await reload(); await open();
+  await page.click('[data-resume]');
+  await page.waitForSelector('#gm-hint');
+  assert.match(await page.textContent('#gm-out .gcount'), /Mossa 2 di/);
+  assert.equal(await page.locator('#gm-gboard img').count(), 32);
+  assert.deepEqual(errors, []);
+}));

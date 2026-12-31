@@ -13,5 +13,10 @@ export const cleanRecords = (v) => (Array.isArray(v) ? v.filter(okRecord) : []);
 export const cleanItems = (v) => (Array.isArray(v) ? v.filter(okItem) : []);
 /** Giorni di allenamento: { utente: { 'AAAA-MM-GG': n } }. */
 export const cleanDays = (v) => (isObj(v) ? v : {});
+/** Avanzamento delle partite guidate: { id: { s: lato, p: semimossa da riprendere (0 = finita), f: trovate, n: tentate, at, best? } }. */
+export const cleanProg = (v) => {
+  const int = (x, max = 1000) => Number.isInteger(x) && x >= 0 && x <= max;
+  return Object.fromEntries(Object.entries(isObj(v) ? v : {}).filter(([k, x]) => /^[a-z0-9-]{1,40}$/.test(k) && isObj(x) && (x.s === 'w' || x.s === 'b') && int(x.p) && int(x.f) && int(x.n) && Number.isFinite(x.at) && (x.best === undefined || int(x.best, 100))));
+};
 /** Record delle coordinate, uno per lato; un valore rovinato vale 0. */
 export const cleanBest = (v) => ({ w: Number.isInteger(v?.w) && v.w > 0 ? v.w : 0, b: Number.isInteger(v?.b) && v.b > 0 ? v.b : 0 });

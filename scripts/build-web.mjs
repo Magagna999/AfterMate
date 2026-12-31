@@ -43,7 +43,7 @@ export function buildWeb() {
   const hash = createHash('sha256');
   for (const f of files) hash.update(f).update(out.get(f));
   hash.update(read('web/sw.js'));
-  const sw = String(read('web/sw.js')).replace('__HASH__', hash.digest('hex').slice(0, 12)).replace('__FILES__', JSON.stringify(['./', ...files]));
+  const sw = String(read('web/sw.js')).replace('__HASH__', hash.digest('hex').slice(0, 12)).replace('__FILES__', JSON.stringify(['./', ...files].map((f) => `${f}?v=${createHash('sha256').update(out.get(f === './' ? 'index.html' : f)).digest('hex').slice(0, 10)}`)));
   out.set('sw.js', Buffer.from(sw));
   return out;
 }

@@ -14,6 +14,7 @@ Saved only in your browser’s `chrome.storage.local`, never sent to any server 
 - the **chess.com username** (and, if you use it, Lichess) you type, and your **preferences** (language, speed, engine, board theme, game source selector, state of the quick start and of the version already seen);
 - **analyses already computed** and **downloaded months of games** (rotating cache: at most 15 analyses and 12 months, within a few MB);
 - **statistics of the games you analyzed** (accuracy, mistakes, openings, endgames), **training exercises** and day streaks, and your saved **repertoire**;
+- your **progress in guided games** (which move you reached and how many you found);
 - your **best score in coordinate practice** (one number for White and one for Black);
 - the current or just finished **game against the computer** (moves, colour, level and mode): only one is kept, and a new one replaces it.
 

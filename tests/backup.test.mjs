@@ -10,7 +10,7 @@ test('esporta e rilegge gli stessi dati', () => {
   const b = buildBackup(store, '1.0.0', 123);
   assert.equal(b.exportedAt, 123);
   assert.equal(b.settings.cc, undefined);
-  assert.deepEqual(parseBackup(JSON.stringify(b)), { records: store['st:records'], items: store['tr:items'], days: {}, rep: [], coords: { w: 0, b: 0 }, settings: { me: 'Giulia', lang: 'en', board: 'blue' } });
+  assert.deepEqual(parseBackup(JSON.stringify(b)), { records: store['st:records'], items: store['tr:items'], days: {}, rep: [], coords: { w: 0, b: 0 }, guided: {}, settings: { me: 'Giulia', lang: 'en', board: 'blue' } });
 });
 
 test('il repertorio viene esportato, validato e unito senza duplicati', () => {
@@ -72,4 +72,12 @@ test('il record delle coordinate viaggia col backup: vale il migliore per lato',
   assert.deepEqual(b.coords, { w: 12, b: 3 });
   assert.deepEqual(mergeBackup({ 'co:best': { w: 5, b: 9 } }, b)['co:best'], { w: 12, b: 9 });
   assert.ok(!('co:best' in mergeBackup({}, { ...b, coords: { w: 'x', b: -1 } })));
+});
+
+test('partite guidate: esportate, ripulite e unite (vale la più recente, il punteggio migliore resta)', () => {
+  const a = { s: 'w', p: 10, f: 3, n: 5, at: 100, best: 80 };
+  const b = buildBackup({ 'st:records': [], 'tr:items': [], 'gm:prog': { f001: a, 'bad id!': a, f002: { s: 'x' } } }, '1.1.0', 1);
+  assert.deepEqual(parseBackup(JSON.stringify(b)).guided, { f001: a });
+  const m = mergeBackup({ 'gm:prog': { f001: { s: 'b', p: 4, f: 1, n: 2, at: 200, best: 50 } } }, parseBackup(JSON.stringify(b)));
+  assert.deepEqual(m['gm:prog'].f001, { s: 'b', p: 4, f: 1, n: 2, at: 200, best: 80 });
 });

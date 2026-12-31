@@ -1,13 +1,15 @@
 // Studio delle partite celebri: per giocatore o tutte insieme, partita da scorrere con i commenti, «trova la mossa del vincitore»
 // e partita guidata (muovi tu, l'avversario risponde come nella partita vera).
 import { $, boardHtml, focusIn, levelChips, saveItems, searchBox, applySearch, pieceSrc } from './shared.js';
+import { safeSet } from '../store.js';
+import { cleanProg } from '../sanitize.js';
 import { esc, icon, sparkArea } from '../ui.js';
 import { Chess } from '../lib/chess.js';
 import { getLang, t } from '../i18n.js';
 import { pick, needsContent } from '../studytext.js';
 import { gameItems } from '../training.js';
 
-let CT = {}, data = null, all = [], lvl = 0, mode = 'players', player = null, cur = null, ply = 0, fens = [], lasts = [], play = null;
+let CT = {}, data = null, all = [], lvl = 0, mode = 'players', player = null, cur = null, ply = 0, fens = [], lasts = [], play = null, prog = {};
 const chunks = {};
 const LV = ['op.lv1', 'op.lv2', 'op.lv3'];
 const fmt = (x) => (x > 0 ? '+' : '') + x.toFixed(1);
@@ -41,7 +43,9 @@ function replay(g) {
 }
 const boardNow = (id = '') => boardHtml(fens[ply], lasts[ply] ? [lasts[ply].from, lasts[ply].to] : null, id);
 
-const card = (g) => `<button type="button" class="opfam gcard" data-game="${esc(g.id)}" data-k="${esc(`${opening(g)} ${g.opEn || ''}`)}"><b>${esc(g.white)} – ${esc(g.black)}</b>
+// segno accanto alla partita: da riprendere, oppure finita (con la percentuale migliore)
+const mark = (g) => { const x = prog[g.id]; return !x ? '' : x.p ? `<span class="gmk">${t('gm.ongoing')}</span>` : x.best !== undefined ? `<span class="gmk done">✓ ${x.best}%</span>` : ''; };
+const card = (g) => `<button type="button" class="opfam gcard" data-game="${esc(g.id)}" data-k="${esc(`${opening(g)} ${g.opEn || ''}`)}">${mark(g)}<b>${esc(g.white)} – ${esc(g.black)}</b>
   <span class="ev">${g.year || '?'} · ${esc(resTxt(g.result))} · ${esc(t(LV[g.level - 1]))}${opening(g) ? ` · ${esc(opening(g))}` : ''}</span></button>`;
 const tabs = () => `<div class="srcsw gmsw" role="group">${[['players', 'gm.players'], ['all', 'gm.allGames']].map(([m, k]) => `<button type="button" data-gmode="${m}" class="${mode === m ? 'on' : ''}" aria-pressed="${mode === m}">${t(k)}</button>`).join('')}</div>`;
 const gamesOf = (id) => all.filter((g) => g.p === id).sort(byYear);
@@ -49,8 +53,12 @@ const gamesOf = (id) => all.filter((g) => g.p === id).sort(byYear);
 function playersHtml() {
   const one = (p) => { const n = gamesOf(p.id).length; return n ? `<button type="button" class="opfam gcard" data-player="${esc(p.id)}"><b>${esc(p.name)}</b><span class="ev">${t('gm.count', { n })}</span></button>` : ''; };
   const champs = data.PLAYERS.filter((p) => p.champ).sort((a, b) => a.champ - b.champ), rest = data.PLAYERS.filter((p) => !p.champ);
-  return `<h5 class="lsh">${t('gm.champions')}</h5><div class="opfams">${champs.map(one).join('')}</div><h5 class="lsh">${t('gm.others')}</h5><div class="opfams">${rest.map(one).join('')}</div>
-    <h5 class="lsh">${t('gm.noPlayer')}</h5><div class="opfams">${all.filter((g) => !g.p).map(card).join('')}</div>`;
+  const last = all.filter((g) => prog[g.id]?.p).sort((a, b) => prog[b.id].at - prog[a.id].at)[0];
+  // senza ricerca si vedono i giocatori; cercando (nome, avversario, anno, apertura) compaiono direttamente le partite
+  return `<div data-idle>${last ? `<button type="button" class="opfam gresume" data-resume="${esc(last.id)}"><span class="ev">${t('gm.resume')}</span><b>${esc(last.white)} – ${esc(last.black)}</b></button>` : ''}
+    <h5 class="lsh">${t('gm.champions')}</h5><div class="opfams two">${champs.map(one).join('')}</div><h5 class="lsh">${t('gm.others')}</h5><div class="opfams two">${rest.map(one).join('')}</div>
+    <h5 class="lsh">${t('gm.noPlayer')}</h5><div class="opfams">${all.filter((g) => !g.p).map(card).join('')}</div></div>
+    <div class="opfams" data-found hidden>${all.slice().sort(byYear).map(card).join('')}</div>`;
 }
 function listHtml() {
   const body = mode === 'players' ? playersHtml() : `${levelChips('data-gl', lvl, 'gm.all')}<div class="opfams">${all.filter((g) => !lvl || g.level === lvl).sort(byYear).map(card).join('')}</div>`;
@@ -70,9 +78,15 @@ const lessonsHtml = (g) => (g.lessons?.length ? `<div class="card"><h4>${icon('b
 function moveListHtml(g) {
   return g.moves.split(' ').map((m, i) => `${i % 2 ? '' : `<span class="mn">${i / 2 + 1}.</span>`}<button type="button" class="gmv${i + 1 === ply ? ' on' : ''}" data-ply="${i + 1}">${esc(m)}</button>`).join(' ');
 }
+// luogo della partita: se l'evento nomina già la città, non la si ripete
+function place(g) {
+  const site = String(g.site || '').split(', ');
+  if (g.event && g.event.includes(site[0])) site.shift();
+  return [g.event, ...site].filter(Boolean).join(', ');
+}
 function detailHtml(g) {
   const ev = g.evals, e = ev[ply] ?? 0, tr = CT.games?.[g.id];
-  const why = g.why ? pick(g.why, tr?.why, getLang()) : '', evt = typeof g.event === 'string' ? [g.event, g.site].filter(Boolean).join(', ') : pick(g.event, tr?.event, getLang());
+  const why = g.why ? pick(g.why, tr?.why, getLang()) : '', evt = typeof g.event === 'string' ? place(g) : pick(g.event, tr?.event, getLang());
   const moments = g.moments.map((m) => `<button type="button" class="link gmom" data-ply="${m.ply}">${esc(label(g, m.ply))}: ${esc(t('gm.moment', { a: fmt(m.before), b: fmt(m.after) }))}</button>`).join('');
   const trainBtn = g.quiz.length ? `<button type="button" class="btn block" id="gm-train"><span>${t('gm.train', { n: g.quiz.length })}</span></button><p class="ev small" id="gm-msg" role="status"></p>` : '';
   return `<button type="button" class="link" id="gm-back">${icon('prev', 14)}<span>${t('gm.back')}</span></button>
@@ -102,9 +116,10 @@ const next = () => lasts[ply + 1];
 const over = () => ply >= fens.length - 1;
 
 function chooseHtml(g) {
-  const sides = g.result === '0-1' ? ['b', 'w'] : ['w', 'b'];
+  const sides = g.result === '0-1' ? ['b', 'w'] : ['w', 'b'], x = prog[g.id];
+  const resume = x?.p ? `<button type="button" class="btn primary block" id="gm-resume"><span>${esc(t('gm.resumeAt', { n: Math.floor(x.p / 2) + 1 }))}</span></button>` : '';
   return `<button type="button" class="link" id="gm-back">${icon('prev', 14)}<span>${t('gm.exit')}</span></button>
-    <h3 class="oph">${esc(g.white)} – ${esc(g.black)}</h3><p>${t('gm.choose')}</p>
+    <h3 class="oph">${esc(g.white)} – ${esc(g.black)}</h3><p>${t('gm.choose')}</p>${resume}
     ${sides.map((s) => `<button type="button" class="btn block" data-side="${s}"><span>${esc(t(s === 'w' ? 'gm.asW' : 'gm.asB', { name: s === 'w' ? g.white : g.black }))}</span></button>`).join('')}`;
 }
 function guideBoard() {
@@ -112,7 +127,7 @@ function guideBoard() {
   let h = '';
   for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
     const y = flip ? 7 - r : r, x = flip ? 7 - f : f, sq = 'abcdefgh'[x] + (8 - y), p = board[y][x];
-    const cls = [(x + y) % 2 ? 'd' : 'l', last && (sq === last.from || sq === last.to) ? 'hl' : '', sq === play.sel ? 'sel' : '', sq === from ? 'hint' : ''].filter(Boolean).join(' ');
+    const cls = [(x + y) % 2 ? 'd' : 'l', last && (sq === last.from || sq === last.to) ? 'hl' : '', sq === play.sel ? 'sel' : '', sq === from ? 'hint' : '', sq === play.bad ? 'bad' : ''].filter(Boolean).join(' ');
     h += `<button type="button" class="${cls}" data-sq="${sq}" aria-label="${sq}">${p ? `<img src="${pieceSrc(p)}" alt="">` : ''}</button>`;
   }
   return `<div class="mini big gboard" id="gm-gboard">${h}</div>`;
@@ -123,6 +138,7 @@ function guideHtml(g) {
   const status = over() ? t('gm.done', { n: play.found, t: play.total }) : play.note || (turn ? t('gm.yourTurn') : t('gm.theirTurn'));
   return `<button type="button" class="link" id="gm-back">${icon('prev', 14)}<span>${t('gm.exit')}</span></button>
     <div class="stage">${guideBoard()}</div>
+    <div class="tbar"><i></i></div><p class="ev small gcount">${t('gm.moveOf', { n: Math.min(Math.floor(ply / 2) + 1, Math.ceil(cur.plies / 2)), t: Math.ceil(cur.plies / 2) })}</p>
     <p class="gstatus" role="status">${esc(status)}</p>
     <div class="row gbtns">${over() ? `<button type="button" class="btn primary" id="gm-again"><span>${t('gm.again')}</span></button>`
     : turn ? `<button type="button" class="btn" id="gm-hint"><span>${t(play.hint ? 'gm.show' : 'gm.hint')}</span></button>`
@@ -130,22 +146,33 @@ function guideHtml(g) {
     ${g.comments ? `<div class="card gmcom" aria-live="polite">${ply ? commentAt(g, ply) : `<p>${esc(g.context.split(/\n\n+/)[0])}</p>`}</div>` : ''}
     ${over() ? `<p><b>${esc(resTxt(g.result))}</b></p>${lessonsHtml(g)}` : ''}`;
 }
-function startGuide(side) { play = { side, sel: null, hint: false, found: 0, total: 0, tries: 0, note: '' }; ply = 0; draw(); window.scrollTo(0, 0); }
+// Avanzamento della partita guidata: si salva a ogni mossa, così si può chiudere e riprendere.
+function keep() {
+  const old = prog[cur.id], done = over(), pct = play.total ? Math.round((play.found / play.total) * 100) : 0;
+  const best = done ? Math.max(pct, old?.best ?? 0) : old?.best;
+  prog[cur.id] = { s: play.side, p: done ? 0 : ply, f: play.found, n: play.total, at: Date.now(), ...(best === undefined ? {} : { best }) };
+  safeSet({ 'gm:prog': prog });
+}
+function startGuide(side, from) {
+  play = { side, sel: null, hint: false, found: from?.f || 0, total: from?.n || 0, tries: 0, note: '', bad: '' };
+  ply = from ? Math.min(from.p, fens.length - 1) : 0; draw(); window.scrollTo(0, 0);
+}
+const resumeGuide = () => { const x = prog[cur.id]; startGuide(x.s, x); focusIn('gm-out', '#gm-next, #gm-hint'); };
 // La mossa della partita è stata giocata (da te o dall'avversario): si passa alla posizione dopo.
 function advance(own) {
   if (own) { play.total++; if (!play.tries && !play.hint) play.found++; }
-  ply++; Object.assign(play, { sel: null, hint: false, tries: 0, note: '' });
-  draw();
+  ply++; Object.assign(play, { sel: null, hint: false, tries: 0, note: '', bad: '' });
+  keep(); draw();
   $('gm-out').querySelector('#gm-next, #gm-hint, #gm-again')?.focus({ preventScroll: true });
 }
 function tap(sq) {
   if (over() || !mine(ply)) return;
   const c = new Chess(fens[ply]), p = c.get(sq);
-  if (p && p.color === c.turn()) { play.sel = play.sel === sq ? null : sq; play.note = ''; }
+  if (p && p.color === c.turn()) { play.sel = play.sel === sq ? null : sq; play.note = ''; play.bad = ''; }
   else if (play.sel) {
     const m = next();
     if (play.sel === m.from && sq === m.to) return advance(true);
-    if (c.moves({ square: play.sel, verbose: true }).some((x) => x.to === sq)) { play.tries++; play.note = t('gm.wrong'); play.sel = null; }
+    if (c.moves({ square: play.sel, verbose: true }).some((x) => x.to === sq)) { play.tries++; play.note = t('gm.wrong'); play.sel = null; play.bad = sq; }
     else play.sel = null;
   }
   draw();
@@ -169,9 +196,10 @@ function draw() {
   const out = $('gm-out');
   if (!data) { out.innerHTML = `<span class="ev">${t('op.loading')}</span>`; return; }
   out.innerHTML = cur ? (play ? guideHtml(cur) : detailHtml(cur)) : player ? playerHtml(player) : listHtml();
+  const bar = out.querySelector('.tbar i'); if (bar) bar.style.width = `${Math.round((ply / (fens.length - 1)) * 100)}%`;
 }
 export async function showGames() {
-  try { await load(); } catch { $('gm-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; }
+  try { await load(); prog = cleanProg((await chrome.storage.local.get('gm:prog'))['gm:prog']); } catch { $('gm-out').innerHTML = `<span class="ev err">${t('op.err')}</span>`; return; }
   render();
 }
 
@@ -188,9 +216,11 @@ $('gm-out').addEventListener('click', (e) => {
   const pl = hit('[data-player]'); if (pl) { player = data.PLAYERS.find((p) => p.id === pl.dataset.player); render(); focusIn('gm-out', '#gm-up'); window.scrollTo(0, 0); return; }
   if (hit('#gm-up')) { const id = player.id; player = null; render(); focusIn('gm-out', `[data-player="${id}"]`); return; }
   const c = hit('[data-game]'); if (c) { openGame(c.dataset.game); return; }
+  const rs = hit('[data-resume]'); if (rs) { openGame(rs.dataset.resume).then(resumeGuide); return; }
   if (play) {   // partita guidata
     if (hit('#gm-back')) { play = null; ply = 0; render(); focusIn('gm-out', '#gm-play'); return; }
     const side = hit('[data-side]'); if (side) return startGuide(side.dataset.side);
+    if (hit('#gm-resume')) return resumeGuide();
     if (hit('#gm-again')) return startGuide(play.side);
     if (hit('#gm-next')) return advance(false);
     if (hit('#gm-hint')) { if (play.hint) return advance(true); play.hint = true; play.note = t('gm.hintFrom', { sq: next().from }); play.sel = next().from; return draw(); }
