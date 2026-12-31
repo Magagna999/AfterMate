@@ -56,7 +56,7 @@ test('memoria: l’avversario chiede dove sta un pezzo', async () => {
     const open = async () => { await page.click('.tab[data-tab=train]'); await page.click('#play-open'); await page.waitForSelector('#pboard [data-sq]'); };
     const game = { sans: ['e4', 'e5', 'Nf3', 'Nc6'], color: 'w', level: 1, mode: 'blind', peeks: 2, quiz: { type: 'n', color: 'w' }, nextQuiz: 4, resigned: null, ranked: true };
     await setStore(page, { 'play:game': game }); await reload(); await open();
-    assert.match(await page.textContent('#play-status'), /dov'è un tuo cavallo\?/);
+    assert.match(await page.textContent('#play-status'), /Dove si trova un cavallo bianco\?/);
     assert.ok(await page.isDisabled('#play-peek'));
     // l'ultima mossa non si vede mentre c'è la domanda
     assert.equal(await page.textContent('#play-last'), '');
@@ -67,7 +67,7 @@ test('memoria: l’avversario chiede dove sta un pezzo', async () => {
     let saved = await getStore(page, 'play:game');
     assert.equal(saved.peeks, 1); assert.equal(saved.quiz, null); assert.ok(saved.nextQuiz >= 10); assert.equal(saved.sans.length, 4);
     await setStore(page, { 'play:game': { ...game, quiz: { type: 'k', color: 'b' } } }); await reload(); await open();
-    assert.match(await page.textContent('#play-status'), /il mio re\?/);
+    assert.match(await page.textContent('#play-status'), /Dove si trova il re nero\?/);
     await page.click('#pboard [data-sq=a1]');
     assert.match(await page.textContent('#play-status'), /era in e8/);
     assert.ok(await page.$('#pboard [data-sq=a1].qko'));
@@ -75,7 +75,7 @@ test('memoria: l’avversario chiede dove sta un pezzo', async () => {
     assert.equal((await getStore(page, 'play:game')).peeks, 2);
     // senza domanda salvata, arriva da sola quando è il momento
     await setStore(page, { 'play:game': { ...game, quiz: null, nextQuiz: 4 } }); await reload(); await open();
-    assert.match(await page.textContent('#play-status'), /dov'è/);
+    assert.match(await page.textContent('#play-status'), /Dove si trova/);
     assert.deepEqual(errors, []);
   });
 });

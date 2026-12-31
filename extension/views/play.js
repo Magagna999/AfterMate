@@ -20,7 +20,7 @@ let G = null;          // { sans, color, level, mode, peeks, resigned, ranked, u
 let peek = 0, note = '';   // timer della sbirciata in corso; avviso di mossa non possibile
 let mark = null;           // risposta a una domanda: case giuste, casa sbagliata e timer
 
-// Domande dell'avversario in modalità memoria: «dov'è un tuo cavallo?». G.quiz = { type, color }, G.nextQuiz = semimossa da cui farla.
+// Domande a sorpresa in modalità memoria: «dove si trova un cavallo bianco?». G.quiz = { type, color }, G.nextQuiz = semimossa da cui farla.
 const quizGap = (min) => (min + Math.floor(Math.random() * 4)) * 2;
 const squaresOf = (q) => chess.board().flat().filter((p) => p && p.type === q.type && p.color === q.color).map((p) => p.square);
 const HOME = { k: ['e1', 'e8'], q: ['d1', 'd8'], r: ['a1', 'h1', 'a8', 'h8'], b: ['c1', 'f1', 'c8', 'f8'], n: ['b1', 'g1', 'b8', 'g8'] };
@@ -34,7 +34,7 @@ function maybeAsk() {
   G.quiz = { type: p.type, color: p.color }; sel = null; note = '';
   save();
 }
-const quizText = () => `${foeName(opponentOf(G.level))}: ${t(`pl.q.${G.quiz.type}.${G.quiz.color === G.color ? 'you' : 'me'}`)}`;
+const quizText = () => t(`pl.q.${G.quiz.type}.${G.quiz.color}`);
 function answer(sq) {
   const ok = squaresOf(G.quiz), good = ok.includes(sq);
   note = good ? t('pl.quizRight') : t('pl.quizWrong', { sq: ok.join(', ') });
