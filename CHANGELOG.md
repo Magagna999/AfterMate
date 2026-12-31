@@ -8,6 +8,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 - **Altre cinque serie di pezzi:** moderni, reali, pixel, geometrici e buffi, sempre in Impostazioni.
 - **Cinque avversari da battere:** Pallino, Bit, Dama Ametista, Messer Granito e Maestro Ottone, con avatar e scacchiera decorata. Vincendo per scacco matto, senza annullare mosse, si sbloccano serie di pezzi e scacchiere.
 - **Pratica le coordinate** (scheda Allenati): compare il nome di una casa e va toccata sulla scacchiera; 3 secondi per scelta, 3 vite, vista del Bianco o del Nero, record salvato.
+- **Modalità memoria contro il computer:** pezzi tutti uguali o invisibili, ultima mossa sempre scritta, tre sbirciate a partita; l’avversario ogni tanto chiede dov’è un pezzo e una risposta giusta rende una sbirciata.
 - **Partita a tutto schermo:** contro il computer spariscono intestazione e schede, e la scacchiera si adatta: scacchiera e comandi stanno in una schermata senza scorrere. Nella scelta dell’avversario il tasto «Inizia la partita» resta sempre in vista.
 - **Revisione più ordinata:** con una partita aperta restano solo i suoi comandi; gli errori principali vengono prima della notazione e toccandone uno si torna alla scacchiera.
 - **La web app riprende da dove eri:** scheda, partita in revisione, elenco delle partite e avversario studiato.

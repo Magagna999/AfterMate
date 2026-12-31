@@ -244,6 +244,12 @@
           <button type="button" data-color="b" aria-pressed="false" data-i18n="p.black">Nero</button>
           <button type="button" data-color="r" aria-pressed="false" data-i18n="pl.random">A caso</button>
         </div>
+        <div class="srcsw" id="play-mode" role="group" data-i18n-aria="pl.mode" aria-label="Modalità di gioco">
+          <button type="button" data-mode="" class="on" aria-pressed="true" data-i18n="pl.modeNormal">Normale</button>
+          <button type="button" data-mode="same" aria-pressed="false" data-i18n="pl.modeSame">Pezzi uguali</button>
+          <button type="button" data-mode="blind" aria-pressed="false" data-i18n="pl.modeBlind">Invisibili</button>
+        </div>
+        <p id="play-modenote" class="muted small" data-i18n="pl.modeNote" hidden>Allenamento di memoria: niente pallini delle mosse, vedi solo l’ultima mossa e puoi sbirciare 3 volte. Ogni tanto l’avversario chiede dov’è un pezzo: se indovini recuperi una sbirciata. A fine partita i pezzi ricompaiono.</p>
         <div id="play-foes" role="group" data-i18n-aria="pl.foe" aria-label="Scegli l’avversario"></div>
         <p class="muted small" data-i18n="pl.eloNote"></p>
         <p class="muted small" data-i18n="pl.note"></p>
@@ -259,6 +265,7 @@
             <button type="button" class="btn" data-promo="b" data-i18n="pc.b"></button><button type="button" class="btn" data-promo="n" data-i18n="pc.n"></button>
           </div>
           <p id="play-moves" class="opmoves"></p>
+          <div id="play-memory" hidden><b id="play-last"></b><button type="button" id="play-peek" class="btn"><span></span></button></div>
         </div>
         <div id="play-prize" class="card" role="status" hidden><p></p><button type="button" id="play-use" class="btn primary block"><span data-i18n="pl.use">Usali subito</span></button></div>
         <button type="button" id="play-retry" class="btn block" hidden><span data-i18n="pl.retry">Riprova</span></button>
