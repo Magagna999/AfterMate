@@ -39,12 +39,12 @@ const CAPS = {
 const CAPT = CAPS[(process.env.LOC || 'it').slice(0, 2)] || CAPS.it;
 // Didascalie per le schermate delle sezioni di studio: [partite celebri, matti/finali/tattica]
 const CAPS2 = {
-  it: [['Partite celebri, mossa per mossa', '18 partite storiche per livello, con valutazione del motore e momenti critici.'], ['Matti, finali e tattica', 'Schemi da riconoscere ed esercizi «trova la mossa», divisi per difficoltà.']],
-  en: [['Famous games, move by move', '18 historic games by level, with engine evaluation and critical moments.'], ['Mates, endings and tactics', 'Patterns to recognise and “find the move” exercises, grouped by difficulty.']],
-  es: [['Partidas famosas, jugada a jugada', '18 partidas históricas por nivel, con evaluación del motor y momentos críticos.'], ['Mates, finales y táctica', 'Patrones para reconocer y ejercicios «encuentra la jugada», por dificultad.']],
-  de: [['Berühmte Partien, Zug für Zug', '18 historische Partien nach Stufe, mit Engine-Bewertung und kritischen Momenten.'], ['Matts, Endspiele und Taktik', 'Muster zum Erkennen und „Finde den Zug“-Übungen, nach Schwierigkeit geordnet.']],
-  fr: [['Parties célèbres, coup par coup', '18 parties historiques par niveau, avec évaluation du moteur et moments critiques.'], ['Mats, finales et tactique', 'Schémas à reconnaître et exercices « trouve le coup », classés par difficulté.']],
-  pt: [['Partidas famosas, lance a lance', '18 partidas históricas por nível, com avaliação do motor e momentos críticos.'], ['Mates, finais e tática', 'Padrões para reconhecer e exercícios “ache o lance”, por dificuldade.']],
+  it: [['Partite celebri, mossa per mossa', '300 partite commentate, per giocatore, con valutazione del motore e momenti critici.'], ['Matti, finali e tattica', 'Schemi da riconoscere ed esercizi «trova la mossa», divisi per difficoltà.']],
+  en: [['Famous games, move by move', '300 annotated games by player, with engine evaluation and critical moments.'], ['Mates, endings and tactics', 'Patterns to recognise and “find the move” exercises, grouped by difficulty.']],
+  es: [['Partidas famosas, jugada a jugada', '300 partidas comentadas, por jugador, con evaluación del motor y momentos críticos.'], ['Mates, finales y táctica', 'Patrones para reconocer y ejercicios «encuentra la jugada», por dificultad.']],
+  de: [['Berühmte Partien, Zug für Zug', '300 kommentierte Partien nach Spielern, mit Engine-Bewertung und kritischen Momenten.'], ['Matts, Endspiele und Taktik', 'Muster zum Erkennen und „Finde den Zug“-Übungen, nach Schwierigkeit geordnet.']],
+  fr: [['Parties célèbres, coup par coup', '300 parties commentées, par joueur, avec évaluation du moteur et moments critiques.'], ['Mats, finales et tactique', 'Schémas à reconnaître et exercices « trouve le coup », classés par difficulté.']],
+  pt: [['Partidas famosas, lance a lance', '300 partidas comentadas, por jogador, com avaliação do motor e momentos críticos.'], ['Mates, finais e tática', 'Padrões para reconhecer e exercícios “ache o lance”, por dificuldade.']],
 };
 const CAPT2 = CAPS2[(process.env.LOC || 'it').slice(0, 2)] || CAPS2.it;
 const CAP = (t, s) => `<div style="position:fixed;left:60px;top:300px;width:560px;font:700 44px/1.15 system-ui;color:#fff">${t}<div style="font:400 22px/1.4 system-ui;color:#b8bcf0;margin-top:18px">${s}</div></div>`;
