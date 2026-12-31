@@ -8,7 +8,7 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
 
 ![Analisi partita](store/screenshots/1-analisi.png)
 
-> **Stato del progetto.** Il codice è completo e coperto da 250 test automatici veloci e 65 test end-to-end (eseguiti anche in CI
+> **Stato del progetto.** Il codice è completo e coperto da 261 test automatici veloci e 86 test end-to-end (eseguiti anche in CI
 > su GitHub); l'interfaccia è stata verificata in Chromium con dati simulati. Non è ancora stato provato su chess.com reale (l'ambiente di sviluppo non ci può accedere): al primo uso
 > esegui la **Diagnostica** (vedi sotto) e segnala eventuali problemi.
 
@@ -144,7 +144,7 @@ conviene con velocità «Profonda».
 ```bash
 npm run lint                          # ESLint
 npm run typecheck                     # tsc sui moduli puri (JSDoc)
-npm test                              # 250 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
+npm test                              # 261 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
 npm install && npx playwright install chromium
 npm run test:e2e                      # test end-to-end in Chromium con l'estensione caricata e chess.com simulato
 npm run pack                          # dist/aftermate-<versione>.zip per il Chrome Web Store
@@ -162,7 +162,8 @@ Struttura di `extension/`:
 | `app.js`, `views/*.js` | interfaccia del pannello: bootstrap, tab Partita / Avversario / Progressi / Allenati / Lezioni |
 | `openings.js`, `studytext.js`, `data/*.js` | libro delle aperture; lingua dei testi di studio; aperture, lezioni, partite, matti, finali, tattica e mediogioco |
 | `backup.js` | esporta/importa progressi e allenamento in un file JSON (parte pura testata) |
-| `play.js`, `views/play.js` | partita contro il computer: livelli, esito, PGN (parte pura testata) e interfaccia |
+| `play.js`, `views/play.js` | partita contro il computer: livelli, esito, PGN (parte pura testata) e interfaccia, modalità memoria |
+| `views/coords.js` | pratica delle coordinate |
 | `watcher.js` | avvio automatico a fine partita (timer iniettabili) |
 | `chesscom.js` | client delle API pubbliche (throttling, cache, errori) |
 | `engine.js`, `engine/`, `lib/`, `pieces/` | wrapper UCI, Stockfish WASM, chess.js, pezzi SVG |

@@ -2,7 +2,7 @@
 import { beatenOf } from './opponents.js';
 import { mergeItems } from './training.js';
 import { clean, MAX_LINES } from './repertoire.js';
-import { cleanDays, cleanItems, cleanRecords, okItem, okRecord } from './sanitize.js';
+import { cleanBest, cleanDays, cleanItems, cleanRecords, okItem, okRecord } from './sanitize.js';
 
 const FORMAT = 'chessking-backup';
 const SETTINGS = ['me', 'lang', 'board', 'pieces', 'speed', 'auto', 'notify', 'engine'];
@@ -10,7 +10,7 @@ const SETTINGS = ['me', 'lang', 'board', 'pieces', 'speed', 'auto', 'notify', 'e
 export function buildBackup(store, version, now = Date.now()) {
   const settings = {};
   for (const k of [...SETTINGS, 'beaten']) if (store[k] !== undefined) settings[k] = store[k];
-  return { format: FORMAT, version, exportedAt: now, records: store['st:records'] || [], items: store['tr:items'] || [], days: store['tr:days'] || {}, rep: store['rep:lines'] || [], settings };
+  return { format: FORMAT, version, exportedAt: now, records: store['st:records'] || [], items: store['tr:items'] || [], days: store['tr:days'] || {}, rep: store['rep:lines'] || [], coords: cleanBest(store['co:best']), settings };
 }
 
 
@@ -24,7 +24,7 @@ export function parseBackup(text) {
   if (Number.isInteger(j.settings?.beaten)) settings.beaten = beatenOf(j.settings.beaten);
   const days = {};   // { utente: { 'AAAA-MM-GG': n } } con solo valori numerici
   if (j.days && typeof j.days === 'object') for (const [u, m] of Object.entries(j.days)) if (m && typeof m === 'object') days[u] = Object.fromEntries(Object.entries(m).filter(([k, n]) => /^\d{4}-\d{2}-\d{2}$/.test(k) && Number.isFinite(n)));
-  return { records: j.records.filter(okRecord), items: j.items.filter(okItem), days, rep: clean(j.rep), settings };
+  return { records: j.records.filter(okRecord), items: j.items.filter(okItem), days, rep: clean(j.rep), coords: cleanBest(j.coords), settings };
 }
 
 // Unisce il backup ai dati attuali: i record con lo stesso id/utente non vengono duplicati, i progressi di ripasso esistenti prevalgono.
@@ -37,5 +37,7 @@ export function mergeBackup(store, b, capRecords = 400) {
   for (const [u, m] of Object.entries(b.days || {})) days[u] = Object.fromEntries(Object.entries({ ...days[u], ...m }).map(([k, n]) => [k, Math.max(n, (days[u] || {})[k] || 0)]));
   const have = new Set((store['rep:lines'] || []).map((x) => x.id));
   const rep = [...(store['rep:lines'] || []), ...(b.rep || []).filter((x) => !have.has(x.id))].slice(0, MAX_LINES);
-  return { 'st:records': records, 'tr:items': items, 'tr:days': days, 'rep:lines': rep };
+  const mine = cleanBest(store['co:best']), theirs = cleanBest(b.coords);
+  const best = { w: Math.max(mine.w, theirs.w), b: Math.max(mine.b, theirs.b) };
+  return { 'st:records': records, 'tr:items': items, 'tr:days': days, 'rep:lines': rep, ...(best.w || best.b ? { 'co:best': best } : {}) };
 }

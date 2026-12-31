@@ -7,15 +7,16 @@ In ordine consigliato. «Io» = lo può fare Claude; «Tu» = serve una persona.
 - Ricerca negli elenchi di Partite celebri, Matti, Finali e Tattica.
 - Corretto: gli esercizi di studio non comparivano in Allenati a chi aveva uno username.
 - Gestione di Allenati: filtro per tipo, rimozione con «Annulla».
-- Spiegazioni dei puzzle nelle 5 lingue.
+- Spiegazioni dei puzzle nelle 6 lingue.
 - Interfaccia e testi di studio anche in portoghese (Brasile).
 - Mediogioco: 22 lezioni.
-- Screenshot dello store nelle 5 lingue.
+- Screenshot dello store nelle 6 lingue.
 - Link Buy Me a Coffee attivo (Impostazioni, README, sito, informativa).
 - Tattica: 45 posizioni di forchetta, inchiodatura e infilata.
 - Finali di torri pratici (21 posizioni) e verifica di tutti i finali con le tablebase.
 
-- Gioca contro il computer (cinque livelli con Elo indicativo).
+- Gioca contro il computer (cinque livelli con Elo indicativo), cinque avversari con premi (pezzi e scacchiere).
+- Modalità memoria (pezzi uguali o invisibili, con domande) e pratica delle coordinate.
 - Revisione finale di documenti, informativa, schede dello store e contenuto del pacchetto (licenza inclusa).
 
 - Web app per telefono (`/app/`).
