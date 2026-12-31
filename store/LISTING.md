@@ -47,11 +47,13 @@ AfterMate aggiunge un pannello laterale a Chrome per migliorare agli scacchi: an
 **Progressi e allenamento**
 • Precisione nel tempo, fase in cui perdi più punti, errori ricorrenti, aperture da sistemare
 • Le tue sviste diventano esercizi con ripasso a intervalli crescenti, allenamento di oggi e serie di giorni
+• Pratica delle coordinate: tocca la casa indicata in 3 secondi, con 3 vite, dal lato del Bianco o del Nero
 • Esporta e importa i dati in un file sul tuo dispositivo; esporta gli esercizi per Anki
 
 **Gioca contro il computer**
 • Cinque livelli (Elo indicativo da circa 600 a oltre 2500), con il colore che vuoi: annulli una mossa, abbandoni, e a fine partita la analizzi
 • Durante il gioco nessun suggerimento né valutazione
+• Modalità memoria: pezzi tutti uguali o invisibili, tre sbirciate e domande a sorpresa su dove si trova un pezzo
 
 **Altre fonti (facoltative)**
 • Selettore chess.com | Lichess nella scheda Partita (utente Lichess, elenco delle tue partite, link di una partita) e PGN incollato: solo partite terminate; il permesso per lichess.org è chiesto solo quando usi la funzione

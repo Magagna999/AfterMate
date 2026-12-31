@@ -40,11 +40,13 @@ AfterMate fügt Chrome eine Seitenleiste hinzu, damit du dich im Schach verbesse
 **Fortschritt und Training**
 • Genauigkeit im Zeitverlauf, Phase mit den meisten Punktverlusten, wiederkehrende Fehler, Eröffnungen zum Verbessern
 • Deine Fehler werden zu Aufgaben mit zeitlich gestaffelter Wiederholung, Tagesziel und Serie
+• Koordinatentraining: tippe in 3 Sekunden auf das Feld, mit 3 Leben, aus Sicht von Weiß oder Schwarz
 • Daten in eine Datei auf deinem Gerät exportieren und importieren; Aufgaben für Anki exportieren
 
 **Gegen den Computer spielen**
 • Fünf Stufen (Richtwert etwa 600 bis über 2500 Elo), mit der Farbe deiner Wahl: Zug zurücknehmen, aufgeben und die Partie danach analysieren
 • Während der Partie keine Hinweise oder Bewertungen
+• Gedächtnismodus: gleiche oder unsichtbare Figuren, dreimal Spicken und Überraschungsfragen, wo eine Figur steht
 
 **Weitere Quellen (optional)**
 • Umschalter chess.com | Lichess im Tab Partie (Lichess-Benutzername, Liste deiner Partien, Partielink) und eingefügtes PGN: nur beendete Partien; die Berechtigung für lichess.org wird nur beim Benutzen der Funktion angefragt
