@@ -2,7 +2,7 @@ import test, { describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { withPanel, setStore, getStore } from './helpers.mjs';
+import { withPanel, setStore, getStore, GAMES } from './helpers.mjs';
 
 const T = { timeout: 150000 };
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
@@ -76,6 +76,23 @@ test('sicurezza: dati di chess.com con HTML non vengono eseguiti', T, () => with
   assert.match(await page.innerText('.hero h3'), /<img src=x/);
   assert.deepEqual(errors, []);
 }, { mock: { profile: { username: '<img src=x onerror="window.__xss=1">', title: '<b>GM</b>', name: '<script>window.__xss=2</script>' } } }));
+
+test('sicurezza: numeri e cadenza di chess.com con marcature non creano elementi', T, () => withPanel(async ({ ctx, page }) => {
+  const P = `"'><x-inj a="1"></x-inj>`;
+  await ctx.unroute('https://api.chess.com/**');
+  await ctx.route('https://api.chess.com/**', (r) => {
+    const u = r.request().url(), j = (o) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(o) });
+    if (u.endsWith('/archives')) return j({ archives: ['https://api.chess.com/pub/player/marco/games/2026/12'] });
+    if (u.includes('/games/')) return j({ games: GAMES.map((g) => ({ ...g, time_class: P, white: { ...g.white, rating: P }, black: { ...g.black, rating: P } })) });
+    if (u.endsWith('/stats')) return j({ chess_blitz: { last: { rating: P }, best: { rating: P }, record: { win: P, loss: P, draw: P } } });
+    return j({ username: 'Marco', followers: P, joined: P, last_online: P });
+  });
+  const clean = async () => assert.equal(await page.locator('x-inj, [a="1"]').count(), 0);
+  await page.fill('#me', 'Giulia'); await page.press('#me', 'Tab');
+  await page.click('#btn-refresh'); await page.waitForSelector('#game-list li'); await clean();
+  await page.click('#game-list li:nth-child(1)'); await page.waitForSelector('#review-head .pl'); await clean();
+  await page.click('[data-tab=scout]'); await page.fill('#opp', 'Marco'); await page.click('#btn-scout'); await page.waitForSelector('#scout-out .rt', { state: 'attached' }); await clean();
+}));
 
 test('allenamento: risposta giusta da tastiera, sbagliata con il mouse, riepilogo e ripasso', T, () => withPanel(async ({ page, errors, reload }) => {
   const base = { me: 'giulia', ev: '+0.30', loss: 14, ply: 10, opp: 'marco', t: 1, box: 0, due: 0, tactic: null, missedMate: false };

@@ -43,8 +43,8 @@ function renderScout(r) {
   const hero = `<div class="card"><div class="hero">${avatar(p.username, 52)}<div style="min-width:0"><h3>${esc(p.username)} ${p.title ? `<span class="pill gold">${esc(p.title)}</span>` : ''}</h3>
     <div class="meta">${p.name ? `<span>${esc(p.name)}</span>` : ''}${country ? `<span>${esc(country)}</span>` : ''}<span>${t('p.joined', { d: date(p.joined) })}</span><span>${t('p.online', { d: date(p.last_online) })}</span>${p.followers != null ? `<span>${t('p.followers', { n: p.followers })}</span>` : ''}${p.is_streamer ? '<span class="pill">' + t('p.streamer') + '</span>' : ''}${p.status && !['basic', 'premium', 'mod', 'staff'].includes(p.status) ? `<span class="pill" style="background:var(--c-blunder);color:#fff">${esc(p.status)}</span>` : ''}</div></div></div></div>`;
   const rts = ['rapid', 'blitz', 'bullet', 'daily'].filter((k) => s['chess_' + k]).map((k) => {
-    const x = s['chess_' + k], rec = x.record || {}, n = (rec.win || 0) + (rec.draw || 0) + (rec.loss || 0);
-    return `<div class="rt"><div class="lab">${icon(TC_ICON[k], 14)}${TC_LABEL[k]}</div><div class="num">${x.last.rating}</div><small>max ${x.best ? x.best.rating : '–'} · ${t('p.nGames', { n })}</small>${wdlBar({ n, w: rec.win || 0, d: rec.draw || 0, l: rec.loss || 0 }, 6)}</div>`;
+    const x = s['chess_' + k], num = (v) => Number(v) || 0, rec = { win: num(x.record?.win), draw: num(x.record?.draw), loss: num(x.record?.loss) }, n = rec.win + rec.draw + rec.loss;
+    return `<div class="rt"><div class="lab">${icon(TC_ICON[k], 14)}${TC_LABEL[k]}</div><div class="num">${esc(x.last?.rating ?? '–')}</div><small>max ${esc(x.best?.rating ?? '–')} · ${t('p.nGames', { n })}</small>${wdlBar({ n, w: rec.win, d: rec.draw, l: rec.loss }, 6)}</div>`;
   }).join('');
   const ratings = rts ? `<div class="card"><h4>${icon('crown', 14)}${t('p.ratingH')}</h4><div class="rgrid">${rts}</div></div>` : '';
   const warn = r.warning ? `<div class="warnbox">${icon('alert', 18)}<span>${esc(r.warning)}</span></div>` : '';

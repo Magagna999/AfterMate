@@ -11,14 +11,14 @@ export class ApiError extends Error { constructor(status, path) { super(`chess.c
 // Richieste una alla volta e distanziate: l'API pubblica blocca i client troppo aggressivi.
 async function get(path, { cache = false } = {}) {
   const key = 'cc:' + path;
-  if (cache) { const c = (await chrome.storage.local.get(key))[key]; if (c) return c; }
+  if (cache) { const c = (await chrome.storage.local.get(key))[key]; if (c) return cleanRemote(c); }
   const wait = 350 - (Date.now() - lastCall);
   if (wait > 0) await sleep(wait);
   lastCall = Date.now();
   let r = await fetch(API + path, { headers: { Accept: 'application/json' } });
   if (r.status === 429) { await sleep(2000); lastCall = Date.now(); r = await fetch(API + path, { headers: { Accept: 'application/json' } }); }
   if (!r.ok) throw new ApiError(r.status, path);
-  const j = await r.json();
+  const j = cleanRemote(await r.json());
   if (cache) {
     try { await lruPut(chrome.storage.local, 'cc:index', key, j, { maxItems: MAX_CACHED, maxBytes: 4e6 }); }   // al massimo 12 mesi e 4 MB (la quota è 10 MB)
     catch (e) { logErr('cache API', e); }
@@ -54,6 +54,7 @@ export function isStandard(g) {
 // ID numerico delle partite di chess.com; per altre fonti (Lichess, PGN incollato) null: si usa l'URL intero come chiave.
 export function gameIdOf(g) { if (!/chess\.com\//.test(g.url || '')) return null; const m = g.url.match(/(\d+)$/); return m ? m[1] : null; }
 import { computeScout } from './scouting.js';
+import { cleanRemote } from './clean.js';
 export { computeScout };
 
 export async function scout(user, onStatus = () => {}, me = null) {

@@ -1,5 +1,7 @@
 // Partite pubbliche di un utente Lichess (FACOLTATIVO: richiede il permesso per lichess.org, chiesto solo quando l'utente lo vuole).
 // Va a Lichess solo il nome utente Lichess inserito dall'utente. Si leggono solo partite TERMINATE.
+import { cleanRemote } from './clean.js';
+
 export const LICHESS_ORIGIN = 'https://lichess.org/*';
 export class LichessError extends Error { constructor(status, code) { super('lichess ' + status + (code ? ' ' + code : '')); this.status = status; this.code = code; } }
 
@@ -7,7 +9,8 @@ const SPEED = { ultraBullet: 'bullet', bullet: 'bullet', blitz: 'blitz', rapid: 
 const DONE = new Set(['mate', 'resign', 'stalemate', 'timeout', 'draw', 'outoftime', 'cheat', 'variantEnd']);
 
 /** Una riga NDJSON dell'API → partita nella forma di chess.com (o null se non utilizzabile). */
-export function gameFromLichess(j, user) {
+export function gameFromLichess(raw, user) {
+  const j = cleanRemote(raw);
   if (!j || !j.pgn || !DONE.has(j.status) || (j.variant && j.variant !== 'standard')) return null;
   const nm = (c) => (j.players && j.players[c] && ((j.players[c].user && j.players[c].user.name) || (j.players[c].aiLevel ? 'Stockfish' : 'Anonimo'))) || '?';
   const loseHow = j.status === 'mate' ? 'checkmated' : j.status === 'outoftime' || j.status === 'timeout' ? 'timeout' : 'resigned';

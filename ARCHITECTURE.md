@@ -71,6 +71,7 @@ store/                 testi della scheda (italiano in LISTING.md, traduzioni in
 | `lru.js` | cache a rotazione con limite di elementi e di byte |
 | `share.js` | dati e disegno dell'immagine da condividere |
 | `play.js`, `opponents.js` | livelli, esito e PGN della partita col computer; avversari e premi |
+| `clean.js` | forza i tipi dei dati scaricati (numeri e cadenza) |
 | `ui.js` | componenti grafici come stringhe HTML/SVG (icone, anelli, grafici) |
 | `studytext.js` | sceglie la lingua dei testi di studio |
 
