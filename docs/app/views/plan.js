@@ -2,7 +2,7 @@
 import { $, me } from './shared.js';
 import { coldItems, currentPlan, goalProgress, tick, todayTasks, toggleStudy } from '../plan.js';
 import { keyOf, okName } from '../profiles.js';
-import { pickDue } from '../training.js';
+import { isOwnError, pickDue } from '../training.js';
 import { cleanItems, cleanProfiles, cleanRecords } from '../sanitize.js';
 import { safeSet } from '../store.js';
 import { esc, icon } from '../ui.js';
@@ -35,7 +35,7 @@ export const planTick = (kind) => save((plan) => tick(plan, kind));
 const areaName = (x) => (x.area === 'line' || x.kind === 'opening' ? x.name : t('pr.phase.' + x.area).replace(/ \(.*\)$/, ''));
 
 // Quante posizioni si possono davvero fare oggi per quel tipo di attività.
-const available = (d, kind) => (kind === 'cold' ? coldItems(d.items, me()) : pickDue(d.items, me())).length;
+const available = (d, kind) => (kind === 'cold' ? coldItems(d.items, me()) : pickDue(d.items.filter(isOwnError), me())).length;
 
 function row(d, x, i) {
   const done = x.done >= x.n;
@@ -60,6 +60,7 @@ export async function renderPlan() {
   d.tasks = tasks;
   const goals = d.plan.goals.map((g) => {
     const { done, target } = goalProgress(d.plan, g);
+    if (!target) return '';   // un piano salvato prima poteva avere un obiettivo senza attività
     const label = g.kind === 'errors' ? t('pn.gErrors') : g.kind === 'phase' ? t('pn.gPhase', { what: areaName(g) }) : t('pn.gOpening', { what: g.name, pct: g.pct });
     return `<li><span>${esc(label)}</span><span class="ev">${done}/${target}</span></li>`;
   }).join('');

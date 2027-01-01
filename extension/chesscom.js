@@ -40,6 +40,11 @@ const lc = (s) => {
   return u;
 };
 
+/** Il profilo pubblico: stessa coda, tempo massimo e controllo del nome delle altre richieste. */
+export async function getProfile(user) {
+  return get(`/player/${lc(user)}`);
+}
+
 export async function getArchives(user) {
   const a = (await get(`/player/${lc(user)}/games/archives`)).archives;
   return Array.isArray(a) ? a : [];

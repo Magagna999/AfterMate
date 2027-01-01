@@ -44,12 +44,14 @@ export function makePlan(records, now = Date.now(), bands = null) {
   const area = rel.area || s.worstPhase || 'middle';
   const opening = rel.opening || s.weakOpenings.filter((o) => o.pct < 0.5).sort((a, b) => a.pct - b.pct)[0] || null;
   const start = monday(now), today = (noon(now).getDay() + 6) % 7;
+  // due sessioni di apertura nei giorni che restano; di domenica non ne resta nessuna, quindi una oggi
+  const first = today === 1 ? 1 : today + 1, openDays = first > 6 && today > 3 ? [today] : [first, 3];
   const days = [];
   for (let i = today; i < 7; i++) {   // i giorni già passati della settimana non si creano: niente arretrati finti
     const tasks = [{ kind: 'due', n: DAILY, done: 0 }];
     if (i === 2 || i === 5) tasks.push({ kind: 'cold', n: DAILY, done: 0 });
     if (i === today || i === 2 || i === 4) tasks.push({ kind: 'study', area, n: 1, done: 0 });
-    if (opening && (i === (today === 1 ? 1 : today + 1) || i === 3)) tasks.push({ kind: 'study', area: 'line', name: opening.key, n: 1, done: 0 });
+    if (opening && openDays.includes(i)) tasks.push({ kind: 'study', area: 'line', name: opening.key, n: 1, done: 0 });
     days.push({ date: dayKey(addDays(start, i)), tasks });
   }
   const goals = [{ kind: 'errors' }, { kind: 'phase', area }];

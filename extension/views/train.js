@@ -1,7 +1,7 @@
 import { $, S, arrow, me, pieceImg } from './shared.js';
 import { Chess } from '../lib/chess.js';
 import { esc, icon } from '../ui.js';
-import { DAILY_GOAL, addPractice, dayKey, grade, isCorrect, pickDaily, pickDue, sanFor, streak, isMine, kindOf, KINDS } from '../training.js';
+import { DAILY_GOAL, addPractice, dayKey, grade, isCorrect, isOwnError, pickDaily, pickDue, sanFor, streak, isMine, kindOf, KINDS } from '../training.js';
 import { t } from '../i18n.js';
 import { ankiTsv } from '../anki.js';
 import { safeSet } from '../store.js';
@@ -12,8 +12,8 @@ import { coldItems } from '../plan.js';
 
 // ---------- Allenamento ----------
 const loadDays = async () => cleanDays(cleanDays((await chrome.storage.local.get('tr:days'))['tr:days'])[me().toLowerCase()]);
-async function markPractice(cold) {
-  await planTick(cold ? 'cold' : 'due');
+async function markPractice(cold, item) {
+  if (cold || isOwnError(item)) await planTick(cold ? 'cold' : 'due');   // la serie di giorni conta tutto, il piano solo i tuoi errori
   const all = cleanDays((await chrome.storage.local.get('tr:days'))['tr:days']), m = me().toLowerCase();
   await safeSet({ 'tr:days': { ...all, [m]: addPractice(cleanDays(all[m]), Date.now()) } });
 }
@@ -128,7 +128,7 @@ async function tAnswer(uci) {
   const upd = grade(it, ok), cold = S.T.cold;
   const all = cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']).map((x) => (x.id === upd.id && x.me === upd.me ? upd : x));
   await safeSet({ 'tr:items': all });
-  await markPractice(cold);
+  await markPractice(cold, it);
 }
 $('t-show').addEventListener('click', () => {
   if (!S.T || S.T.done) return;
@@ -138,7 +138,7 @@ $('t-show').addEventListener('click', () => {
   f.innerHTML = `${icon('info', 16)} ${esc(it.bestSan)}<small>${esc(it.kind === 'line' ? t('tr.lineNo', { best: it.bestSan }) : t('tr.noSub', { best: it.bestSan, ev: it.ev, played: it.playedSan, loss: Math.round(it.loss) }))}</small>${it.note ? `<small class="tnote">${esc(it.note)}</small>` : ''}${reveal(it)}`;
   $('t-show').hidden = true; $('t-next').hidden = false;
   $('t-next').firstElementChild.textContent = S.T.i + 1 >= S.T.list.length ? t('tr.again') : t('tr.next');
-  chrome.storage.local.get('tr:items').then((r) => safeSet({ 'tr:items': cleanItems(r['tr:items']).map((x) => (x.id === it.id && x.me === it.me ? grade(it, false) : x)) })).then(() => markPractice(cold));
+  chrome.storage.local.get('tr:items').then((r) => safeSet({ 'tr:items': cleanItems(r['tr:items']).map((x) => (x.id === it.id && x.me === it.me ? grade(it, false) : x)) })).then(() => markPractice(cold, it));
 });
 $('t-promo').addEventListener('click', (e) => {
   const b = e.target.closest('[data-promo]');
@@ -158,7 +158,7 @@ $('t-next').addEventListener('click', () => {
 
 // «Inizia» dal piano della settimana
 onPlanSession(async (k) => {
-  const items = await loadItems(), list = k === 'cold' ? coldItems(items, me()) : pickDaily(items, me(), Date.now(), DAILY_GOAL);
+  const items = await loadItems(), list = k === 'cold' ? coldItems(items, me()) : pickDaily(items.filter(isOwnError), me(), Date.now(), DAILY_GOAL);
   if (list.length) trainStart(list, items, k === 'cold');
 });
 $('train-go').addEventListener('click', () => document.querySelector('.tab[data-tab=game]').click());

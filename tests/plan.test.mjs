@@ -1,3 +1,4 @@
+import { isOwnError } from '../extension/training.js';
 // Profili locali e piano settimanale.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -63,4 +64,20 @@ test('backup: i profili viaggiano con il piano; vale quello usato più di recent
   assert.equal(mergeBackup({ profiles: { giulia: { name: 'Giulia', createdAt: 1, lastSeenAt: 20 } } }, b).profiles.giulia.lastSeenAt, 20);
   assert.deepEqual(cleanProfiles({ 'X y': {}, giulia: { name: 'altro' } }), {});
   assert.deepEqual(parseBackup(JSON.stringify({ format: 'chessking-backup', records: [], items: [] })).profiles, {});
+});
+
+test('ogni giorno della settimana: nessun obiettivo senza attività', () => {
+  for (let d = 0; d < 7; d++) {
+    const now = new Date(2027, 0, 4 + d, 12).getTime();   // 4 gennaio 2027 è un lunedì
+    const recs = Array.from({ length: 6 }, (_, i) => ({ id: 'w' + i, me: 'a', t: Math.floor(now / 1000) - (i + 1) * 86400, white: true, tc: 'blitz', opp: 'x', score: 0, result: 'resigned', acc: 60, moves: 30, opening: 'Italian Game', eg: null, ph: { opening: 2, middle: 7, end: 3 }, k: { blunder: 2, mistake: 1, inacc: 1, brill: 0 } }));
+    const plan = makePlan(recs, now);
+    assert.equal(plan.goals.length, 3, `giorno ${d}`);
+    for (const g of plan.goals) assert.ok(goalProgress(plan, g).target > 0, `giorno ${d}: ${g.kind}`);
+    assert.ok(todayTasks(plan, now).length, `giorno ${d}`);
+  }
+});
+
+test('il ripasso del piano conta solo gli errori delle proprie partite', () => {
+  assert.ok(isOwnError({ me: 'a' }));
+  for (const x of [{ me: '' }, { me: 'a', kind: 'line' }, { me: 'a', kind: 'line', book: true }, { me: '', kind: 'line', drill: true }]) assert.equal(isOwnError(x), false);
 });
