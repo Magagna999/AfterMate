@@ -7,10 +7,13 @@ import { ankiTsv } from '../anki.js';
 import { safeSet } from '../store.js';
 import { cleanDays, cleanItems } from '../sanitize.js';
 import { canUndo, ctxText, manage } from './manage.js';
+import { onPlanSession, planTick, renderPlan } from './plan.js';
+import { coldItems } from '../plan.js';
 
 // ---------- Allenamento ----------
 const loadDays = async () => cleanDays(cleanDays((await chrome.storage.local.get('tr:days'))['tr:days'])[me().toLowerCase()]);
-async function markPractice() {
+async function markPractice(cold) {
+  await planTick(cold ? 'cold' : 'due');
   const all = cleanDays((await chrome.storage.local.get('tr:days'))['tr:days']), m = me().toLowerCase();
   await safeSet({ 'tr:days': { ...all, [m]: addPractice(cleanDays(all[m]), Date.now()) } });
 }
@@ -20,6 +23,7 @@ export async function trainHome(msg = '') {
   if (!$('play').hidden || !$('coords').hidden) return;   // si sta giocando contro il computer o con le coordinate
   $('play-open').hidden = false; $('co-open').hidden = false;
   const every = await loadItems();
+  await renderPlan();
   if (!$('play').hidden || !$('coords').hidden) return;
   if (kind && !every.some((x) => kindOf(x) === kind)) kind = '';
   const all = kind ? every.filter((x) => kindOf(x) === kind) : every, due = pickDue(all, me(), Date.now(), 1000), today5 = pickDaily(all, me(), Date.now(), DAILY_GOAL);
@@ -47,10 +51,15 @@ export async function trainHome(msg = '') {
     a.click(); URL.revokeObjectURL(a.href);
   });
   if (due.length) $('t-start').addEventListener('click', () => trainStart(today5, all));
+  const cold = coldItems(every, me());
+  if (cold.length) {
+    out.querySelector('#t-anki').insertAdjacentHTML('beforebegin', `<button type="button" id="t-cold" class="btn block">${icon('bulb', 16)}<span>${esc(t('pn.coldBtn', { n: cold.length }))}</span></button>`);
+    $('t-cold').addEventListener('click', () => trainStart(cold, every, true));
+  }
   out.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind; trainHome().then(() => out.querySelector('#t-kinds .on')?.focus()); }));
   const box = document.createElement('div'); out.append(box); manage(box, all, trainHome);
 }
-function trainStart(list, items) { $('play-open').hidden = true; $('co-open').hidden = true; S.T = { list, i: 0, ok: 0, items }; $('train-home').innerHTML = ''; $('train-play').hidden = false; trainShow(); window.scrollTo(0, 0); }
+function trainStart(list, items, cold = false) { $('plan-box').hidden = true; $('play-open').hidden = true; $('co-open').hidden = true; S.T = { list, i: 0, ok: 0, items, cold }; $('train-home').innerHTML = ''; $('train-play').hidden = false; trainShow(); window.scrollTo(0, 0); }
 $('t-quit').addEventListener('click', () => { S.T = null; trainHome(); });
 const tFlip = () => !S.T.list[S.T.i].white;
 function trainShow() {
@@ -58,7 +67,7 @@ function trainShow() {
   $('tbar').style.width = (S.T.i / S.T.list.length) * 100 + '%';
   $('tdot').className = 'dotc ' + (it.white ? 'w' : 'b');
   $('tfind').textContent = t(it.white ? 'tr.findW' : 'tr.findB');
-  $('tctx').textContent = ctxText(it);
+  $('tctx').textContent = S.T.cold ? t('pn.coldHint') : ctxText(it);   // a freddo: da che partita viene si scopre dopo la risposta
   $('tfeed').hidden = true; $('t-next').hidden = true; $('t-show').hidden = false; $('tarrows').innerHTML = '';
   tDraw();
 }
@@ -98,6 +107,12 @@ async function tClick(sq) {
   S.T.sel = p && p.color === mine ? sq : null;
   tDraw();
 }
+// Dopo la risposta a freddo: da dove viene la posizione, con il collegamento alla partita se c'è.
+function reveal(it) {
+  if (!S.T.cold) return '';
+  $('tctx').textContent = ctxText(it);
+  return /^https:\/\/(www\.)?(chess\.com|lichess\.org)\//.test(it.url || '') ? `<a class="link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(t('pn.game'))}</a>` : '';
+}
 async function tAnswer(uci) {
   const it = S.T.item, ok = isCorrect(it, uci);
   S.T.done = true; S.T.sel = null;
@@ -106,24 +121,24 @@ async function tAnswer(uci) {
   const san = sanFor(it.fen, uci), flip = tFlip();
   const f = $('tfeed'); f.hidden = false; f.className = 'tfeed ' + (ok ? 'ok' : 'no'); f.setAttribute('role', 'status');
   const sub = (it.kind === 'line') ? (ok ? t('tr.lineOk') : t('tr.lineNo', { best: it.bestSan })) : (ok ? t('tr.okSub', { san, ev: it.ev }) : t('tr.noSub', { best: it.bestSan, ev: it.ev, played: it.playedSan, loss: Math.round(it.loss) }));
-  f.innerHTML = `${icon(ok ? 'check' : 'alert', 16)} ${t(ok ? 'tr.ok' : 'tr.no')}<small>${esc(sub)}</small>${it.note ? `<small class="tnote">${esc(it.note)}</small>` : ''}`;
+  f.innerHTML = `${icon(ok ? 'check' : 'alert', 16)} ${t(ok ? 'tr.ok' : 'tr.no')}<small>${esc(sub)}</small>${it.note ? `<small class="tnote">${esc(it.note)}</small>` : ''}${reveal(it)}`;
   if (!ok) { const b = it.good[0]; $('tarrows').innerHTML = arrow(b.slice(0, 2), b.slice(2, 4), 'var(--arrow-1)', flip, 0.2); }
   $('t-show').hidden = true; $('t-next').hidden = false;
   $('t-next').firstElementChild.textContent = S.T.i + 1 >= S.T.list.length ? t('tr.again') : t('tr.next');
-  const upd = grade(it, ok);
+  const upd = grade(it, ok), cold = S.T.cold;
   const all = cleanItems((await chrome.storage.local.get('tr:items'))['tr:items']).map((x) => (x.id === upd.id && x.me === upd.me ? upd : x));
   await safeSet({ 'tr:items': all });
-  await markPractice();
+  await markPractice(cold);
 }
 $('t-show').addEventListener('click', () => {
   if (!S.T || S.T.done) return;
-  const it = S.T.item; S.T.done = true; S.T.promo = null; $('t-promo').hidden = true;
+  const it = S.T.item, cold = S.T.cold; S.T.done = true; S.T.promo = null; $('t-promo').hidden = true;
   const b = it.good[0]; $('tarrows').innerHTML = arrow(b.slice(0, 2), b.slice(2, 4), 'var(--arrow-1)', tFlip(), 0.2);
   const f = $('tfeed'); f.hidden = false; f.className = 'tfeed no';
-  f.innerHTML = `${icon('info', 16)} ${esc(it.bestSan)}<small>${esc(it.kind === 'line' ? t('tr.lineNo', { best: it.bestSan }) : t('tr.noSub', { best: it.bestSan, ev: it.ev, played: it.playedSan, loss: Math.round(it.loss) }))}</small>${it.note ? `<small class="tnote">${esc(it.note)}</small>` : ''}`;
+  f.innerHTML = `${icon('info', 16)} ${esc(it.bestSan)}<small>${esc(it.kind === 'line' ? t('tr.lineNo', { best: it.bestSan }) : t('tr.noSub', { best: it.bestSan, ev: it.ev, played: it.playedSan, loss: Math.round(it.loss) }))}</small>${it.note ? `<small class="tnote">${esc(it.note)}</small>` : ''}${reveal(it)}`;
   $('t-show').hidden = true; $('t-next').hidden = false;
   $('t-next').firstElementChild.textContent = S.T.i + 1 >= S.T.list.length ? t('tr.again') : t('tr.next');
-  chrome.storage.local.get('tr:items').then((r) => safeSet({ 'tr:items': cleanItems(r['tr:items']).map((x) => (x.id === it.id && x.me === it.me ? grade(it, false) : x)) })).then(markPractice);
+  chrome.storage.local.get('tr:items').then((r) => safeSet({ 'tr:items': cleanItems(r['tr:items']).map((x) => (x.id === it.id && x.me === it.me ? grade(it, false) : x)) })).then(() => markPractice(cold));
 });
 $('t-promo').addEventListener('click', (e) => {
   const b = e.target.closest('[data-promo]');
@@ -141,4 +156,9 @@ $('t-next').addEventListener('click', () => {
 });
 
 
+// «Inizia» dal piano della settimana
+onPlanSession(async (k) => {
+  const items = await loadItems(), list = k === 'cold' ? coldItems(items, me()) : pickDaily(items, me(), Date.now(), DAILY_GOAL);
+  if (list.length) trainStart(list, items, k === 'cold');
+});
 $('train-go').addEventListener('click', () => document.querySelector('.tab[data-tab=game]').click());

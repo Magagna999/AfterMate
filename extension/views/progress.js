@@ -75,7 +75,7 @@ $('file-import').addEventListener('change', async (e) => {
   if (!f) return;
   try {
     const b = parseBackup(await f.text());
-    const cur = await chrome.storage.local.get(['st:records', 'tr:items', 'tr:days', 'rep:lines', 'co:best']);
+    const cur = await chrome.storage.local.get(['st:records', 'tr:items', 'tr:days', 'rep:lines', 'co:best', 'gm:prog', 'profiles']);
     await safeSet(mergeBackup(cur, b));
     // Impostazioni del backup: solo quelle che qui mancano (su un dispositivo nuovo servono, prima di tutto lo username).
     const have = await chrome.storage.local.get(Object.keys(b.settings));
