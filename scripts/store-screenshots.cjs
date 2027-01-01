@@ -47,6 +47,16 @@ const CAPS2 = {
   pt: [['Partidas famosas, lance a lance', '300 partidas comentadas, por jogador, com avaliação do motor e momentos críticos.'], ['Mates, finais e tática', 'Padrões para reconhecer e exercícios “ache o lance”, por dificuldade.']],
 };
 const CAPT2 = CAPS2[(process.env.LOC || 'it').slice(0, 2)] || CAPS2.it;
+// Didascalie delle funzioni nuove: [confronto per fascia, piano della settimana]
+const CAPS3 = {
+  it: [['Tu e la tua fascia', 'Le tue medie accanto a quelle dei giocatori di Lichess con un punteggio simile.'], ['Il tuo piano della settimana', 'Obiettivi e attività di 15 minuti costruiti sui tuoi errori.']],
+  en: [['You and your rating band', 'Your averages next to Lichess players with a similar rating.'], ['Your weekly plan', 'Goals and 15-minute tasks built on your mistakes.']],
+  es: [['Tú y tu franja', 'Tus medias junto a las de jugadores de Lichess de puntuación similar.'], ['Tu plan semanal', 'Objetivos y tareas de 15 minutos a partir de tus errores.']],
+  de: [['Du und deine Wertungsklasse', 'Deine Werte neben denen ähnlich starker Lichess-Spieler.'], ['Dein Wochenplan', 'Ziele und 15-Minuten-Aufgaben aus deinen Fehlern.']],
+  fr: [['Toi et ta tranche de niveau', 'Tes moyennes à côté de celles de joueurs Lichess de niveau similaire.'], ['Ton plan de la semaine', 'Objectifs et tâches de 15 minutes bâtis sur tes erreurs.']],
+  pt: [['Você e sua faixa', 'Suas médias ao lado das de jogadores do Lichess com rating parecido.'], ['Seu plano da semana', 'Metas e tarefas de 15 minutos a partir dos seus erros.']],
+};
+const CAPT3 = CAPS3[(process.env.LOC || 'it').slice(0, 2)] || CAPS3.it;
 const CAP = (t, s) => `<div style="position:fixed;left:60px;top:300px;width:560px;font:700 44px/1.15 system-ui;color:#fff">${t}<div style="font:400 22px/1.4 system-ui;color:#b8bcf0;margin-top:18px">${s}</div></div>`;
 const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60%)!important}body{max-width:440px;margin:0 60px 0 auto!important;background:var(--bg);box-shadow:0 0 60px #000a;min-height:100vh}.tabbar{left:auto!important;right:72px!important;width:416px!important}';
 
@@ -145,7 +155,7 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   await page.evaluate(async () => {
     const ops = ['Italian Game', 'Sicilian Defense', 'French Defense', 'Queens Gambit'];
     const accs = [64, 61, 70, 66, 72, 69, 75, 71, 78, 74, 80];
-    const recs = accs.map((a, i) => ({ id: 'demo' + i, me: 'giulia', t: 1760000000 + i * 86400, white: i % 2 === 0, tc: i % 3 ? 'blitz' : 'rapid', opp: 'x', score: a > 68 ? 1 : i % 4 === 0 ? 0.5 : 0, result: 'win', acc: a, moves: 32, opening: ops[i % 4], eg: i % 3 === 2 ? null : { type: i % 2 ? 'rook' : 'pawn', ply: 60, loss: 2.5 + (i % 4), n: 12 },
+    const recs = accs.map((a, i) => ({ id: 'demo' + i, me: 'giulia', t: 1760000000 + i * 86400, myRating: 1450, white: i % 2 === 0, tc: 'blitz', opp: 'x', score: a > 68 ? 1 : i % 4 === 0 ? 0.5 : 0, result: 'win', acc: a, moves: 32, opening: ops[i % 2], eg: i % 3 === 2 ? null : { type: i % 2 ? 'rook' : 'pawn', ply: 60, loss: 2.5 + (i % 4), n: 12 },
       ph: { opening: 1.2 + (i % 3) * 0.3, middle: 5.5 - i * 0.2, end: 3 + (i % 2) }, k: { blunder: i % 3 === 0 ? 1 : 0, mistake: 1 + (i % 2), inacc: 2, brill: i % 5 === 0 ? 1 : 0 } }));
     const { 'st:records': old = [] } = await chrome.storage.local.get('st:records');
     await chrome.storage.local.set({ 'st:records': [...old, ...recs] });
@@ -156,6 +166,14 @@ const BG = 'html{background:radial-gradient(circle at 20% 30%,#3b2f8f,#0e1030 60
   await cap(...CAPT[4]);
   await page.waitForTimeout(1200);
   await shot('5-progressi.png'); await panel('progressi.png');
+  await open();
+  await page.click('[data-tab=progress]'); await page.waitForSelector('#cmp-box table');
+  await page.evaluate(() => { document.body.style.paddingBottom = '500px'; document.getElementById('cmp-box').scrollIntoView({ block: 'start' }); window.scrollBy(0, -110); });
+  await cap(...CAPT3[0]); await page.waitForTimeout(1200); await shot('10-fascia.png');
+  await open();
+  await page.click('[data-tab=train]'); await page.waitForSelector('#plan-box .ptasks li');
+  await page.evaluate(() => { document.getElementById('plan-box').scrollIntoView({ block: 'start' }); window.scrollBy(0, -110); });
+  await cap(...CAPT3[1]); await page.waitForTimeout(1200); await shot('11-settimana.png');
   await open(); await page.click('.srcsw [data-src=lichess]'); await page.waitForTimeout(500); await panel('fonti.png');
   if (process.env.DEBUG_TXT) console.log((await page.innerText('#prog-out')).replace(/\n+/g, ' | '));
   await ctx.close();
