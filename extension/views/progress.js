@@ -9,6 +9,7 @@ import { t } from '../i18n.js';
 import { logErr } from '../errlog.js';
 import { safeSet } from '../store.js';
 import { cleanRecords } from '../sanitize.js';
+import { renderCompare } from './compare.js';
 import { buildBackup, mergeBackup, parseBackup } from '../backup.js';
 
 // ---------- Progressi nel tempo ----------
@@ -32,6 +33,7 @@ export async function renderProgress() {
   const m = me().toLowerCase();
   const all = cleanRecords((await chrome.storage.local.get('st:records'))['st:records']);
   const s = summarizeProgress(all.filter((x) => x.me === m));
+  renderCompare(all.filter((x) => x.me === m));
   $('prog-empty').hidden = !!s;
   if (!s) { out.innerHTML = m ? '' : `<div class="warnbox">${icon('info', 18)}<span>${t('pr.needMe')}</span></div>`; return; }
   const ph = ['opening', 'middle', 'end'], maxPh = Math.max(...ph.map((p) => s.phases[p] || 0), 1);

@@ -19,7 +19,8 @@ async function load() {
   const s = await chrome.storage.local.get(['profiles', 'st:records', 'tr:items']);
   const profiles = cleanProfiles(s.profiles), p = profiles[key];
   const records = cleanRecords(s['st:records']).filter((r) => r.me === key);
-  const plan = currentPlan(p?.plan, records);
+  const bands = await import('../data/bands.js').then((m) => m.BANDS).catch(() => null);
+  const plan = currentPlan(p?.plan, records, Date.now(), bands);
   if (plan && p && plan !== p.plan) await safeSet({ profiles: { ...profiles, [key]: { ...p, plan } } });
   return { key, plan, items: cleanItems(s['tr:items']), games: records.length };
 }

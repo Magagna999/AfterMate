@@ -36,3 +36,17 @@ test('piano e ripasso a freddo: contesto nascosto fino alla risposta, avanzament
   assert.ok((await getStore(page, 'profiles')).giulia.plan.days.length);
   assert.deepEqual(errors, []);
 }, { lang: 'it' }));
+
+test('progressi: tu e la tua fascia, con scelta di ritmo e fascia', { timeout: 120000 }, () => withPanel(async ({ page, errors, reload }) => {
+  const recs = Array.from({ length: 12 }, (_, i) => ({ ...rec(1), id: 'c' + i, t: now() - i * 3600, myRating: 1450 }));
+  await setStore(page, { me: 'Giulia', 'st:records': recs }); await reload();
+  await page.click('.tab[data-tab=progress]');
+  await page.waitForSelector('#cmp-box table tr.worse');
+  assert.equal(await page.inputValue('#cmp-band'), '1400');
+  assert.match(await page.innerText('#cmp-box'), /French Defense/);
+  await page.selectOption('#cmp-band', '1800');
+  assert.equal(await page.inputValue('#cmp-band'), '1800');
+  await page.selectOption('#cmp-speed', 'rapid');
+  assert.match(await page.innerText('#cmp-box'), /10/);
+  assert.deepEqual(errors, []);
+}, { lang: 'it' }));
