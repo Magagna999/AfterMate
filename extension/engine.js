@@ -1,4 +1,6 @@
 // Wrapper UCI per Stockfish (WASM) eseguito in un Web Worker.
+const START_LIMIT = 90000, MARGIN = 30000;   // avvio (il motore completo pesa ~99 MB) e margine oltre il tempo chiesto per una mossa
+const engineError = (msg) => Object.assign(new Error(msg), { name: 'EngineError' });
 export class Engine {
   constructor(full = false, hash = full ? 128 : 64) {
     // Stockfish 19 (WASM, thread singolo, rete NNUE integrata). Di serie: versione "lite" (~2 MB).
@@ -8,25 +10,33 @@ export class Engine {
     this.w = new Worker(chrome.runtime.getURL(full ? 'engine/stockfish-19-single.js' : 'engine/stockfish-19-lite-single.js'));
     this.listeners = new Set();
     this.w.onmessage = (e) => this.listeners.forEach((l) => l(String(e.data)));
-    this.failed = new Promise((_, reject) => { this._fail = reject; this.w.onerror = () => reject(new Error('Stockfish non disponibile')); });
+    this.failed = new Promise((_, reject) => { this._fail = reject; this.w.onerror = () => reject(engineError('Stockfish non disponibile')); });
     this.failed.catch(() => {});
     this.ready = this._init();
     this.ready.catch(() => {});
   }
   send(c) { this.w.postMessage(c); }
-  _wait(pred) {
-    return Promise.race([this.failed, new Promise((res) => {
+  // Conta solo il tempo a pannello visibile: sul telefono in secondo piano il motore è fermo, non bloccato.
+  _wait(pred, limit) {
+    let timer = 0;
+    return Promise.race([this.failed, new Promise((res, reject) => {
       const l = (line) => { const r = pred(line); if (r !== undefined) { this.listeners.delete(l); res(r); } };
       this.listeners.add(l);
-    })]);
+      let left = limit;
+      timer = setInterval(() => {
+        if (globalThis.document?.hidden || (left -= 1000) > 0) return;
+        const e = engineError('Stockfish non risponde');
+        reject(e); this.destroy(e);
+      }, 1000);
+    })]).finally(() => clearInterval(timer));
   }
   async _init() {
     this.send('uci');
-    await this._wait((l) => (l === 'uciok' ? true : undefined));
+    await this._wait((l) => (l === 'uciok' ? true : undefined), START_LIMIT);
     this.send(`setoption name Hash value ${this.hash}`);
     this.send('setoption name MultiPV value 3');
     this.send('isready');
-    await this._wait((l) => (l === 'readyok' ? true : undefined));
+    await this._wait((l) => (l === 'readyok' ? true : undefined), START_LIMIT);
   }
   // Ritorna [{cp, mate, pv:[uci..], depth}] ordinate per MultiPV; punteggio dal punto di vista di chi muove.
   async analyze(fen, movetime = 500) {
@@ -47,7 +57,7 @@ export class Engine {
     this.listeners.add(l);
     this.send('position fen ' + fen);
     this.send('go movetime ' + movetime);
-    await this._wait((x) => (x.startsWith('bestmove') ? true : undefined));
+    await this._wait((x) => (x.startsWith('bestmove') ? true : undefined), movetime + MARGIN);
     this.listeners.delete(l);
     return Object.keys(lines).sort((a, b) => a - b).map((k) => lines[k]);
   }
@@ -61,9 +71,9 @@ export class Engine {
     this.send('setoption name Skill Level value ' + skill);
     this.send('position fen ' + fen);
     this.send(depth ? 'go depth ' + depth : 'go movetime ' + movetime);
-    return this._wait((l) => (l.startsWith('bestmove') ? l.split(' ')[1] : undefined));
+    return this._wait((l) => (l.startsWith('bestmove') ? l.split(' ')[1] : undefined), (depth ? 60000 : movetime) + MARGIN);
   }
   stop() { this.send('stop'); }
   // Chi stava aspettando una risposta riceve un errore: un Worker terminato non risponde più e l'attesa non finirebbe mai.
-  destroy() { this.w.terminate(); this.listeners.clear(); this._fail(new Error('motore chiuso')); }
+  destroy(why = new Error('motore chiuso')) { this.w.terminate(); this.listeners.clear(); this._fail(why); }
 }

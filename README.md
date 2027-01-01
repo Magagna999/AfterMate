@@ -8,7 +8,7 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
 
 ![Analisi partita](store/screenshots/1-analisi.png)
 
-> **Stato del progetto.** Il codice è completo e coperto da 261 test automatici veloci e 86 test end-to-end (eseguiti anche in CI
+> **Stato del progetto.** Il codice è completo e coperto da 270 test automatici veloci e 89 test end-to-end (eseguiti anche in CI
 > su GitHub); l'interfaccia è stata verificata in Chromium con dati simulati. Non è ancora stato provato su chess.com reale (l'ambiente di sviluppo non ci può accedere): al primo uso
 > esegui la **Diagnostica** (vedi sotto) e segnala eventuali problemi.
 
@@ -144,7 +144,7 @@ conviene con velocità «Profonda».
 ```bash
 npm run lint                          # ESLint
 npm run typecheck                     # tsc sui moduli puri (JSDoc)
-npm test                              # 261 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
+npm test                              # 270 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
 npm install && npx playwright install chromium
 npm run test:e2e                      # test end-to-end in Chromium con l'estensione caricata e chess.com simulato
 npm run pack                          # dist/aftermate-<versione>.zip per il Chrome Web Store

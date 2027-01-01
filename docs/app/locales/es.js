@@ -102,6 +102,7 @@ export const ES = {
   'p.white': 'Blancas',
   'p.black': 'Negras',
   'p.needMe': 'Escribe primero tu usuario.',
+  'err.timeout': 'El servidor no responde: inténtalo en un momento.', 'err.engine': 'El motor Stockfish no responde: cierra y vuelve a abrir el panel e inténtalo otra vez.', 'src.liSkipped': 'Se han omitido {n} partidas (anuladas, no iniciadas o variantes).',
   'err.404': 'Usuario no encontrado en chess.com: revisa el nombre.', 'err.limit': 'chess.com está limitando las solicitudes: inténtalo en unos minutos.', 'err.server': 'chess.com no responde ahora: inténtalo más tarde.', 'err.net': 'Red no disponible: revisa tu conexión.',
   'p.error': 'Error: {msg}',
   'p.noGames': 'No se encontraron partidas de este usuario.',

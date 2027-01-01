@@ -102,6 +102,7 @@ export const DE = {
   'p.white': 'Weiß',
   'p.black': 'Schwarz',
   'p.needMe': 'Gib zuerst deinen Benutzernamen ein.',
+  'err.timeout': 'Der Server antwortet nicht: Versuche es gleich noch einmal.', 'err.engine': 'Die Stockfish-Engine reagiert nicht: Schließe das Panel, öffne es wieder und versuche es erneut.', 'src.liSkipped': '{n} Partien übersprungen (abgebrochen, nie begonnen oder Varianten).',
   'err.404': 'Benutzer auf chess.com nicht gefunden: Prüfe den Namen.', 'err.limit': 'chess.com begrenzt die Anfragen: Versuche es in ein paar Minuten erneut.', 'err.server': 'chess.com antwortet gerade nicht: Versuche es später erneut.', 'err.net': 'Netzwerk nicht erreichbar: Prüfe deine Verbindung.',
   'p.error': 'Fehler: {msg}',
   'p.noGames': 'Keine Partien für diesen Benutzer gefunden.',

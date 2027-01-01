@@ -1,6 +1,6 @@
 # Scheda Chrome Web Store
 
-Versione del pacchetto: **1.1.0**. Screenshot da caricare (max 5, 1280×800): `store/screenshots/` → 1-analisi, 3-scouting, 7-aperture, 8-partite, 9-studio (di riserva: 5-progressi, 6-piano). Per le schede nelle altre lingue: stessi nomi in `store/screenshots/en/`, `es/`, `de/`, `fr/`. Icona: `store/icon-1024.png` (128 px nel pacchetto).
+Versione del pacchetto: **1.1.0**. Screenshot da caricare (max 5, 1280×800): `store/screenshots/` → 1-analisi, 3-scouting, 7-aperture, 8-partite, 9-studio (di riserva: 5-progressi, 6-piano). Per le schede nelle altre lingue: stessi nomi in `store/screenshots/en/`, `es/`, `de/`, `fr/`, `pt/`. Icona: `store/icon-1024.png` (128 px nel pacchetto).
 
 ## Nome (campo localizzato `extName`)
 - it: AfterMate – Analisi e scouting scacchi
@@ -8,6 +8,7 @@ Versione del pacchetto: **1.1.0**. Screenshot da caricare (max 5, 1280×800): `s
 - es: AfterMate – Análisis y scouting de ajedrez
 - de: AfterMate – Schachanalyse & Scouting
 - fr: AfterMate – Analyse et scouting d'échecs
+- pt: AfterMate – Análise e scouting de xadrez
 
 (Il nome non contiene «chess.com»: chess.com chiede di non usare il suo nome per strumenti di terzi. Il nome nel testo descrittivo resta ammesso.)
 
@@ -61,7 +62,7 @@ AfterMate aggiunge un pannello laterale a Chrome per migliorare agli scacchi: an
 **Privacy**
 Tutto gira nel tuo browser. Nessun account, nessuna analitica, nessun dato personale raccolto o venduto. L'estensione contatta solo le API pubbliche di chess.com e, solo se lo chiedi tu, lichess.org.
 
-Interfaccia in italiano, inglese, spagnolo, tedesco, francese e portoghese (Brasile).
+Interfaccia in italiano, inglese, spagnolo, tedesco, francese e portoghese (Brasile). Alcuni contenuti di studio non sono in tutte le lingue: i commenti delle 300 partite celebri sono solo in italiano, gli approfondimenti sulle aperture in italiano e inglese.
 
 Progetto indipendente, non affiliato a Chess.com né a Lichess. Open source (GPL-3.0). Le guide sulle aperture sono consigli generali.
 

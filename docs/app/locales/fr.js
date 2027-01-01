@@ -102,6 +102,7 @@ export const FR = {
   'p.white': 'Blancs',
   'p.black': 'Noirs',
   'p.needMe': 'Saisis d’abord ton pseudo.',
+  'err.timeout': 'Le serveur ne répond pas : réessaie dans un instant.', 'err.engine': 'Le moteur Stockfish ne répond pas : ferme et rouvre le panneau, puis réessaie.', 'src.liSkipped': '{n} parties ignorées (annulées, jamais commencées ou variantes).',
   'err.404': 'Utilisateur introuvable sur chess.com : vérifie le pseudo.', 'err.limit': 'chess.com limite les requêtes : réessaie dans quelques minutes.', 'err.server': 'chess.com ne répond pas pour le moment : réessaie plus tard.', 'err.net': 'Réseau inaccessible : vérifie ta connexion.',
   'p.error': 'Erreur : {msg}',
   'p.noGames': 'Aucune partie trouvée pour cet utilisateur.',

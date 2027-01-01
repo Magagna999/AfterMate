@@ -52,7 +52,7 @@ export function arrow(from, to, color, flip, w = 0.17) {
   return `<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" style="stroke:${color}" stroke-width="${w}" stroke-linecap="round" opacity=".88"/>` +
     `<polygon points="${x2},${y2} ${ex + px * 0.2},${ey + py * 0.2} ${ex - px * 0.2},${ey - py * 0.2}" style="fill:${color}" opacity=".9"/>`;
 }
-export const TC_LABEL = { bullet: 'Bullet', blitz: 'Blitz', rapid: 'Rapid', daily: 'Daily' };
+export const TC_LABEL = { bullet: 'Bullet', blitz: 'Blitz', rapid: 'Rapid', classical: 'Classical', daily: 'Daily' };
 // Rende un elemento non-bottone utilizzabile anche da tastiera (Invio / Spazio).
 export function clickable(el, fn) {
   el.tabIndex = 0; el.setAttribute('role', 'button');
