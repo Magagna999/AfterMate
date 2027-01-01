@@ -198,8 +198,9 @@ export function addPractice(days, ts, keep = 120) {
 
 // Giorni consecutivi con almeno un esercizio, fino a oggi; se oggi non ci si è ancora allenati la serie resta valida fino a ieri.
 export function streak(days, now = Date.now()) {
-  let n = 0, t = now;
-  if (!days[dayKey(t)]) t -= DAY;
-  while (days[dayKey(t)]) { n++; t -= DAY; }
+  const d = new Date(now), back = () => d.setDate(d.getDate() - 1);   // giorni di calendario: 24 ore sbagliano al cambio dell'ora
+  let n = 0;
+  if (!days[dayKey(d)]) back();
+  while (days[dayKey(d)]) { n++; back(); }
   return n;
 }

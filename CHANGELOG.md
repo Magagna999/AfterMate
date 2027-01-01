@@ -4,6 +4,11 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 
 ## [1.1.0] – dicembre 2026
 ### Corretto
+- La serie di giorni non si spezza più la notte del cambio dell’ora.
+- Con l’orologio indietro (o un backup di una settimana avanti) il piano non si perde.
+- Una lezione arretrata non resta nascosta se quella di oggi è già fatta.
+- I dati importati rovinati (numeri, date, aree) vengono scartati; oltre 20 profili restano quello in uso e i più recenti.
+- Confronto per fascia con poche partite: il messaggio dice che intanto ci sono le aperture.
 - Diagnostica: la richiesta del profilo chess.com ha un tempo massimo, controlla il nome e rispetta la coda.
 - Piano della settimana: niente più obiettivo di apertura 0/0 se creato di domenica.
 - Piano della settimana: il ripasso conta solo gli errori delle tue partite (gli esercizi di studio non lo spuntano più).
