@@ -303,3 +303,9 @@ Il proxy di questa sessione non permette di creare regole sul repository: vanno 
 ## Coordinate e modalità memoria
 - **Pratica delle coordinate** (`views/coords.js`): 3 secondi per scelta, 3 vite, vista del Bianco o del Nero; scacchiera senza lettere né numeri. Il record (`co:best`, per lato) entra in esporta/importa. Cambiando app il tempo si ferma e riparte con una casa nuova.
 - **Modalità memoria** (`views/play.js`): pezzi uguali o invisibili; niente pallini e si parte da qualsiasi casa, per non rivelare dove stanno i pezzi; 3 sbirciate; domande a sorpresa ogni 3–6 mosse, durante le quali l'ultima mossa è nascosta (altrimenti la risposta era scritta sotto la scacchiera) e non si chiede un pezzo appena mosso.
+
+## Dalla 1.1.0 alla prova dal vivo
+- **Profili e piano** (`profiles.js`, `plan.js`): un profilo locale per username; piano della settimana dai propri errori, consuntivo il lunedì, ripasso «a freddo».
+- **Confronto con la fascia** (`bands.js`): medie per punteggio calcolate dal dump pubblico di Lichess e incluse nel pacchetto, senza nuovi permessi. `n` conta le prestazioni dei giocatori, non le partite.
+- **Revisioni incrociate** (`revisioni/`): un secondo assistente controlla il codice, le segnalazioni si verificano e si rispondono nella stessa cartella. Corretti: diagnostica senza tempo massimo, obiettivo 0/0 di domenica, ripasso spuntato dagli esercizi di studio, serie di giorni al cambio dell'ora, piano perso con l'orologio indietro, dati importati rovinati.
+- **Ancora da fare:** prova dal vivo (`revisioni/AFTERMATE-PROVE-DAL-VIVO.md`), pubblicazione, rilettura di testi e traduzioni.

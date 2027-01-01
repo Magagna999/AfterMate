@@ -34,11 +34,14 @@ AfterMate adds a side panel to Chrome to help you improve at chess: review your 
 • Deep dives on the Italian Game, the Ruy Lopez, the Sicilian, the Caro-Kann, the Queen's Gambit, the French, the London System, the King's Indian, the Scandinavian, the Scotch, the Slav, the Nimzo-Indian, the Grünfeld, the English, the King's Gambit, the Pirc, the Vienna Game, the Bishop's Opening, the Petrov, the Philidor, the Four Knights, the Alekhine, the Dutch, the Benoni, the Queen's Indian, the Semi-Slav, the Catalan, the Réti, the Modern and the Bogo-Indian: plans for both sides, mistakes to avoid and the reason for every move (in English and Italian)
 • Puzzles for every opening (key moves and tactical shots), trained with spaced review
 • “Learn this line”: the line becomes review exercises
-• Famous games (18), checkmate patterns (27), classic endings, tactics and middlegame ideas, grouped by level, with exercises; moves and positions from Wikipedia (CC BY-SA 4.0) and Lichess puzzles (CC0)
+• 300 famous games commented move by move (commentary in Italian), grouped by player, also playable as a guided game; checkmate patterns (27), classic endings, tactics and middlegame ideas, grouped by level, with exercises; moves and positions from Wikipedia (CC BY-SA 4.0) and Lichess puzzles (CC0)
 • “My repertoire”: save the lines you play (White or Black) and train them all together
 
 **Progress and training**
 • Accuracy over time, phase where you lose most points, recurring mistakes, openings to fix
+• You and your band: your averages next to those of Lichess players of a similar rating
+• A weekly plan built on your mistakes, and “cold” review
+• A profile for each username on the same device
 • Your blunders become exercises with spaced review, daily goal and streak
 • Coordinate practice: tap the square in 3 seconds, with 3 lives, from White’s or Black’s side
 • Export and import your data to a file on your device; export the exercises for Anki
