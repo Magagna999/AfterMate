@@ -66,7 +66,7 @@ export async function renderPlan() {
   }).join('');
   const review = last ? `<p class="ev">${esc(last.games ? t('pn.last', { a: last.before ?? '–', b: last.after ?? '–', n: last.games }) : t('pn.lastNone'))}</p>` : '';
   box.innerHTML = `<div class="card plan"><h4>${icon('flame', 14)}${esc(t('pn.title'))}</h4>${review}
-    <ul class="pgoals">${goals}</ul><h5>${esc(t('pn.today'))}</h5><ul class="ptasks">${tasks.map((x, i) => row(d, x, i)).join('')}</ul>
+    <ul class="pgoals">${goals}</ul><h5>${esc(t('pn.today'))}</h5>${tasks.length ? `<ul class="ptasks">${tasks.map((x, i) => row(d, x, i)).join('')}</ul>` : `<p class="ev">${esc(t('pn.later'))}</p>`}
     <p class="ev small">${esc(t('pn.note'))}</p></div>`;
   paintToday(d);
 }

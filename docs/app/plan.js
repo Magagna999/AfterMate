@@ -61,7 +61,8 @@ export function makePlan(records, now = Date.now(), bands = null) {
 
 /** Il piano di questa settimana: quello salvato se è ancora valido, altrimenti uno nuovo con il consuntivo del precedente. */
 export function currentPlan(saved, records, now = Date.now(), bands = null) {
-  if (saved && saved.weekStart === dayKey(monday(now))) return saved;
+  // anche un piano della settimana dopo si tiene (orologio tornato indietro, viaggio, backup), ma non uno più lontano
+  if (saved && saved.weekStart >= dayKey(monday(now)) && saved.weekStart <= dayKey(addDays(monday(now), 7))) return saved;
   const fresh = makePlan(records, now, bands);
   if (fresh && saved?.weekStart) {
     const from = new Date(saved.weekStart + 'T00:00:00').getTime(), to = addDays(new Date(from), 7).getTime();
@@ -74,11 +75,13 @@ export function currentPlan(saved, records, now = Date.now(), bands = null) {
 
 /** Attività di oggi, più le lezioni non fatte nei giorni scorsi (gli esercizi non si accumulano). */
 export function todayTasks(plan, now = Date.now()) {
-  const key = dayKey(now), out = [], seen = new Set();
+  const key = dayKey(now), out = [], seen = new Map();
   const add = (d, t, i, carried) => {
     const id = t.kind + '|' + (t.area || '') + '|' + (t.name || '');
-    if (seen.has(id)) return;
-    seen.add(id); out.push({ ...t, date: d.date, i, carried });
+    const row = { ...t, date: d.date, i, carried };
+    if (!seen.has(id)) { seen.set(id, out.push(row) - 1); return; }
+    const k = seen.get(id);
+    if (out[k].done >= out[k].n && t.done < t.n) out[k] = row;   // quella già fatta non deve nascondere l'arretrata
   };
   plan.days.filter((d) => d.date === key).forEach((d) => d.tasks.forEach((t, i) => add(d, t, i, false)));
   plan.days.filter((d) => d.date < key).forEach((d) => d.tasks.forEach((t, i) => { if (t.kind === 'study' && t.done < t.n) add(d, t, i, true); }));

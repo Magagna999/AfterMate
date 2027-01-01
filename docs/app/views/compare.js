@@ -34,7 +34,7 @@ function draw() {
   $('cmp-box').innerHTML = `<div class="card cmp"><h4>${icon('swords', 14)}${esc(t('cmp.title'))}</h4>
     <div class="cmpsel"><select id="cmp-speed" aria-label="${esc(t('cmp.speed'))}">${speeds.map((s) => opt(s, TC_LABEL[s] || s, s === speed)).join('')}</select>
     <select id="cmp-band" aria-label="${esc(t('cmp.band'))}">${bands.map((b) => opt(b, bandText(b), b === band)).join('')}</select></div>
-    ${rows ? `<table>${head}${rows}</table>` : `<p class="ev">${esc(t('cmp.need', { n: MIN_MINE, have: c.games }))}</p>`}
+    ${rows ? `<table>${head}${rows}</table>` : `<p class="ev">${esc(t('cmp.need', { n: MIN_MINE, have: c.games }))}${ops ? ` ${esc(t('cmp.meanwhile'))}` : ''}</p>`}
     ${ops ? `<h5>${esc(t('cmp.openings'))}</h5><table>${head}${ops}</table>` : ''}
     <p class="ev small">${esc(t('cmp.note', { month, n: c.ref.n.toLocaleString(localeTag()), ev: c.ref.ev.toLocaleString(localeTag()) }))}</p></div>`;
 }
