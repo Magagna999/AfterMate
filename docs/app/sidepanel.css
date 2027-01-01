@@ -998,3 +998,5 @@ body:has(#tab-train:not([hidden]) #coords:not([hidden]) #co-game:not([hidden])) 
 .cmp tr+tr{border-top:1px solid var(--border)}
 .cmp tr.worse td:nth-child(2){color:var(--c-blunder);font-weight:700}
 .cmp h5{margin:12px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+/* durante una partita, le coordinate o un esercizio il piano lascia spazio alla scacchiera */
+#tab-train:has(#play:not([hidden]),#coords:not([hidden]),#train-play:not([hidden])) #plan-box{display:none}

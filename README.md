@@ -8,7 +8,7 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
 
 ![Analisi partita](store/screenshots/1-analisi.png)
 
-> **Stato del progetto.** Il codice è completo e coperto da 275 test automatici veloci e 90 test end-to-end (eseguiti anche in CI
+> **Stato del progetto.** Il codice è completo e coperto da 279 test automatici veloci e 91 test end-to-end (eseguiti anche in CI
 > su GitHub); l'interfaccia è stata verificata in Chromium con dati simulati. Non è ancora stato provato su chess.com reale (l'ambiente di sviluppo non ci può accedere): al primo uso
 > esegui la **Diagnostica** (vedi sotto) e segnala eventuali problemi.
 
@@ -67,12 +67,19 @@ Ogni partita analizzata viene salvata in locale in forma compatta. Il riepilogo 
 **dove perdi più punti** (apertura / mediogioco / finale), errori ogni 100 mosse, risultati per colore e ritmo,
 **aperture da sistemare** e statistiche per **tipo di finale** (pedoni, torri, donne, alfieri, cavalli…).
 
+**Tu e la tua fascia**: precisione, errori, fasi e aperture accanto alle medie dei giocatori di Lichess con punteggio simile, calcolate
+dall'archivio pubblico (CC0) e incluse nell'estensione (`scripts/build-bands.mjs`), senza nuovi permessi. I punteggi di Lichess non coincidono
+con quelli di chess.com e il motore è diverso: sono un riferimento di massima.
+
 ![Progressi](store/screenshots/5-progressi.png)
 
 ### Scheda «Allenati»
 Ogni tua svista o errore diventa un **esercizio**: stessa posizione, trova la mossa giusta cliccando sulla scacchiera
 (sono accettate la migliore e le alternative quasi equivalenti). Ripasso a intervalli crescenti (1, 3, 7, 14, 30 giorni;
 subito se sbagli). In cima alla scheda trovi la **serie di giorni di allenamento** e l'obiettivo giornaliero (5 esercizi).
+
+**Piano della settimana**: dopo 3 partite analizzate, fino a tre obiettivi (errori, fase più debole, apertura) e attività di circa 15 minuti
+al giorno; si rinnova il lunedì con il consuntivo. **Ripasso a freddo**: le posizioni sbagliate, senza contesto finché non rispondi.
 
 ### Pratica le coordinate (scheda Allenati)
 Compare il nome di una casa e va toccata sulla scacchiera senza lettere né numeri: 3 secondi per scelta, 3 vite, vista del Bianco, del Nero o a caso. Il record resta sul dispositivo, separato per lato.
@@ -93,6 +100,7 @@ Colore a scelta (o a caso), cinque avversari (uno per livello) da battere per sb
 I livelli 1–3 sono stati stimati con qualche centinaio di partite tra le configurazioni, avendo come riferimento Stockfish limitato a 1320; il 4 e il 5 non sono stati misurati. Sono Elo «da motore», non punteggi di chess.com o Lichess: l'ordine è affidabile, il numero è orientativo.
 
 ### Impostazioni (icona a ingranaggio) e dati
+Ogni username scritto in alto è un **profilo locale** con esercizi, statistiche e piano propri (non è un accesso protetto).
 Lingua, tema della scacchiera, velocità, motore, analisi automatica e **Diagnostica** sono raccolti in un unico pannello.
 Nella scheda Progressi, **Esporta dati / Importa dati** salvano e ripristinano statistiche, esercizi e impostazioni in un file JSON
 sul tuo dispositivo (utile se cambi computer o reinstalli).
@@ -144,12 +152,13 @@ conviene con velocità «Profonda».
 ```bash
 npm run lint                          # ESLint
 npm run typecheck                     # tsc sui moduli puri (JSDoc)
-npm test                              # 275 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
+npm test                              # 279 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
 npm install && npx playwright install chromium
 npm run test:e2e                      # test end-to-end in Chromium con l'estensione caricata e chess.com simulato
 npm run pack                          # dist/aftermate-<versione>.zip per il Chrome Web Store
 node scripts/store-screenshots.cjs    # rigenera gli screenshot 1280×800 (dati di esempio; LOC=en-US, es-ES, de-DE, fr-FR, pt-BR per le altre lingue)
 node scripts/build-pdf.cjs            # rigenera i PDF di docs/ dai sorgenti in docs/pdf/
+zstd -dc lichess_db_standard_rated_AAAA-MM.pgn.zst | node scripts/build-bands.mjs AAAA-MM   # medie per fascia
 ```
 Struttura di `extension/`:
 
@@ -159,6 +168,7 @@ Struttura di `extension/`:
 | `analysis.js`, `clock.js`, `endgame.js` | valutazione mosse, tempo, finali (puri) |
 | `scouting.js`, `prep.js` | profilo avversario e piano di preparazione (puri) |
 | `progress.js`, `training.js`, `share.js` | statistiche, esercizi, immagine (parte pura testata) |
+| `profiles.js`, `plan.js`, `bands.js` | profili per username, piano settimanale, confronto per fascia (puri) |
 | `app.js`, `views/*.js` | interfaccia del pannello: bootstrap, tab Partita / Avversario / Progressi / Allenati / Lezioni |
 | `openings.js`, `studytext.js`, `data/*.js` | libro delle aperture; lingua dei testi di studio; aperture, lezioni, partite, matti, finali, tattica e mediogioco |
 | `backup.js` | esporta/importa progressi e allenamento in un file JSON (parte pura testata) |

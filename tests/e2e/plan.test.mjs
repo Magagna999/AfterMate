@@ -23,6 +23,13 @@ test('piano e ripasso a freddo: contesto nascosto fino alla risposta, avanzament
   assert.equal(await page.getAttribute('#tfeed a.link', 'href'), item.url);
   await page.click('#t-next');
   await page.waitForSelector('#plan-box .ptasks li');
+  // il piano non copre la partita contro il computer né le coordinate
+  await page.click('#play-open'); await page.waitForSelector('#play:not([hidden])');
+  assert.equal(await page.isVisible('#plan-box'), false);
+  await reload(); await page.click('.tab[data-tab=train]'); await page.click('#co-open');
+  await page.waitForSelector('#coords:not([hidden])');
+  assert.equal(await page.isVisible('#plan-box'), false);
+  await reload(); await page.click('.tab[data-tab=train]'); await page.waitForSelector('#plan-box .ptasks li');
   // un altro username: profilo nuovo, niente dati di Giulia
   await page.fill('#me', 'Marco'); await page.dispatchEvent('#me', 'change');
   await page.waitForFunction(async () => Object.keys((await chrome.storage.local.get('profiles')).profiles || {}).length === 2);
