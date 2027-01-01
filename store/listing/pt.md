@@ -34,11 +34,14 @@ O AfterMate adiciona um painel lateral ao Chrome para você evoluir no xadrez: r
 • Aprofundamentos sobre a Italiana, a Ruy Lopez, a Siciliana, a Caro-Kann, o Gambito da Dama, a Francesa, o Sistema Londres, a Índia do Rei, a Escandinava, a Escocesa, a Eslava, a Nimzo-Índia, a Grünfeld, a Inglesa, o Gambito do Rei, a Pirc, a Vienense, a Abertura do Bispo, a Petrov, a Philidor, os Quatro Cavalos, a Alekhine, a Holandesa, a Benoni, a Índia da Dama, a Semi-Eslava, a Catalã, a Réti, a Moderna e a Bogo-Índia: planos dos dois lados, erros a evitar e o motivo de cada lance (em inglês e italiano)
 • Puzzles para cada abertura (lances-chave e lances táticos), com revisão espaçada
 • “Aprender esta linha”: a linha vira exercícios de revisão
-• Partidas famosas (18), padrões de mate (27), finais clássicos, tática e meio-jogo, por nível, com exercícios; lances e posições da Wikipédia (CC BY-SA 4.0) e puzzles do Lichess (CC0)
+• 300 partidas famosas comentadas lance a lance (comentários em italiano), por jogador, também como partida guiada; padrões de mate (27), finais clássicos, tática e meio-jogo, por nível, com exercícios; lances e posições da Wikipédia (CC BY-SA 4.0) e puzzles do Lichess (CC0)
 • “Meu repertório”: salve as linhas que você joga (brancas ou pretas) e treine todas juntas
 
 **Progresso e treino**
 • Precisão ao longo do tempo, fase em que você perde mais pontos, erros recorrentes e aberturas a corrigir
+• Você e sua faixa: suas médias ao lado das de jogadores do Lichess com rating parecido
+• Plano da semana a partir dos seus erros e revisão “a frio”
+• Um perfil para cada usuário no mesmo dispositivo
 • Seus erros graves viram exercícios com revisão espaçada, meta diária e sequência
 • Treino de coordenadas: toque na casa em 3 segundos, com 3 vidas, do lado das brancas ou das pretas
 • Exportação e importação dos seus dados num arquivo no seu dispositivo; exportação dos exercícios para o Anki

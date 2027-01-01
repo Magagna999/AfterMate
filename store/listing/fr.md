@@ -34,11 +34,14 @@ AfterMate ajoute un panneau latéral à Chrome pour progresser aux échecs : rev
 • Approfondissements sur la partie italienne, la partie espagnole, la Sicilienne, la Caro-Kann, le gambit dame, la Française, le système de Londres, l'est-indienne, la scandinave, l'écossaise, la slave, la nimzo-indienne, la Grünfeld, l'anglaise, le gambit du roi, la Pirc, la viennoise, l'ouverture du fou, la Petrov, la Philidor, les quatre cavaliers, la Alekhine, la Hollandaise, la Benoni, l'Ouest-Indienne, la Semi-Slave, la Catalane, la Réti, la Moderne et la Bogo-Indienne : plans des deux camps, erreurs à éviter et la raison de chaque coup (en anglais et en italien)
 • Problèmes pour chaque ouverture (coups clés et coups tactiques), avec révision espacée
 • « Apprendre cette ligne » : la ligne devient des exercices de révision
-• Parties célèbres (18), schémas de mat (27), finales classiques, tactique et milieu de jeu, par niveau, avec exercices ; coups et positions de Wikipédia (CC BY-SA 4.0) et problèmes de Lichess (CC0)
+• 300 parties célèbres commentées coup par coup (commentaires en italien), classées par joueur, jouables aussi en partie guidée ; schémas de mat (27), finales classiques, tactique et milieu de jeu, par niveau, avec exercices ; coups et positions de Wikipédia (CC BY-SA 4.0) et problèmes de Lichess (CC0)
 • « Mon répertoire » : enregistre les lignes que tu joues (Blancs ou Noirs) et travaille-les toutes ensemble
 
 **Progrès et entraînement**
 • Précision dans le temps, phase où vous perdez le plus de points, erreurs récurrentes, ouvertures à améliorer
+• Toi et ta tranche de niveau : tes moyennes à côté de celles de joueurs de Lichess de niveau proche
+• Plan de la semaine construit sur tes erreurs et révision « à froid »
+• Un profil par pseudo sur le même appareil
 • Vos gaffes deviennent des exercices avec révision espacée, objectif du jour et série
 • Entraînement aux coordonnées : touchez la case en 3 secondes, avec 3 vies, côté Blancs ou Noirs
 • Export et import de vos données dans un fichier sur votre appareil ; export des exercices pour Anki

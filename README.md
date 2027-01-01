@@ -116,7 +116,7 @@ apertura, elenchi e scacchiera di allenamento usabili da tastiera, contrasti ver
 ## Web app (telefono)
 `https://magagna999.github.io/AfterMate/app/` è la stessa AfterMate nel browser del telefono: su Android, dal menu di Chrome, **Installa app** (o «Aggiungi a schermata Home»). Dopo il primo avvio funziona anche senza rete, tranne il download delle partite. I dati restano sul telefono e **non** si sincronizzano con l'estensione: per spostarli usa Esporta / Importa dati.
 
-Rispetto all'estensione mancano le funzioni che richiedono una scheda di chess.com accanto: «Analizza partita aperta», rilevamento dell'avversario, analisi automatica e Diagnostica. Anche il blocco del computer durante una partita di chess.com non c'è. Non è ancora stata provata su un telefono vero.
+Rispetto all'estensione mancano le funzioni che richiedono una scheda di chess.com accanto: «Analizza partita aperta», rilevamento dell'avversario, analisi automatica e Diagnostica. Anche il blocco del computer durante una partita di chess.com non c'è. L'autore l'ha provata in parte su iPhone Safari; la prova completa è ancora da fare (Android non provato).
 
 Si genera da `extension/` più `web/` con `node scripts/build-web.mjs` (cartella `docs/app/`, da non modificare a mano; un test controlla che sia aggiornata).
 
@@ -132,6 +132,8 @@ partita in corso l'aiuto di un engine è vietato dal regolamento di chess.com. L
 Requisiti: Chrome ≥ 114. Per sviluppare/testare: Node ≥ 20.
 
 ## Primo test su chess.com (consigliato)
+La lista completa, passo per passo (chess.com, Lichess, iPhone), è in [`revisioni/AFTERMATE-PROVE-DAL-VIVO.md`](revisioni/AFTERMATE-PROVE-DAL-VIVO.md). In breve:
+
 1. Apri una **tua partita già finita** (`…/game/live/ID`) e premi **Analizza partita aperta**.
 2. Se qualcosa non funziona, in fondo al pannello apri **Diagnostica** → «Esegui diagnostica» → «Copia» e allega il
    rapporto alla segnalazione: controlla pagina attiva, API di chess.com, archivio, avvio automatico, motore e archivio locale.
@@ -203,6 +205,8 @@ il sito è pubblicato con GitHub Pages (branch `main`, cartella `/docs`, con `do
 Il racconto passo passo di come è stato costruito, con le decisioni prese e i limiti noti, è in [`docs/SVILUPPO.md`](docs/SVILUPPO.md).
 
 ## Sicurezza e contributi
+Le revisioni del codice fatte da un secondo assistente e le risposte sono in [`revisioni/`](revisioni/README.md).
+
 Come segnalare una vulnerabilità: [`SECURITY.md`](SECURITY.md). Per contribuire: [`CONTRIBUTING.md`](CONTRIBUTING.md) e [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Le impronte SHA-256 del motore e delle librerie sono in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) e controllate da un test.
 
 <!--coffee-->

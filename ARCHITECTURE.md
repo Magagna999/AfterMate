@@ -23,8 +23,10 @@ extension/
     board.js             scacchiera, mosse migliori, grafico, tastiera, barra compatta
     sources.js           selettore chess.com | Lichess (utente, elenco partite, link) e PGN incollato; Lichess è facoltativo
     intro.js             primo avvio (guida in 3 passi), «Novità» della versione, link per le segnalazioni
+    plan.js, compare.js  piano della settimana; confronto con la propria fascia
+    profiles.js          elenco dei profili nelle Impostazioni
     openings.js          scheda Lezioni: famiglie, ricerca, varianti, «Impara»
-    games.js, mates.js, endings.js, tactics.js, strategy.js   Partite celebri, Matti, Finali, Tattica e Mediogioco (dati in data/games.js, mates.js, endgames.js, tactics.js, motifs.js, strategy.js, generati da scripts/build-*.mjs; traduzioni es/de/fr in data/content-i18n.js, guides-i18n.js e lessons-i18n.js, scelta della lingua in studytext.js)
+    games.js, mates.js, endings.js, tactics.js, strategy.js   Partite celebri, Matti, Finali, Tattica e Mediogioco (dati in data/games.js, mates.js, endgames.js, tactics.js, motifs.js, strategy.js, generati da scripts/build-*.mjs; traduzioni es/de/fr/pt in data/content-i18n.js, pt-text.js, guides-i18n.js e lessons-i18n.js, scelta della lingua in studytext.js)
     scout.js, progress.js, train.js   avversario, progressi, allenamento
     manage.js            «Gestisci esercizi»: cerca, rimuovi, annulla
     play.js              partita contro il computer, con la modalità memoria e le domande
@@ -45,6 +47,7 @@ web/                   quello che serve in più alla web app (finti chrome.*, se
 tests/                 test veloci (node:test) e tests/e2e (Chromium con l'estensione caricata)
 scripts/               sito (build-site.mjs, testi in site-text.json), pacchetto per lo store, scarico del motore completo, schermate (per lingua), informativa, PDF
 docs/                  sito pubblico per GitHub Pages (index.html, en.html), informativa privacy, PDF; senza risorse esterne
+revisioni/             controlli del codice e risposte, lista delle prove dal vivo
 store/                 testi della scheda (italiano in LISTING.md, traduzioni in listing/), screenshot, icona
 .github/workflows/     test, CodeQL e release (tag vX.Y.Z → zip allegato a una release)
 ```
@@ -87,6 +90,9 @@ Le viste importano i moduli puri, mai il contrario.
 | `an:*` | analisi in cache (al massimo 15, le più vecchie escono) |
 | `cc:*`, `cc:index` | mesi di archivio chess.com in cache (al massimo 12) |
 | `play:game`, `beaten`, `pieces` | partita col computer in corso; avversario più forte battuto; serie di pezzi scelta |
+| `profiles` | profili per username, con il piano della settimana di ognuno (al massimo 20) |
+| `gm:prog` | avanzamento delle partite guidate |
+| `onboarded`, `seenVersion` | guida iniziale fatta, ultima versione vista |
 | `co:best` | record delle coordinate, per Bianco e per Nero |
 | `rep:lines` | repertorio salvato |
 | `ui:last` | solo web app: dove eri rimasto |

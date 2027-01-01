@@ -34,11 +34,14 @@ AfterMate añade un panel lateral a Chrome para mejorar en ajedrez: revisas tus 
 • Profundizaciones sobre la Italiana, la Española, la Siciliana, la Caro-Kann, el Gambito de Dama, la Francesa, el Sistema Londres, la India de Rey, la Escandinava, la Escocesa, la Eslava, la Nimzoindia, la Grünfeld, la Inglesa, el Gambito de Rey, la Pirc, la Vienesa, la Apertura de Alfil, la Petrov, la Philidor, los Cuatro Caballos, la Alekhine, la Holandesa, la Benoni, la India de Dama, la Semieslava, la Catalana, la Réti, la Moderna y la Bogo-India: planes de ambos bandos, errores a evitar y el porqué de cada jugada (en inglés e italiano)
 • Puzles de cada apertura (jugadas clave y golpes tácticos), con repaso espaciado
 • «Aprender esta línea»: la línea se convierte en ejercicios de repaso
-• Partidas famosas (18), patrones de mate (27), finales clásicos, táctica y medio juego, por nivel, con ejercicios; jugadas y posiciones de Wikipedia (CC BY-SA 4.0) y puzles de Lichess (CC0)
+• 300 partidas famosas comentadas jugada a jugada (comentarios en italiano), por jugador, también como partida guiada; patrones de mate (27), finales clásicos, táctica y medio juego, por nivel, con ejercicios; jugadas y posiciones de Wikipedia (CC BY-SA 4.0) y puzles de Lichess (CC0)
 • «Mi repertorio»: guarda las líneas que juegas (Blancas o Negras) y entrénalas todas juntas
 
 **Progreso y entrenamiento**
 • Precisión en el tiempo, fase en la que pierdes más puntos, errores recurrentes, aperturas por mejorar
+• Tú y tu franja: tus medias junto a las de jugadores de Lichess de puntuación parecida
+• Plan de la semana a partir de tus errores y repaso «en frío»
+• Un perfil por cada usuario en el mismo dispositivo
 • Tus errores graves se convierten en ejercicios con repaso espaciado, objetivo diario y racha
 • Práctica de coordenadas: toca la casilla en 3 segundos, con 3 vidas, desde las blancas o las negras
 • Exporta e importa tus datos en un archivo de tu dispositivo; exporta los ejercicios para Anki

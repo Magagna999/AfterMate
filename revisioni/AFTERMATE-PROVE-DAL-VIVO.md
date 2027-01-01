@@ -20,7 +20,7 @@ Consigli generali:
 0.1 **Azione**: installa l'estensione in Chrome (pacchetto o cartella
 `extension/` in modalità sviluppatore), apri il pannello laterale.
 **Atteso**: guida iniziale in 3 passi, poi il pannello con le schede
-(Analisi partita, Avversario, Progressi, Allenati, Lezioni) e l'ingranaggio delle Impostazioni in alto. Nessun errore.
+(Partita, Avversario, Progressi, Allenati, Lezioni) e l'ingranaggio delle Impostazioni in alto. Nessun errore.
 **Se fallisce**: screenshot, versione Chrome (`chrome://version`), se il
 pannello resta bianco annota eventuali errori in `chrome://extensions`.
 
@@ -61,7 +61,7 @@ protezione vale solo se la partita è nella scheda attiva.
 chess.com (lo suggerisce il messaggio) e premi di nuovo «Riprova».
 **Se fallisce**: screenshot della pagina a partita finita.
 
-1.4 **Azione**: in «Analisi partita» → «Altre fonti», incolla in «Incolla un PGN» il PGN di una partita senza
+1.4 **Azione**: nella scheda Partita → «Altre fonti», incolla in «Incolla un PGN» il PGN di una partita senza
 risultato finale (o con `*`).
 **Atteso**: rifiuto con messaggio chiaro (solo partite terminate).
 **Se fallisce**: allega il PGN usato.

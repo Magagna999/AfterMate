@@ -12,6 +12,7 @@ Grazie dell'interesse! Il progetto è piccolo e senza dipendenze di runtime.
 ```bash
 npm test                              # test veloci (Node >= 20, nessuna dipendenza)
 npm install && npx playwright install chromium
+npm run lint && npm run typecheck     # ESLint e controllo dei tipi
 npm run test:e2e                      # test end-to-end con l'estensione caricata
 ```
 
@@ -22,6 +23,9 @@ npm run test:e2e                      # test end-to-end con l'estensione caricat
 4. Se cambi `PRIVACY.md`, rigenera la pagina: `node scripts/build-privacy.mjs`.
 5. Se tocchi motore o librerie, aggiorna le impronte in `THIRD_PARTY_NOTICES.md`.
 6. Un commit per modifica logica, messaggio chiaro. La CI (test + e2e) deve essere verde.
+
+7. Dopo modifiche a `extension/` o `web/`: `node scripts/build-web.mjs` (un test lo controlla).
+8. `main` si aggiorna con una richiesta di unione, non con un push diretto. Per le revisioni vedi [`revisioni/README.md`](revisioni/README.md).
 
 ## Licenza
 Contribuendo accetti che il tuo contributo sia rilasciato con la licenza del progetto (GPL-3.0-or-later).

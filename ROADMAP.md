@@ -28,7 +28,7 @@ In ordine consigliato. «Io» = lo può fare Claude; «Tu» = serve una persona.
 - Confronto con la propria fascia di punteggio (dati pubblici di Lichess).
 
 ## 1. Prima di pubblicare
-1. **Prova su chess.com e Lichess veri** (Tu): finora solo dati simulati. Compresa la partita contro il computer con una partita di chess.com aperta (non deve muovere) e con una finita (deve muovere). Io correggo quello che trovi.
+1. **Prova su chess.com e Lichess veri** (Tu): finora solo dati simulati. Compresa la partita contro il computer con una partita di chess.com aperta (non deve muovere) e con una finita (deve muovere). La lista è in `revisioni/AFTERMATE-PROVE-DAL-VIVO.md`. Io correggo quello che trovi.
 2. **Protezione del ramo `main`** (Tu): impostazioni del repository su GitHub.
 3. **Account sviluppatore Chrome e invio allo store** (Tu).
 
