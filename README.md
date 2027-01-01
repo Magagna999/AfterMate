@@ -8,7 +8,7 @@ Tutto gira nel browser, senza server né account. Interfaccia in **italiano, ing
 
 ![Analisi partita](store/screenshots/1-analisi.png)
 
-> **Stato del progetto.** Il codice è completo e coperto da 279 test automatici veloci e 91 test end-to-end (eseguiti anche in CI
+> **Stato del progetto.** Il codice è completo e coperto da 282 test automatici veloci e 91 test end-to-end (eseguiti anche in CI
 > su GitHub); l'interfaccia è stata verificata in Chromium con dati simulati. Non è ancora stato provato su chess.com reale (l'ambiente di sviluppo non ci può accedere): al primo uso
 > esegui la **Diagnostica** (vedi sotto) e segnala eventuali problemi.
 
@@ -101,6 +101,7 @@ I livelli 1–3 sono stati stimati con qualche centinaio di partite tra le confi
 
 ### Impostazioni (icona a ingranaggio) e dati
 Ogni username scritto in alto è un **profilo locale** con esercizi, statistiche e piano propri (non è un accesso protetto).
+Un profilo rimasto senza dati (per esempio un nome scritto male) si toglie da solo quando passi a un altro.
 Lingua, tema della scacchiera, velocità, motore, analisi automatica e **Diagnostica** sono raccolti in un unico pannello.
 Nella scheda Progressi, **Esporta dati / Importa dati** salvano e ripristinano statistiche, esercizi e impostazioni in un file JSON
 sul tuo dispositivo (utile se cambi computer o reinstalli).
@@ -152,7 +153,7 @@ conviene con velocità «Profonda».
 ```bash
 npm run lint                          # ESLint
 npm run typecheck                     # tsc sui moduli puri (JSDoc)
-npm test                              # 279 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
+npm test                              # 282 test automatici veloci (logica pura, contrasti, sicurezza HTML, Node ≥ 20)
 npm install && npx playwright install chromium
 npm run test:e2e                      # test end-to-end in Chromium con l'estensione caricata e chess.com simulato
 npm run pack                          # dist/aftermate-<versione>.zip per il Chrome Web Store

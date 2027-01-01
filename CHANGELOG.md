@@ -4,6 +4,10 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 
 ## [1.1.0] – dicembre 2026
 ### Corretto
+- Diagnostica: la richiesta del profilo chess.com ha un tempo massimo, controlla il nome e rispetta la coda.
+- Piano della settimana: niente più obiettivo di apertura 0/0 se creato di domenica.
+- Piano della settimana: il ripasso conta solo gli errori delle tue partite (gli esercizi di studio non lo spuntano più).
+- Confronto per fascia: la nota dice che il numero conta le prestazioni dei giocatori, non le partite, e quante sono analizzate.
 - Il piano della settimana non resta più sopra la partita contro il computer e le coordinate.
 - Importando un backup, l'avanzamento più recente delle partite guidate non viene più sovrascritto.
 - Rete o motore che non rispondono: dopo un tempo massimo compare un messaggio, invece di un'attesa senza fine.

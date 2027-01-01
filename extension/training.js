@@ -158,6 +158,9 @@ export function kindOf(x) {
   return x.kind === 'line' ? 'prep' : 'error';
 }
 
+/** Un errore di una propria partita: è ciò che il piano chiama «ripasso» (non contano studio, aperture e preparazione). */
+export const isOwnError = (x) => x.me !== '' && kindOf(x) === 'error';
+
 // Esercizi rimossi a mano: l'analisi non li ripropone (un'aggiunta voluta dalle schede di studio invece sì).
 export const addRemoved = (list, ids, cap = 4000) => [...new Set([...list, ...ids])].slice(-cap);
 

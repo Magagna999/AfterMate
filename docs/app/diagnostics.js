@@ -1,6 +1,6 @@
 // Rapporto diagnostico copiabile: aiuta a capire cosa non funziona senza accesso al browser dell'utente.
 import { Engine } from './engine.js';
-import { ApiError, getArchives } from './chesscom.js';
+import { getArchives, getProfile } from './chesscom.js';
 import { errLog } from './errlog.js';
 
 const t = async (name, fn, out) => {
@@ -20,8 +20,7 @@ export async function runDiagnostics({ pageInfo, me }) {
   }, out);
 
   await t(`Profile API (${user})`, async () => {
-    const r = await fetch(`https://api.chess.com/pub/player/${user.toLowerCase()}`);
-    if (!r.ok) throw new ApiError(r.status, 'profile');
+    await getProfile(user);
     return 'ok';
   }, out);
 

@@ -36,7 +36,7 @@ function draw() {
     <select id="cmp-band" aria-label="${esc(t('cmp.band'))}">${bands.map((b) => opt(b, bandText(b), b === band)).join('')}</select></div>
     ${rows ? `<table>${head}${rows}</table>` : `<p class="ev">${esc(t('cmp.need', { n: MIN_MINE, have: c.games }))}</p>`}
     ${ops ? `<h5>${esc(t('cmp.openings'))}</h5><table>${head}${ops}</table>` : ''}
-    <p class="ev small">${esc(t('cmp.note', { month, n: c.ref.n.toLocaleString(localeTag()) }))}</p></div>`;
+    <p class="ev small">${esc(t('cmp.note', { month, n: c.ref.n.toLocaleString(localeTag()), ev: c.ref.ev.toLocaleString(localeTag()) }))}</p></div>`;
 }
 
 $('cmp-box').addEventListener('change', (e) => {
