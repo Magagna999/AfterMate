@@ -47,6 +47,7 @@ test('motore: se non risponde, l’attesa finisce con un errore (e le successive
 test('Diagnostica: nome impossibile fermato prima della rete, richieste con tempo massimo', async () => {
   const urls = [];
   globalThis.chrome.runtime.getManifest = () => ({ version: '0' });
+  globalThis.navigator ??= { userAgent: '' };   // Node 20 non lo ha
   globalThis.fetch = async (url, opts) => { urls.push(url); assert.ok(opts.signal); throw new DOMException('tempo scaduto', 'TimeoutError'); };
   const { runDiagnostics } = await import('../extension/diagnostics.js');
   const bad = await runDiagnostics({ pageInfo: async () => null, me: '../x?y' });
