@@ -44,5 +44,5 @@
     "128": "icons/128.png"
   },
   "minimum_chrome_version": "114",
-  "default_locale": "it"
+  "default_locale": "en"
 }

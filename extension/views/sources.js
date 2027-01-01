@@ -32,6 +32,7 @@ $('btn-lichess-games').addEventListener('click', async () => {
     S.games = await lichessGames(user);
     $('more-src').open = false; paintList();
     if (!S.games.length) setStatus($('game-status'), t('src.liNone'));
+    else setStatus($('game-status'), S.games.skipped ? t('src.liSkipped', { n: S.games.skipped }) : '');
   } catch (e) { logErr('lichess', e); setStatus($('game-status'), t(e && e.status === 429 ? 'src.liBusy' : 'src.liErr'), true); }
 });
 $('btn-lichess-link').addEventListener('click', async () => {

@@ -9,5 +9,7 @@ test('errKey: errori API e di rete diventano messaggi chiari', () => {
   assert.equal(errKey({ status: 503 }), 'err.server');
   assert.equal(errKey(new TypeError('Failed to fetch')), 'err.net');
   assert.equal(errKey(new Error('altro')), null);
+  assert.equal(errKey({ name: 'TimeoutError' }), 'err.timeout');
+  assert.equal(errKey({ name: 'EngineError' }), 'err.engine');
   assert.equal(errKey(null), null);
 });

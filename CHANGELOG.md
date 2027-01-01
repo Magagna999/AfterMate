@@ -3,6 +3,11 @@
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le date sono quelle di sviluppo.
 
 ## [1.1.0] – dicembre 2026
+### Corretto
+- Rete o motore che non rispondono: dopo un tempo massimo compare un messaggio, invece di un'attesa senza fine.
+- chess.com: username controllato prima di usarlo, richieste davvero una alla volta, risposte incomplete gestite.
+- Lichess: partite «classical» non più contate come rapid; si dice quante partite sono state saltate.
+
 ### Aggiunto
 - **Più spazio sullo schermo:** intestazione su una riga (logo, username, impostazioni) e nome sotto ogni icona della barra in basso.
 - **Partite più comode:** giocatori su due colonne, ricerca che trova subito le singole partite, partita guidata con avanzamento salvato («Riprendi»), punteggio migliore e barra di avanzamento; la casa sbagliata si illumina.

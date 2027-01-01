@@ -5,7 +5,7 @@ import { cleanRemote } from './clean.js';
 export const LICHESS_ORIGIN = 'https://lichess.org/*';
 export class LichessError extends Error { constructor(status, code) { super('lichess ' + status + (code ? ' ' + code : '')); this.status = status; this.code = code; } }
 
-const SPEED = { ultraBullet: 'bullet', bullet: 'bullet', blitz: 'blitz', rapid: 'rapid', classical: 'rapid', correspondence: 'daily' };
+const SPEED = { ultraBullet: 'bullet', bullet: 'bullet', blitz: 'blitz', rapid: 'rapid', classical: 'classical', correspondence: 'daily' };
 const DONE = new Set(['mate', 'resign', 'stalemate', 'timeout', 'draw', 'outoftime', 'cheat', 'variantEnd']);
 
 /** Una riga NDJSON dell'API → partita nella forma di chess.com (o null se non utilizzabile). */
@@ -25,9 +25,11 @@ export const gamesUrl = (user, max) => `https://lichess.org/api/games/user/${enc
 
 export async function lichessGames(user, { max = 40, fetchImpl = (u, o) => fetch(u, o) } = {}) {
   if (!/^[A-Za-z0-9_-]{2,30}$/.test(user)) throw new LichessError(404);
-  const r = await fetchImpl(gamesUrl(user, max), { headers: { Accept: 'application/x-ndjson' } });
+  const r = await fetchImpl(gamesUrl(user, max), { headers: { Accept: 'application/x-ndjson' }, signal: AbortSignal.timeout(60000) });
   if (!r.ok) throw new LichessError(r.status);
-  return (await r.text()).split('\n').filter(Boolean).map((l) => { try { return gameFromLichess(JSON.parse(l), user); } catch { return null; } }).filter(Boolean);
+  const lines = (await r.text()).split('\n').filter(Boolean);
+  const games = lines.map((l) => { try { return gameFromLichess(JSON.parse(l), user); } catch { return null; } }).filter(Boolean);
+  return Object.assign(games, { skipped: lines.length - games.length });   // annullate, mai iniziate o varianti: il pannello lo dice
 }
 
 // ---- Una singola partita (link o ID), per analizzarla come quelle di chess.com ----
@@ -46,7 +48,7 @@ export const gameUrl = (id) => `https://lichess.org/game/export/${id}?pgnInJson=
  */
 export async function lichessGame(id, user = '', { fetchImpl = (u, o) => fetch(u, o) } = {}) {
   if (!/^[A-Za-z0-9]{8}$/.test(id)) throw new LichessError(404);
-  const r = await fetchImpl(gameUrl(id), { headers: { Accept: 'application/json' } });
+  const r = await fetchImpl(gameUrl(id), { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new LichessError(r.status);
   const j = await r.json();
   if (j.status === 'created' || j.status === 'started') throw new LichessError(200, 'unfinished');

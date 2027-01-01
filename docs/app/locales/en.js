@@ -102,6 +102,7 @@ export const EN = {
   'p.white': 'White',
   'p.black': 'Black',
   'p.needMe': 'Enter your username first.',
+  'err.timeout': 'The server is not answering: try again shortly.', 'err.engine': 'The Stockfish engine is not responding: close and reopen the panel, then try again.', 'src.liSkipped': 'Skipped {n} games (aborted, never started or variants).',
   'err.404': 'User not found on chess.com: check the username.', 'err.limit': 'chess.com is rate-limiting requests: try again in a few minutes.', 'err.server': 'chess.com is not responding right now: try again later.', 'err.net': 'Network unreachable: check your connection.',
   'p.error': 'Error: {msg}',
   'p.noGames': 'No games found for this user.',
