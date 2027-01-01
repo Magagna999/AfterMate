@@ -10,7 +10,7 @@ test('esporta e rilegge gli stessi dati', () => {
   const b = buildBackup(store, '1.0.0', 123);
   assert.equal(b.exportedAt, 123);
   assert.equal(b.settings.cc, undefined);
-  assert.deepEqual(parseBackup(JSON.stringify(b)), { records: store['st:records'], items: store['tr:items'], days: {}, rep: [], coords: { w: 0, b: 0 }, guided: {}, settings: { me: 'Giulia', lang: 'en', board: 'blue' } });
+  assert.deepEqual(parseBackup(JSON.stringify(b)), { records: store['st:records'], items: store['tr:items'], days: {}, rep: [], coords: { w: 0, b: 0 }, guided: {}, profiles: {}, settings: { me: 'Giulia', lang: 'en', board: 'blue' } });
 });
 
 test('il repertorio viene esportato, validato e unito senza duplicati', () => {

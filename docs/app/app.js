@@ -22,6 +22,8 @@ import { showTactics } from './views/tactics.js';
 import { showStrategy } from './views/strategy.js';
 import { initLooks } from './views/looks.js';
 import { initResume } from './views/resume.js';
+import { touchProfile } from './views/profiles.js';
+import { renderPlan } from './views/plan.js';
 
 
 // Lingua: scelta salvata, altrimenti quella del browser (italiano → it, altrimenti en).
@@ -47,6 +49,7 @@ function showTab(name) {
   $('btn-settings').setAttribute('aria-pressed', name === 'settings');
   if (name === 'progress') renderProgress();
   if (name === 'train') trainHome();
+  if (name === 'game') renderPlan();
   if (name === 'openings') { showOpenings(); if (!$('study-games').hidden) showGames(); if (!$('study-mates').hidden) showMates(); if (!$('study-endings').hidden) showEndings(); if (!$('study-tactics').hidden) showTactics(); if (!$('study-strategy').hidden) showStrategy(); }
 }
 document.querySelectorAll('#study-sw button').forEach((b) => b.addEventListener('click', () => {
@@ -63,12 +66,13 @@ const prefs = chrome.storage.local.get(['me', 'speed', 'auto', 'notify']).then(a
   if (notify === false) $('notify').checked = false;
   if (me) $('me').value = me; if (speed) $('speed').value = speed; if (a === false) $('auto').checked = false;
   paintMe(); auto.reset();
+  await touchProfile(); renderPlan();   // il profilo in uso si ricorda quando è stato aperto l'ultima volta
   // prima apertura: evidenzia il campo username, unico passo necessario per iniziare
   if (!me) { document.querySelector('.account').classList.add('attn'); $('me').addEventListener('input', () => document.querySelector('.account').classList.remove('attn'), { once: true }); }
 });
 $('speed').addEventListener('change', () => chrome.storage.local.set({ speed: $('speed').value }));
 $('me').addEventListener('input', paintMe);
-$('me').addEventListener('change', () => { chrome.storage.local.set({ me: $('me').value.trim() }); auto.reset(); });
+$('me').addEventListener('change', async () => { await chrome.storage.local.set({ me: $('me').value.trim() }); auto.reset(); await touchProfile(); renderPlan(); });
 $('notify').addEventListener('change', () => chrome.storage.local.set({ notify: $('notify').checked }));
 $('auto').addEventListener('change', () => { chrome.storage.local.set({ auto: $('auto').checked }); auto.reset(); });
 

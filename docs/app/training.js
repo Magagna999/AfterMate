@@ -27,7 +27,7 @@ export function makeItems(R, cl, gameId, me, { tol = 3 } = {}) {
       id: `${gameId}:${i}`, me: String(me).toLowerCase(), fen: R.fens[i], white: !!R.white,
       good, bestSan: sanFor(R.fens[i], lines[0].pv[0]), ev: evText(lines[0]),
       played: m.from + m.to + (m.promotion || ''), playedSan: R.sans[i], loss: +c.loss.toFixed(1), ply: i,
-      tactic: c.tactic || null, missedMate: !!c.missedMate, t: R.g.end_time || 0, opp: (R.white ? R.g.black : R.g.white).username,
+      tactic: c.tactic || null, missedMate: !!c.missedMate, url: R.g.url || '', t: R.g.end_time || 0, opp: (R.white ? R.g.black : R.g.white).username,
       box: 0, due: 0,
     });
   });

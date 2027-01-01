@@ -73,6 +73,7 @@
         <button id="btn-lichess-revoke" class="link" hidden><span data-i18n="src.liRevoke">Revoca il permesso per Lichess</span></button></div>
       <p class="muted" data-i18n="src.liNote"></p>
     </div>
+    <button type="button" id="today" class="link today" hidden><span data-icon="flame"></span><span id="today-text"></span></button>
     <div id="watch" class="watch" hidden><i></i><span id="watch-text"></span></div>
     <details class="diag" id="more-src"><summary><span data-icon="download"></span><span data-i18n="src.h">Altre fonti</span></summary>
       <label class="fld"><span data-i18n="src.pgnLabel">Incolla un PGN (solo partite terminate)</span>
@@ -199,6 +200,7 @@
       <p data-i18n="tr.emptyP"></p>
       <button type="button" id="train-go" class="btn primary"><span data-i18n="tr.goGame">Vai alle partite</span></button>
     </div>
+    <div id="plan-box" hidden></div>
     <div id="train-home"></div>
     <div id="train-play" hidden>
       <button id="t-quit" class="link"><span data-i18n="tr.quit">Esci</span></button>
@@ -303,6 +305,11 @@
       <div class="setrow"><label class="switch" title="Se non stai guardando il pannello, mostra un segno sull'icona quando l'analisi è finita" data-i18n-title="h.notifyT">
       <input type="checkbox" id="notify" checked><span class="sw"></span><span class="swl" data-i18n="h.notify">Segnala sull'icona a fine analisi</span>
     </label></div>
+    </div>
+    <div class="card setcard" id="profiles" hidden>
+      <h3 data-i18n="pf.title">Chi sta usando AfterMate?</h3>
+      <ul id="prof-list" class="proflist"></ul>
+      <p class="muted small" data-i18n="pf.note"></p>
     </div>
     <div class="setlinks">
       <a id="link-feedback" class="link" href="https://github.com/Magagna999/AfterMate/issues/new/choose" target="_blank" rel="noopener noreferrer"><span data-i18n="st.feedback">Segnala un problema o suggerisci un’idea</span></a>
