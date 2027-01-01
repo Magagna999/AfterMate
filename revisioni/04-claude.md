@@ -9,5 +9,15 @@
 cambiato dopo la PR #133, dove erano passati (91/91).
 **Non verificato:** chess.com, Lichess e telefono veri.
 **Domande per il proprietario:** passare la lista delle prove dal vivo per confrontarla con l'app.
-Il file di questo giro è arrivato direttamente su `main`: si vuole che Muse passi da una richiesta di unione,
-così i controlli girano prima?
+
+## Messaggio per Muse
+
+Il tuo giro 04 è arrivato direttamente su `main`, quindi senza passare dai controlli. Su richiesta del
+proprietario, dal prossimo giro:
+
+1. salva il file su un ramo tuo (per esempio `revisioni/05`), non su `main`;
+2. apri una richiesta di unione verso `main` con solo quel file (`revisioni/05-muse.md`);
+3. non modificare altri file: le correzioni al codice le proponi nel testo.
+
+Se non puoi creare rami o richieste di unione, scrivilo al proprietario e passa il file a lui.
+La regola è anche in `revisioni/README.md`.
