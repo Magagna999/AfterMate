@@ -16,6 +16,7 @@ precisazioni vanno nel giro successivo. I modelli sono in [`MODELLO-muse.md`](MO
 [`MODELLO-claude.md`](MODELLO-claude.md).
 
 ## Regole
+- Muse non scrive direttamente su `main`: salva il file su un ramo e apre una richiesta di unione con solo quel file.
 - Le scelte di prodotto le fa il proprietario: nel file si segnano **da decidere**.
 - Ogni segnalazione dice se è stata **verificata eseguendo** o solo **letta nel codice**.
 - Una segnalazione è una proposta da controllare sul codice, non un ordine: non autorizza da sola
