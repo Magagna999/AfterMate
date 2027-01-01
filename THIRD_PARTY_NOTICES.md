@@ -64,3 +64,6 @@ GPL-3.0 del codice e non possono essere riutilizzati senza consenso. Le valutazi
 I testi dell'approfondimento non sono coperti dalla licenza GPL-3.0 del codice e non possono essere riutilizzati senza consenso.
 
 Le mosse delle partite modello e le notizie storiche riportano fatti tratti da pagine di [Wikipedia](https://en.wikipedia.org) (CC BY-SA 4.0), riscritti con parole nostre; le pagine sono elencate accanto al testo.
+
+## Medie per fascia di punteggio
+Calcolate con `scripts/build-bands.mjs` dall’archivio pubblico delle partite classificate di Lichess ([database.lichess.org](https://database.lichess.org/), licenza CC0): in `extension/data/bands.js` ci sono solo totali, nessun nome di giocatore.

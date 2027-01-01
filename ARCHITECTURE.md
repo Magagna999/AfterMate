@@ -59,6 +59,7 @@ store/                 testi della scheda (italiano in LISTING.md, traduzioni in
 | `repertoire.js` | repertorio personale: aggiunge, toglie, valida e unisce le linee salvate (max 100) |
 | `anki.js` | esporta gli esercizi in un file di testo importabile in Anki (HTML protetto) |
 | `training.js` | esercizi, ripasso a scatole (Leitner), serie di giorni |
+| `profiles.js`, `plan.js`, `bands.js` | profili per username, piano settimanale, confronto per fascia (dati in `data/bands.js`) |
 | `patterns.js` | schemi ricorrenti negli errori (dopo molte partite) |
 | `pgn.js`, `lichess.js` | lettura di un PGN incollato; partite di Lichess (elenco di un utente o una partita da link/ID, solo se terminate) |
 | `backup.js` | esporta/importa/unisce i dati con validazione |

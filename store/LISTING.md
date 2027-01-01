@@ -47,6 +47,9 @@ AfterMate aggiunge un pannello laterale a Chrome per migliorare agli scacchi: an
 
 **Progressi e allenamento**
 • Precisione nel tempo, fase in cui perdi più punti, errori ricorrenti, aperture da sistemare
+• Tu e la tua fascia: le tue medie accanto a quelle dei giocatori di Lichess di punteggio simile
+• Piano della settimana costruito sui tuoi errori e ripasso «a freddo»
+• Profili per username sullo stesso dispositivo
 • Le tue sviste diventano esercizi con ripasso a intervalli crescenti, allenamento di oggi e serie di giorni
 • Pratica delle coordinate: tocca la casa indicata in 3 secondi, con 3 vite, dal lato del Bianco o del Nero
 • Esporta e importa i dati in un file sul tuo dispositivo; esporta gli esercizi per Anki

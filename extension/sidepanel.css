@@ -986,3 +986,17 @@ body:has(#tab-train:not([hidden]) #coords:not([hidden]) #co-game:not([hidden])) 
 .proflist{display:flex;flex-wrap:wrap;gap:8px}
 .proflist li{display:flex;align-items:center;gap:2px}
 .setrow select{min-width:0;max-width:62%}
+
+/* tu e la tua fascia */
+#cmp-box{margin-top:12px}
+.cmpsel{display:flex;gap:8px;margin:8px 0}
+.cmpsel select{flex:1;min-width:0}
+.cmp table{width:100%;border-collapse:collapse;font-size:13px}
+.cmp th[scope=row]{text-align:left;font-weight:500;padding:5px 6px 5px 0}
+.cmp th[scope=col]{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right}
+.cmp td{text-align:right;padding:5px 0 5px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cmp tr+tr{border-top:1px solid var(--border)}
+.cmp tr.worse td:nth-child(2){color:var(--c-blunder);font-weight:700}
+.cmp h5{margin:12px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+/* durante una partita, le coordinate o un esercizio il piano lascia spazio alla scacchiera */
+#tab-train:has(#play:not([hidden]),#coords:not([hidden]),#train-play:not([hidden])) #plan-box{display:none}

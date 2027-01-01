@@ -4,12 +4,14 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 
 ## [1.1.0] – dicembre 2026
 ### Corretto
+- Il piano della settimana non resta più sopra la partita contro il computer e le coordinate.
 - Importando un backup, l'avanzamento più recente delle partite guidate non viene più sovrascritto.
 - Rete o motore che non rispondono: dopo un tempo massimo compare un messaggio, invece di un'attesa senza fine.
 - chess.com: username controllato prima di usarlo, richieste davvero una alla volta, risposte incomplete gestite.
 - Lichess: partite «classical» non più contate come rapid; si dice quante partite sono state saltate.
 
 ### Aggiunto
+- **Tu e la tua fascia** (in Progressi): precisione, errori, fasi e aperture accanto alle medie dei giocatori di Lichess con punteggio simile, senza nuovi permessi. Il piano settimanale ne tiene conto.
 - **Piano della settimana** dai propri errori: obiettivi, attività di circa 15 minuti al giorno, consuntivo il lunedì.
 - **Ripasso a freddo:** le posizioni in cui hai sbagliato, senza sapere da che partita vengono finché non rispondi.
 - **Profili per username** sullo stesso dispositivo, con rimozione dei soli dati di un profilo.

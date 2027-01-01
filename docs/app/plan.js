@@ -1,6 +1,7 @@
 // Piano di 7 giorni dai propri errori (logica pura). Si rifà ogni lunedì sulle ultime partite analizzate.
 import { DAY, dayKey, isMine } from './training.js';
 import { summarizeProgress } from './progress.js';
+import { compare, defaults } from './bands.js';
 
 export const MIN_GAMES = 3;
 export const DAILY = 5;
@@ -24,13 +25,24 @@ function recent(records, now) {
   return (fresh.length >= MIN_GAMES ? fresh : all).slice(0, 30);
 }
 
-export function makePlan(records, now = Date.now()) {
+// Con i dati di fascia: la fase in cui si perde di più rispetto agli altri e l'apertura che rende meno di quanto renda a loro.
+function versusBand(records, bands) {
+  const d = bands && defaults(records, bands);
+  if (!d) return {};
+  const c = compare(records, bands, d.speed, d.band);
+  const phase = c.rows.filter((r) => ['opening', 'middle', 'end'].includes(r.key) && r.worse && r.them > 0).sort((a, b) => b.you / b.them - a.you / a.them)[0];
+  const open = c.openings.find((o) => o.you <= o.them - 5);
+  return { area: phase?.key, opening: open ? { key: open.name, pct: open.you / 100 } : null };
+}
+
+export function makePlan(records, now = Date.now(), bands = null) {
   const rs = recent(records, now);
   if (rs.length < MIN_GAMES) return null;
   const s = summarizeProgress(rs);
   if (!s) return null;
-  const area = s.worstPhase || 'middle';
-  const opening = s.weakOpenings.filter((o) => o.pct < 0.5).sort((a, b) => a.pct - b.pct)[0] || null;
+  const rel = versusBand(rs, bands);
+  const area = rel.area || s.worstPhase || 'middle';
+  const opening = rel.opening || s.weakOpenings.filter((o) => o.pct < 0.5).sort((a, b) => a.pct - b.pct)[0] || null;
   const start = monday(now), today = (noon(now).getDay() + 6) % 7;
   const days = [];
   for (let i = today; i < 7; i++) {   // i giorni già passati della settimana non si creano: niente arretrati finti
@@ -46,9 +58,9 @@ export function makePlan(records, now = Date.now()) {
 }
 
 /** Il piano di questa settimana: quello salvato se è ancora valido, altrimenti uno nuovo con il consuntivo del precedente. */
-export function currentPlan(saved, records, now = Date.now()) {
+export function currentPlan(saved, records, now = Date.now(), bands = null) {
   if (saved && saved.weekStart === dayKey(monday(now))) return saved;
-  const fresh = makePlan(records, now);
+  const fresh = makePlan(records, now, bands);
   if (fresh && saved?.weekStart) {
     const from = new Date(saved.weekStart + 'T00:00:00').getTime(), to = addDays(new Date(from), 7).getTime();
     const week = records.filter((r) => r.t * 1000 >= from && r.t * 1000 < to);
